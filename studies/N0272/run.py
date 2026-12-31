@@ -12,12 +12,18 @@ Condition B therefore still carries whatever the Slide correction contributed, a
 here is a lower bound on the full correction.
 
 Conditions
-  A                      quantile normalisation and the SD filter fitted on all 255 samples
+  A_pub / B_pub          the paper's own pipeline: its deposited normalised matrix, which already
+                         carries the quantile normalisation and the Slide ComBat correction over all
+                         255 samples.  A_pub is the published order (probe filter over all samples),
+                         B_pub moves the one step that can still be moved into the training part.
+                         A_pub is the condition the published 0.74 is compared with.
+  A                      from the raw matrix: quantile normalisation and the SD filter on all 255
   B                      both fitted on the 80% training part of the split
   C_qnorm / K_sdfilter   only the normalisation corrected
   C_sdfilter / K_qnorm   only the probe filter corrected
   D                      age and sex, the only other variables Table S5 provides
 Boruta runs on the training part in every condition, as the paper describes, and is never leaky.
+A and A_pub differ by the ComBat step alone, which is why both are reported.
 """
 import json, sys, time
 from pathlib import Path
@@ -44,14 +50,25 @@ def main():
     strat = s5.Hypertension_type.to_numpy()
     ids = s5.col.to_numpy()
 
+    lr = lambda: LogisticRegression(max_iter=5000, class_weight="balanced")
     pipe = Pipe([Stage("qnorm", QuantileNorm(), leak="L2"),
                  Stage("mval", Logit2(), leak=""),
                  Stage("sdfilter", SdKeep(), leak="L2"),
-                 Stage("boruta", BorutaSelect(), leak="")],
-                LogisticRegression(max_iter=5000, class_weight="balanced"))
+                 Stage("boruta", BorutaSelect(), leak="")], lr())
+    # the authors' own matrix is already quantile normalised and ComBat-corrected over all 255
+    # samples, so on it only the probe filter can still be moved inside the fold
+    pipe_pub = Pipe([Stage("mval", Logit2(), leak=""),
+                     Stage("sdfilter", SdKeep(), leak="L2"),
+                     Stage("boruta", BorutaSelect(), leak="")], lr())
     SETS = {"A": ("qnorm", "sdfilter"), "B": (), "only_qnorm": ("qnorm",), "only_sdfilter": ("sdfilter",)}
     ALIAS = {"A": ["A"], "B": ["B"], "only_qnorm": ["K_qnorm", "C_sdfilter"],
              "only_sdfilter": ["K_sdfilter", "C_qnorm"]}
+    XN = np.load(D / "beta_norm.npy", mmap_mode="r") if (D / "beta_norm.npy").exists() else None
+    if XN is not None:
+        SETS["A_pub"] = ("sdfilter",)
+        SETS["B_pub"] = ()
+        ALIAS["A_pub"] = ["A_pub"]
+        ALIAS["B_pub"] = ["B_pub"]
 
     def split(seed):
         return [(tr, te) for tr, te in StratifiedShuffleSplit(
@@ -61,7 +78,9 @@ def main():
         """One repetition of one condition set.  Boruta on 48,000 probes is the cost, so the work is
         spread over (seed, condition set) pairs rather than over folds: there is one fold apiece."""
         t0 = time.time()
-        r = oof(pipe, X, y, split(seed), SETS[key], seed=seed, nested=False, n_jobs=1)
+        pub = key.endswith("_pub")
+        r = oof(pipe_pub if pub else pipe, XN if pub else X, y, split(seed), SETS[key],
+                seed=seed, nested=False, n_jobs=1)
         print(f"seed {seed} {key}: {round(time.time() - t0, 1)} s", flush=True)
         return seed, key, r
 
@@ -84,6 +103,7 @@ def main():
     mean = lambda c, m: float(np.mean([evaluate(r["y"], r["score"], r["pred"])[m]
                                        for r in runs if r["condition"] == c]))
     conds = ["A", "B", "K_qnorm", "C_qnorm", "K_sdfilter", "C_sdfilter", "D"]
+    conds += [c for c in ("A_pub", "B_pub") if any(r["condition"] == c for r in runs)]
     sel = lambda c: [len(s) for r in runs if r["condition"] == c for s in r["selected"] if s is not None]
     out = dict(
         published_value=0.74,
@@ -95,9 +115,11 @@ def main():
         accuracy={c: mean(c, "accuracy") for c in conds},
         sensitivity={c: mean(c, "sensitivity") for c in conds},
         specificity={c: mean(c, "specificity") for c in conds},
-        ci={f"A_vs_{b}": {m: list(map(float, paired_ci(runs, m, a="A", b=b)))
-                          for m in ("balanced_accuracy", "auroc")} for b in ("B", "C_qnorm", "C_sdfilter")},
-        n_boruta_selected_median={c: float(np.median(sel(c))) if sel(c) else None for c in conds[:-1]},
+        ci={f"{a}_vs_{b}": {m: list(map(float, paired_ci(runs, m, a=a, b=b)))
+                            for m in ("balanced_accuracy", "auroc")}
+            for a, b in [("A", "B"), ("A", "C_qnorm"), ("A", "C_sdfilter")]
+            + ([("A_pub", "B_pub")] if any(r["condition"] == "A_pub" for r in runs) else [])},
+        n_boruta_selected_median={c: float(np.median(sel(c))) if sel(c) else None for c in conds if c != "D"},
         combat_slide="not reproducible: S-BSST831 has no sample sheet, so Slide is not public",
         prepare_report=json.loads((D / "prepare_report.json").read_text()),
     )

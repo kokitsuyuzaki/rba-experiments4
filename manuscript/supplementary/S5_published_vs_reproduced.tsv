@@ -1,5 +1,5 @@
 study_id	doi	year	journal	metric	published	fidelity	reproduced_leaky	corrected
-N0004	10.1016/j.csbj.2022.07.022	2022	Computational and structural biotechnology journal	auroc			1.0	0.998012
+N0004	10.1016/j.csbj.2022.07.022	2022	Computational and structural biotechnology journal	auroc		F2	1.0	0.998012
 N0006	10.3389/fimmu.2023.1251067	2023	Frontiers in immunology	auroc	0.984	F2	0.911752	0.888306
 N0011	10.1016/j.heliyon.2024.e40772	2024	Heliyon	accuracy	0.56			
 N0023	10.2196/82084	2026	JMIR Diabetes	accuracy	0.77	not_attempted		
@@ -29,7 +29,7 @@ N0187	10.3390/cimb48101039	2026	Current Issues in Molecular Biology	AUC	0.98
 N0203	10.3390/genes15030312	2024	Genes	accuracy	1.0			
 N0205	10.1186/s12920-024-01916-5	2024	BMC medical genomics	AUC	0.633			
 N0208	10.1007/s12672-026-04505-3	2026	Discover oncology	auroc	1.0			
-N0209	10.1016/j.isci.2023.108042	2023	iScience	auroc	0.979		0.971413	0.974689
+N0209	10.1016/j.isci.2023.108042	2023	iScience	auroc	0.979	F3	0.971413	0.974689
 N0211	10.3390/s25247503	2025	Sensors (Basel, Switzerland)	accuracy	0.89			
 N0212	10.1016/j.crmeth.2025.101140	2025	Cell reports methods	accuracy	0.97			
 N0218	10.1038/s41591-022-01789-0	2022	Nature medicine	AUC	0.74			

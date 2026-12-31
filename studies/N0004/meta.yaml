@@ -86,5 +86,41 @@ primary:
     quoted as the published value. The claim to be tested is therefore the ranking claim, in line with
     analysis_plan section 9.
 reproduction:
-  fidelity: ""
-  note: to be filled in later; not yet attempted
+  fidelity: F2
+  note: >-
+    The published data (GSE10072) with the pipeline reimplemented in Python from the released R code rather than
+    from the text: the meta-analysis of 40 resampled sub-datasets with meta::metacont's SMD and both the
+    fixed-effect and DerSimonian-Laird random-effect intervals, coin::independence_test in its asymptotic form,
+    the multiple SVM-RFE, and e1071::svm defaults (radial kernel, C = 1, gamma = 1/p) inside the released
+    Chunk07 scheme of ten outer folds with pooled held-out probabilities. The released R was read but not rerun,
+    so this is not F1. Settings taken as assumptions: the gene-symbol collapsing of GPL96 (13,101 genes here
+    against the paper's 12,937) and the p-value ordering of the ten chosen genes, which the text states and the
+    released code does not implement.
+  verdict: no_published_value
+  verdict_basis: >-
+    The abstract gives no numeric performance value and the AUC, accuracy, sensitivity and specificity of the
+    eleven methods on GSE10072 appear only as figure panels, so no printed number can be quoted and no numeric
+    reproduction verdict is possible. The structural quantities that can be checked do reproduce: 107 samples,
+    58 tumour and 49 normal as in Table 1, and 40 resampled sub-datasets.
+  conclusion: inconclusive
+  conclusion_basis: >-
+    The leak is real and its signature is unmistakable - MSPJ, Wilcoxon and SNR classify all 107 samples correctly
+    in all twenty repetitions under condition A and none of them does under condition B - but every method lies
+    between AUROC 0.9973 and 0.9993 under condition B, a spread of 0.2 pp that is far inside each method's own
+    paired bootstrap interval, so the ranking the paper asserts cannot be decided on this dataset. The rank order
+    does change (MSPJ is tied first under A and fourth of six under B). GSE10072 has 107 samples and is not the
+    "sample size below 30" regime in which the claim locates MSPJ's advantage.
+  reason_code: NO_CV_METRIC
+  reason_detail: >-
+    no printed cross-validated performance number exists for this dataset in the open-access record; the per-method
+    figures are published only as panels of Fig. 5G-H, Fig. 6C-F and Fig. 7F-I.
+  per_step: >-
+    only one step is fitted (the gene selection), so the per-step C and K conditions coincide with B and A and
+    run_conditions emits no C or K rows (analysis_plan section 10). Delta (A - B) for MSPJ is +0.20 pp of AUROC
+    [0.00, +0.91] and +2.57 pp of accuracy [0.00, +6.54].
+  selection_stability: >-
+    under condition A each method reproduces its all-sample ten-gene set exactly (Jaccard 1.0); under condition B
+    the per-fold sets overlap that reference at a Jaccard of 0.69 (MSPJ), 0.65 (limma), 0.57 (t-test), 0.73
+    (Wilcoxon) and 0.70 (SNR), so about a third of the published signature is an artefact of selecting on all
+    samples. The random-forest importance selector is unstable in both conditions (Jaccard 0.06 under A) because
+    its ranking changes with the forest's seed, and its two conditions are not comparable in the same way.

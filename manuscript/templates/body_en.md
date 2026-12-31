@@ -133,7 +133,7 @@ reported alongside the joint difference and never summed.
 <!-- FIGURE 4 -->
 
 Figure 4 relates each paper's difference to the number of samples, the number of features per sample, the
-fraction of features kept by the selection step, and the number of coexisting leakage paths. The plan requires
+fraction of features kept by the selection step, and the number of coexisting leakage paths. The analysis plan, fixed before any paper was rebuilt and deposited with this report, requires
 at least ten papers before an association is estimated at all; panels that clear it carry a rank correlation and
 panels that do not state the count instead, and one panel is empty because no rebuilt paper has yet recorded the
 number of features its selection step kept. At this size every one of these estimates is provisional, and none

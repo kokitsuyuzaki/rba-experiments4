@@ -58,3 +58,5 @@ Figure 6 | Representative papers in full. Each panel shows one paper's whole lad
 primary comparison: the published order, the conditions that correct exactly one step (C), the conditions
 that leave exactly one step leaking (K), and the fully corrected analysis. The first panels are chosen by the kind of leaking
 step and not by how far the number moved; the last two are the largest and the smallest change observed.
+Papers are named by the identifier this audit assigns them; Supplementary Table S4 gives the digital object
+identifier, title and journal of each.

@@ -479,26 +479,74 @@ N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble 
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	specificity	C_smote	0.817683	0.0006097	0
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	specificity	K_ate	0.817683	0.0006097	0
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	specificity	K_smote	0.818293	0	0.0006097
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	accuracy	C_combat	0.936395	-0.0035335	0
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	accuracy	K_combat	0.932862	0	-0.0035335
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	auprc	C_combat	0.993659	-0.0009225	0
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	auprc	K_combat	0.992737	0	-0.0009225
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	auroc	C_combat	0.974689	-0.003275	0
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	auroc	K_combat	0.971413	0	-0.003275
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	balanced_accuracy	C_combat	0.840409	-0.005721	0
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	balanced_accuracy	K_combat	0.834688	0	-0.005721
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	f1	C_combat	0.962094	-0.002152	0
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	f1	K_combat	0.959942	0	-0.002152
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	f1_macro	C_combat	0.882089	-0.005782	0
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	f1_macro	K_combat	0.876306	0	-0.005782
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	mcc	C_combat	0.783842	-0.012894	0
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	mcc	K_combat	0.770948	0	-0.012894
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	precision	C_combat	0.93086	-0.0022105	0
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	precision	K_combat	0.92865	0	-0.0022105
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	sensitivity	C_combat	0.995633	-0.0021835	0
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	sensitivity	K_combat	0.993449	0	-0.0021835
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	specificity	C_combat	0.685185	-0.009259	0
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	specificity	K_combat	0.675926	0	-0.009259
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	accuracy	C_combat	0.924558	0.0014135	0
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	accuracy	K_combat	0.925972	0	0.0014135
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	auprc	C_combat	0.993742	-0.00139505	0
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	auprc	K_combat	0.992347	0	-0.00139505
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	auroc	C_combat	0.974729	-0.00490045	0
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	auroc	K_combat	0.969829	0	-0.00490045
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	balanced_accuracy	C_combat	0.820004	0.00441135	0
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	balanced_accuracy	K_combat	0.824416	0	0.00441135
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	f1	C_combat	0.955035	0.00078085	0
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	f1	K_combat	0.955816	0	0.00078085
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	f1_macro	C_combat	0.860258	0.0034134	0
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	f1_macro	K_combat	0.863671	0	0.0034134
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	mcc	C_combat	0.740091	0.0053477	0
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	mcc	K_combat	0.745439	0	0.0053477
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	precision	C_combat	0.923347	0.00183355	0
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	precision	K_combat	0.92518	0	0.00183355
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	sensitivity	C_combat	0.989083	-0.0004368	0
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	sensitivity	K_combat	0.988646	0	-0.0004368
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	specificity	C_combat	0.650926	0.00925915	0
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	specificity	K_combat	0.660185	0	0.00925915
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	accuracy	C_mad	0.798697	0.0007142	-0.0010504
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	accuracy	C_scale	0.799538	-0.0001262	-0.00021
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	accuracy	K_mad	0.799538	-0.0001262	-0.00021
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	accuracy	K_scale	0.798697	0.0007142	-0.0010504
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	auprc	C_mad	0.666128	0.0033806	0.0002698
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	auprc	C_scale	0.665257	0.0042518	-0.0006014
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	auprc	K_mad	0.665257	0.0042518	-0.0006014
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	auprc	K_scale	0.666128	0.0033806	0.0002698
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	auroc	C_mad	0.858968	0.0011792	-0.000335
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	auroc	C_scale	0.859419	0.0007274	0.0001168
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	auroc	K_mad	0.859419	0.0007274	0.0001168
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	auroc	K_scale	0.858968	0.0011792	-0.000335
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	balanced_accuracy	C_mad	0.782776	0.0010316	-0.0024726
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	balanced_accuracy	C_scale	0.784755	-0.0009466	-0.0004944
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	balanced_accuracy	K_mad	0.784755	-0.0009466	-0.0004944
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	balanced_accuracy	K_scale	0.782776	0.0010316	-0.0024726
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	brier	C_mad	0.145898	0.000575	-4.08e-05
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	brier	C_scale	0.146021	0.0006984	-0.0001642
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	brier	K_mad	0.146021	0.0006984	-0.0001642
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	brier	K_scale	0.145898	0.000575	-4.08e-05
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	f1	C_mad	0.61472	0.0013404	-0.0027444
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	f1	C_scale	0.616944	-0.000884	-0.00052
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	f1	K_mad	0.616944	-0.000884	-0.00052
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	f1	K_scale	0.61472	0.0013404	-0.0027444
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	f1_macro	C_mad	0.739206	0.0009142	-0.0016896
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	f1_macro	C_scale	0.740569	-0.0004488	-0.0003266
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	f1_macro	K_mad	0.740569	-0.0004488	-0.0003266
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	f1_macro	K_scale	0.739206	0.0009142	-0.0016896
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	logloss	C_mad	0.456752	0.0012576	0.0001486
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	logloss	C_scale	0.457432	0.0019376	-0.0005314
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	logloss	K_mad	0.457432	0.0019376	-0.0005314
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	logloss	K_scale	0.456752	0.0012576	0.0001486
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	mcc	C_mad	0.500814	0.0018486	-0.003803
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	mcc	C_scale	0.503888	-0.0012252	-0.0007292
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	mcc	K_mad	0.503888	-0.0012252	-0.0007292
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	mcc	K_scale	0.500814	0.0018486	-0.003803
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	precision	C_mad	0.518888	0.0011654	-0.0014466
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	precision	C_scale	0.520106	-5.28e-05	-0.0002284
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	precision	K_mad	0.520106	-5.28e-05	-0.0002284
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	precision	K_scale	0.518888	0.0011654	-0.0014466
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	sensitivity	C_mad	0.755094	0.0015822	-0.0049454
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	sensitivity	C_scale	0.75905	-0.002374	-0.0009892
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	sensitivity	K_mad	0.75905	-0.002374	-0.0009892
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	sensitivity	K_scale	0.755094	0.0015822	-0.0049454
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	specificity	C_mad	0.810459	0.0004804	-4e-07
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	specificity	C_scale	0.810459	0.0004802	-2e-07
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	specificity	K_mad	0.810459	0.0004802	-2e-07
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	specificity	K_scale	0.810459	0.0004804	-4e-07
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	accuracy	C_combat	0.677533	-0.0178414	0
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	accuracy	K_combat	0.659692	0	-0.0178414
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	auprc	C_combat	0.721441	-0.0284791	0
@@ -547,6 +595,30 @@ P0783	class1	random forest (class 1 features)	sensitivity	C_relief	0.124705	0	-0
 P0783	class1	random forest (class 1 features)	sensitivity	C_tuning	0.135343	-0.010638	0.005319
 P0783	class1	random forest (class 1 features)	specificity	C_relief	0.975669	0	0.00391633
 P0783	class1	random forest (class 1 features)	specificity	C_tuning	0.970566	0.00510333	-0.001187
+P0783	class123	random forest (scikit-learn defaults)	accuracy	C_relief	0.897212	0	0.00150967
+P0783	class123	random forest (scikit-learn defaults)	accuracy	C_tuning	0.896996	0.000215333	0.00129433
+P0783	class123	random forest (scikit-learn defaults)	auprc	C_relief	0.244221	-0.00102533	0.00714233
+P0783	class123	random forest (scikit-learn defaults)	auprc	C_tuning	0.239033	0.004162	0.001955
+P0783	class123	random forest (scikit-learn defaults)	auroc	C_relief	0.764728	-0.00283933	0.0137947
+P0783	class123	random forest (scikit-learn defaults)	auroc	C_tuning	0.752675	0.009214	0.00174133
+P0783	class123	random forest (scikit-learn defaults)	balanced_accuracy	C_relief	0.551868	0.000531667	0.00428667
+P0783	class123	random forest (scikit-learn defaults)	balanced_accuracy	C_tuning	0.551218	0.001182	0.00363633
+P0783	class123	random forest (scikit-learn defaults)	brier	C_relief	0.0821772	1.12e-05	0.000697
+P0783	class123	random forest (scikit-learn defaults)	brier	C_tuning	0.0826815	0.0005155	0.0001927
+P0783	class123	random forest (scikit-learn defaults)	f1	C_relief	0.186815	0.00148733	0.0111513
+P0783	class123	random forest (scikit-learn defaults)	f1	C_tuning	0.185317	0.00298567	0.009653
+P0783	class123	random forest (scikit-learn defaults)	f1_macro	C_relief	0.565977	0.000740333	0.00598067
+P0783	class123	random forest (scikit-learn defaults)	f1_macro	C_tuning	0.565168	0.001549	0.005172
+P0783	class123	random forest (scikit-learn defaults)	logloss	C_relief	0.351792	-0.00310367	0.021538
+P0783	class123	random forest (scikit-learn defaults)	logloss	C_tuning	0.371885	0.0169897	0.00144467
+P0783	class123	random forest (scikit-learn defaults)	mcc	C_relief	0.162137	0.00137333	0.0134667
+P0783	class123	random forest (scikit-learn defaults)	mcc	C_tuning	0.161087	0.00242267	0.0124173
+P0783	class123	random forest (scikit-learn defaults)	precision	C_relief	0.335791	0.00158733	0.0204463
+P0783	class123	random forest (scikit-learn defaults)	precision	C_tuning	0.336404	0.000974333	0.0210593
+P0783	class123	random forest (scikit-learn defaults)	sensitivity	C_relief	0.129433	0.00118233	0.00768333
+P0783	class123	random forest (scikit-learn defaults)	sensitivity	C_tuning	0.128251	0.00236433	0.00650133
+P0783	class123	random forest (scikit-learn defaults)	specificity	C_relief	0.974304	-0.000118667	0.00089
+P0783	class123	random forest (scikit-learn defaults)	specificity	C_tuning	0.974185	0	0.000771333
 P0798	deposited_409bit	RandomForestClassifier(random_state=42) on the deposited PubChem matrix	accuracy	C_over	0.929492	0.0405514	0.00061945
 P0798	deposited_409bit	RandomForestClassifier(random_state=42) on the deposited PubChem matrix	accuracy	C_var	0.969548	0.00049555	0.0406753
 P0798	deposited_409bit	RandomForestClassifier(random_state=42) on the deposited PubChem matrix	accuracy	K_over	0.969548	0.00049555	0.0406753

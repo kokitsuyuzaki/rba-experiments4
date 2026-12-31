@@ -83,7 +83,8 @@ def main():
         lk = m.get("leakage", {}) or {}; pr = m.get("primary", {}) or {}; rp = m.get("reproduction", {}) or {}
         pl = m.get("pipeline", {}) or {}; dt = m.get("data", {}) or {}
         classes = lk.get("classes", []) or []
-        meta_rows.append(dict(study_id=sid, doi=m.get("doi", ""), year=m.get("year", ""), field=m.get("field", ""),
+        meta_rows.append(dict(study_id=sid, doi=m.get("doi", ""), title=m.get("title", ""),
+                              year=m.get("year", ""), field=m.get("field", ""),
                               journal=m.get("journal", ""), leak_classes="+".join(lk.get("classes", []) or []),
                               evidence=lk.get("evidence_level", ""), n_samples=(m.get("data") or {}).get("n_samples", ""),
                               n_features=(m.get("data") or {}).get("n_features", ""), cv=(m.get("pipeline") or {}).get("cv", ""),

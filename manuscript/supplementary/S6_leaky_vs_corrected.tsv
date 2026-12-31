@@ -183,16 +183,28 @@ N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble 
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	precision	accuracy	0.859021	0.858423	0.0005981	20	0
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	sensitivity	accuracy	0.884314	0.880392	0.0039216	20	0
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	specificity	accuracy	0.818293	0.817683	0.0006097	20	0
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	accuracy	accuracy	0.932862	0.936395	-0.0035335	2	0
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	auprc	auroc	0.992737	0.993659	-0.0009225	2	0
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	auroc	auroc	0.971413	0.974689	-0.003275	2	1
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	balanced_accuracy	accuracy	0.834688	0.840409	-0.005721	2	0
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	f1	accuracy	0.959942	0.962094	-0.002152	2	0
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	f1_macro	accuracy	0.876306	0.882089	-0.005782	2	0
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	mcc	mcc	0.770948	0.783842	-0.012894	2	0
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	precision	accuracy	0.92865	0.93086	-0.0022105	2	0
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	sensitivity	accuracy	0.993449	0.995633	-0.0021835	2	0
-N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	specificity	accuracy	0.675926	0.685185	-0.009259	2	0
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	accuracy	accuracy	0.925972	0.924558	0.0014135	20	0
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	auprc	auroc	0.992347	0.993742	-0.00139505	20	0
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	auroc	auroc	0.969829	0.974729	-0.00490045	20	1
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	balanced_accuracy	accuracy	0.824416	0.820004	0.00441135	20	0
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	f1	accuracy	0.955816	0.955035	0.00078085	20	0
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	f1_macro	accuracy	0.863671	0.860258	0.0034134	20	0
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	mcc	mcc	0.745439	0.740091	0.0053477	20	0
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	precision	accuracy	0.92518	0.923347	0.00183355	20	0
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	sensitivity	accuracy	0.988646	0.989083	-0.0004368	20	0
+N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	specificity	accuracy	0.660185	0.650926	0.00925915	20	0
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	accuracy	accuracy	0.799412	0.799748	-0.0003362	5	0
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	auprc	auroc	0.669509	0.665859	0.0036504	5	1
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	auroc	auroc	0.860147	0.859303	0.0008442	5	0
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	balanced_accuracy	accuracy	0.783808	0.785249	-0.001441	5	0
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	brier	error	0.145323	0.145857	0.0005342	5	0
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	f1	accuracy	0.61606	0.617464	-0.001404	5	0
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	f1_macro	accuracy	0.74012	0.740896	-0.0007754	5	0
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	logloss	error	0.455495	0.456901	0.0014062	5	0
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	mcc	mcc	0.502663	0.504617	-0.0019544	5	0
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	precision	accuracy	0.520053	0.520335	-0.0002812	5	0
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	sensitivity	accuracy	0.756676	0.76004	-0.0033632	5	0
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	specificity	accuracy	0.810939	0.810459	0.00048	5	0
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	accuracy	accuracy	0.659692	0.677533	-0.0178414	20	0
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	auprc	auroc	0.692962	0.721441	-0.0284791	20	0
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	auroc	auroc	0.718398	0.740705	-0.0223071	20	1
@@ -242,7 +254,7 @@ P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperpa
 P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperparameters)	spearman	correlation	0.825508	0.824686	0.0008222	5	0
 P0783	class1	random forest (class 1 features)	accuracy	accuracy	0.898021	0.894947	0.003074	3	0
 P0783	class1	random forest (class 1 features)	auprc	auroc	0.242958	0.237194	0.00576467	3	0
-P0783	class1	random forest (class 1 features)	auroc	auroc	0.760287	0.754487	0.00579967	3	1
+P0783	class1	random forest (class 1 features)	auroc	auroc	0.760287	0.754487	0.00579967	3	0
 P0783	class1	random forest (class 1 features)	balanced_accuracy	accuracy	0.550187	0.550888	-0.000701333	3	0
 P0783	class1	random forest (class 1 features)	brier	error	0.0807878	0.0826369	0.00184903	3	0
 P0783	class1	random forest (class 1 features)	f1	accuracy	0.182498	0.184461	-0.00196267	3	0
@@ -252,6 +264,18 @@ P0783	class1	random forest (class 1 features)	mcc	mcc	0.16212	0.154802	0.0073176
 P0783	class1	random forest (class 1 features)	precision	accuracy	0.345781	0.318141	0.02764	3	0
 P0783	class1	random forest (class 1 features)	sensitivity	accuracy	0.124705	0.130024	-0.005319	3	0
 P0783	class1	random forest (class 1 features)	specificity	accuracy	0.975669	0.971753	0.00391633	3	0
+P0783	class123	random forest (scikit-learn defaults)	accuracy	accuracy	0.897212	0.895702	0.00150967	3	0
+P0783	class123	random forest (scikit-learn defaults)	auprc	auroc	0.243195	0.237078	0.006117	3	0
+P0783	class123	random forest (scikit-learn defaults)	auroc	auroc	0.761889	0.750933	0.0109553	3	1
+P0783	class123	random forest (scikit-learn defaults)	balanced_accuracy	accuracy	0.5524	0.547582	0.00481833	3	0
+P0783	class123	random forest (scikit-learn defaults)	brier	error	0.082166	0.0828742	0.0007082	3	0
+P0783	class123	random forest (scikit-learn defaults)	f1	accuracy	0.188302	0.175664	0.0126387	3	0
+P0783	class123	random forest (scikit-learn defaults)	f1_macro	accuracy	0.566717	0.559996	0.006721	3	0
+P0783	class123	random forest (scikit-learn defaults)	logloss	error	0.354896	0.37333	0.0184343	3	0
+P0783	class123	random forest (scikit-learn defaults)	mcc	mcc	0.16351	0.14867	0.01484	3	0
+P0783	class123	random forest (scikit-learn defaults)	precision	accuracy	0.337379	0.315345	0.0220337	3	0
+P0783	class123	random forest (scikit-learn defaults)	sensitivity	accuracy	0.130615	0.121749	0.00886567	3	0
+P0783	class123	random forest (scikit-learn defaults)	specificity	accuracy	0.974185	0.973414	0.000771333	3	0
 P0798	deposited_409bit	RandomForestClassifier(random_state=42) on the deposited PubChem matrix	accuracy	accuracy	0.970043	0.928872	0.0411709	20	0
 P0798	deposited_409bit	RandomForestClassifier(random_state=42) on the deposited PubChem matrix	auprc	auroc	0.999248	0.983744	0.0155044	20	0
 P0798	deposited_409bit	RandomForestClassifier(random_state=42) on the deposited PubChem matrix	auroc	auroc	0.99667	0.936229	0.0604411	20	0

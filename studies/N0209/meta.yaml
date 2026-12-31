@@ -64,5 +64,49 @@ primary:
   published_claim: "The model achieved excellent classification of SLE vs. CTL samples with an area under the curve (AUC) of 0.979 and an accuracy, sensitivity, and specificity above 0.9 (Figure 2B)"
   claim_type: metric_value
 reproduction:
-  fidelity: ""
-  note: "not yet reproduced; triage only"
+  fidelity: F3
+  verdict: reproduced
+  conclusion: Maintained
+  published_value: 0.979
+  a0_value: 0.9698
+  a0_detail: >-
+    the authors' own 70/30 split is not identifiable, so condition A -- the paper's order of operations over
+    twenty repeated stratified 70/30 splits -- stands in for A0: mean AUC 0.9698 (0.9472-0.9843 over the
+    twenty splits).  |0.9698 - 0.979| = 0.9 pp, so reproduced by section 7 of the plan.
+  a_value: 0.9698
+  b_value: 0.9747
+  delta_a_minus_b_pp: -0.49
+  delta_ci_pp: [-1.78, 0.19]
+  no_change: true
+  per_step:
+    C_combat: "identical to B by construction (one leaking step); AUC 0.9747"
+    K_combat: "identical to A by construction; AUC 0.9698"
+    interaction: "not defined: a single leaking path"
+  cohort:
+    rebuilt: 941
+    published: 943
+    detail: >-
+      Table S2A gives 765 SLE and 178 CTL in nine batches.  Eight of the nine reconcile exactly against the
+      deposited GEO fields (GSE110174 144/10, GSE39088 20/46, GSE61635 64/30, GSE45291 292/20, GSE185047
+      87/10, GSE29536 split by its gxbdataset field into 16/11 and 80/14, GSE22098 28/17).  GSE72326 comes out
+      32 SLE against the table's 34 under the paper's own nephritis-exclusion rule ("When we had information on
+      nephritis, we excluded nephritis patients from the SLE vs. CTL model"), i.e. the 32 SLE arrays with
+      "ever renal: N"; no other field in that series yields 34.  The audit runs 941 samples, 763 SLE and
+      178 CTL.  See results.json:cohort_check and /data/rba4/processed/N0209/cohort_check.tsv.
+  feature_set:
+    rebuilt: 186
+    published: 189
+    detail: >-
+      the union of the IFN, TNF induced genes and Mito Large Ribo gene sets in Table S1 is 211 unique symbols;
+      186 of them survive the merge to 12,726 shared symbols, against the paper's 189 out of 13,111.
+  note: >-
+    Moving ComBat inside the split changes the paper's own metric by -0.5 pp (A 0.9698, B 0.9747) with a
+    paired bootstrap interval of -1.78 to +0.19 pp: the leak does not inflate this result, and if anything the
+    whole-cohort correction costs a little accuracy.  That is consistent with the batch sizes -- the smallest
+    batch holds 27 samples and the largest 312, so the location and scale parameters estimated from 70% of a
+    batch barely differ from those estimated from all of it.  |Delta| < 2 pp, so "no change" at the primary
+    threshold and at both sensitivity thresholds; conclusion Maintained.
+    Fidelity F3: the deposited series matrices are used in place of CEL/IDAT-level RMA and neqc, the two
+    GSE72326 samples above are missing, three of the 189 feature genes are missing, and the paper's
+    classification-threshold search is not reproduced (the primary metric, AUC, is threshold free, but the
+    audit's accuracy, sensitivity and specificity are therefore not comparable to the paper's).
