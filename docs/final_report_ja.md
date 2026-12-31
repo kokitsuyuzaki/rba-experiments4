@@ -28,14 +28,14 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 
 ## 5. 原著を再現できた論文数
 
-組み直して評価まで到達した 34 報の忠実度は、著者コードから再現できたもの（F1）が
-7 報、本文のみから再現したもの（F2）が 11 報、部分的再現（F3）が
-14 報。公表値と再現値の対照は補足表 S5。
+組み直して評価まで到達した 38 報の忠実度は、著者コードから再現できたもの（F1）が
+7 報、本文のみから再現したもの（F2）が 12 報、部分的再現（F3）が
+18 報。公表値と再現値の対照は補足表 S5。
 
 ## 6. リーケージ除去後まで実験できた論文数
 
-34 報。うち代表比較を定義できたのは 33 報で、分野は 14 に
-わたる。単一工程条件は 1,712 件（45 工程名、
+38 報。うち代表比較を定義できたのは 37 報で、分野は 14 に
+わたる。単一工程条件は 1,794 件（47 工程名、
 10 族）。
 
 ## 7. 前処理ごとの性能低下量
@@ -63,14 +63,14 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | scaling | auroc | 9 | +0.00 | -2.94 | +3.10 |
 | scaling | cindex | 2 | +0.03 | -0.04 | +0.03 |
 | scaling | correlation | 3 | +0.39 | -0.73 | +11.36 |
-| supervised selection | accuracy | 9 | +0.00 | -36.84 | +88.89 |
-| supervised selection | auroc | 9 | +0.77 | -1.06 | +38.10 |
-| supervised selection | cindex | 3 | +1.04 | -0.87 | +12.52 |
+| supervised selection | accuracy | 10 | +0.00 | -36.84 | +88.89 |
+| supervised selection | auroc | 12 | +1.23 | -1.06 | +38.10 |
+| supervised selection | cindex | 5 | +1.23 | -0.87 | +12.52 |
 | supervised selection | correlation | 1 | +4.46 | +1.15 | +4.84 |
 | unsupervised filter | accuracy | 8 | +0.00 | -0.10 | +7.22 |
 | unsupervised filter | auroc | 8 | +0.00 | -0.23 | +1.39 |
-| unsupervised modules | auroc | 1 | +0.55 | +0.10 | +1.13 |
-| unsupervised modules | cindex | 1 | +0.18 | +0.18 | +0.18 |
+| unsupervised modules | auroc | 2 | +0.18 | -0.13 | +1.13 |
+| unsupervised modules | cindex | 2 | +0.08 | -0.02 | +0.18 |
 
 ## 8. 下流解析ごとの性能低下量
 
@@ -89,6 +89,8 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | KNN k=5 on the 40 most significant probe | auroc | 1 | +0.52 |
 | KNN k=5 on the P<0.01 / 1.5-fold set | accuracy | 1 | +0.00 |
 | KNN k=5 on the P<0.01 / 1.5-fold set | auroc | 1 | +0.00 |
+| LASSO-Cox mcrmRNA risk score | auroc | 1 | +1.57 |
+| LASSO-Cox mcrmRNA risk score | cindex | 1 | +1.16 |
 | LDA on PC2 loading | accuracy | 1 | +0.00 |
 | LDA on PC2 loading | auroc | 1 | +0.00 |
 | LDA on the first L PC loadings | accuracy | 1 | +0.00 |
@@ -111,6 +113,8 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | causal-guided ensemble voting classifier | auroc | 1 | +0.05 |
 | chained decision tree over six time poin | accuracy | 1 | +0.00 |
 | chained decision tree over six time poin | auroc | 1 | +1.47 |
+| eight-BMRG Cox risk score | auroc | 1 | +0.72 |
+| eight-BMRG Cox risk score | cindex | 1 | +0.66 |
 | elastic net binomial logistic regression | accuracy | 1 | +1.48 |
 | elastic net binomial logistic regression | auroc | 1 | -0.04 |
 | elastic net on NAD modification and tran | correlation | 1 | +1.18 |
@@ -120,6 +124,8 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | five-PR-lncRNA Cox risk score | cindex | 1 | +0.18 |
 | kNN on the gene signature | accuracy | 1 | +20.98 |
 | kNN on the gene signature | auroc | 1 | +15.89 |
+| logistic regression on the LASSO feature | accuracy | 1 | +3.35 |
+| logistic regression on the LASSO feature | auroc | 1 | +2.10 |
 | logistic regression | accuracy | 1 | +3.83 |
 | logistic regression | auroc | 1 | -0.04 |
 | radial-kernel SVM on IFN + TNF induced g | accuracy | 1 | +0.18 |
@@ -135,7 +141,7 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 
 ## 9. 性能がほとんど変化しなかった事例
 
-あらかじめ定めた不変帯は 2 ポイント。該当は 18 報。
+あらかじめ定めた不変帯は 2 ポイント。該当は 20 報。
 
 | 論文 | 分野 | 指標 | A | B | 差（ポイント） |
 |---|---|---|---|---|---|
@@ -149,8 +155,8 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | N0150 | clinical | accuracy | 0.9805 | 0.9807 | -0.02 |
 | N0208 | transcriptomics | auroc | 0.9679 | 0.9616 | +0.63 |
 | N0209 | transcriptomics | auroc | 0.9698 | 0.9747 | -0.49 |
+| N0223 | transcriptomics | cindex | 0.5962 | 0.6156 | -1.94 |
 | N0229 | transcriptomics | auroc | 0.8601 | 0.8593 | +0.08 |
-| P0085 | transcriptomics | f1_macro | 0.7294 | 0.7108 | +1.86 |
 
 ## 10. 性能が大幅に低下した事例
 
@@ -167,8 +173,8 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 
 ## 11. 提案手法と比較手法の順位が逆転した事例
 
-同一データ・同一指標で複数手法を比較している 5 報、0 件の比較について、
-手法ペア 16 組のうち 7 組（44%）で
+同一データ・同一指標で複数手法を比較している 7 報、0 件の比較について、
+手法ペア 20 組のうち 7 組（35%）で
 順序が入れ替わり、最良手法は 0 件（0%）で変わった。
 詳細は補足表 S8。
 

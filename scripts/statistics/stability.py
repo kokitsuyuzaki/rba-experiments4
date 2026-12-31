@@ -28,6 +28,19 @@ ROWS = [
      "mean Jaccard between selections: 0.903 fitted on all rows, 0.796 inside random folds"),
     ("P0503_state", 0.582, "15 county-level drivers, state-held-out folds against all 3141 counties",
      "0.582 in state-held-out folds"),
+    ("N0150", 0.968, "16 symptom features, per-fold against all 5434 rows",
+     "the 16 features chosen on\nall 5,434 rows are reproduced at a **Jaccard of 0.968** by selections fitted "
+     "inside the training 70 %"),
+    ("N0187", 0.12, "16 genes, LASSO inside the training 70% against all 48 samples",
+     "while a LASSO fitted inside the training 70 % overlaps that reference set at a\n**Jaccard of 0.12**"),
+    ("N0205", 0.470, "3345 screened genes, training two-thirds against all 519 patients",
+     "The 3,345 genes the screen keeps on all 519 patients are reproduced\nat a **Jaccard of 0.470** by screens "
+     "fitted inside the training two-thirds"),
+    ("N0234_de", 0.938, "33 differentially expressed genes against a fixed panel of 72 normals, per-fold "
+                        "against all 529 cases",
+     "Its per-fold gene sets overlap the all-case set at a\n  **Jaccard of 0.938**"),
+    ("N0234_cox", 0.655, "16 outcome-screened genes, per-fold against all 529 cases",
+     "Its per-fold sets overlap the all-case 16 at a **Jaccard of 0.655**"),
     ("P1287", 0.95, "269 probes, per-fold against all 49 samples",
      "such a fold-specific list shares a Jaccard index of 0.95 with the full"),
     ("P1291", 0.89, "101 probes, per-fold against all 19 samples",

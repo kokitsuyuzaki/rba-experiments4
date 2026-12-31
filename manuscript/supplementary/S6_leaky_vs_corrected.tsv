@@ -271,11 +271,63 @@ N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest	mcc	mcc	0.941
 N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest	precision	accuracy	1.0	0.999692	0.0003077	20	0
 N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest	sensitivity	accuracy	0.975798	0.976368	-0.0005699	20	0
 N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest	specificity	accuracy	1.0	0.99873	0.00126985	20	0
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest, 10-fold GridSearchCV in the training set	accuracy	accuracy	0.978336	0.978336	0.0	3	0
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest, 10-fold GridSearchCV in the training set	auprc	auroc	0.999498	0.99944	5.83333e-05	3	0
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest, 10-fold GridSearchCV in the training set	auroc	auroc	0.998026	0.997772	0.000253667	3	0
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest, 10-fold GridSearchCV in the training set	balanced_accuracy	accuracy	0.986575	0.986575	0.0	3	0
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest, 10-fold GridSearchCV in the training set	brier	error	0.0171272	0.0177687	0.000641433	3	0
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest, 10-fold GridSearchCV in the training set	f1	accuracy	0.986392	0.986392	0.0	3	0
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest, 10-fold GridSearchCV in the training set	f1_macro	accuracy	0.966648	0.966648	0.0	3	0
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest, 10-fold GridSearchCV in the training set	logloss	error	0.0584223	0.0614756	0.0030533	3	0
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest, 10-fold GridSearchCV in the training set	mcc	mcc	0.93543	0.93543	0.0	3	0
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest, 10-fold GridSearchCV in the training set	precision	accuracy	1.0	1.0	0.0	3	0
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest, 10-fold GridSearchCV in the training set	sensitivity	accuracy	0.973151	0.973151	0.0	3	0
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest, 10-fold GridSearchCV in the training set	specificity	accuracy	1.0	1.0	0.0	3	0
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	accuracy	accuracy	0.963333	0.87	0.0933332	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	auprc	auroc	0.995607	0.94617	0.049437	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	auroc	auroc	0.995536	0.947321	0.0482143	20	1
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	balanced_accuracy	accuracy	0.963393	0.870536	0.0928573	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	brier	error	0.0313007	0.113265	0.0819645	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	f1	accuracy	0.960128	0.859342	0.100786	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	f1_macro	accuracy	0.962875	0.86781	0.0950649	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	logloss	error	0.123527	0.727652	0.604125	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	mcc	mcc	0.931227	0.74771	0.183518	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	precision	accuracy	0.9625	0.85379	0.10871	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	sensitivity	accuracy	0.964286	0.878571	0.0857142	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	specificity	accuracy	0.9625	0.8625	0.1	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression, candidate set fixed to the authors' 29 genes	accuracy	accuracy	0.896667	0.843333	0.0533332	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression, candidate set fixed to the authors' 29 genes	auprc	auroc	0.9728	0.946353	0.0264476	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression, candidate set fixed to the authors' 29 genes	auroc	auroc	0.972321	0.940179	0.0321429	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression, candidate set fixed to the authors' 29 genes	balanced_accuracy	accuracy	0.895536	0.842411	0.053125	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression, candidate set fixed to the authors' 29 genes	brier	error	0.0897577	0.135199	0.0454409	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression, candidate set fixed to the authors' 29 genes	f1	accuracy	0.885979	0.831122	0.0548572	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression, candidate set fixed to the authors' 29 genes	f1_macro	accuracy	0.894826	0.841599	0.0532276	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression, candidate set fixed to the authors' 29 genes	logloss	error	0.456395	1.03786	0.58147	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression, candidate set fixed to the authors' 29 genes	mcc	mcc	0.801262	0.69081	0.110452	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression, candidate set fixed to the authors' 29 genes	precision	accuracy	0.90875	0.842778	0.0659722	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression, candidate set fixed to the authors' 29 genes	sensitivity	accuracy	0.878572	0.828572	0.0499999	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression, candidate set fixed to the authors' 29 genes	specificity	accuracy	0.9125	0.85625	0.05625	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression, patient-grouped 70:30 split	accuracy	accuracy	0.944506	0.868754	0.0757516	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression, patient-grouped 70:30 split	auprc	auroc	0.99277	0.94745	0.0453201	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression, patient-grouped 70:30 split	auroc	auroc	0.993552	0.946142	0.0474096	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression, patient-grouped 70:30 split	balanced_accuracy	accuracy	0.941964	0.865426	0.0765376	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression, patient-grouped 70:30 split	brier	error	0.0533115	0.111715	0.0584039	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression, patient-grouped 70:30 split	f1	accuracy	0.934774	0.846192	0.0885818	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression, patient-grouped 70:30 split	f1_macro	accuracy	0.942751	0.86516	0.0775904	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression, patient-grouped 70:30 split	logloss	error	0.223767	0.849608	0.62584	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression, patient-grouped 70:30 split	mcc	mcc	0.891958	0.73984	0.152118	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression, patient-grouped 70:30 split	precision	accuracy	0.949385	0.874008	0.0753769	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression, patient-grouped 70:30 split	sensitivity	accuracy	0.928373	0.830853	0.0975198	20	0
+N0187	GSE121212 AD skin (n=48)	logistic regression, patient-grouped 70:30 split	specificity	accuracy	0.955556	0.9	0.0555555	20	0
 N0203	TCGA CESC/UCEC/SARC uterine samples, 3 classes	kNN on the gene signature	accuracy	accuracy	0.922591	0.578073	0.344518	5	1
 N0203	TCGA CESC/UCEC/SARC uterine samples, 3 classes	kNN on the gene signature	auroc	auroc	0.947739	0.673942	0.273798	5	0
 N0203	TCGA CESC/UCEC/SARC uterine samples, 3 classes	kNN on the gene signature	balanced_accuracy	accuracy	0.793233	0.543531	0.249703	5	0
 N0203	TCGA CESC/UCEC/SARC uterine samples, 3 classes	kNN on the gene signature	f1_macro	accuracy	0.831698	0.509942	0.321756	5	0
 N0203	TCGA CESC/UCEC/SARC uterine samples, 3 classes	kNN on the gene signature	mcc	mcc	0.853338	0.22411	0.629227	5	0
+N0205	TCGA-HNSC (n=519)	LASSO-Cox mcrmRNA risk score	auroc_1y	auroc	0.652474	0.60894	0.0435339	20	0
+N0205	TCGA-HNSC (n=519)	LASSO-Cox mcrmRNA risk score	auroc_3y	auroc	0.686613	0.652484	0.0341285	20	0
+N0205	TCGA-HNSC (n=519)	LASSO-Cox mcrmRNA risk score	auroc_5y	auroc	0.64409	0.608719	0.0353716	20	0
+N0205	TCGA-HNSC (n=519)	LASSO-Cox mcrmRNA risk score	cindex	cindex	0.637981	0.606833	0.0311478	20	1
 N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	accuracy	accuracy	0.930716	0.930023	0.000693	5	0
 N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	auprc	auroc	0.99006	0.987052	0.0030084	5	0
 N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	auroc	auroc	0.967913	0.961637	0.006276	5	1
@@ -298,6 +350,7 @@ N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN 
 N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	precision	accuracy	0.92518	0.923347	0.00183355	20	0
 N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	sensitivity	accuracy	0.988646	0.989083	-0.0004368	20	0
 N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	specificity	accuracy	0.660185	0.650926	0.00925915	20	0
+N0223	TCGA-THCA_surrogate_universe	LASSO-Cox eRNA risk score	cindex	cindex	0.59618	0.615615	-0.0194352	20	1
 N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	accuracy	accuracy	0.799412	0.799748	-0.0003362	5	0
 N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	auprc	auroc	0.669509	0.665859	0.0036504	5	0
 N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	auroc	auroc	0.860147	0.859303	0.0008442	5	1
@@ -310,6 +363,10 @@ N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic reg
 N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	precision	accuracy	0.520053	0.520335	-0.0002812	5	0
 N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	sensitivity	accuracy	0.756676	0.76004	-0.0033632	5	0
 N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	specificity	accuracy	0.810939	0.810459	0.00048	5	0
+N0234	TCGA-KIRC (n=529 tumours, 72 normals)	eight-BMRG Cox risk score	auroc_1y	auroc	0.664921	0.640377	0.0245447	20	0
+N0234	TCGA-KIRC (n=529 tumours, 72 normals)	eight-BMRG Cox risk score	auroc_3y	auroc	0.64774	0.625446	0.0222946	20	0
+N0234	TCGA-KIRC (n=529 tumours, 72 normals)	eight-BMRG Cox risk score	auroc_5y	auroc	0.660202	0.64287	0.0173328	20	1
+N0234	TCGA-KIRC (n=529 tumours, 72 normals)	eight-BMRG Cox risk score	cindex	cindex	0.631062	0.613334	0.0177286	20	0
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	accuracy	accuracy	0.659692	0.677533	-0.0178414	20	0
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	auprc	auroc	0.692962	0.721441	-0.0284791	20	0
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	auroc	auroc	0.718398	0.740705	-0.0223071	20	1

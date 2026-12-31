@@ -925,6 +925,54 @@ N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest	specificity	C
 N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest	specificity	K_select	0.99873	0.00126985	0
 N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest	specificity	K_smote	1	0	0.00126985
 N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest	specificity	K_vthresh	0.99873	0.00126985	0
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	accuracy	C_de	0.956667	0.0066666	0.0866666
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	accuracy	C_lasso	0.846667	0.116667	-0.0233333
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	accuracy	K_de	0.846667	0.116667	-0.0233333
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	accuracy	K_lasso	0.956667	0.0066666	0.0866666
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	auprc	C_de	0.997194	-0.0015873	0.0510243
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	auprc	C_lasso	0.936317	0.0592897	-0.00985265
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	auprc	K_de	0.936317	0.0592897	-0.00985265
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	auprc	K_lasso	0.997194	-0.0015873	0.0510243
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	auroc	C_de	0.997321	-0.0017857	0.05
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	auroc	C_lasso	0.939286	0.0562499	-0.0080357
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	auroc	K_de	0.939286	0.0562499	-0.0080357
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	auroc	K_lasso	0.997321	-0.0017857	0.05
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	balanced_accuracy	C_de	0.957143	0.00625	0.0866073
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	balanced_accuracy	C_lasso	0.846875	0.116518	-0.0236607
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	balanced_accuracy	K_de	0.846875	0.116518	-0.0236607
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	balanced_accuracy	K_lasso	0.957143	0.00625	0.0866073
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	brier	C_de	0.0337276	0.00242688	0.0795376
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	brier	C_lasso	0.133134	0.101833	-0.0198685
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	brier	K_de	0.133134	0.101833	-0.0198685
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	brier	K_lasso	0.0337276	0.00242688	0.0795376
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	f1	C_de	0.954295	0.0058333	0.0949524
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	f1	C_lasso	0.831613	0.128515	-0.027729
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	f1	K_de	0.831613	0.128515	-0.027729
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	f1	K_lasso	0.954295	0.0058333	0.0949524
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	f1_macro	C_de	0.956148	0.0067262	0.0883387
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	f1_macro	C_lasso	0.843769	0.119105	-0.0240402
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	f1_macro	K_de	0.843769	0.119105	-0.0240402
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	f1_macro	K_lasso	0.956148	0.0067262	0.0883387
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	logloss	C_de	0.130794	0.00726715	0.596858
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	logloss	C_lasso	0.885815	0.762288	-0.158163
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	logloss	K_de	0.885815	0.762288	-0.158163
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	logloss	K_lasso	0.130794	0.00726715	0.596858
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	mcc	C_de	0.920104	0.0111237	0.172394
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	mcc	C_lasso	0.70223	0.228997	-0.0454794
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	mcc	K_de	0.70223	0.228997	-0.0454794
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	mcc	K_lasso	0.920104	0.0111237	0.172394
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	precision	C_de	0.952778	0.0097222	0.098988
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	precision	C_lasso	0.830099	0.132401	-0.0236905
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	precision	K_de	0.830099	0.132401	-0.0236905
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	precision	K_lasso	0.952778	0.0097222	0.098988
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	sensitivity	C_de	0.964286	0	0.0857142
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	sensitivity	C_lasso	0.85	0.114286	-0.0285714
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	sensitivity	K_de	0.85	0.114286	-0.0285714
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	sensitivity	K_lasso	0.964286	0	0.0857142
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	specificity	C_de	0.95	0.0125	0.0875
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	specificity	C_lasso	0.84375	0.11875	-0.01875
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	specificity	K_de	0.84375	0.11875	-0.01875
+N0187	GSE121212 AD skin (n=48)	logistic regression on the LASSO features	specificity	K_lasso	0.95	0.0125	0.0875
 N0203	TCGA CESC/UCEC/SARC uterine samples, 3 classes	kNN on the gene signature	accuracy	C_genes	0.993023	-0.0704318	0.41495
 N0203	TCGA CESC/UCEC/SARC uterine samples, 3 classes	kNN on the gene signature	accuracy	C_minmax	0.921927	0.0006646	0.343854
 N0203	TCGA CESC/UCEC/SARC uterine samples, 3 classes	kNN on the gene signature	accuracy	C_sva	0.406977	0.515615	-0.171096
@@ -955,6 +1003,22 @@ N0203	TCGA CESC/UCEC/SARC uterine samples, 3 classes	kNN on the gene signature	m
 N0203	TCGA CESC/UCEC/SARC uterine samples, 3 classes	kNN on the gene signature	mcc	K_genes	-0.0369618	0.890299	-0.261072
 N0203	TCGA CESC/UCEC/SARC uterine samples, 3 classes	kNN on the gene signature	mcc	K_minmax	0.221572	0.631765	-0.0025382
 N0203	TCGA CESC/UCEC/SARC uterine samples, 3 classes	kNN on the gene signature	mcc	K_sva	0.986289	-0.132951	0.762178
+N0205	TCGA-HNSC (n=519)	LASSO-Cox mcrmRNA risk score	auroc_1y	C_coexp	0.637733	0.0147407	0.0287932
+N0205	TCGA-HNSC (n=519)	LASSO-Cox mcrmRNA risk score	auroc_1y	C_ucox	0.611548	0.0409256	0.00260825
+N0205	TCGA-HNSC (n=519)	LASSO-Cox mcrmRNA risk score	auroc_1y	K_coexp	0.611548	0.0409256	0.00260825
+N0205	TCGA-HNSC (n=519)	LASSO-Cox mcrmRNA risk score	auroc_1y	K_ucox	0.637733	0.0147407	0.0287932
+N0205	TCGA-HNSC (n=519)	LASSO-Cox mcrmRNA risk score	auroc_3y	C_coexp	0.683025	0.00358755	0.030541
+N0205	TCGA-HNSC (n=519)	LASSO-Cox mcrmRNA risk score	auroc_3y	C_ucox	0.651167	0.0354454	-0.00131685
+N0205	TCGA-HNSC (n=519)	LASSO-Cox mcrmRNA risk score	auroc_3y	K_coexp	0.651167	0.0354454	-0.00131685
+N0205	TCGA-HNSC (n=519)	LASSO-Cox mcrmRNA risk score	auroc_3y	K_ucox	0.683025	0.00358755	0.030541
+N0205	TCGA-HNSC (n=519)	LASSO-Cox mcrmRNA risk score	auroc_5y	C_coexp	0.64199	0.00210065	0.033271
+N0205	TCGA-HNSC (n=519)	LASSO-Cox mcrmRNA risk score	auroc_5y	C_ucox	0.60932	0.03477	0.0006016
+N0205	TCGA-HNSC (n=519)	LASSO-Cox mcrmRNA risk score	auroc_5y	K_coexp	0.60932	0.03477	0.0006016
+N0205	TCGA-HNSC (n=519)	LASSO-Cox mcrmRNA risk score	auroc_5y	K_ucox	0.64199	0.00210065	0.033271
+N0205	TCGA-HNSC (n=519)	LASSO-Cox mcrmRNA risk score	cindex	C_coexp	0.630293	0.00768765	0.0234602
+N0205	TCGA-HNSC (n=519)	LASSO-Cox mcrmRNA risk score	cindex	C_ucox	0.606638	0.0313425	-0.0001947
+N0205	TCGA-HNSC (n=519)	LASSO-Cox mcrmRNA risk score	cindex	K_coexp	0.606638	0.0313425	-0.0001947
+N0205	TCGA-HNSC (n=519)	LASSO-Cox mcrmRNA risk score	cindex	K_ucox	0.630293	0.00768765	0.0234602
 N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	accuracy	C_combat	0.934411	-0.0036952	0.0043882
 N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	accuracy	C_tuning	0.927483	0.0032332	-0.0025402
 N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	accuracy	K_combat	0.927483	0.0032332	-0.0025402
@@ -1023,6 +1087,8 @@ N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN 
 N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	sensitivity	K_combat	0.988646	0	-0.0004368
 N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	specificity	C_combat	0.650926	0.00925915	0
 N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	specificity	K_combat	0.660185	0	0.00925915
+N0223	TCGA-THCA_surrogate_universe	LASSO-Cox eRNA risk score	cindex	C_corr	0.612193	-0.016013	-0.0034222
+N0223	TCGA-THCA_surrogate_universe	LASSO-Cox eRNA risk score	cindex	C_de	0.598641	-0.002461	-0.0169742
 N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	accuracy	C_mad	0.798697	0.0007142	-0.0010504
 N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	accuracy	C_scale	0.799538	-0.0001262	-0.00021
 N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	accuracy	K_mad	0.799538	-0.0001262	-0.00021
@@ -1071,6 +1137,22 @@ N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic reg
 N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	specificity	C_scale	0.810459	0.0004802	-2e-07
 N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	specificity	K_mad	0.810459	0.0004802	-2e-07
 N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	specificity	K_scale	0.810459	0.0004804	-4e-07
+N0234	TCGA-KIRC (n=529 tumours, 72 normals)	eight-BMRG Cox risk score	auroc_1y	C_de	0.661657	0.00326455	0.0212802
+N0234	TCGA-KIRC (n=529 tumours, 72 normals)	eight-BMRG Cox risk score	auroc_1y	C_ucox	0.640486	0.024435	0.0001097
+N0234	TCGA-KIRC (n=529 tumours, 72 normals)	eight-BMRG Cox risk score	auroc_1y	K_de	0.640486	0.024435	0.0001097
+N0234	TCGA-KIRC (n=529 tumours, 72 normals)	eight-BMRG Cox risk score	auroc_1y	K_ucox	0.661657	0.00326455	0.0212802
+N0234	TCGA-KIRC (n=529 tumours, 72 normals)	eight-BMRG Cox risk score	auroc_3y	C_de	0.643242	0.00449825	0.0177964
+N0234	TCGA-KIRC (n=529 tumours, 72 normals)	eight-BMRG Cox risk score	auroc_3y	C_ucox	0.624231	0.0235089	-0.0012143
+N0234	TCGA-KIRC (n=529 tumours, 72 normals)	eight-BMRG Cox risk score	auroc_3y	K_de	0.624231	0.0235089	-0.0012143
+N0234	TCGA-KIRC (n=529 tumours, 72 normals)	eight-BMRG Cox risk score	auroc_3y	K_ucox	0.643242	0.00449825	0.0177964
+N0234	TCGA-KIRC (n=529 tumours, 72 normals)	eight-BMRG Cox risk score	auroc_5y	C_de	0.655856	0.0043463	0.0129864
+N0234	TCGA-KIRC (n=529 tumours, 72 normals)	eight-BMRG Cox risk score	auroc_5y	C_ucox	0.644379	0.015823	0.0015098
+N0234	TCGA-KIRC (n=529 tumours, 72 normals)	eight-BMRG Cox risk score	auroc_5y	K_de	0.644379	0.015823	0.0015098
+N0234	TCGA-KIRC (n=529 tumours, 72 normals)	eight-BMRG Cox risk score	auroc_5y	K_ucox	0.655856	0.0043463	0.0129864
+N0234	TCGA-KIRC (n=529 tumours, 72 normals)	eight-BMRG Cox risk score	cindex	C_de	0.627553	0.0035096	0.0142189
+N0234	TCGA-KIRC (n=529 tumours, 72 normals)	eight-BMRG Cox risk score	cindex	C_ucox	0.612264	0.0187982	-0.0010696
+N0234	TCGA-KIRC (n=529 tumours, 72 normals)	eight-BMRG Cox risk score	cindex	K_de	0.612264	0.0187982	-0.0010696
+N0234	TCGA-KIRC (n=529 tumours, 72 normals)	eight-BMRG Cox risk score	cindex	K_ucox	0.627553	0.0035096	0.0142189
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	accuracy	C_combat	0.677533	-0.0178414	0
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	accuracy	K_combat	0.659692	0	-0.0178414
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	auprc	C_combat	0.721441	-0.0284791	0

@@ -16,41 +16,113 @@ data:
     COVID-19 column, Yes 4383 / No 1051 (4.17:1, matching the paper's stated 4:1 imbalance);
     the 20 predictors are the self-reported symptom and exposure items, two of whose column names
     carry trailing spaces ("Fatigue ", "Gastrointestinal ")
+  verified: >-
+    The file is the input to every fitted step. Two of its checkable properties identify it exactly: the
+    variance threshold removes precisely "Wearing Masks" and "Sanitization from Market", the two columns the
+    paper names, leaving the 18 features it reports; and 17 of the 18 correlations in the paper's Table 3 are
+    reproduced to three decimals from this file (the 18th, Visited Public Exposed Places, comes out at 0.120
+    against the paper's 0.112). The 6136 + 2630 = 8766 samples the paper splits are exactly 2 x 4383, which
+    confirms that SMOTE ran on the whole file before the split.
   note: >-
-    the paper drops "Wearing Masks" and "Sanitization from Market" by a variance threshold, leaving 18 features,
-    and reports 6136 training plus 2630 testing samples, which is exactly 2 x 4383 split 70:30, confirming that
-    SMOTE was applied to the whole file before the split
+    A property the paper never reports: the 5,434 rows contain only 466 distinct records and only 453 distinct
+    predictor patterns, so every row appears on average about twelve times. All twenty predictors are binary,
+    so this is a ceiling on the information the table holds, not an artefact of the reconstruction. It is
+    recorded separately from the preprocessing leak (instructions section 7: split defects of repeated records
+    are assessed apart) and it is the reason a hold-out split of this table is optimistic whatever the order
+    of operations.
 code:
   url: https://github.com/dearcharlyn/covid_predictor
-  note: the repository is cited for the web application and the prediction model
+  note: >-
+    cited for the web application; not used here. The audit re-implements from the text, which is explicit
+    enough that the published confusion matrices are reproduced cell for cell.
 leakage:
-  classes: [L1, L5]
+  classes: [L1, L2, L5, L7]
   evidence_level: E1
   quotes:
-    - section: 1. Introduction / Figure 1
+    - section: "2. Materials and Methods (the ten phases of Figure 1)"
       text: "The steps were importing dependencies, loading the dataset, data analysis, feature selection, data balancing, data splitting, modeling, comparative analysis, serialization, and finally, the developed prediction model to determine the presence of COVID-19."
-    - section: 2.3. Data Balancing and Dataset Splitting
-      text: "In preprocessing the dataset, we used data balancing, which is important to promote a balanced prediction rate. Dataset splitting was utilized to divide the samples into training and testing datasets. For the COVID-19 Symptoms and Presence dataset, the classes have a 4:1 class imbalance, and to address this, we make use of a data balancing technique named \"Synthetic Minority Oversampling Technique\" (SMOTE) proposed by Chawla et al. in 2002 to perform oversampling in the minority dataset."
-    - section: 2.3. Data Balancing and Dataset Splitting
-      text: "function, 6136 samples were included in the training dataset, and the remaining 2630 samples were taken to be used as the testing dataset, which makes the dataset ready for the next process, which is the modeling. We used the 10-fold cross-validation resampling method for all the experiments."
+    - section: "2.2. Data Analysis and Feature Selection"
+      text: "We used the variance threshold to perform feature selection to remove the attribute values that do not have significant variance or have the same value for all samples. We used 80% as the threshold and found out that the attributes wearing masks and sanitization from the market exceeded the threshold, since the values were the same for all samples. These columns were removed from the dataset having only 18 features left."
+    - section: "2.2. Data Analysis and Feature Selection"
+      text: "PCC was applied to measure the correlation of the attributes to the target variable, which is the COVID-19 attribute and to know which features were positively and negatively correlated to the target class. By doing this, we can have intuition on what features must be retained in training the model, and the results are displayed in Table 3."
+    - section: "2.3. Data Balancing and Dataset Splitting"
+      text: "In preprocessing the dataset, we used data balancing, which is important to promote a balanced prediction rate. Dataset splitting was utilized to divide the samples into training and testing datasets. For the COVID-19 Symptoms and Presence dataset, the classes have a 4:1 class imbalance [3], and to address this, we make use of a data balancing technique named \"Synthetic Minority Oversampling Technique\" (SMOTE) proposed by Chawla et al. in 2002 to perform oversampling in the minority dataset."
+    - section: "2.3. Data Balancing and Dataset Splitting"
+      text: "By applying the train_test_split function, 6136 samples were included in the training dataset, and the remaining 2630 samples were taken to be used as the testing dataset, which makes the dataset ready for the next process, which is the modeling. We used the 10-fold cross-validation resampling method for all the experiments."
   paths:
-    L5: SMOTE is fitted on the whole dataset before train_test_split, so synthetic minority samples interpolated from points that end up in training also populate the test set, and vice versa
-    L1: the Pearson correlation coefficient screen is computed between each attribute and the COVID-19 label over the whole dataset before the split
+    L5: >-
+      SMOTE is fitted on the whole dataset before train_test_split, so synthetic minority samples interpolated
+      from points that end up in the training part also populate the test part, and vice versa. The
+      6136 + 2630 = 8766 = 2 x 4383 arithmetic fixes the order beyond doubt.
+    L1: >-
+      the Pearson correlation of each attribute with the COVID-19 label is computed over the whole dataset, and
+      its sign is what decides which attributes "must be retained in training the model".
+    L2: >-
+      the 80% variance threshold is also fitted on the whole dataset; it is unsupervised, and both columns it
+      removes are constant in every subset, so it is expected to be inert.
+    L7: three paths coexist (L1 + L2 + L5)
   not_leakage:
-    - the variance threshold that removes "Wearing Masks" and "Sanitization from Market" uses no labels, but it is still fitted on all samples and is therefore kept as a labelled stage
+    - the WHO symptom list of Table 5, used to readmit negatively correlated symptoms, is a fixed external reference
+    - the VIF computation of Table 4 informs the narrative but removes nothing
+    - GridSearchCV with 10-fold cross-validation runs inside the training part after the split, so the hyperparameter search is not L6
 pipeline:
-  preprocessing: variance-threshold filter at 80% on the whole dataset (2 attributes removed), Pearson correlation screening against the target on the whole dataset, SMOTE oversampling of the minority class on the whole dataset
-  feature_selection: variance threshold plus Pearson correlation coefficient, both on all samples
+  preprocessing: 80% variance threshold on the whole dataset (2 attributes removed), Pearson correlation screening against the target on the whole dataset, SMOTE oversampling of the minority class on the whole dataset
+  feature_selection: variance threshold, then the Pearson sign rule plus the WHO list, yielding the 16 features the paper names
   dimension_reduction: none
   model: random forest, support vector machine, k-nearest neighbours and a multilayer perceptron all reach the same best figures; J48 decision tree and naive Bayes are lower
-  cv: 70:30 hold-out of the SMOTE-expanded set, with GridSearchCV 10-fold cross-validation for hyperparameters
+  cv: 70:30 hold-out of the SMOTE-expanded set, with GridSearchCV 10-fold cross-validation for hyperparameters inside the training part
 primary:
   task: presence versus absence of COVID-19 from 20 self-reported symptom and exposure items
-  model: random forest (tied with SVM, kNN and the neural network)
+  model: random forest (first of the four tied models named in the abstract)
   metric: accuracy
   published_value: 0.9884
+  published_value_source: >-
+    Abstract and Table 12. The 98.84% is the figure on the *training* dataset (Table 12 and the confusion
+    matrix of Table 14, 6136 rows); the test dataset gives 98.75% (Table 16, Table 18, 2630 rows). The abstract
+    leads with the training value, so by analysis_plan section 5 that is the primary published value, and the
+    test value is recorded as secondary.
   published_claim: "Results show that random forest, support vector machine, k-nearest neighbors, and artificial neural networks outweighed other algorithms by attaining 98.84% accuracy, 100% sensitivity, 98.79% specificity, and 98.84% area under the ROC curve."
   claim_type: accuracy_level
+  secondary_published_values:
+    accuracy_testing: 0.9875
+    sensitivity_negative_class: 1.0
+    specificity_positive_class_training: 0.9769
+    specificity_positive_class_testing: 0.9749
+    auc_training: 0.9884
+    auc_testing: 0.9875
+    best_gridsearch_accuracy_rf: 0.9875
+    n_train: 6136
+    n_test: 2630
+    n_features_used: 16
+  note: >-
+    Two bookkeeping points about the published figures. The abstract gives "98.79% specificity" where Table 12
+    gives 97.69%, a transposition. And the column the paper labels AUC is not a ROC area: it equals
+    (sensitivity + specificity) / 2 to the digit in both Table 12 (98.845) and Table 16 (98.745), i.e. balanced
+    accuracy. The true ROC area of the reproduced model is 0.9983 on the paper's own test split. The paper's
+    "sensitivity" is the recall of the *negative* class, as its confusion matrices show.
 reproduction:
-  fidelity: ""
-  note: "to be filled in after the pipeline is written; the released repository should be checked for the exact SMOTE and split parameters"
+  fidelity: F2
+  fidelity_note: original data, re-implemented from the text; no setting had to be assumed except the reading of the 80% variance threshold as scikit-learn's VarianceThreshold(.8*(1-.8)), which removes exactly the two columns the paper names.
+  a0: >-
+    the paper's own order and its own evaluation sets: the variance threshold, the Pearson screen and SMOTE on
+    all 5,434 rows, the SMOTE-expanded 8,766 rows split 70:30 into 6,136 and 2,630 (stratified, which is what
+    reproduces those two counts exactly), GridSearchCV over the Section 2.4 random-forest grid with 10-fold
+    cross-validation on the training part, then both the training and the testing figures. Synthetic rows are
+    evaluated, as they were in the paper.
+  verdict: reproduced
+  verdict_note: >-
+    A0 training accuracy 0.98843 against the published 0.9884 (0.06 pp) and testing accuracy 0.98745 against
+    0.9875 (0.03 pp). The confusion matrices match Tables 14 and 18 cell for cell - training [[3068, 0],
+    [71, 2997]] and testing [[1315, 0], [33, 1282]] - the grid search selects the published configuration
+    (gini, max_depth 20, min_samples_leaf 5, bootstrap False) at a cross-validated accuracy of 0.98761 against
+    the paper's Table 7 best of 0.9875, and the selection step returns exactly the 16 features the paper names.
+  conclusion_verdict: Maintained
+  conclusion_verdict_note: >-
+    Delta on the paper's own metric is -0.02 pp in accuracy (95% interval -0.31 to +0.31 pp) and +0.03 pp in
+    AUROC, far inside the plan's 2 pp no-change band and inside its 1 pp sensitivity band. The three fitted
+    steps are inert here because the 5,434 rows hold only 453 distinct predictor patterns: a held-out row is
+    almost always an exact duplicate of a training row, so moving SMOTE and the correlation screen inside the
+    fold removes nothing the model did not already have. The published number reproduces and does not depend
+    on the order of operations; what it does depend on is that the table cannot support a hold-out evaluation
+    at all, and that the headline 98.84% is a resubstitution figure.
+  reason_code: ""

@@ -1,0 +1,35 @@
+{
+ "n_samples_merged": 76,
+ "n_KC": 44,
+ "n_Ctrl": 32,
+ "per_series": {
+  "GSE151631": {
+   "KC": 19,
+   "Ctrl": 7
+  },
+  "GSE77938": {
+   "KC": 25,
+   "Ctrl": 25
+  }
+ },
+ "paper_table1": {
+  "GSE151631": [
+   7,
+   19
+  ],
+  "GSE77938": [
+   25,
+   25
+  ],
+  "merged": [
+   32,
+   44
+  ]
+ },
+ "cohort_matches_table1": true,
+ "n_genes_symbols_in_both_series": 24072,
+ "n_genes_after_expression_filter": 15583,
+ "n_validation_samples": 20,
+ "n_validation_genes_shared": 14991,
+ "ensembl_symbol_map_entries": 60279
+}

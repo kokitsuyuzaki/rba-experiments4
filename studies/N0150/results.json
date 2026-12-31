@@ -1,0 +1,615 @@
+{
+ "n_samples": 5434,
+ "n_features": 20,
+ "class_counts": {
+  "positive": 4383,
+  "negative": 1051
+ },
+ "n_distinct_rows": 466,
+ "n_distinct_predictor_patterns": 453,
+ "published": {
+  "abstract_accuracy": 0.9884,
+  "abstract_sensitivity": 1.0,
+  "abstract_specificity": 0.9879,
+  "abstract_auc": 0.9884,
+  "table12_training": {
+   "accuracy": 0.9884,
+   "sensitivity": 1.0,
+   "specificity": 0.9769,
+   "auc": 0.9884
+  },
+  "table16_testing": {
+   "accuracy": 0.9875,
+   "sensitivity": 1.0,
+   "specificity": 0.9749,
+   "auc": 0.9875
+  },
+  "table14_training_confusion": {
+   "negative": [
+    3068,
+    0
+   ],
+   "positive": [
+    71,
+    2997
+   ]
+  },
+  "table18_testing_confusion": {
+   "negative": [
+    1315,
+    0
+   ],
+   "positive": [
+    33,
+    1282
+   ]
+  },
+  "table7_best_gridsearch_accuracy": 0.9875,
+  "n_train": 6136,
+  "n_test": 2630,
+  "n_after_smote": 8766,
+  "n_features_after_variance_threshold": 18,
+  "n_features_used": 16
+ },
+ "A0": {
+  "gridsearch_seed0": {
+   "seed": 0,
+   "n_total": 8766,
+   "n_train": 6136,
+   "n_test": 2630,
+   "n_features": 16,
+   "features": [
+    "Breathing Problem",
+    "Fever",
+    "Dry Cough",
+    "Sore throat",
+    "Running Nose",
+    "Asthma",
+    "Headache",
+    "Heart Disease",
+    "Diabetes",
+    "Hyper Tension",
+    "Fatigue",
+    "Abroad travel",
+    "Contact with COVID Patient",
+    "Attended Large Gathering",
+    "Visited Public Exposed Places",
+    "Family working in Public Exposed Places"
+   ],
+   "train": {
+    "accuracy": 0.9884289439374185,
+    "sensitivity_negative_class": 1.0,
+    "specificity_positive_class": 0.9768578878748371,
+    "balanced_accuracy": 0.9884289439374185,
+    "roc_auc": 0.998659513011462,
+    "confusion": [
+     [
+      3068,
+      0
+     ],
+     [
+      71,
+      2997
+     ]
+    ]
+   },
+   "test": {
+    "accuracy": 0.9874524714828897,
+    "sensitivity_negative_class": 1.0,
+    "specificity_positive_class": 0.9749049429657795,
+    "balanced_accuracy": 0.9874524714828897,
+    "roc_auc": 0.9983206349665312,
+    "confusion": [
+     [
+      1315,
+      0
+     ],
+     [
+      33,
+      1282
+     ]
+    ]
+   },
+   "gridsearch": {
+    "best_params": {
+     "bootstrap": false,
+     "criterion": "gini",
+     "max_depth": 20,
+     "min_samples_leaf": 5,
+     "n_estimators": 100
+    },
+    "best_cv_accuracy": 0.987613913524026,
+    "n_configs": 300
+   }
+  },
+  "over_seeds": {
+   "train_accuracy": [
+    0.9878096479791394,
+    0.0006966709584505321
+   ],
+   "test_accuracy": [
+    0.9871863117870723,
+    0.001641692179917161
+   ],
+   "train_balanced_accuracy": 0.9878096479791394,
+   "test_balanced_accuracy": 0.9871863117870723,
+   "test_roc_auc": 0.9982933395018
+  }
+ },
+ "n_selected_all_samples": 16,
+ "selected_all_samples": [
+  "Breathing Problem",
+  "Fever",
+  "Dry Cough",
+  "Sore throat",
+  "Running Nose",
+  "Asthma",
+  "Headache",
+  "Heart Disease",
+  "Diabetes",
+  "Hyper Tension",
+  "Fatigue",
+  "Abroad travel",
+  "Contact with COVID Patient",
+  "Attended Large Gathering",
+  "Visited Public Exposed Places",
+  "Family working in Public Exposed Places"
+ ],
+ "published_feature_count": 16,
+ "selection_matches_published_set": true,
+ "n_selected_by_condition": {
+  "A": {
+   "median": 16.0,
+   "min": 16,
+   "max": 16
+  },
+  "B": {
+   "median": 17.0,
+   "min": 16,
+   "max": 17
+  },
+  "C_vthresh": {
+   "median": 16.0,
+   "min": 16,
+   "max": 16
+  },
+  "K_vthresh": {
+   "median": 17.0,
+   "min": 16,
+   "max": 17
+  },
+  "C_select": {
+   "median": 17.0,
+   "min": 16,
+   "max": 17
+  },
+  "K_select": {
+   "median": 16.0,
+   "min": 16,
+   "max": 16
+  },
+  "C_smote": {
+   "median": 16.0,
+   "min": 16,
+   "max": 16
+  },
+  "K_smote": {
+   "median": 17.0,
+   "min": 16,
+   "max": 17
+  }
+ },
+ "jaccard_to_all_sample_selection": {
+  "A": 1.0,
+  "B": 0.9676470588235293,
+  "C_vthresh": 1.0,
+  "K_vthresh": 0.9676470588235293,
+  "C_select": 0.9676470588235293,
+  "K_select": 1.0,
+  "C_smote": 1.0,
+  "K_smote": 0.9676470588235293
+ },
+ "metrics_by_condition": {
+  "accuracy": {
+   "A": {
+    "mean": 0.9804721030042918,
+    "std": 0.0033598206370444713
+   },
+   "B": {
+    "mean": 0.9806866952789699,
+    "std": 0.003910740378048969
+   },
+   "C_select": {
+    "mean": 0.9806866952789699,
+    "std": 0.003905677928835443
+   },
+   "C_smote": {
+    "mean": 0.980564071122011,
+    "std": 0.003411392957558207
+   },
+   "C_vthresh": {
+    "mean": 0.9804721030042918,
+    "std": 0.0033598206370444713
+   },
+   "K_select": {
+    "mean": 0.980564071122011,
+    "std": 0.003411392957558207
+   },
+   "K_smote": {
+    "mean": 0.9806866952789699,
+    "std": 0.003905677928835443
+   },
+   "K_vthresh": {
+    "mean": 0.9806866952789699,
+    "std": 0.003910740378048969
+   }
+  },
+  "balanced_accuracy": {
+   "A": {
+    "mean": 0.9878989361702128,
+    "std": 0.002082016511785522
+   },
+   "B": {
+    "mean": 0.987548969942587,
+    "std": 0.0032757875551501347
+   },
+   "C_select": {
+    "mean": 0.988031914893617,
+    "std": 0.0024202738229219573
+   },
+   "C_smote": {
+    "mean": 0.9874729821006417,
+    "std": 0.003165767349159205
+   },
+   "C_vthresh": {
+    "mean": 0.9878989361702128,
+    "std": 0.002082016511785522
+   },
+   "K_select": {
+    "mean": 0.9874729821006417,
+    "std": 0.003165767349159205
+   },
+   "K_smote": {
+    "mean": 0.988031914893617,
+    "std": 0.0024202738229219573
+   },
+   "K_vthresh": {
+    "mean": 0.987548969942587,
+    "std": 0.0032757875551501347
+   }
+  },
+  "auroc": {
+   "A": {
+    "mean": 0.9983306194818352,
+    "std": 0.0004907149394793333
+   },
+   "B": {
+    "mean": 0.9980694866599122,
+    "std": 0.0005003824028966463
+   },
+   "C_select": {
+    "mean": 0.9983441284315144,
+    "std": 0.00046023892857629113
+   },
+   "C_smote": {
+    "mean": 0.9980793771409273,
+    "std": 0.0005225697370071569
+   },
+   "C_vthresh": {
+    "mean": 0.9983306194818352,
+    "std": 0.0004907149394793333
+   },
+   "K_select": {
+    "mean": 0.9980793771409273,
+    "std": 0.0005225697370071569
+   },
+   "K_smote": {
+    "mean": 0.9983441284315144,
+    "std": 0.00046023892857629113
+   },
+   "K_vthresh": {
+    "mean": 0.9980694866599122,
+    "std": 0.0005003824028966463
+   }
+  },
+  "sensitivity": {
+   "A": {
+    "mean": 0.9757978723404255,
+    "std": 0.00416403302357106
+   },
+   "B": {
+    "mean": 0.9763677811550153,
+    "std": 0.005009619600848027
+   },
+   "C_select": {
+    "mean": 0.976063829787234,
+    "std": 0.004840547645843919
+   },
+   "C_smote": {
+    "mean": 0.9762158054711246,
+    "std": 0.004313342781116618
+   },
+   "C_vthresh": {
+    "mean": 0.9757978723404255,
+    "std": 0.00416403302357106
+   },
+   "K_select": {
+    "mean": 0.9762158054711246,
+    "std": 0.004313342781116618
+   },
+   "K_smote": {
+    "mean": 0.976063829787234,
+    "std": 0.004840547645843919
+   },
+   "K_vthresh": {
+    "mean": 0.9763677811550153,
+    "std": 0.005009619600848027
+   }
+  },
+  "specificity": {
+   "A": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "B": {
+    "mean": 0.9987301587301587,
+    "std": 0.005678902799999478
+   },
+   "C_select": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "C_smote": {
+    "mean": 0.9987301587301587,
+    "std": 0.005678902799999478
+   },
+   "C_vthresh": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "K_select": {
+    "mean": 0.9987301587301587,
+    "std": 0.005678902799999478
+   },
+   "K_smote": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "K_vthresh": {
+    "mean": 0.9987301587301587,
+    "std": 0.005678902799999478
+   }
+  },
+  "f1": {
+   "A": {
+    "mean": 0.9877464387191447,
+    "std": 0.002131704936945509
+   },
+   "B": {
+    "mean": 0.9878849300021113,
+    "std": 0.0024797319251664753
+   },
+   "C_select": {
+    "mean": 0.9878811802438976,
+    "std": 0.0024771482309541948
+   },
+   "C_smote": {
+    "mean": 0.9878087052209242,
+    "std": 0.0021623598461435766
+   },
+   "C_vthresh": {
+    "mean": 0.9877464387191447,
+    "std": 0.002131704936945509
+   },
+   "K_select": {
+    "mean": 0.9878087052209242,
+    "std": 0.0021623598461435766
+   },
+   "K_smote": {
+    "mean": 0.9878811802438976,
+    "std": 0.0024771482309541948
+   },
+   "K_vthresh": {
+    "mean": 0.9878849300021113,
+    "std": 0.0024797319251664753
+   }
+  },
+  "mcc": {
+   "A": {
+    "mean": 0.9414759354647526,
+    "std": 0.009485696709778963
+   },
+   "B": {
+    "mean": 0.9419931224988567,
+    "std": 0.011098377826908023
+   },
+   "C_select": {
+    "mean": 0.9421142144841671,
+    "std": 0.011050414389016291
+   },
+   "C_smote": {
+    "mean": 0.9416081932257999,
+    "std": 0.009714933702881042
+   },
+   "C_vthresh": {
+    "mean": 0.9414759354647526,
+    "std": 0.009485696709778963
+   },
+   "K_select": {
+    "mean": 0.9416081932257999,
+    "std": 0.009714933702881042
+   },
+   "K_smote": {
+    "mean": 0.9421142144841671,
+    "std": 0.011050414389016291
+   },
+   "K_vthresh": {
+    "mean": 0.9419931224988567,
+    "std": 0.011098377826908023
+   }
+  }
+ },
+ "metrics_by_condition_gridsearch": {
+  "accuracy": {
+   "A": {
+    "mean": 0.9783363989372572,
+    "std": 0.0015429868046742115
+   },
+   "B": {
+    "mean": 0.9783363989372572,
+    "std": 0.0015429868046742115
+   }
+  },
+  "balanced_accuracy": {
+   "A": {
+    "mean": 0.9865754812563323,
+    "std": 0.000956159376300721
+   },
+   "B": {
+    "mean": 0.9865754812563323,
+    "std": 0.000956159376300721
+   }
+  },
+  "auroc": {
+   "A": {
+    "mean": 0.9980255222656438,
+    "std": 0.0006808332533052936
+   },
+   "B": {
+    "mean": 0.9977722294591596,
+    "std": 0.0006779424195051217
+   }
+  }
+ },
+ "ci_A_vs_B": {
+  "accuracy": [
+   -0.00021459227467811038,
+   -0.003065603923973037,
+   0.003065603923973037
+  ],
+  "balanced_accuracy": [
+   0.0003499662276258142,
+   -0.0019070141058296075,
+   0.009705404553336523
+  ],
+  "auroc": [
+   0.00026113282192311016,
+   -0.0003891310960512734,
+   0.0009939911983168454
+  ]
+ },
+ "ci_A_vs_C": {
+  "C_vthresh": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "C_select": [
+   -0.00021459227467811038,
+   -0.003065603923973037,
+   0.0018393623543837556
+  ],
+  "C_smote": [
+   -9.196811771919333e-05,
+   -0.002452483139178452,
+   0.002452483139178452
+  ]
+ },
+ "ci_B_vs_K": {
+  "K_vthresh": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "K_select": [
+   -0.00012262415695891705,
+   -0.003065603923973037,
+   0.002452483139178452
+  ],
+  "K_smote": [
+   0.0,
+   -0.002452483139178452,
+   0.002452483139178341
+  ]
+ },
+ "ci_A_vs_B_gridsearch": {
+  "accuracy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "auroc": [
+   0.0002532928064842288,
+   -0.0002040663922038666,
+   0.0007845307495462829
+  ]
+ },
+ "n_test_real": 1631,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "gridsearch_seeds": [
+  0,
+  1,
+  2
+ ],
+ "test_size": 0.3,
+ "rf_fixed": {
+  "criterion": "gini",
+  "max_depth": 20,
+  "min_samples_leaf": 5,
+  "n_estimators": 200,
+  "bootstrap": false
+ },
+ "rf_grid": {
+  "est__criterion": [
+   "gini",
+   "entropy"
+  ],
+  "est__max_depth": [
+   2,
+   3,
+   5,
+   10,
+   20
+  ],
+  "est__min_samples_leaf": [
+   5,
+   10,
+   20,
+   50,
+   100
+  ],
+  "est__n_estimators": [
+   100,
+   200,
+   300
+  ],
+  "est__bootstrap": [
+   true,
+   false
+  ]
+ },
+ "seconds": 1851.445429801941,
+ "delta_A_minus_B_accuracy": -0.00021459227467812703,
+ "interaction_accuracy": 9.19681177192766e-05
+}

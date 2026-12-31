@@ -1,5 +1,11 @@
 study_id	file	url	bytes	sha256	retrieved_utc	status
-N0280	GSE57495_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE57nnn/GSE57495/matrix/GSE57495_series_matrix.txt.gz	13487043	995dbeff288a14c1cc1a52489e456b7677ede5da8e287069b8298d649b532efc	2026-12-31T00:59:12+00:00	ok
-N0280	TCGA-PAAD.star_counts.tsv.gz	https://gdc.xenahubs.net/download/TCGA-PAAD.star_counts.tsv.gz	20752893	12ae80895cbea275ed1feec155f420dd84922255c009b5e1c0c27b808f086c02	2026-12-31T00:59:15+00:00	ok
-N0280	TCGA-PAAD.survival.tsv.gz	https://gdc.xenahubs.net/download/TCGA-PAAD.survival.tsv.gz	1817	883bce222a184d4237dc741728435677f02a211fc25b6ebb9607e3d276a2a60a	2026-12-31T00:59:12+00:00	ok
-N0280	TCGA-PAAD.clinical.tsv.gz	https://gdc.xenahubs.net/download/TCGA-PAAD.clinical.tsv.gz	48367	0426ef59ee4d60b91f3a9aa097e7621434a98fa087ce6c277475650aa76767d1	2026-12-31T00:59:13+00:00	ok
+N0280	GSE57495_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE57nnn/GSE57495/matrix/GSE57495_series_matrix.txt.gz	13487043	995dbeff288a14c1cc1a52489e456b7677ede5da8e287069b8298d649b532efc	2026-12-31T07:01:30+00:00	ok
+N0280	TCGA-PAAD.star_counts.tsv.gz	https://gdc.xenahubs.net/download/TCGA-PAAD.star_counts.tsv.gz	20752893	12ae80895cbea275ed1feec155f420dd84922255c009b5e1c0c27b808f086c02	2026-12-31T07:01:30+00:00	ok
+N0280	TCGA-PAAD.star_tpm.tsv.gz	https://gdc.xenahubs.net/download/TCGA-PAAD.star_tpm.tsv.gz	52024338	ba3a9c263486c8c52942a338cc2b95cc1ea9031b66a8462d7e20579fd6d4add7	2026-12-31T07:01:30+00:00	ok
+N0280	TCGA-PAAD.survival.tsv.gz	https://gdc.xenahubs.net/download/TCGA-PAAD.survival.tsv.gz	1817	883bce222a184d4237dc741728435677f02a211fc25b6ebb9607e3d276a2a60a	2026-12-31T07:01:30+00:00	ok
+N0280	TCGA-PAAD.clinical.tsv.gz	https://gdc.xenahubs.net/download/TCGA-PAAD.clinical.tsv.gz	48367	0426ef59ee4d60b91f3a9aa097e7621434a98fa087ce6c277475650aa76767d1	2026-12-31T07:01:30+00:00	ok
+N0280	gencode.v36.annotation.gtf.gene.probemap	https://gdc.xenahubs.net/download/gencode.v36.annotation.gtf.gene.probemap	3206945	f027752d663b1da74f4113998bf008e6ebecfa3732607513e027bb6eb1f635b5	2026-12-31T07:01:30+00:00	ok
+N0280	GPL15048_platform.txt	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL15048&targ=self&form=text&view=full	3108973	476285bdf27ae2b35801945e39b9107e9542970bdb3dccfc7b5689a9c8999868	2026-12-31T07:01:49+00:00	ok
+N0280	kegg_pathway_list_hsa.txt	https://rest.kegg.jp/list/pathway/hsa	22213	9f7233e5aeb75087a33a265905992ca580f83f263985e5d289559aa089851c3a	2026-12-31T07:01:34+00:00	ok
+N0280	kegg_pathway_gene_links.txt	https://rest.kegg.jp/link/hsa/pathway	935917	100304bf7ed2d655dbaab82be67f98f5209948c919a2f19e351fbf02b873c78a	2026-12-31T07:01:35+00:00	ok
+N0280	kegg_gene_list_hsa.txt	https://rest.kegg.jp/list/hsa	2622690	ec3c5896ed611b526b681d40a95ac593b802954574a36e357bf1827e70db94e3	2026-12-31T07:01:45+00:00	ok

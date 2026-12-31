@@ -147,6 +147,29 @@ each, as Figure 3d shows, and should be read as a description of what has been m
 estimate. Where several paths coexist their effects are not additive, so the single-step conditions are
 reported alongside the joint difference and never summed.
 
+### What else was wrong with the headline
+
+Confining the fitted steps to the training folds repairs one defect, and in several of these papers it is not
+the largest one. Three cases from a single batch of four make the point. In the first, the number the abstract
+leads with is a resubstitution figure: the training accuracy, not the held-out one, and the paper prints both.
+In the second, the headline statistic is given as an area under the curve read off a calibration plot, with no
+time horizon stated; a calibration plot has no such area, and which quantity was reported had to be settled by
+elimination against the refit before the paper could be compared with anything at all. In the third, the
+abstract's figure is computed on the whole cohort rather than on the paper's own held-out half, and in this
+reproduction that choice alone costs 3.1 points — nearly twice what the leakage costs.
+
+The same batch supplies the clearest instance of a defect that no fold boundary can reach. One paper's 5,434
+rows contain **453 distinct predictor patterns and 466 distinct records**: with eighteen non-constant binary
+symptoms the table cannot hold more, and each row appears about twelve times. A held-out row is therefore
+almost always an exact copy of a training row, and the reported 98 per cent is what a model scores for having
+memorised 453 patterns. The three leaking steps in that paper are, correspondingly, worth nothing at all. We
+verified the counts ourselves from the prepared matrix rather than taking them from the text.
+
+These are not findings about data leakage, and we do not count them as such anywhere in the aggregates. They
+belong here because they bear on how the aggregates should be read. A reader who takes the median correction
+in this paper as the size of the problem with a published number is reading only the part of the problem this
+design was built to measure.
+
 ### What the authors said about their own leaks
 
 A number of these papers name a leakage path themselves, in a limitations paragraph or a methods sentence, and

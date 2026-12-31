@@ -1,5 +1,7 @@
 study_id	file	url	bytes	sha256	retrieved_utc	status
-N0123	GSE175699_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE175nnn/GSE175699/matrix/GSE175699_series_matrix.txt.gz	291493550	0522b6f66f745a19ecaee0f2c91baf89e138cff41099c22a11967ed8cea40287	2026-12-31T00:56:35+00:00	ok
-N0123	GSE175699_RAW.tar	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE175nnn/GSE175699/suppl/GSE175699_RAW.tar	957696000	ea953aa7c02f658f8c7af30f62b37886085bb9168c58d3e17793c1d082440aba	2026-12-31T00:57:07+00:00	ok
-N0123	GSE175699_beta_values.csv.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE175nnn/GSE175699/suppl/GSE175699_beta_values.csv.gz	457326164	c1e4abb695d9fd26cf1a0cb2313b4b9e6d3dcd52c735f15dae36bf82b9adb42f	2026-12-31T00:56:36+00:00	ok
-N0123	filelist.txt	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE175nnn/GSE175699/suppl/filelist.txt	10624	14dbc6a238c6fac550029852395da09fe179fdfabcb95206bcd05c9daaf8bcd5	2026-12-31T00:56:36+00:00	ok
+N0123	GSE175699_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE175nnn/GSE175699/matrix/GSE175699_series_matrix.txt.gz	291493550	0522b6f66f745a19ecaee0f2c91baf89e138cff41099c22a11967ed8cea40287	2026-12-31T06:49:55+00:00	ok
+N0123	GSE175699_RAW.tar	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE175nnn/GSE175699/suppl/GSE175699_RAW.tar	957696000	ea953aa7c02f658f8c7af30f62b37886085bb9168c58d3e17793c1d082440aba	2026-12-31T06:49:56+00:00	ok
+N0123	GSE175699_beta_values.csv.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE175nnn/GSE175699/suppl/GSE175699_beta_values.csv.gz	457326164	c1e4abb695d9fd26cf1a0cb2313b4b9e6d3dcd52c735f15dae36bf82b9adb42f	2026-12-31T06:49:55+00:00	ok
+N0123	filelist.txt	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE175nnn/GSE175699/suppl/filelist.txt	10624	14dbc6a238c6fac550029852395da09fe179fdfabcb95206bcd05c9daaf8bcd5	2026-12-31T06:49:55+00:00	ok
+N0123	TCGA-SKCM.methylation450.tsv.gz	https://gdc.xenahubs.net/download/TCGA-SKCM.methylation450.tsv.gz	0		2026-12-31T06:50:12+00:00	FAILED
+N0123	TCGA-SKCM.survival.tsv.gz	https://gdc.xenahubs.net/download/TCGA-SKCM.survival.tsv.gz	4281	1ed0397e571e908fe23aaf724256bf59c791414dd8625c4ad6add4e9d98c9ecb	2026-12-31T06:49:57+00:00	ok

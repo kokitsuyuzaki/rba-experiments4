@@ -1,4 +1,9 @@
 study_id	file	url	bytes	sha256	retrieved_utc	status
-N0223	TCGA-THCA.star_counts.tsv.gz	https://gdc.xenahubs.net/download/TCGA-THCA.star_counts.tsv.gz	64945164	993fd9b4641f86dbeefaba1ea0d892f668c979e823c2f54070c811fda2edff1e	2026-12-31T00:59:18+00:00	ok
-N0223	TCGA-THCA.survival.tsv.gz	https://gdc.xenahubs.net/download/TCGA-THCA.survival.tsv.gz	4819	bc8744e3ef0be3f7d7c2325b7248cd0b271582d5e99d782ce89cce56cd2966e1	2026-12-31T00:59:13+00:00	ok
-N0223	TCGA-THCA.clinical.tsv.gz	https://gdc.xenahubs.net/download/TCGA-THCA.clinical.tsv.gz	124468	221930d24cb8206d553d1c86d79f970bca4485d5991c54acc2d9f9b0678820d4	2026-12-31T00:59:13+00:00	ok
+N0223	TCGA-THCA.star_counts.tsv.gz	https://gdc.xenahubs.net/download/TCGA-THCA.star_counts.tsv.gz	64945164	993fd9b4641f86dbeefaba1ea0d892f668c979e823c2f54070c811fda2edff1e	2026-12-31T06:54:56+00:00	ok
+N0223	TCGA-THCA.star_tpm.tsv.gz	https://gdc.xenahubs.net/download/TCGA-THCA.star_tpm.tsv.gz	0		2026-12-31T06:55:12+00:00	FAILED
+N0223	TCGA-THCA.survival.tsv.gz	https://gdc.xenahubs.net/download/TCGA-THCA.survival.tsv.gz	4819	bc8744e3ef0be3f7d7c2325b7248cd0b271582d5e99d782ce89cce56cd2966e1	2026-12-31T06:54:56+00:00	ok
+N0223	TCGA-THCA.clinical.tsv.gz	https://gdc.xenahubs.net/download/TCGA-THCA.clinical.tsv.gz	124468	221930d24cb8206d553d1c86d79f970bca4485d5991c54acc2d9f9b0678820d4	2026-12-31T06:54:56+00:00	ok
+N0223	gencode.v36.annotation.gtf.gene.probemap	https://gdc.xenahubs.net/download/gencode.v36.annotation.gtf.gene.probemap	3206945	f027752d663b1da74f4113998bf008e6ebecfa3732607513e027bb6eb1f635b5	2026-12-31T06:54:56+00:00	ok
+N0223	gencode.v36.annotation.gtf.gz	https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_36/gencode.v36.annotation.gtf.gz	44507458	81359865bab048361cbeaf91c9441aac4c700b63978e6691d579d78bf2322d30	2026-12-31T06:56:10+00:00	ok
+N0223	goa_human.gaf.gz	https://current.geneontology.org/annotations/goa_human.gaf.gz	15041996	db472faff1785878521693af62646546cea6af4a386609dd01c72c0554a46a30	2026-12-31T06:54:56+00:00	ok
+N0223	go-basic.obo	https://current.geneontology.org/ontology/go-basic.obo	32227785	b08d45b268b8c24ccb2513dbbbc7d4df9f6521c099b413f79eb31e06e0fa3bcc	2026-12-31T06:54:56+00:00	ok

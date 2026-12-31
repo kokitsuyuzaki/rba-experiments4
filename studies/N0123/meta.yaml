@@ -9,51 +9,176 @@ field: epigenomics
 data:
   accession: GSE175699
   source: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE175699
-  files: GSE175699_series_matrix.txt.gz, GSE175699_beta_values.csv.gz, GSE175699_RAW.tar (130 IDATs = 65 samples x Grn/Red), filelist.txt
+  files: >-
+    GSE175699_series_matrix.txt.gz, GSE175699_beta_values.csv.gz (65 samples x 866,895 CpGs),
+    GSE175699_RAW.tar (130 IDATs = 65 x Grn/Red), filelist.txt, plus TCGA-SKCM.survival.tsv.gz from the
+    UCSC Xena GDC hub. Byte counts and SHA256 are in downloads.tsv, written by scripts/download/fetch.py.
   n_samples: 65
   n_features: 866895
   target: >-
-    allocation to the beneficial versus the less beneficial LMC-proportion-based cluster of the ICI cohort;
-    the clusters are obtained by hierarchical clustering of standardised LMC proportions and are not deposited,
-    so they must be recomputed. The deposited sample characteristics carry the related clinical outcome
-    "ici response (dc disease control, pd progressive disease, unk unknown)" plus sex, age, BRAF/NRAS status,
-    localisation, brain-metastasis status and timing relative to ICI treatment.
-  note: >-
-    the classifier is trained on the ICI cohort, but the 5000 variable CpGs and the MeDeCom components were
-    computed on the combined TCGA-SKCM (396) plus ICI (65) cohort, so the TCGA 450k IDATs have to be fetched
-    separately from the GDC to reproduce condition A faithfully
+    allocation to the beneficial versus the less beneficial LMC-proportion-based cluster of the ICI cohort.
+    The clusters are obtained by Ward clustering of standardised MeDeCom component proportions and are NOT
+    deposited, so they have to be recomputed by rerunning the very chain that is under audit. The deposited
+    sample characteristics do carry the related external outcome
+    "ici response (dc disease control, pd progressive disease, unk unknown)" (DC 22, PD 39, UNK 4) plus sex,
+    age, BRAF/NRAS status, localisation, brain-metastasis status and timing relative to ICI treatment.
+  download_ok: "yes"
+  download_bytes: 1706530619
+  cohort_check:
+    n_samples: 65
+    sites: {FFM: 39, B: 14, WUE: 12}
+    note: >-
+      three dermato-oncology centres, as the paper states; and 61 of the 65 carry an evaluable iRECIST
+      response, matching figure 4B's "Patients lost to iRECIST follow-up (n=4, NA=not available)".
+  not_obtained:
+    - >-
+      TCGA-SKCM 450k methylation for the 396-sample half of the combined cohort. The UCSC Xena GDC hub
+      returned HTTP 429 ("too many requests from you to the UCSC Xena hubs") on every attempt across more
+      than an hour, including a spaced retry loop; its message directs bulk users to contact the Xena team,
+      which this audit does not do. The S3 origin refuses anonymous reads (403). Recorded as DATA_LINK_DEAD
+      for that one file, with the consequence stated in reproduction.deviations.
 code:
   url: ""
-  note: no code or repository is given; the paper names RnBeads, wateRmelon (dasen), MeDeCom, minfi, MethylCIBERSORT, glmnet, JMP16 and R
+  note: >-
+    no code or repository is given; the paper names RnBeads, wateRmelon (dasen), MeDeCom, minfi,
+    MethylCIBERSORT, LUMP, glmnet, JMP16 and R. MeDeCom itself is public
+    (https://github.com/lutsik/MeDeCom, v1.0.1, commit e57e7d138a842a67d0f0da6f3dcc305c7ed26494) and was
+    built and used here; see reproduction.medecom.
 leakage:
-  classes: [L2, L3]
+  classes: [L2, L3, L4]
   evidence_level: E1
+  quotes_note: >-
+    Quotations are verbatim from the JATS text of PMC8291310, checked word for word against the gunzipped
+    XML, with three transliterations: the en dash of "LMCs 1-8" to a hyphen, the curly apostrophe of
+    "Ward's" to a straight one, and superscript citation markers (e.g. the "33" after "glmnet R-package")
+    dropped. Cross-reference markers for figures are kept as the plain words the text reads. The Methods
+    spell "kappa" and "lambda" as words, the Results use the Greek letter; both appear here as they appear
+    in the article.
   quotes:
-    - section: Reference-free MeDeCom analysis
-      text: "The protocol selected the 5000 most variably methylated CpG sites across the samples as input to MeDeCom. Investigation of the cross-validation error and of the objective value for the parameter number of LMCs (kappa) and the regularization parameter (lambda) were performed, resulting in a set of LMCs."
-    - section: Reference-free MeDeCom analysis
-      text: "LMC proportion values were standardized by subtracting the respective column mean and dividing by the column SD. Standardization was performed for LMCs 1-8 of all samples collectively (TCGA and ICI cohort), and separately in the TCGA and ICI cohort."
-    - section: Patient classifier
-      text: "A patient classifier based on the 5000 most variable methylated CpGs selected for MeDeCom tumor deconvolution was developed for patient allocation to predictive LMC proportion-based clusters. ... We employed nested 10-fold cross-validation to estimate model performance and the hyperparameter lambda simultaneously."
+    - section: Methods > Reference-free MeDeCom analysis
+      text: >-
+        The protocol selected the 5000 most variably methylated CpG sites across the samples as input to
+        MeDeCom. Investigation of the cross-validation error and of the objective value for the parameter
+        number of LMCs (kappa) and the regularization parameter (lambda) were performed, resulting in a set
+        of LMCs.
+      path: >-
+        L2 and L4 - the feature set of the classifier is chosen by a variance ranking over every sample, and
+        the number of components and the regularisation are chosen by a cross-validation error computed over
+        every sample.
+    - section: Methods > Reference-free MeDeCom analysis
+      text: >-
+        LMC proportion values were standardized by subtracting the respective column mean and dividing by
+        the column SD. Standardization was performed for LMCs 1-8 of all samples collectively (TCGA and ICI
+        cohort), and separately in the TCGA and ICI cohort.
+      path: L2 - the standardisation that precedes the clustering uses the column mean and SD of all samples.
+    - section: Methods > Reference-free MeDeCom analysis
+      text: Hierarchical cluster analysis was performed using Ward's minimum variance method.
+      path: fixes the clustering rule that turns the standardised proportions into the target.
+    - section: Methods > Patient classifier
+      text: >-
+        A patient classifier based on the 5000 most variable methylated CpGs selected for MeDeCom tumor
+        deconvolution was developed for patient allocation to predictive LMC proportion-based clusters.
+        Based on these CpG sites, we employed logistic regression using Lasso regularization (glmnet
+        R-package) to predict whether a tumor sample would belong to the beneficial LMC proportion-based
+        cluster or to the less beneficial cluster. Finally, this shrinkage led to 20 predictive CpGs. We
+        employed nested 10-fold cross-validation to estimate model performance and the hyperparameter lambda
+        simultaneously.
+      path: >-
+        the decisive sentence: the classifier's INPUT is the same 5000 CpGs from which its TARGET was
+        computed. The cross-validation of the Lasso is itself properly nested; the circularity is upstream
+        of it.
+    - section: Results > Reference-free MeDeCom analysis of the total study population ...
+      text: >-
+        Overall, the cross-validation error pointed to selecting eight components (parameter k) and the
+        regularization parameter λ as 0.001.
+      path: fixes kappa = 8 and lambda = 0.001, both chosen on all samples.
+    - section: Results > Reference-free MeDeCom analysis of DNA methylation data exhibits predictive clusters ...
+      text: >-
+        Based on our initial MeDeCom analysis which decomposes DNA methylation data of the total cohort into
+        eight LMCs, we performed LMC proportion-based unsupervised hierarchical cluster analysis in the ICI
+        cohort only
+      path: >-
+        fixes the scope of each step: the components come from the combined TCGA+ICI cohort, the
+        standardisation and the clustering from the ICI cohort alone.
+    - section: Figure 4 caption (A)
+      text: >-
+        Heatmap of the patient samples of the ICI cohort (rows, n=65, ICI response defined by iRECIST
+        depicted) showing the proportions of the eight LMCs that were previously identified by MeDeCom
+        analysis of the total patient cohort (TCGA+ICI cohort) and then standardized in the ICI cohort
+        before clustering. Hierarchical clustering of standardized LMC values revealed two distinct clusters
+        (1=black, 2=green).
+      path: the same chain, stated again and unambiguously, in the caption of the figure that defines the target.
+    - section: Results > LMC-based classifier allows for patient stratification into predictive clusters
+      text: >-
+        Therefore, we used the 5000 CpGs computed by MeDeCom as an input for a logistic regression analysis.
+        Lasso regularization revealed 20 of these 5000 CpG sites to predict sample allocation to the less
+        favorable cluster 1 or the favorable cluster 2 of the ICI cohort (figure 4F). By means of this
+        classifier model, we achieved a cross-validated accuracy of 89.5% as well as an area under the curve
+        of the receiver operating characteristic curve of 0.9664 in our cohort of melanoma stage IV patients
+        under ICI treatment (figure 4G).
+      path: the published value under audit.
   paths:
-    L2: the 5000 most variably methylated CpG sites were chosen using the methylation values of every sample in the combined cohort, and the LMC proportions were z-standardised across samples
-    L3: the MeDeCom latent methylation components, and the hierarchical clustering of their standardised proportions that defines the target labels, were both fitted on all samples including the held-out ones
+    varsel: >-
+      L2. The 5000 most variably methylated CpG sites are chosen by a variance ranking computed over every
+      sample of the combined cohort. This is the only fitted step on the classifier's feature side, and it
+      also sits upstream of the target.
+    label: >-
+      L3 with an L2 component. The MeDeCom factorisation, the z-standardisation of the eight proportions and
+      the Ward clustering that together DEFINE the target are all fitted on every sample at once. kappa = 8
+      and lambda = 0.001 were themselves chosen by MeDeCom's own cross-validation error over all samples (L4).
+  structural_finding: >-
+    The target is a deterministic function of the features. The label of a sample is
+    Ward(z(MeDeCom(beta[the 5000 most variable CpGs]))), and the classifier predicts that label FROM THE SAME
+    5000 CpGs. The reported 89.5% therefore measures how well an L1-penalised logistic regression can
+    approximate a fixed, deterministic transformation of its own input - the pipeline's self-consistency -
+    and not the prediction of any externally measured quantity. No choice of fold boundary repairs this: with
+    every step refitted inside the fold the classifier still predicts a function of its own input, computed
+    from training samples instead of all samples. The paper's own framing is a prediction claim ("DNA
+    methylation signatures ... are predictive for therapy response"), but the quantity it reports is not a
+    measurement of that claim. See results.structural for the three pieces of evidence.
   not_leakage:
-    - dasen normalisation and the detection-p-value, SNP, sex-chromosome and cross-reactive probe filters are applied per array or by fixed annotation
+    - >-
+      the deposited beta values are described in the GEO record as dasen-normalised
+      ("Methylation data was normalized using the dasen method from the wateRmelon R-package"); dasen acts
+      within an array and is not a cross-sample fitted step here
+    - the detection-p-value, SNP, sex-chromosome and cross-reactive probe filters are applied per array or by fixed annotation
     - LUMP and MethylCIBERSORT use fixed external reference methylomes and are not part of the classifier
+    - >-
+      the nested 10-fold cross-validation of the Lasso's lambda is properly nested as described; the
+      circularity audited here is upstream of it and is not an L6
+  noted_not_audited:
+    - >-
+      kappa = 8 and lambda = 0.001 were selected by MeDeCom's own cross-validation error on all samples. They
+      are held fixed at the published values in every condition here, as docs/analysis_plan.md section 2
+      directs when the paper fixes a parameter, so this L4 path is recorded but not separated.
+    - >-
+      the combined-cohort scope of the 5000-CpG selection and of the factorisation could not be reproduced,
+      the TCGA half being unobtainable; see reproduction.deviations.
 pipeline:
-  preprocessing: RnBeads quality control and probe filtering, dasen normalisation, then selection of the 5000 most variably methylated CpGs across all samples
+  preprocessing: >-
+    RnBeads quality control and probe filtering, dasen normalisation, then selection of the 5000 most
+    variably methylated CpGs across all samples of the combined TCGA+ICI cohort
   feature_selection: Lasso shrinkage inside the logistic regression (20 of the 5000 CpGs retained)
-  dimension_reduction: MeDeCom reference-free deconvolution into 8 latent methylation components (kappa = 8, lambda = 0.001), followed by z-standardisation of the component proportions
+  dimension_reduction: >-
+    MeDeCom reference-free deconvolution into 8 latent methylation components (kappa = 8, lambda = 0.001),
+    then z-standardisation of the proportions within the ICI cohort and Ward clustering into two clusters;
+    this chain produces the TARGET, not the features
   model: Lasso-penalised logistic regression (glmnet)
   cv: nested 10-fold
 primary:
-  task: allocation of the 65 ICI-treated stage IV melanoma patients to the predictive LMC-proportion-based cluster
-  model: Lasso logistic regression on 20 CpGs
+  task: >-
+    allocation of the 65 ICI-treated stage IV melanoma patients to the predictive LMC-proportion-based
+    cluster (the first performance value in the abstract's own terms and the only cross-validated value the
+    paper reports)
+  model: Lasso logistic regression on the 5000 most variable CpGs
   metric: accuracy
   published_value: 0.895
-  published_claim: "By means of this classifier model, we achieved a cross-validated accuracy of 89.5% as well as an area under the curve of the receiver operating characteristic curve of 0.9664 in our cohort of melanoma stage IV patients under ICI treatment"
-  claim_type: accuracy_level
-reproduction:
-  fidelity: ""
-  note: "to be filled in after the pipeline is written; the clustering rule that fixes the target in the corrected conditions will have to be stated as an assumption"
+  published_claim: >-
+    "By means of this classifier model, we achieved a cross-validated accuracy of 89.5% as well as an area
+    under the curve of the receiver operating characteristic curve of 0.9664 in our cohort of melanoma stage
+    IV patients under ICI treatment"
+  claim_type: metric_value
+  cv_type: kfold
+  secondary_published_values:
+    auroc: 0.9664
+    n_cpgs_retained: 20

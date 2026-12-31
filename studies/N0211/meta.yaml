@@ -9,42 +9,203 @@ field: clinical
 data:
   accession: "10.5281/zenodo.17052815"
   source: "https://zenodo.org/api/records/17052815/files/GSTRIDE_DDBB.xlsx/content"
-  files: "GSTRIDE_DDBB.xlsx (254,164 bytes) and GSTRIDE_database.zip from Zenodo record 17052815"
-  n_samples: 146
-  n_features: ""
+  files: "GSTRIDE_DDBB.xlsx (254,164 bytes) and GSTRIDE_database.zip (1,315,269,357 bytes) from Zenodo record 17052815"
+  n_samples: 148
+  n_features: 25
   target: "faller vs non-faller in the last year, from the GSTRIDE column \"Falls during the last year - prior to test (YES/NO)\""
-  download_ok: "partial"
+  download_ok: "yes"
   download_bytes: 1315523521
+  cohort_rule: >-
+    the paper "utilized data from the 146 participants recorded with the 104 Hz custom IMU to ensure signal
+    consistency" (2.1. Dataset). The deposited table holds 163 participants: 153 with device "CSIC" (the
+    104 Hz custom unit) and 10 with "Gaitup" (the 128 Hz commercial unit). Five of the 153 are marked
+    "No raw data" in the Notes column and have no file in _IMU/, which leaves 148. That is the closest
+    rule the deposited data supports and it is the one used here.
+  cohort_mismatch: >-
+    148 against the paper's 146, and 79 fallers against the 73 that Table 3's phenotype sizes
+    (39 + 34 + 40 + 33 = 146) and fall prevalences (56, 68, 48, 27 per cent) imply. No exclusion rule in
+    the paper accounts for the difference; there is no exclusion wording in the text at all. Two subjects
+    and six fallers are therefore unexplained. Recorded as METHOD_UNDERSPECIFIED for the cohort definition;
+    no subset of 146 was chosen, because choosing one would mean picking 146 of 148 to match a number.
 code:
   url: ""
-  note: "no code or repository is given"
+  note: "no code or repository is given; the paper names Python 3.9.21 with Anaconda, scikit-learn 1.6.1, XGBoost and SHAP"
+structure:
+  is_a_prediction_claim: true
+  finding: >-
+    This paper was flagged alongside N0123 as possibly deriving the thing it predicts from the data the
+    predictor is built on. It does not. The predicted label is fall history in the previous year, taken
+    from the GSTRIDE questionnaire column "Falls during the last year - prior to test (YES/NO)"; it is
+    measured outside the pipeline and no part of the analysis produces it. What the pipeline produces is
+    the **stratum** each accuracy is reported in: the four gait phenotypes are k-medoids++ clusters of a
+    dissimilarity matrix over all subjects, and Table A1's four columns of per-phenotype hyperparameters
+    show that a separate model was fitted within each cluster. So the structure is a real prediction claim
+    reported inside strata that were defined using the held-out subjects - a weaker objection than
+    N0123's, and one that a fold boundary can repair, because k-medoids on a precomputed dissimilarity
+    admits an exact out-of-sample extension (nearest training medoid). It is measured here, not recorded
+    as a structural dead end.
+  what_the_paper_claims_for_the_models: >-
+    the paper itself declines to treat the model metrics as a performance claim: "Note that these results
+    were calculated to ensure the reliability of feature importance and as weights used to integrate
+    importance rank, so no statistical tests were performed to show the superiority or inferiority of the
+    models." (3.3). The plan's section 9 Reversed clause for ranking claims therefore does not apply; the
+    claim audited here is the metric value itself.
 leakage:
   classes: [L2, L3, L6]
   evidence_level: E1
   quotes:
-    - section: "2. Materials and Methods > 2.5.1. Random Forest"
+    - section: "2. Materials and Methods > 2.5. Faller Classification Models > 2.5.1. Random Forest"
       text: "All gait feature inputs were mean-imputed for any missing values and standardized (z-score normalization) before modeling."
-    - section: "2. Materials and Methods > 2.5.1. Random Forest"
+    - section: "2. Materials and Methods > 2.5. Faller Classification Models > 2.5.1. Random Forest"
       text: "the final model was refit on the entire dataset using the best hyperparameter combination (i.e., the one maximizing cross-validated F1)"
+    - section: "2. Materials and Methods > 2.5. Faller Classification Models > 2.5.1. Random Forest"
+      text: "Classifier performance was evaluated by averaging the validation fold results, reporting the mean accuracy, precision (positive predictive value), recall (sensitivity), specificity, and F1-score."
+    - section: "2. Materials and Methods > 2.3. Clustering Method Development > 2.3.3. Clustering Algorithm"
+      text: "Using this distance matrix, four types of clustering algorithms were tested: k-means++, k-medoids++, Fuzzy c-means, and hierarchical clustering. The number of clusters was validated for N = 3, 4, and 5."
+    - section: "3. Results > 3.2. Cluster Characteristics"
+      text: "146 participants were stratified into four different gait phenotypes."
+    - section: "2. Materials and Methods > 2.3. Clustering Method Development > 2.3.4. Comparing Outputs"
+      text: "In this study, we introduced strict cutoffs based on the effect sizes of factors strongly associated with falls, as shown in previous studies, as a simpler alternative to expert weighting and knowledge intervention."
   paths:
-    L2: "mean imputation and z-score standardisation are fitted over all subjects before the cross-validation"
-    L3: "the four gait phenotypes that define the per-phenotype models come from clustering all subjects, labels included in the cohort being split"
-    L6: "the final model is refit on the entire dataset at the hyperparameters that maximised the same cross-validated F1 that is reported"
+    impute: >-
+      L2: the mean used to fill missing values is taken over every subject. It is not cosmetic here - 31
+      cells are missing in this cohort, 16 in Short FES-I and 15 in TUG time, across 30 of the 148
+      subjects, and Short FES-I is the top-ranked feature for two of the four phenotypes (Table 5).
+    scale: "L2: the z-score mean and standard deviation are taken over every subject, before any fold is drawn."
+    phenotype: >-
+      L3: the four phenotypes are clusters of a dissimilarity matrix computed over all subjects, and the
+      per-phenotype models of Table 4 are fitted and scored within those clusters. Every held-out
+      subject helped decide the partition, and therefore which training subjects its own model saw.
+    tuning: >-
+      L6: the hyperparameters are the ones maximising F1 on the same stratified 5-fold cross-validation
+      whose fold results Table 4 reports, so the reported metric is the maximum over the grid rather than
+      an out-of-sample estimate at a fixed configuration.
+  evidence_level_by_path:
+    impute: E1
+    scale: E1
+    phenotype: E1
+    tuning: E1
   not_leakage:
-    - "per-stride feature extraction from the IMU signal is a within-sample transform"
+    - >-
+      the per-stride feature extraction, the 4 Hz low-pass filter, the time normalisation of each stride and
+      the averaging of a subject's own strides into three representative curves all act within one subject
+    - >-
+      the DTW dissimilarity between two subjects is a function of those two subjects' own mean waveforms and
+      their own age and height; no parameter is fitted across subjects by forming it. What is fitted inside
+      the phenotype step is the channel PCA basis, the scale that puts the waveform and basic-data distances
+      on one footing, and the medoids, and all three move with that step.
+  noted_not_audited:
+    - >-
+      the clustering configuration itself - PCA against t-SNE, four algorithms, k in {3, 4, 5}, waveforms
+      with or without basic data - was chosen over all subjects, partly by the effect sizes of fall-related
+      gait parameters across the resulting clusters (2.3.4). That is a further all-sample choice, upstream
+      of everything measured here. It is held fixed at the published configuration (PCA, k-medoids++, k = 4,
+      waveforms plus basic data; Table 2) in every condition, so it cannot contribute to A minus B, and it
+      is recorded rather than separated. The cutoff was applied to gait parameters associated with falls,
+      not to the fall label itself. Those parameters were nevertheless chosen because they are
+      fall-associated, so the configuration choice is outcome-adjacent even though no label was read;
+      holding it fixed means A minus B cannot see it in either direction.
+    - >-
+      the TUG threshold analysis of Table 6 recalculates a Youden-optimal cutoff within each cluster and
+      reports its sensitivity and precision on the same subjects; that is a separate all-sample fit and is
+      not part of the primary task audited here.
 pipeline:
-  preprocessing: "mean imputation and z-score standardisation of all subjects before modelling; the four gait phenotypes come from clustering all subjects; the final model is refit on the entire dataset at the hyperparameters that maximised the cross-validated F1"
-  feature_selection: "none (all gait features retained); hyperparameters chosen by cross-validated F1"
-  dimension_reduction: "clustering into four gait phenotypes on all subjects"
-  model: "Random Forest, XGBoost, Decision Tree, ANN per phenotype"
-  cv: "stratified 5-fold"
+  preprocessing: "mean imputation and z-score standardisation over all subjects before modelling"
+  feature_selection: "none; all 25 features of Table 1 enter every model"
+  dimension_reduction: >-
+    channel PCA to 80 per cent cumulative variance, then a DTW dissimilarity matrix over all subjects
+    combined with age and height, then k-medoids++ into four gait phenotypes
+  model: "Random Forest, fitted separately within each phenotype (Table A1)"
+  cv: "stratified 5-fold, hyperparameters by grid search on the same folds"
 primary:
-  task: "faller vs non-faller within each gait phenotype"
-  model: "Random Forest, XGBoost, Decision Tree, ANN per phenotype"
+  task: "faller vs non-faller, reported within each gait phenotype"
+  model: "Random Forest"
   metric: "accuracy"
   published_value: 0.89
-  published_claim: "accuracy of 0.89 for the Cautious phenotype random forest"
+  published_claim: "For the Cautious phenotype, RF achieved the highest Accuracy (0.89), Precision (0.90) and F1-score (0.93)."
+  published_claim_section: "3. Results > 3.3. Classification Model Performance and Importance"
   claim_type: metric_value
+  cv_type: kfold
+  statistic: >-
+    the mean of the per-fold values, not the value pooled over folds: "Classifier performance was evaluated
+    by averaging the validation fold results" (2.5.1). Both are recorded; the fold mean is the paper's own
+    and is the one the verdict uses.
+  primary_selection_note: >-
+    the abstract reports no performance value at all - it gives the four phenotypes, their fall prevalences
+    (27-68 per cent) and the TUG cutoffs (11.95-14.00 s). By plan section 5.1 the task is therefore the
+    first one in the body Results carrying a performance value, which is the faller classification of 3.3,
+    and by 5.3 the model is the Random Forest, the one the Introduction names for the paper's own first
+    objective ("by analyzing the feature importance of a Random Forest classification model"). The triage
+    row recorded 0.89 as "the first in the abstract"; that was wrong and is corrected here. 0.89 is the
+    accuracy the Results text singles out for the Random Forest.
+  secondary_published_values:
+    table4_random_forest_accuracy: "High-cadence 0.74, Cautious 0.89, Intermediate 0.78, Robust 0.84"
+    table4_note: "Table 4 is captioned \"Mean (95% Confidence Interval) of k-fold CV\"; it reports no pooled-over-phenotype accuracy, and the text gives none."
+  unstratified_target: >-
+    no_published_value. The paper reports no whole-cohort accuracy: Table 4 has per-phenotype rows only,
+    and the sentence that gestures at one gives no number - "In contrast to the overall accuracy of the
+    four models being nearly equivalent, their suitability differed depending on the phenotype." (3.3).
+    The unstratified accuracy over all 148 subjects is therefore used here as the sample-paired quantity
+    for A minus B, but it cannot carry a reproduction verdict, and conclusion_verdict refers to the
+    declared primary target above rather than to it.
+  chance_level_note: >-
+    in a stratum where 68 to 78 per cent of subjects are fallers, calling every subject a faller already
+    scores 0.68 to 0.78. The published 0.89 stands about 11 pp above the majority-class rate of its own
+    stratum, and the Cautious-analogue stratum here has a majority-class rate of 0.781. The per-stratum
+    majority-class rate is recorded next to each per-phenotype accuracy, which is also what the plan's
+    section 9 Reversed test needs.
 reproduction:
-  fidelity: ""
-  note: "not yet reproduced; triage only"
+  fidelity: F3
+  fidelity_note: >-
+    the authors' data, re-implemented from the text; no code was released. The assumptions are listed under
+    assumptions below, and the phenotype partition is not reproduced.
+  assumptions:
+    - "the cohort is the 148 CSIC-device subjects with raw IMU data; the paper's 146 is not derivable"
+    - "strides are time-normalised to 100 samples; the paper gives no length"
+    - "all segmented strides are averaged, per \"all identified stride waveforms within the same subject\"; the deposited parameters instead use a straight-stride subset (turning angle < 20 degrees)"
+    - "the channel PCA is fitted over the pooled subject-by-time channel observations and kept to 80 per cent cumulative variance, which gives 2 of 3 components"
+    - "the waveform and basic-data dissimilarities are each divided by their maximum before being added; the paper does not say how they were combined"
+    - "k-medoids++ is run with 10 restarts on the precomputed dissimilarity; MDS is bypassed, since k-medoids needs no embedding and bypassing it is what gives the step an exact out-of-sample extension"
+    - >-
+      Cadence is taken from the deposited mean_Cadence column, which is what Table 1's definition describes
+      ("Number of strides per minute according to the time spent in walking the stride n"). Table 3's
+      reported cadences do not match that column: across these 148 subjects it averages 124.9 steps/min
+      (62.3-226.0), against Table 3's 46.5-53.7. They match instead the whole-walk rate, total strides
+      divided by total walking time, which averages 48.7 here. The paper is internally inconsistent between
+      Table 1's definition and Table 3's numbers. The feature set is identical in every condition, and the
+      phenotype clustering uses waveforms, age and height rather than cadence, so neither A minus B nor the
+      partition is affected; it is recorded as a further sign that the feature derivation is not fully
+      recoverable.
+    - "one hyperparameter configuration is shared by the four per-phenotype models, where the paper tuned each phenotype separately (Table A1)"
+    - "the grid is the subset of the paper's spanning every value Table A1 reports as selected for a Random Forest, with n_estimators fixed at 100"
+  cohort_check:
+    n: 148
+    fallers: 79
+    nonfallers: 69
+    age_mean_sd: "82.84 +/- 6.43, from the midpoints of the deposited 5-year age ranges, against the paper's 82.6 +/- 6.2"
+    missing_cells: 31
+  phenotype_check:
+    reproduced: false
+    detail: >-
+      the reconstructed partition gives clusters of 61/32/32/23 with fall prevalences 0.64/0.78/0.43/0.16,
+      against Table 3's 40/39/34/33 and 0.56/0.68/0.48/0.27. The same kind of stratification appears - a
+      slow, frail, high-prevalence cluster and a fast, able, low-prevalence one, with the gait and SPPB and
+      TUG profiles of the paper's Cautious and Robust groups - but the four-way split is not the paper's.
+      The Methods fix the ingredients and their order, not the normalised stride length, the PCA
+      orientation or how the two dissimilarities were combined, and the published partition is not
+      deposited. The per-phenotype accuracies of Table 4 therefore cannot be reproduced as published
+      values, which is itself the reproduction result.
+  reason_codes: [METHOD_UNDERSPECIFIED, COMPUTE]
+results:
+  reproduction_verdict: PENDING
+  conclusion_verdict: PENDING
+  note: "filled in by studies/N0211/run.py; see results.json and notes.md"
+paths:
+  - studies/N0211/prepare.py
+  - studies/N0211/pipeline.py
+  - studies/N0211/run.py
+  - studies/N0211/results.json
+  - studies/N0211/notes.md
+  - tests/test_N0211.py
+  - results/reproduction/N0211_metrics.tsv
+  - results/predictions/N0211.tsv.gz

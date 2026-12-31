@@ -9,56 +9,106 @@ field: transcriptomics
 data:
   accession: GSE121212
   source: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE121212
-  files: GSE121212_readcount.txt.gz (raw gene counts), GSE121212_series_matrix.txt.gz; GSE269981 series matrix and file list for the single-cell part
-  n_samples: 47
-  n_features: 31364
+  files: >-
+    GSE121212_readcount.txt.gz (raw gene counts, 5,616,613 bytes), GSE121212_series_matrix.txt.gz;
+    GSE269981 series matrix and file list for the single-cell part, which feeds only the candidate gene list;
+    and the paper's own supplementary archive cimb-48-01039-s001.zip (112,002 bytes), fetched from the
+    publisher's public /s1 endpoint without a login, whose Supplementary Table S2 holds the 134-gene
+    AD-associated set, the 29 candidate features of Figure 7A and the 14 LASSO features of Figures 7D-8
+  n_samples: 48
+  n_features: 129
   target: >-
     lesional versus non-lesional atopic dermatitis skin; the paper states 20 lesional and 27 non-lesional
     samples with 20 patients contributing both
   verified: >-
-    GSE121212_readcount.txt.gz parses to 147 samples x 31364 genes. Column names and the series matrix both
-    carry the labels: "patient's condition" (AD / PSO / CTRL) and "skin type" (lesional / non-lesional /
-    healthy / chronic_lesion). The AD block is 21 AD lesional, 6 AD chronic_lesion and 27 AD non-lesional,
-    against the paper's 20 lesional and 27 non-lesional, so one lesional sample (and the six chronic lesions)
-    must have been dropped; which one is not stated and has to be recorded as an assumption. Patient identity
-    is recoverable from the AD_0NN prefix of each column name, which is what any patient-level fold would need.
+    GSE121212_readcount.txt.gz parses to 147 samples x 31364 genes. The series matrix carries the labels as
+    "patient's condition" (AD 54, PSO 55, CTRL 38) and "skin type" (lesional 49, non-lesional 54, healthy 38,
+    chronic_lesion 6). The AD block is 21 lesional, 27 non-lesional and 6 chronic_lesion; the six chronic
+    lesions belong to patients AD_032-AD_037, who contribute no lesional sample, and 21 patients contribute
+    both a lesional and a non-lesional sample. The paper's 20 + 27 with 20 paired patients is therefore one
+    lesional sample short of the public record and the text does not say which one was dropped. All 29
+    candidate features and all 14 LASSO features of Supplementary Table S2 are present in the reconstructed
+    matrix, so every intermediate count of the cascade is checkable.
 code:
   url: ""
-  note: no code or repository is given; the paper names Seurat, DoubletFinder, Harmony, Monocle, CellChat, NMF, glmnet and SHAP
+  note: no code or repository is given; the paper names Seurat, DoubletFinder, Harmony, Monocle, CellChat, NMF, glmnet, caret and DALEX
 leakage:
   classes: [L1]
   evidence_level: E1
   quotes:
-    - section: 2.6. Machine Learning Classification and SHAP Interpretation
-      text: "Genes from the AD-associated gene set that differed significantly between lesional and non-lesional samples were used as candidate features. ... LASSO logistic regression with cross-validated selection of the penalty parameter was used to select a reduced feature set. Samples were then randomly divided into a training set (70%; n = 33) and a held-out test set (30%; n = 14; 6 lesional and 8 non-lesional samples)."
-    - section: 3.7. Machine Learning Classification and SHAP Interpretation
+    - section: "2.6. Machine Learning Classification and SHAP Interpretation"
+      text: "Genes from the AD-associated gene set that differed significantly between lesional and non-lesional samples were used as candidate features."
+    - section: "2.6. Machine Learning Classification and SHAP Interpretation"
+      text: "LASSO logistic regression with cross-validated selection of the penalty parameter was used to select a reduced feature set. Samples were then randomly divided into a training set (70%; n = 33) and a held-out test set (30%; n = 14; 6 lesional and 8 non-lesional samples)."
+    - section: "2.6. Machine Learning Classification and SHAP Interpretation"
+      text: "LASSO selection was performed on the full dataset before the split, and samples were allocated at random without grouping by patient."
+    - section: "3.7. Machine Learning and SHAP Analysis"
       text: "In the held-out test set (n = 14; 6 lesional and 8 non-lesional samples), AUC values ranged from approximately 0.70 to 0.98 (likely optimistic estimates, as LASSO feature selection preceded the training-test split and paired lesional and non-lesional samples from the same patients may span both partitions; Figure 7F): logistic regression at 0.98, PLS-DA at 0.96, KNN at 0.86, glmBoost at 0.85, RF at 0.83, SVM at 0.77, DTS at 0.75 and the neural network at 0.70."
   paths:
-    L1: the differential-expression screen that defines the candidate features, and the LASSO that reduces them to 14, both use the lesional/non-lesional labels of all 47 samples before the 70:30 split that the test AUCs are computed on
+    L1: >-
+      the differential-expression screen that defines the candidate features, and the LASSO that reduces them,
+      both use the lesional/non-lesional labels of all samples before the 70:30 split that the test AUCs are
+      computed on. The authors state this themselves, in the Methods, in the Results and in the Limitations.
   not_leakage:
-    - the 134-gene AD-associated set comes from GeneCards, OMIM, DisGeNET and TCMSP, i.e. a fixed external reference
-    - the single-cell normalisation, Harmony integration and UMAP concern GSE269981 and feed only the candidate-gene list, not the bulk classifier's fitted steps
-    - the NMF of the lesional samples is used to explore molecular subtypes and does not enter the classifier
+    - the 134-gene AD-associated set comes from GeneCards, OMIM, DisGeNET, TCMSP, SwissTargetPrediction and SuperPred, i.e. a fixed external reference assembled before this analysis
+    - the single-cell normalisation, Harmony integration, hdWGCNA and UMAP concern GSE269981 and feed only the candidate-gene list, not the bulk classifier's fitted steps
+    - the NMF of the lesional samples explores molecular subtypes and does not enter the classifier
+    - log2(CPM + 1) uses only each sample's own library size, so it is a per-sample transform
   group_structure: >-
-    20 patients contributed both a lesional and a non-lesional sample, so sample-level folds put the same
-    patient on both sides of the split; the authors name this themselves. It is not one of L1-L6 and is
-    handled separately, by patient-level folds, in every condition.
+    21 patients (20 by the paper's count) contribute both a lesional and a non-lesional sample, so sample-level
+    folds put the same patient on both sides of the split. The authors name this and say they split "at random
+    without grouping by patient", so the sample-level split is the faithful one; a patient-grouped arm is run
+    and reported separately (analysis_plan section 13 keeps split defects apart from the preprocessing leak).
 pipeline:
-  preprocessing: restriction of the candidate features to the 134-gene AD-associated set, then a differential-expression screen between lesional and non-lesional samples over all 47 samples
-  feature_selection: LASSO logistic regression with cross-validated lambda, retaining 14 features, fitted on all 47 samples before the split
+  preprocessing: log2(CPM + 1) from the deposited raw counts; restriction of the candidates to the 134-gene AD-associated set
+  feature_selection: a differential-expression screen between lesional and non-lesional samples over all samples, then LASSO logistic regression with a cross-validated penalty, both before the 70:30 split
   dimension_reduction: none for prediction
   model: "logistic regression (best of eight: logistic regression, PLS-DA, kNN, glmBoost, random forest, SVM, decision tree, neural network)"
-  cv: single random 70:30 split, 33 training and 14 test samples
+  cv: single random 70:30 split, 33 training and 14 test samples; 20 repetitions here
 primary:
   task: lesional versus non-lesional atopic dermatitis skin in GSE121212
-  model: logistic regression on the 14 LASSO-selected genes
-  metric: AUC
+  model: logistic regression on the LASSO-selected genes
+  metric: auroc
   published_value: 0.98
+  published_value_source: >-
+    Section 3.7: "logistic regression at 0.98" in the held-out test set; the abstract gives the range
+    "AUC 0.70-0.98" for the eight classifiers and names logistic regression as the best in Section 3.7.
   published_claim: "In bulk skin, classifiers based on 14 LASSO-selected genes separated lesional from non-lesional AD skin in a small test set (AUC 0.70-0.98; likely optimistic estimates, as feature selection preceded the training-test split and paired samples from the same patients may span both partitions), with SELE, TOP2A and IRF1 ranked highest by SHAP."
   claim_type: discrimination_level
+  secondary_published_values:
+    accuracy_logistic: 0.93
+    auc_plsda: 0.96
+    auc_knn: 0.86
+    auc_glmboost: 0.85
+    auc_rf: 0.83
+    auc_svm: 0.77
+    auc_dts: 0.75
+    auc_nnet: 0.70
+    n_candidates: 29
+    n_lasso_features: 14
   note: >-
-    the authors themselves call the estimate likely optimistic, so the audit measures a drop they have already
-    predicted qualitatively; accuracy 0.93 (13 of 14 correct) is reported alongside the AUC
+    the authors themselves call the estimate likely optimistic, so this audit measures a drop they predicted
+    qualitatively and puts a number and an interval on it
 reproduction:
-  fidelity: ""
-  note: "to be filled in after the pipeline is written; which AD lesional sample the paper dropped, and the DE screen's significance threshold, are not stated and will be recorded as assumptions"
+  fidelity: F3
+  fidelity_note: >-
+    original data, re-implemented from the text, with assumptions where the text is silent: the test behind
+    "differed significantly" is not named (a two-group moderated t test at P < 0.05 is used), the LASSO penalty
+    rule is not named (10-fold cross-validated binomial deviance), the normalisation is not named
+    (log2(CPM + 1)), and one lesional sample of the public record is not accounted for.
+  a0: >-
+    there is no separate A0 condition: the paper applies no resampling, evaluates no synthetic sample, and its
+    "held-out test set (30%; n = 14)" is exactly condition A's evaluation set. The published 0.98 comes from
+    one unstated random split, so it is compared with condition A over 20 repetitions.
+  verdict: reproduced
+  verdict_note: "A gives AUROC 0.9955 (SD 0.0114) against the published 0.98, a difference of 1.6 pp (analysis_plan section 7: reproduced at the 5 pp threshold). Accuracy 0.963 against the published 0.93."
+  discrepancies:
+    - "the screen keeps 80 of the 129 AD-set genes present in the matrix, against the paper's 29 candidate features; 28 of those 29 are inside the 80, so the cascade has the same shape but is far more permissive here"
+    - "the LASSO keeps 16 features against the paper's 14, sharing 5 of them (Jaccard 0.20)"
+    - "48 samples against the paper's 47; which lesional sample the paper dropped cannot be identified (the drop-one diagnostic in results.json ties across many choices)"
+  conclusion_verdict: Inconclusive
+  conclusion_verdict_note: >-
+    A0 reproduced and the point estimate is a 4.8 pp AUROC drop carried entirely by the LASSO step, but the
+    95% interval of Delta is 0.0 to +26.8 pp: 26.8 pp wide and touching zero, which is analysis_plan section 9
+    clause 2. With 15 held-out samples per repetition no narrower statement is available from this cohort.
+  reason_code: ""

@@ -31,6 +31,28 @@ N0034	GSE13015 region R5 (n=14)	auprc	auroc	2	1	0	False
 N0034	GSE13015 region R5 (n=14)	auroc	auroc	2	1	0	False
 N0034	GSE13015 region R5 (n=14)	brier	error	2	1	0	False
 N0034	GSE13015 region R5 (n=14)	logloss	error	2	1	0	False
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	accuracy	accuracy	2	1	0	False
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	auprc	auroc	2	1	0	False
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	auroc	auroc	2	1	0	False
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	balanced_accuracy	accuracy	2	1	0	False
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	brier	error	2	1	0	False
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	f1	accuracy	2	1	0	False
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	f1_macro	accuracy	2	1	0	False
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	logloss	error	2	1	0	False
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	mcc	mcc	2	1	0	False
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	sensitivity	accuracy	2	1	0	False
+N0187	GSE121212 AD skin (n=48)	accuracy	accuracy	3	3	0	False
+N0187	GSE121212 AD skin (n=48)	auprc	auroc	3	3	2	True
+N0187	GSE121212 AD skin (n=48)	auroc	auroc	3	3	0	False
+N0187	GSE121212 AD skin (n=48)	balanced_accuracy	accuracy	3	3	0	False
+N0187	GSE121212 AD skin (n=48)	brier	error	3	3	1	True
+N0187	GSE121212 AD skin (n=48)	f1	accuracy	3	3	0	False
+N0187	GSE121212 AD skin (n=48)	f1_macro	accuracy	3	3	0	False
+N0187	GSE121212 AD skin (n=48)	logloss	error	3	3	0	False
+N0187	GSE121212 AD skin (n=48)	mcc	mcc	3	3	0	False
+N0187	GSE121212 AD skin (n=48)	precision	accuracy	3	3	1	True
+N0187	GSE121212 AD skin (n=48)	sensitivity	accuracy	3	3	0	False
+N0187	GSE121212 AD skin (n=48)	specificity	accuracy	3	3	1	True
 P0085	GSE31210+GSE13213+GSE72094	accuracy	accuracy	2	1	1	True
 P0085	GSE31210+GSE13213+GSE72094	auroc	auroc	2	1	0	False
 P0085	GSE31210+GSE13213+GSE72094	balanced_accuracy	accuracy	2	1	0	False

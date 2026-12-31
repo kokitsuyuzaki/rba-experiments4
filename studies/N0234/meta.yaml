@@ -2,45 +2,158 @@ study_id: N0234
 doi: 10.3389/fgene.2022.994208
 pmid: 36186476
 pmcid: PMC9520985
-title: "A newly defined basement membrane-related gene signature for the prognosis of clear-cell renal cell carcinoma."
+title: A newly defined basement membrane-related gene signature for the prognosis of clear-cell renal cell carcinoma.
 year: 2022
-journal: "Frontiers in genetics"
+journal: Frontiers in Genetics
 field: transcriptomics
 data:
-  accession: "TCGA-KIRC"
-  source: "https://gdc.xenahubs.net/download/TCGA-KIRC.star_counts.tsv.gz"
-  files: "TCGA-KIRC STAR counts, survival and clinical TSVs from the UCSC Xena GDC hub"
-  n_samples: 611
-  n_features: 60660
-  target: "overall survival of clear-cell renal cell carcinoma patients"
-  download_ok: "yes"
-  download_bytes: 71678106
+  accession: TCGA-KIRC
+  source: https://gdc.xenahubs.net/download/TCGA-KIRC.star_counts.tsv.gz
+  files: >-
+    TCGA-KIRC.star_counts.tsv.gz (71,515,022 bytes), TCGA-KIRC.survival.tsv.gz and
+    TCGA-KIRC.clinical.tsv.gz from the UCSC Xena GDC hub, plus the basement-membrane gene list
+    bm222.xlsx (66,206 bytes) from the bmBASE resource at the University of Manchester,
+    https://bmbase.manchester.ac.uk/, offered there as "Download this data as an Excel spreadsheet"
+    beside "222 BM zone human genes". TCGA-KIRC.star_tpm.tsv.gz was requested repeatedly and refused
+    with HTTP 429.
+  n_samples: 529
+  n_features: 222
+  target: overall survival of clear-cell renal cell carcinoma patients
+  verified: >-
+    The Xena counts matrix is 60,660 x 610. One 01A or 01B aliquot per patient with a positive survival time
+    gives 529 tumours with 173 deaths against the paper's 539, and the solid-tissue-normal panel comes out at
+    exactly the paper's 72. All 222 basement-membrane genes are present in the matrix, and so are all eight
+    genes of the published signature, so every step of the cascade can be checked against the paper's counts.
+  assumptions:
+    - >-
+      The paper's own gene list, Supplementary Material S4 with 224 genes, is not served: the PMC record marks
+      its supplementary files restricted-by pmc, Frontiers' API returns 404 for them, the EuropePMC
+      supplementary endpoint returns 500, and the supplementary archive of the cited source (Jayadev et al.
+      2022, PMC9116610) is likewise not served. The bmBASE resource that the cited paper built, which the
+      paper's own description of the categories matches word for word ("genes with confirmed evidence of
+      protein localization to the BM zone", "components", "genes predicted to be in the BM zone based on
+      protein interaction data or BM protein-cleaving protease activity"), publishes 222 genes in two
+      categories: 160 basement-membrane components and 62 cell-surface interactors. Those 222 are used. Which
+      two genes the paper's 224 adds cannot be determined.
+    - >-
+      expression is log2(CPM + 1) from the deposited counts rather than the paper's log2(FPKM), because the
+      TPM matrix could not be downloaded. Both are per-sample transforms.
+    - >-
+      the paper reduces 13 LASSO genes to 8 by "multivariate Cox regression to reduce the excessive fitting"
+      without naming a rule; a Wald P < 0.05 filter in the multivariable fit is used, followed by a refit.
 code:
   url: ""
-  note: "no code or repository is given"
+  note: no code or repository is given; the paper names limma, glmnet, survival, timeROC, clusterProfiler, GSVA, CIBERSORT, estimate and TIDE, R 4.1.2
 leakage:
-  classes: [L1]
-  evidence_level: E1
+  classes: [L1, L2, L7]
+  evidence_level: E2
+  evidence_note: >-
+    L2 is E1: the Results state in one sentence that the differential-expression step compared all 539 tumours
+    with the 72 normals. L1 is E2: the Methods put the sentence about the 1:1 split before the sentence about
+    the univariate Cox screen, but that screen is described as being "based on the clinical data of KIRC cases
+    in the TCGA" and the Results report its 13 surviving genes as a property of the whole dataset, before any
+    set is named. The conditions C_de and C_ucox separate the two steps, so the attribution does not depend on
+    settling the ambiguity.
   quotes:
+    - section: "Results > Identification of differentially expressed basement membrane-related genes"
+      text: "By comparing the expression of 224 BMRGs from 539 tumor and 72 normal tissues in the TCGA dataset, we identified 33 differentially expressed BMRGs with |log2 (fold change) | > 2 and p < 0.05 (Figure 2)."
+    - section: "Results > Construction and verification of the risk signature"
+      text: "Thirty-three BMRGs were analyzed by univariate Cox regression, and we found 13 BMRGs that were highly associated with OS. Subsequently, we applied LASSO Cox regression (Supplementary Material S6) and multivariate Cox regression to reduce the excessive fitting prognostic signature. Lastly, eight BMRGs were clearly associated with prognosis (Figure 3A)."
+    - section: "Materials and methods > Construction and verification of the risk signature"
+      text: "The entire TCGA dataset was randomly assigned to a test set or a training set with a ratio of 1:1. The clinical characteristic of the two sets showed no significant difference (Supplementary Material S5). The training set was utilized to construct a basement membrane model, and the entire set and testing set were used to validate the model."
     - section: "Materials and methods > Construction and verification of the risk signature"
       text: "Based on the clinical data of KIRC cases in the TCGA, univariate Cox analysis was used to screen genes related to survival from BMRGs (p < 0.05)."
   paths:
-    L1: "the basement-membrane DEGs come from all 539 tumour and 72 normal samples and the univariate Cox survival screen is written against all TCGA KIRC cases, not against the training half of the 1:1 split"
+    L2: >-
+      the differential-expression step that reduces 224 basement-membrane genes to 33 compares all 539 tumours
+      with the 72 normals, so the tumours of the test half help decide which genes are eligible. It reads no
+      survival outcome, which is why it is the unsupervised path.
+    L1: >-
+      the univariate Cox screen that reduces those 33 to 13 is described against "KIRC cases in the TCGA" and
+      reported before any set is named, so on the natural reading it reads the survival times and events of the
+      test half as well.
+    L7: both paths are present at once (L1 + L2)
   not_leakage:
-    - "log2 transformation of FPKM values is a within-sample transform"
+    - the 72 solid-tissue normals are not rows of the evaluated matrix, carry no survival outcome and are never scored, so the normal panel itself can be reused in every fold without carrying a held-out patient's outcome
+    - the LASSO penalty and the multivariable Cox coefficients are fitted in the training half, which the paper states ("The training set was utilized to construct a basement membrane model")
+    - the basement-membrane gene list is a fixed external reference
+    - log2 of a per-sample normalised count is a within-sample transform
+  group_structure: >-
+    one aliquot per patient is kept, so no patient appears twice; there is no group defect to separate from the
+    preprocessing leak.
 pipeline:
-  preprocessing: "33 basement-membrane DEGs identified from all 539 tumour and 72 normal samples, then a univariate Cox survival screen over all KIRC cases, before the 1:1 train/test split"
-  feature_selection: "basement-membrane DEGs from all samples, then univariate Cox over all TCGA KIRC cases"
-  dimension_reduction: "none"
-  model: "8-gene Cox proportional-hazards risk score"
-  cv: "holdout 1:1"
+  preprocessing: log2(CPM + 1); a limma comparison of all 539 tumours against the 72 normals, |log2FC| > 2 and P < 0.05, giving 33 differentially expressed basement-membrane genes
+  feature_selection: those 33, then a univariate Cox screen at P < 0.05 giving 13, then LASSO Cox with a 10-fold cross-validated penalty, then multivariable Cox giving 8
+  dimension_reduction: none
+  model: eight-gene Cox proportional-hazards risk score (COL4A4, FREM1, CSPG4, COL4A5, ITGB6, ADAMTS14, MMP17, THBS4)
+  cv: single random 1:1 split into training and test, with the full set also reported; 20 repetitions here
 primary:
-  task: "overall survival of clear-cell renal cell carcinoma patients"
-  model: "8-gene Cox proportional-hazards risk score"
-  metric: "AUC"
+  task: overall survival of clear-cell renal cell carcinoma patients in TCGA
+  model: eight-gene basement-membrane Cox risk score
+  metric: auroc_5y
   published_value: 0.731
-  published_claim: "AUC of 0.731 for five-year survival"
-  claim_type: metric_value
+  published_value_source: >-
+    Abstract: "The K-M and ROC analysis demonstrated that the model could predict the prognosis well from the
+    areas under the curves (AUCs), which was 0.731." The Results identify that number as the five-year
+    time-dependent AUC of the full set: "We calculated the areas under the time-dependent ROC curves for 1, 3,
+    and 5 years, and the results of the full set were 0.747, 0.706, and 0.731, of the test set were 0.722,
+    0.663, and 0.700, and of the training set were 0.787, 759, and 0.766, respectively" (the "759" is a typo
+    for 0.759).
+  published_claim: "We identified 33 differentially expressed genes and constructed a risk model of eight BMRGs ... The K-M and ROC analysis demonstrated that the model could predict the prognosis well from the areas under the curves (AUCs), which was 0.731."
+  claim_type: discrimination_level
+  secondary_published_values:
+    td_auc_full_1y: 0.747
+    td_auc_full_3y: 0.706
+    td_auc_full_5y: 0.731
+    td_auc_test_1y: 0.722
+    td_auc_test_3y: 0.663
+    td_auc_test_5y: 0.700
+    td_auc_train_1y: 0.787
+    td_auc_train_3y: 0.759
+    td_auc_train_5y: 0.766
+    n_bmrg: 224
+    n_deg: 33
+    n_lasso: 13
+    n_model: 8
+  metric_note: >-
+    The paper's headline statistic is a five-year time-dependent ROC area, so auroc_5y is primary. The 1-year
+    and 3-year values and the concordance index are recorded alongside it, and the three evaluation sets the
+    paper distinguishes - training half, test half, full set - are reported separately in A0, because they are
+    not interchangeable.
 reproduction:
-  fidelity: ""
-  note: "not yet reproduced; triage only"
+  fidelity: F3
+  fidelity_note: >-
+    original data, re-implemented from the text, with the gene list, the normalisation and the 13-to-8
+    reduction rule assumed (see data.assumptions).
+  a0: >-
+    the paper's own order on its own evaluation sets: the limma comparison against the 72 normals and the
+    univariate Cox screen on all 529 cases, then a random 1:1 split, the LASSO penalty by 10-fold
+    cross-validation and the multivariable Cox fit in the training half, then the training, test and full-set
+    time-dependent AUCs reported separately. 20 repetitions, since the paper's split seed is not given.
+  verdict: reproduced
+  verdict_note: >-
+    A0 gives a full-set five-year AUC of 0.682 (SD 0.021) against the published 0.731, a gap of 4.9 pp, inside
+    the plan's 5 pp threshold but only just; this is a borderline reproduction and at the plan's stricter
+    sensitivity threshold it would be partial. The other figures line up similarly: test half 0.660 against
+    0.700, full set at 3 years 0.677 against 0.706, and the weakest agreement on the training half, 0.703
+    against 0.766. The cascade reproduces its shape - 32 differentially expressed genes against the published
+    33, and 5 of the 8 published signature genes are among them.
+  discrepancies:
+    - "529 tumours against the paper's 539, with the 72-normal panel exactly reproduced; the paper does not say how it chose among a patient's aliquots"
+    - "the cascade runs 222 -> 32 -> 16 -> 10 -> 5 against the published 224 -> 33 -> 13 -> 13 -> 8; the 32-against-33 agreement at the differential-expression step is close, and the shortfall accumulates afterwards"
+    - "three of the eight published signature genes are not recovered because they miss the |log2FC| > 2 cut under log2(CPM + 1): ADAMTS14 at 1.30, THBS4 at 0.53 and MMP17 at 0.52. The other five - COL4A4, COL4A5, CSPG4, FREM1, ITGB6 - are all in the 32"
+  conclusion_verdict: Maintained
+  conclusion_verdict_note: >-
+    By the plan's clauses in order: A0 reproduced (clause 1 does not fire); the 95% interval of Delta spans
+    17.0 pp, inside the plan's 20 pp (clause 2 does not fire); no ranking or chance-level claim is at issue;
+    Delta is +1.73 pp of five-year AUC, below the 5 pp Attenuated threshold, and the margin over the 0.5 of no
+    discrimination falls from 16.0 pp to 14.3 pp, which is not halved. Delta is also inside the plan's 2 pp
+    no-change band on the point estimate, so this is a genuine null rather than a verdict of last resort. Most
+    of what little there is sits on the univariate Cox screen (+1.58 pp) rather than the differential-expression
+    step (+0.43 pp), which is the ordering the leak classes predict.
+  reason_codes:
+    RAW_MISSING: >-
+      the paper's own 224-gene list (Supplementary Material S4) is not served by PMC, by Frontiers or by
+      EuropePMC, and neither is the supplementary archive of the cited source. The 222-gene bmBASE list the
+      cited source publishes is used instead; which two genes the paper added cannot be determined. The same
+      list is used in every condition, so the comparison stays fair.

@@ -8,45 +8,175 @@ journal: "Genetics research"
 field: transcriptomics
 data:
   accession: "GSE151631;GSE77938;GSE112155"
-  source: "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE151nnn/GSE151631/matrix/GSE151631_series_matrix.txt.gz"
-  files: "three GEO series matrices (GSE151631, GSE77938, GSE112155); count matrices must be taken from the series supplementary files"
-  n_samples: ""
-  n_features: ""
+  source: "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE151nnn/GSE151631/suppl/GSE151631_Raw.counts.csv.gz"
+  files: >-
+    three deposited count tables - GSE151631_Raw.counts.csv.gz (gene symbols x 26),
+    GSE77938_discovery_gene_counts.txt.gz (Ensembl x 16) and GSE77938_replication_gene_counts.txt.gz
+    (Ensembl x 34), GSE112155_counts_table.txt.gz (Ensembl x 20) - plus GSE77938_annotations.gff3.gz,
+    the series' own Ensembl-to-symbol map, and the three series matrices for the sample metadata.
+    The series matrices alone carry no expression, which is why triage recorded the download as partial.
+  n_samples: 76
+  n_features: 15583
   target: "keratoconus versus control cornea"
-  download_ok: "partial"
-  download_bytes: 13044
+  download_ok: "yes"
+  cohort_check: >-
+    prepare.py reproduces Table 1 exactly: GSE151631 7 normal / 19 KC, GSE77938 25 normal / 25 KC,
+    merged 32 Ctrl / 44 KC = 76, and GSE112155 10 / 10 = 20 held back as the external series.
+    The paper's own section 3.1 states "the KC (44 samples) vs. Ctrl (32 samples) groups in the
+    combined dataset", which matches.
+  group_assignment: >-
+    GSE77938 and GSE112155 carry the group in the series matrix and in the column prefixes
+    (KC_ versus KR_ / Con_). For GSE151631 the deposited count table's columns are site codes
+    (DN*, LE*, KC*, KJ*) while the series matrix says only "Control n" / "Keratoconus patient n";
+    DN*+LE* = 4+3 = 7 controls and KC*+KJ* = 7+12 = 19 patients is an inference from the names,
+    confirmed three ways - it reproduces Table 1's 7/19, and it reproduces the series summary's
+    "7 African American, 12 Middle Eastern subjects, and 7 controls" (KC* the Baltimore African
+    American patients, KJ* the Riyadh Middle Eastern patients, DN*/LE* the Florida donor controls).
+  features_note: >-
+    24,072 gene symbols are shared by the two merged series; 15,583 survive a label-free
+    low-expression filter (CPM > 1 in at least 20% of the 76 samples). The filter is computed once
+    over all samples and held identical in every condition - see noted_not_audited.
 code:
   url: ""
-  note: "no code or repository is given"
+  note: "no code, no repository and no supplementary data files are given with the paper"
 leakage:
   classes: [L1, L2, L6]
   evidence_level: E1
   quotes:
     - section: "2. Methods > 2.2. Screening of Significantly Differentially Expressed Genes"
       text: "Version 3.38.0 removed the batch effect of GSE151631 and GSE77938 datasets and then obtained the combined expression level data."
-    - section: "2. Methods > 2.6. Construction of the Diagnostic Model"
-      text: "Taking the combined dataset samples as the training set, three different optimization algorithms are used for gene feature screening"
-    - section: "3. Results > 3.5. Screening of Characteristic Genes"
-      text: "We select the result with the highest accuracy in cross-validation as the optimal feature diagnosis gene combination under this algorithm"
+    - section: "2. Methods > 2.2. Screening of Significantly Differentially Expressed Genes"
+      text: "The differentially expressed genes (DEGs) between KC vs. Ctrl groups were screened, and FDR < 0.05 and |log2fc| > 1 were selected as the threshold for screening DEGs."
+    - section: "2. Methods > 2.4. WGCNA Algorithm Screens Modules Significantly Related to Disease Status and Immunity"
+      text: "Based on the expression levels of all genes in the combined samples"
+    - section: "2. Methods > 2.6. Optimization of Immune-Related Marker Screening and Construction of the Diagnostic Model"
+      text: "Taking the combined dataset samples as the training set, three different optimization algorithms are used for gene feature screening: LASSO (least absolute shrinkage and selection operator), RFE (recursive feature extraction), and RF (random forest)."
+    - section: "2. Methods > 2.6. Optimization of Immune-Related Marker Screening and Construction of the Diagnostic Model"
+      text: "Then, we compare the results of the three algorithms and select the overlapping part as the final combination of feature immune-related DEGs."
+    - section: "2. Methods > 2.7. Construction and Verification of the SVM Diagnostic Model"
+      text: "constructed an SVM classifier based on optimal feature gene combination (Core: sigmoid kernel; cross: 100 fold cross-validation)"
+    - section: "3. Results > 3.1. Screening of Significantly Differentially Expressed Genes"
+      text: "the edger algorithm is used to analyze and screen the DEGs of the KC (44 samples) vs. Ctrl (32 samples) groups in the combined dataset, and a total of 1246 DEGs meeting the threshold conditions are obtained"
+    - section: "3. Results > 3.5. Optimization of Immune-Related Marker Screening and Construction of the Diagnostic Model"
+      text: "We select the result with the highest accuracy in cross-validation as the optimal feature diagnosis gene combination under this algorithm."
+    - section: "3. Results > 3.5. Optimization of Immune-Related Marker Screening and Construction of the Diagnostic Model"
+      text: "the number of factors with the highest accuracy is 19, and the accuracy is 0.9339"
+    - section: "3. Results > 3.5. Optimization of Immune-Related Marker Screening and Construction of the Diagnostic Model"
+      text: "In LASSO, RFE, and RF algorithms, we screened 15, 19, and 18 DEGs, respectively."
+    - section: "3. Results > 3.5. Optimization of Immune-Related Marker Screening and Construction of the Diagnostic Model"
+      text: "By comparing these three sets of DEGs, we got a total of 8 overlapping DEGs."
+    - section: "3. Results > 3.5. Optimization of Immune-Related Marker Screening and Construction of the Diagnostic Model"
+      text: "We took 8 DEGs as the final optimal combination of DEGs: AREG, BBC3, DUSP2, map3k8, Smad7, CDKN1A, JUN, and LIF."
   paths:
-    L1: "the differential expression and the three feature-screening algorithms all run on the merged set that is also the evaluation set"
-    L2: "sva batch-effect removal is fitted over the two merged series together"
-    L6: "the number of characteristic genes is chosen as the one with the highest cross-validation accuracy, and that same accuracy (0.9339) is reported"
+    L1_deg: >-
+      the KC-versus-Ctrl differential expression that opens the chain is computed on the merged
+      76-sample set, so every sample's own class label helps choose the 1246 DEGs that every later
+      step is restricted to. The set the accuracy is reported on is the set the labels came from.
+    L1_screen: >-
+      LASSO, RFE and RF are run with "the combined dataset samples as the training set" - the same
+      76 samples the cross-validated accuracy is then computed on - and their overlap is the final
+      eight-gene signature.
+    L2_combat: >-
+      the sva batch-effect removal is fitted across the two merged series at once, before any
+      evaluation split, so the location and scale parameters of each series are estimated from the
+      held-out samples as well.
+    L2_scale: >-
+      e1071::svm standardises its input columns by default (scale = TRUE) and the paper calls
+      svm() on the whole matrix with cross = 100, so the column means and standard deviations are
+      also taken over all 76 samples. Inferred from the named package's default, not stated: E3.
+    L6_tuning: >-
+      "We select the result with the highest accuracy in cross-validation as the optimal feature
+      diagnosis gene combination under this algorithm ... the number of factors with the highest
+      accuracy is 19, and the accuracy is 0.9339." The subset size is chosen as the maximum of the
+      very cross-validation curve whose maximum is then reported as the model's accuracy.
+  separately_measured_mechanism:
+    labelled_design:
+      what: >-
+        whether the design matrix handed to sva/ComBat carried the KC/Ctrl label. A labelled design
+        is a different mechanism from fitting on all samples: it lets a held-out sample's own class
+        label enter its own corrected values at transform time, not merely the other samples'.
+      evidence: >-
+        E3 / unstated. The paper names only the package and its version ("sva", "Version 3.38.0")
+        and never writes model.matrix, mod, covariate, design matrix or ComBat - verified by
+        searching the full text, all six terms occur zero times. Both readings are therefore run:
+        dataset "merged" is the unlabelled design (n_cov = 0) and is the primary; dataset
+        "labelled_design" is the labelled one (n_cov = 1), reported beside it.
   not_leakage:
-    - "GSE112155 is used as an external validation series"
+    - "library-size normalisation to log2(CPM + 1) depends only on a sample's own total count"
+    - "membership of the eleven KEGG pathways of the paper's own Table 3 is a fixed external definition, label-free and identical in every condition"
+    - "GSE112155 is a genuinely external series and is never part of the samples A and B share"
+  noted_not_audited:
+    - >-
+      the low-expression gene filter (CPM > 1 in >= 20% of samples) is computed once over all 76
+      samples. It is label-free, so by plan section 13 it is a deviation from the conditions of
+      inductive evaluation rather than an overestimate; it is held identical in every condition and
+      is not separated out.
+    - >-
+      sections 2.3-2.5 - ssGSEA immune deconvolution, the between-group t-test that retains 18
+      immune cell types, the Pearson filter to 1046 DEGs, WGCNA at power 22 and the DAVID/GSVA KEGG
+      cross-talk network - are not rebuilt. See reason_codes: METHOD_UNDERSPECIFIED.
 pipeline:
-  preprocessing: "sva batch-effect removal over the two merged series, differential expression on the merged set, then three feature-selection algorithms run on the whole merged set as the training set, with the feature count chosen by the highest cross-validation accuracy"
-  feature_selection: "three optimisation algorithms run on the merged set; gene count chosen by the highest cross-validation accuracy"
-  dimension_reduction: "none"
-  model: "Random Forest, SVM, GLM"
-  cv: "cross-validation on the merged set"
+  order_as_published: >-
+    merge GSE151631 + GSE77938 and remove the batch effect with sva (2.2); screen DEGs on the
+    merged set at FDR < 0.05 and |log2FC| > 1 (2.2); ssGSEA immune deconvolution and a Pearson
+    filter (2.3); WGCNA modules and Fisher enrichment (2.4); DAVID KEGG enrichment and a GSVA
+    cross-talk network leaving 146 genes (2.5); LASSO, RFE and RF on the merged set, overlap taken
+    (2.6); an e1071 sigmoid-kernel SVM on the overlap, with the subset size read off the maximum of
+    the cross-validation accuracy curve (2.7, 3.5).
+  stages_audited:
+    combat: "sva/ComBat across the two series, rba4.steps.ComBat - leak L2"
+    deg: "limma moderated t, BH < 0.05 and |log2FC| > 1 over the full input universe, intersected with the fixed pathway pool - leak L1"
+    screen: "LASSO (LARS path) + RFE (linear-SVM backward elimination) + RF importance, the three-way overlap kept - leak L1"
+    scale: "per-column standardisation, e1071::svm's scale = TRUE - leak L2"
+    tuning: "the subset size k, chosen as the maximum of the reporting cross-validation - leak L6"
+  model: "sklearn SVC(kernel='sigmoid', C=1, gamma='auto', coef0=0), i.e. e1071::svm's named defaults"
+  cv: "stratified 10-fold, 5 repetitions, every condition on the same folds; the paper's own scheme is reported separately as A0"
+  grid: "screen__k in [15, 19, 30, 50]; 19 is the published count, and the overlap it yields brackets the published eight genes"
 primary:
-  task: "keratoconus vs control cornea"
-  model: "Random Forest, SVM, GLM"
-  metric: "accuracy"
+  task: "keratoconus versus control cornea, the 76 merged samples of GSE151631 and GSE77938"
+  model: "sigmoid-kernel SVM on the characteristic genes the three screening algorithms agree on"
+  metric: accuracy
   published_value: 0.9339
-  published_claim: "the accuracy is 0.9339 at 19 characteristic genes"
+  published_value_source: >-
+    section 3.5, "the number of factors with the highest accuracy is 19, and the accuracy is
+    0.9339". This is the RFE subset-size curve's maximum, not a separately reported SVM score; the
+    paper gives no accuracy for the eight-gene SVM itself, which is why A0 targets the curve.
+  published_claim: "the accuracy is 0.9339 at the subset size of 19, selected as the highest accuracy in cross-validation"
   claim_type: metric_value
 reproduction:
-  fidelity: ""
-  note: "not yet reproduced; triage only"
+  fidelity: F3
+  fidelity_basis: >-
+    the authors' own deposited count tables and their own cohort, reimplemented from the text -
+    there is no released code - with assumptions where the text does not determine the procedure.
+  assumptions:
+    - "differential expression by limma's moderated t on log2 CPM. Section 2.2 names limma and section 3.1 names edgeR for the same step; neither is reproducible from counts and log-CPM at once, and limma is the one the Methods specify."
+    - "the three screening algorithms are given one common subset size k. The paper reports 15, 19 and 18 genes without saying how the LASSO and RF counts were fixed."
+    - "'cross: 100 fold cross-validation' is not defined at n = 76, where leave-one-out is the finest partition. A0 is therefore reported at leave-one-out and at 10-fold."
+    - "e1071::svm's defaults are taken for cost (1), gamma (1/p) and coef0 (0), which the paper does not give."
+    - "the ssGSEA -> WGCNA -> DAVID narrowing is replaced by a fixed restriction to the genes of the eleven KEGG pathways listed in the paper's own Table 3."
+  text_internal_discrepancies:
+    - "section 2.2 names limma for the differential expression, section 3.1 names edgeR for the same step."
+    - "section 3.4 says twelve significantly related KEGG pathways; Table 3 lists eleven."
+    - "section 2.4 says WGCNA used 'the expression levels of all genes in the combined samples', but the module sizes in Table 2 sum to 5453 genes, so the input to WGCNA was in fact pre-filtered by an unstated rule."
+    - "'cross: 100 fold cross-validation' on 76 samples asks for more folds than there are samples."
+reason_codes:
+  - code: METHOD_UNDERSPECIFIED
+    scope: "sections 2.3-2.5 only: the ssGSEA immune deconvolution, the WGCNA modules and the DAVID/GSVA KEGG cross-talk network"
+    detail: >-
+      WGCNA, GSVA and the lars package are not installed in this environment and DAVID is a web tool
+      that cannot be scripted faithfully; the immune gene-set definitions behind the 28 cell types
+      are not named in the paper, and section 2.4's stated gene universe contradicts Table 2's module
+      sizes. These three steps are therefore collapsed into one fixed, label-free restriction to the
+      genes of the eleven KEGG pathways of Table 3 (1158 of the 15,583 genes), applied identically in
+      every condition. That restriction stands in for the narrowing, it does not reproduce it: the
+      audited contrast covers the batch correction, the differential-expression filter, the three
+      screening algorithms, the column standardisation and the subset-size choice, and not those
+      three steps. All eight published signature genes survive into the pool, so the restriction does
+      not exclude the paper's own answer.
+  - code: COMPUTE
+    scope: "the number of repetitions"
+    detail: >-
+      5 repetitions of stratified 10-fold rather than the plan's 20. One repetition over the twelve
+      conditions takes about 13 minutes at the two-worker budget this study was given, so 20 would
+      not fit the plan's hour-per-condition guidance on a machine shared with the audit's other
+      studies. Recorded under plan section 6.

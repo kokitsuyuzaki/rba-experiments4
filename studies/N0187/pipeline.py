@@ -92,6 +92,28 @@ class LassoSelect(BaseEstimator, TransformerMixin):
         return ((np.asarray(X, float) - self.mu_) / self.sd_)[:, self.mask_]
 
 
+class FixedKeep(BaseEstimator, TransformerMixin):
+    """A column filter fixed in advance: used to pin the candidate set to the authors' own 29 genes.
+
+    It learns nothing, so it carries no `leak` label; it exists so that the fidelity arm can isolate the
+    LASSO step while leaving the screen out of the comparison altogether.
+    """
+
+    def __init__(self, mask=None):
+        self.mask = mask
+
+    def fit(self, X, y=None):
+        self.mask_ = np.asarray(self.mask, bool)
+        assert len(self.mask_) == np.asarray(X).shape[1], (len(self.mask_), np.asarray(X).shape)
+        return self
+
+    def get_support(self):
+        return self.mask_
+
+    def transform(self, X):
+        return np.asarray(X, float)[:, self.mask_]
+
+
 def logistic():
     """caret method = 'glm' with family binomial: an unpenalised logistic regression, no tuned parameter.
 

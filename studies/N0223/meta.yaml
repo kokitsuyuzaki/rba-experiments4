@@ -7,41 +7,238 @@ year: 2022
 journal: "Cancer cell international"
 field: transcriptomics
 data:
-  accession: "TCGA-THCA;GTEx"
+  accession: "TCGA-THCA (UCSC Xena GDC hub); GTEx is named in the text but only for a figure"
   source: "https://gdc.xenahubs.net/download/TCGA-THCA.star_counts.tsv.gz"
-  files: "TCGA-THCA STAR counts, survival and clinical TSVs from the UCSC Xena GDC hub"
-  n_samples: 568
+  files: >-
+    TCGA-THCA STAR counts, survival and clinical TSVs from the Xena GDC hub, the Xena gencode v36 probemap,
+    the GENCODE v36 annotation GTF (gene biotypes) and the GO annotation files used to build the declared
+    surrogate gene lists. See downloads.tsv for sizes and SHA256.
+  n_samples: 572
   n_features: 60660
   target: "overall survival of thyroid carcinoma patients"
-  download_ok: "yes"
-  download_bytes: 65074451
+  sample_sets:
+    differential_expression: >-
+      the paper's DE step uses "510 THCA samples and 58 normal samples"; the deposited Xena matrix holds
+      505 primary tumours, 8 metastatic and 59 normals, 572 in all
+    survival_cohort: >-
+      Table 1 totals 502 patients (251 training + 251 test); prepare.py reproduces 504 - primary tumours
+      with a positive OS time, one sample per patient - so the cohort matches to within two patients
+    events: "16 deaths among the 504 patients, 11 of them within 3 years"
 code:
   url: ""
   note: "no code or repository is given"
 leakage:
   classes: [L1, L2]
   evidence_level: E2
+  evidence_note: >-
+    E2 because the text never states the scope of the pool-building steps; it follows from the order in
+    which the sections describe them - the DE, WGCNA and correlation steps are all reported before the
+    sentence that introduces the 1:1 split, and the split section says the Cox and LASSO steps are the ones
+    confined to the training cohort.
   quotes:
-    - section: "Materials and methods > Identification of immune-related eRNAs"
-      text: "The eRNAs related to immune cell infiltration were screened by WGCNA, and the differentially expressed eRNAs between tumor and normal samples were identified."
+    - section: "Materials and methods > Identification of immune-related eRNAs in THCA"
+      text: >-
+        The eRNAs were predicted according to the PreSTIGE algorithm as previously descirbed [21, 22]. The
+        expression of 1565 eRNAs among 1584 eRNAs were retrieved from the TCGA-THCA samples. The
+        relationship between the eRNAs and IRGs was explored to identify immune-related eRNAs using
+        correlation analysis (|R| > 0.4, P < 0.001).
+    - section: "Materials and methods > Construction and validation of the immune-related eRNAs prognostic signature"
+      text: >-
+        All patients were randomly divided into a training cohort (n=251) and a validation cohort (n=251) at
+        1:1 ratio. The training cohort was used for constructing the immune-related eRNAs prognostic
+        signature, and the predictive performance was verified in the test cohort and total cohort. The
+        Univariate Cox proportional hazard regression analysis was conducted to identify the immune-related
+        eRNAs with prognostic value in the training cohort, and the filter p-value was set at 0.05.
+    - section: "Materials and methods > Construction and validation of the immune-related eRNAs prognostic signature"
+      text: >-
+        the time-dependent receiver operational feature curves (ROC) were carried out with the "survival
+        ROC" R package to verify the sensitivity and specificity of the signature in all cohorts
+    - section: "Results > Screening of THCA-specific DE-IRGs between normal and tumor tissues"
+      text: >-
+        A total of 3451 DEGs were identified based on the screening criteria of |log 2 (Fold Change) | > 1
+        and FDR < 0.05, including of 1699 downregulated genes and 1752 upregulated genes (Fig. 2 A, C).
+        Additionally, 362 DE-IRGs were extracted from these DEGs (Fig. 2 D).
+    - section: "Results > Screening of THCA-specific DE-IRGs between normal and tumor tissues"
+      text: >-
+        Two gene modules (turquoise and grey modules) were identified. Among two modules, grey module
+        (r = 0.62, p = 1e-62) showed the strongest correlation with THCA tissues (Fig. 3 A). Therefore, we
+        regarded the grey module as THCA-specific module and 271 DE-IRGs were identified for subsequent
+        analysis.
+    - section: "Results > Construction of immune-related eRNAs risk signature"
+      text: >-
+        The expression matrixes of 1565 eRNAs among 1584 eRNAs and 271 DE-IRGs in grey module were extracted
+        from the TCGA-THCA samples. A total of 125 immune-related eRNAs were obtained between 1565 eRNAs and
+        271 DE-IRGs using Pearson correlation analysis with |R| > 0.4, p < 0.001. The Univariate Cox
+        regression analysis was conducted in the training cohort to explore the prognostic value of 125
+        immune-related eRNAs.
+    - section: "Results > Construction of immune-related eRNAs risk signature"
+      text: >-
+        ROC analysis was conducted to evaluate the predictive accuracy of the risk score and the areas under
+        the ROC curve (AUC) were 0.829 for 3 year, 0.716 for 5 year, and 0.721 for 10 year (Fig. 4 E).
+    - section: "Discussion"
+      text: >-
+        In our study, we identified 3451 DEGs from 510 THCA samples and 58 normal samples in TCGA cohort,
+        and 362 DE-IRGs (172 downregulated 190 upregulated genes) were extracted. WGCNA was performed to
+        identify THCA-specific immune-related hub genes based on 362 DE-IRGs, and two gene modules
+        (turquoise and grey modules) were obtained.
+  quote_corrected: >-
+    An earlier revision of this file carried, under leakage.quotes and attributed to "Materials and methods >
+    Identification of immune-related eRNAs", the sentence "The eRNAs related to immune cell infiltration were
+    screened by WGCNA, and the differentially expressed eRNAs between tumor and normal samples were
+    identified." That sentence does not occur anywhere in PMC9549686; it was a paraphrase set in quotation
+    marks. It has been removed and replaced with the verbatim sentences above, each checked against
+    /data/rba4/raw/fulltext/PMC9549686.xml.gz.
   paths:
-    L1: "the tumour-versus-normal differential expression that builds the 125-eRNA candidate pool uses the labels of all 568 samples"
-    L2: "the WGCNA modules are detected over all 568 samples before the 1:1 split"
+    L1: >-
+      the tumour-versus-normal differential expression that starts the candidate pool is run over every
+      sample, so the tumour/normal label of each held-out patient helps decide which genes are eligible.
+      The label it uses is NOT the outcome: the outcome is overall survival among the tumours. What crosses
+      the split is therefore eligibility, not survival information.
+    L2: >-
+      the WGCNA module detection and the eRNA-to-immune-gene Pearson correlation are run over every sample's
+      expression before the 1:1 split, so a held-out patient's expression helps define the 125-eRNA pool
+  what_crossed: >-
+    Only the construction of the candidate pool. The univariate Cox screen and the LASSO-Cox fit - the two
+    steps that touch the outcome - are confined to the training half by the paper's own text, and nothing
+    found here contradicts that. The leak is narrow and it is honestly reported as narrow.
   not_leakage:
+    - "the 1584-eRNA PreSTIGE list is a fixed external definition, identical for every sample"
+    - "the ImmPort and InnateDB immune gene lists are fixed external definitions"
     - "the univariate Cox screen and the LASSO fit are confined to the training cohort"
+    - "lambda is chosen by ten-fold cross-validation inside the training cohort, not on the test cohort"
+  separate_finding_not_a_leak_class: >-
+    The paper's headline AUC - 0.813 at 3 years - is the TOTAL cohort value, and the total cohort contains
+    the 251 training patients whose data fitted the LASSO coefficients. That is an in-sample component in
+    the reported number, not one of L1-L7, and it is recorded here because it is the single largest reason
+    the headline value sits above the test-cohort value of 0.764 at the same horizon.
 pipeline:
-  preprocessing: "WGCNA module detection and tumour-versus-normal differential expression over all 568 samples produce the 125-eRNA candidate pool; univariate Cox and LASSO are then run on the training half only"
-  feature_selection: "WGCNA modules and tumour/normal DE over all 568 samples give the 125-eRNA pool; univariate Cox and LASSO on the training half"
-  dimension_reduction: "WGCNA on all samples"
-  model: "LASSO-Cox eRNA risk score"
-  cv: "holdout 1:1"
+  preprocessing: "none beyond the deposited log2(count + 1); no scaling, batch correction or imputation is described"
+  pool_chain: >-
+    limma DEG tumour vs normal over all samples (|log2FC| > 1, FDR < 0.05) -> 3451 DEGs -> intersect ImmPort
+    and InnateDB -> 362 DE-IRGs -> WGCNA (beta = 11) -> grey module, 271 DE-IRGs -> Pearson correlation
+    against the 1565 retrieved eRNAs (|R| > 0.4, p < 0.001) -> 125 immune-related eRNAs
+  feature_selection: "univariate Cox p < 0.05 in the training half -> 16 eRNAs; LASSO-Cox -> 9"
+  model: "LASSO-Cox linear risk score, glmnet, lambda.min by ten-fold CV in the training half"
+  cv: "holdout, a single 1:1 random split; cv_type=holdout under plan section 3"
+  published_signature: [FAAHP1, TP73-AS1, WDFY3-AS2, LINC01184, AL365259.1, TMEM184A, AC007255.1, IQANK1, AC084375.1]
+  published_coefficients: [0.1087, 0.0749, 0.3578, 0.3184, -0.4084, 0.1747, -0.0476, 0.3280, -0.1432]
 primary:
-  task: "overall survival of thyroid carcinoma patients"
-  model: "LASSO-Cox eRNA risk score"
-  metric: "AUC"
+  task: "overall survival of thyroid carcinoma patients, TCGA-THCA"
+  model: "the 9-eRNA LASSO-Cox risk score"
+  metric: "time-dependent AUC at 3 years (survivalROC, method = KM)"
   published_value: 0.813
-  published_claim: "AUC of 0.813 at three years in the test cohort"
+  published_value_source: >-
+    Results > Validation the risk signature in total cohort, "AUC = 0.813 in 3 year"; pre-registered as the
+    primary at triage. It is the total-cohort value, which includes the training half.
+  secondary_published_values:
+    training_cohort: {3y: 0.829, 5y: 0.716, 10y: 0.721}
+    test_cohort: {3y: 0.764, 5y: 0.885, 10y: 0.889}
+    total_cohort: {3y: 0.813, 5y: 0.819, 10y: 0.824}
+  published_claim: >-
+    Our immune-related eRNA risk signature that was an independent prognostic factor was strongly correlated
+    with the immune microenvironment and may be promising for the clinical prediction of prognosis and
+    immunotherapeutic responses in THCA patients.
   claim_type: metric_value
 reproduction:
-  fidelity: ""
-  note: "not yet reproduced; triage only"
+  fidelity: F3
+  fidelity_note: >-
+    the authors' data, the procedure reimplemented from the text, and three external gene lists replaced by
+    declared stand-ins because none of them could be obtained
+  assumptions:
+    - "expression is the Xena GDC log2(STAR count + 1) matrix; the paper says only 'RNA sequencing transcriptome data ... downloaded from TCGA' and never names a normalisation"
+    - "the differential-expression test is Welch's t with BH adjustment (rba4.steps.welch_p, bh) in place of limma; the paper's 3451 DEGs come out as 5127 here"
+    - "the univariate Cox screen is the Cox score (log-rank) test rather than a per-gene Newton fit, which tests/test_N0223.py checks against lifelines on which genes pass p < 0.05"
+    - "WGCNA is omitted; the paper's chosen module is the grey one, which in WGCNA is the set of genes left unassigned to any module, and with only two modules reported it is the remainder of the 362"
+    - "the 1:1 splits are unstratified, as 'randomly divided' says; all 20 happened to give at least 3 events on each side"
+    - "the Cox screen is capped at 200 genes so the LASSO always receives a finite matrix; the cap binds in most splits on the surrogate universe and applies identically to every condition"
+  surrogates:
+    eRNA_universe: >-
+      GENCODE v36 genes with gene_type == "lncRNA", 16901 of them, in place of the paper's 1565 retrieved
+      PreSTIGE eRNAs. Five of the nine published signature genes are lncRNA and fall inside it; FAAHP1 and
+      TP73-AS1 are pseudogenes and TMEM184A and IQANK1 are protein-coding, so four do not.
+    immune_genes: >-
+      human genes annotated to GO:0002376 "immune system process" or any of its 662 descendant terms in
+      go-basic.obo, 1886 of which are in the matrix, in place of ImmPort + InnateDB. This stand-in lands
+      close to the paper's own count: 281 differentially expressed immune genes here against its 362.
+  verdict: partial
+  verdict_basis: >-
+    Condition A0 - the paper's own nine genes with its own nine published coefficients, scored on the whole
+    504-patient cohort exactly as the paper's headline value was - gives a 3-year time-dependent AUC of
+    0.7467 against the published 0.813, a shortfall of 6.6 points: `partial` by plan section 7, which allows
+    5 points for `reproduced` and 10 for `partial`. The 5-year and 10-year values fall short by 6.4 and 5.6
+    points (0.7554 against 0.819, 0.7676 against 0.824), so the gap is a consistent offset rather than a
+    disagreement about shape, and the C-index is 0.7302. Nothing was tuned to close it; the most likely
+    cause is the unnamed normalisation, and the Xena TPM matrix that would have tested that could not be
+    downloaded (see reason_codes).
+reason_codes:
+  - code: RAW_MISSING
+    scope: "the candidate-pool steps, which are the only leaking steps in this paper"
+    detail: >-
+      The input the pool step operates on - the expression matrix of the 1584 PreSTIGE eRNAs, 1565 of them
+      retrieved - cannot be identified, because the list itself is not obtainable. It traces through ref 22
+      (Cai et al. 2021, PMC8226176) and that paper's own citation (Gu et al. 2019, PMC6468641) to Vucicevic
+      et al. 2015, PMC4614992, whose supplementary zip kccy-14-02-977641-s001.zip holds the 2695 long ncRNAs
+      overlapping PreSTIGE-predicted tissue-specific enhancers. PMC's file server answers automated requests
+      for that file with a reCAPTCHA page; the Europe PMC supplementaryFiles endpoint returns HTTP 500 for
+      every identifier tried, including this paper's own; and the article is not in the PMC Open Access
+      subset, so it is not on the FTP mirror either. Bypassing a bot check is outside what this audit may
+      do. ImmPort's gene lists are behind a registration wall, which this audit may not pass, and every
+      InnateDB download path tried returned 404. So all three of the paper's external gene lists are
+      unavailable and the paper's own pool cannot be rebuilt. The conditions were run anyway on the declared
+      surrogate lists above, and are reported as a surrogate, never as the paper's pipeline.
+  - code: DATA_LINK_DEAD
+    scope: "the normalisation sensitivity run only"
+    detail: >-
+      TCGA-THCA.star_tpm.tsv.gz answers HEAD with 200 but every GET returned HTTP 429 from the Xena hub
+      across repeated attempts, so the one check that might have explained the 6.6-point A0 gap - whether
+      the authors used TPM rather than log2 counts - was not run. downloads.tsv records the attempt with
+      status FAILED rather than dropping it.
+  - code: METHOD_UNDERSPECIFIED
+    scope: "the WGCNA step and the identity of the 1:1 split"
+    detail: >-
+      The paper reports two WGCNA modules on 362 genes, turquoise and grey, and selects grey. Grey is
+      WGCNA's label for genes it could not assign to a module, so the "THCA-specific module" is the
+      unassigned remainder. With the module assignment undetermined and the step's effect confined to
+      narrowing 362 genes to 271, it is omitted and recorded rather than guessed at. The authors' own split
+      indices are not published either, so no condition reproduces their exact 251/251 partition.
+results:
+  reproduction_verdict: partial
+  conclusion_verdict: Not assessable
+  conclusion_note: >-
+    Applied in the order of plan section 9. The first clause stops it: the paper's own candidate pool cannot
+    be recomputed, because all three external gene lists it is built from are unobtainable here, so the
+    quantity this audit exists to measure - what confining the pool steps to the training half does to the
+    reported result - was never computed on the paper's pipeline. Plan section 3 makes obtaining "the input
+    and the labels upstream of the step in question" an eligibility condition, and this study fails it for
+    its only leaking step; RAW_MISSING is recorded. What WAS established is reported and should not be
+    mistaken for the verdict. (i) The published value roughly reproduces from the published signature: A0
+    gives 0.7467 against 0.813, `partial`. (ii) On the declared surrogate universe the leak does not help.
+    Over 20 repeated 1:1 splits of the same 504 patients, with identical folds, seeds, screen, grid and
+    metric, the paper's order of operations gives a 3-year AUC of 0.5457 and confining both pool steps to
+    the training half gives 0.5749, so A - B = -0.0292 with a 95 per cent interval of [-0.0592, +0.0044]:
+    the correction very slightly improves the arm, and the interval contains zero. By the C-index, A 0.5962
+    against B 0.6156, A - B = -0.0194 [-0.0455, +0.0067]. (iii) Of the two steps, the correlation carries
+    all of it and the differential expression carries none: A - C_de = +0.0004 [-0.0022, +0.0039] at 3
+    years, A - C_corr = -0.0285 [-0.0548, -0.0002]. (iv) The surrogate's own limit is plain in condition D:
+    the paper's nine published genes with its published coefficients score 0.7722 on the same held-out
+    halves, far above anything the rebuilt pipeline produces in either arm, both of which sit near chance.
+    A surrogate universe that does not contain the paper's genes cannot rediscover the paper's signature,
+    which is exactly why the A-versus-B contrast on it is reported as evidence about the mechanism and not
+    as a verdict on the paper.
+  primary_metric: "time-dependent AUC at 3 years (survivalROC method = KM)"
+  A0_total_cohort_auc_3y: 0.7467
+  published_total_cohort_auc_3y: 0.813
+  surrogate_A_auc_3y: 0.5457
+  surrogate_B_auc_3y: 0.5749
+  surrogate_A_minus_B_auc_3y: [-0.0292, -0.0592, 0.0044]
+  surrogate_A_minus_B_cindex: [-0.0194, -0.0455, 0.0067]
+  step_carrying_the_effect: "the eRNA-to-immune-gene correlation step; the differential-expression step carries none of it"
+  n_selected_all_samples: 5566
+  n_selected_all_samples_note: >-
+    the surrogate pool under the authors' order of operations, against the 125 immune-related eRNAs the
+    paper reports; the two are not comparable, because the surrogate universe is 16901 genes against the
+    paper's 1565
+noted_not_audited:
+  - "the qRT-PCR validation in 62 paired tissues, which uses material not deposited anywhere"
+  - "CIBERSORT, ESTIMATE, ssGSEA and the immunophenoscore analyses, which are descriptive and carry no prediction metric"
+  - "the nomogram, whose calibration curves are fitted and evaluated on the total cohort"
