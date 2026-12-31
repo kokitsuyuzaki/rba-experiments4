@@ -47,7 +47,7 @@ def test_hals_loadings_are_non_negative_and_fit_better_than_zero():
     Y = true @ K.T
     W = _hals_loadings(K, Y)
     assert W.shape == (5, R) and (W >= 0).all()
-    assert np.linalg.norm(Y - W @ K.T) < 1e-3 * np.linalg.norm(Y)
+    assert np.linalg.norm(Y - W @ K.T) < 1e-4 * np.linalg.norm(Y)
 
 
 def test_hals_never_returns_a_negative_loading_where_least_squares_would():

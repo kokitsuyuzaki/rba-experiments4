@@ -63,12 +63,12 @@ def _hals_loadings(K, Y, n_iter=300, tol=1e-9, seed=0):
     B = Y @ K
     d = np.maximum(np.diag(G), 1e-12)
     W = np.maximum(B / d, 0.0)
-    prev = np.inf
+    prev = None
     for _ in range(n_iter):
         for r in range(K.shape[1]):
             W[:, r] = np.maximum(W[:, r] + (B[:, r] - W @ G[:, r]) / d[r], 0.0)
         obj = float(np.einsum("ij,ij->", W @ G, W) - 2 * np.einsum("ij,ij->", W, B))
-        if prev - obj <= tol * max(abs(prev), 1.0):
+        if prev is not None and prev - obj <= tol * max(abs(obj), 1.0):
             break
         prev = obj
     return W

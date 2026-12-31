@@ -69,7 +69,46 @@ conditions use throughout.
 
 ## What the correction changes
 
-<!--RESULTS-->
+Conditions A, B, C_relief and C_tuning share their folds, their seeds, their model and their grid of feature
+counts; three repetitions of stratified 10-fold, 6181 samples each, pooled ROC-AUC.
+
+| pool | A (paper's order) | B (both steps inside the fold) | A − B, 95% paired bootstrap |
+|---|---|---|---|
+| class 1-3, 257 features (primary) | 0.7611 | 0.7527 | **+0.0110 [-0.0019, +0.0229]** |
+| class 1, 39 features | 0.7603 | 0.7545 | **+0.0058 [-0.0059, +0.0172]** |
+
+In accuracy the same contrast is +0.0015 [-0.0018, +0.0044] (class 1-3) and +0.0031 [-0.0021, +0.0081]
+(class 1). So on the paper's own metric the leak is worth **about one percentage point of AUC**, with an
+interval that includes zero and sits below the plan's 2-point threshold: by section 8 this is "no change", and
+by section 9 the performance claim is **Maintained** with respect to the order of operations.
+
+The per-step conditions say *which* of the two steps that point belongs to, and the answer is not the one the
+paper's limitations paragraph apologises for:
+
+| pool | A | C_relief (ranking inside, count still on the reporting CV) | C_tuning (count by inner CV, ranking on all rows) | B |
+|---|---|---|---|---|
+| class 1-3 | 0.7611 | 0.7625 | 0.7559 | 0.7527 |
+| class 1 | 0.7603 | 0.7603 | 0.7592 | 0.7545 |
+
+Refitting Relief inside every fold while still choosing the subset size on the reported cross-validation costs
+**nothing**: -0.0014 on the primary pool (i.e. slightly better than A) and exactly 0.0000 on class 1. Choosing
+the size honestly while leaving the ranking leaky recovers +0.0052 and +0.0011 of the gap. The whole effect is
+the L6 step — selecting the feature count on the very cross-validation that is reported — and the L1 step the
+authors themselves name in their limitations contributes nothing measurable.
+
+Two observations explain why. First, the leaky sweep is remarkably stable: condition A picks k = 209 in every
+fold of every repetition of the primary pool and k = 34 or 39 of 39 on class 1, so it is choosing nearly the
+whole pool, and with nearly the whole pool kept the ranking barely matters. (On class 1 the leaky sweep picks
+all 39 features often enough that A and C_relief produce *identical* out-of-fold predictions.) Second, the
+quantity being maximised is flat: between k = 200 and k = 240 the A0 sweep moves by half a point of AUC. A
+leak only inflates a result when the leaked information changes the choice, and here it does not change it
+much.
+
+The honest estimate is therefore close to the published one: a random forest with default hyperparameters on
+these released matrices reaches a ROC-AUC of about **0.753** with everything fitted inside the fold, against
+0.7733 published for the same stage and 0.784 after tuning. The gap to 0.7733 is 2.1 points, of which about
+1.1 is the leak measured here and the rest is the difference between the authors' single 10-fold run on a fine
+grid and this audit's three runs on a coarse grid.
 
 ## Claims
 

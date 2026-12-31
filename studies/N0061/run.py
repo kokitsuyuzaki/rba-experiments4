@@ -126,7 +126,8 @@ def main():
     s = pd.read_csv(D / "samples.tsv", sep="\t")
     gi = pd.read_csv(D / "geneInfoHT.tsv", sep="\t", index_col=0)
     gi = gi[gi["geneLength"].notna()]
-    genes = [g for g in gi.index if g in set(counts.index)]
+    have = set(counts.index)
+    genes = [g for g in gi.index if g in have]
     counts = counts.loc[genes]
     gc = gi.loc[genes, "gcContent"].to_numpy(float)
     y = (s["label"].to_numpy() == "T-ALL").astype(int)

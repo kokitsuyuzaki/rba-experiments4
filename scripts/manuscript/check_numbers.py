@@ -85,8 +85,10 @@ def main() -> int:
         left = re.findall(r"\{\{(\w+)\}\}", text)
         if left:
             bad.append(f"{name}: unfilled placeholders {sorted(set(left))}")
+        ja = json.loads((M / "numbers_ja.json").read_text()) if (M / "numbers_ja.json").exists() else {}
         for key, val in values.items():
-            v = str(val)
+            # the Japanese edition writes a few of these in Japanese; the English form is not expected there
+            v = str(ja[key]) if ("_jp." in name and key in ja) else str(val)
             if key == "reasons" or not v or len(v) < 2:
                 continue                              # free text and single digits are checked by the reader, not here
             if v not in text:

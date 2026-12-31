@@ -145,6 +145,8 @@ def main():
         return t.split("\n", 1)[1].strip() if t.lstrip().startswith("## ") else t
 
     methods = {"body_en.md": body_of("methods_draft.md"), "body_ja.md": body_of("methods_draft_jp.md")}
+    # values the Japanese edition writes in Japanese, so the consistency check looks for the right form
+    localised: dict[str, str] = {}
     for src, out in (("body_en.md", "manuscript.md"), ("body_ja.md", "manuscript_jp.md")):
         t = M / "templates" / src
         if not t.exists():
@@ -160,12 +162,16 @@ def main():
             for k in ("big_metric", "big_field"):
                 if k in local:
                     local[k] = JA.get(local[k], local[k])
+        if src == "body_ja.md":
+            localised.update({k: local[k] for k in ("big_metric", "big_field") if k in local})
         text = render(t, local)
         marker = "<!-- methods_draft.md is inserted here by the build -->"
         if marker in text:
             text = text.replace(marker, methods[src])
         (M / out).write_text(text)
         print(f"wrote {M / out}")
+    if localised:
+        (M / "numbers_ja.json").write_text(json.dumps(localised, indent=1, ensure_ascii=False) + "\n")
     print(f"{len(ctx)} values in {M / 'numbers.json'}")
 
 
