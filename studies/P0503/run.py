@@ -31,7 +31,8 @@ SEEDS_TUNE = range(5)
 SEEDS_SPATIAL = range(5)
 N_CAND = 12          # reduced search budget, identical in A_tune and C_tuning (see notes.md)
 INNER_K = 3
-NJOBS = 20           # the workstation is shared; each XGBoost fit uses one thread
+NJOBS = 8            # the workstation is shared; each XGBoost fit uses one thread
+CKPT = D / "runs"    # one pickle per (condition, seed), so an interrupted run resumes instead of restarting
 
 
 def load():
@@ -52,6 +53,20 @@ def fold_mean(r, feats=None):
         r2.append(float(1 - np.sum(e ** 2) / np.sum((r["y"][m] - r["y"][m].mean()) ** 2)))
     return dict(rmse_fold_mean=float(np.mean(rm)), rmse_fold_sd=float(np.std(rm)),
                 r2_fold_mean=float(np.mean(r2)), r2_fold_sd=float(np.std(r2)))
+
+
+def run_jobs(jobs, fn):
+    """Run (condition, seed) jobs in parallel, caching each result so a killed worker costs one job, not all."""
+    from joblib import Parallel, delayed
+    CKPT.mkdir(parents=True, exist_ok=True)
+    def one(key, *a):
+        f = CKPT / (key + ".pkl")
+        if f.exists():
+            return pd.read_pickle(f)
+        r = fn(*a)
+        pd.to_pickle(r, f)
+        return r
+    return list(Parallel(NJOBS)(delayed(one)(*j) for j in jobs))
 
 
 # ----------------------------------------------------------------------------------------------- A0
@@ -80,7 +95,13 @@ def step_a0():
     rmse_p = -cross_val_score(xgb(BEST, 42, 1), Xdf[chosen_p], y, scoring="neg_root_mean_squared_error",
                               cv=cv5, n_jobs=NJOBS)
     r2_p = cross_val_score(xgb(BEST, 42, 1), Xdf[chosen_p], y, scoring="r2", cv=cv5, n_jobs=NJOBS)
+    rmse_all = -cross_val_score(xgb(best, 42, 1), Xdf, y, scoring="neg_root_mean_squared_error",
+                                cv=cv5, n_jobs=NJOBS)
+    r2_all = cross_val_score(xgb(best, 42, 1), Xdf, y, scoring="r2", cv=cv5, n_jobs=NJOBS)
     out = dict(seconds=round(time.time() - t0, 1), n=len(y), p=X.shape[1],
+               search_best_score_rmse=float(-search.best_score_),
+               rmse_mean_all_138_features=float(rmse_all.mean()), rmse_sd_all_138_features=float(rmse_all.std()),
+               r2_mean_all_138_features=float(r2_all.mean()), r2_sd_all_138_features=float(r2_all.std()),
                search_best_params=best, published_params=BEST,
                selected_15_search=chosen, selected_15_published_params=chosen_p,
                rmse_mean=float(rmse.mean()), rmse_sd=float(rmse.std()),
@@ -111,12 +132,14 @@ def step_main():
     d, X, y, feats = load()
     check_impute(X)
     t0 = time.time()
-    runs = run_conditions(main_pipe(), X, y, "kfold", k=5, seeds=SEEDS_MAIN, n_jobs=NJOBS)
-    # D: no feature selection
-    flat = Pipe([Stage("impute", Median(), leak="")], xgb())
-    for s in SEEDS_MAIN:
-        r = oof(flat, X, y, splits(y, "kfold", 5, s), (), s, nested=False)
-        r.update(condition="D", seed=s); runs.append(r)
+    flat = Pipe([Stage("impute", Median(), leak="")], xgb())            # D: no feature selection
+    PIPES = {"A": (main_pipe(), {"rfe"}), "B": (main_pipe(), set()), "D": (flat, set())}
+    def one(name, s):
+        p, leaky = PIPES[name]
+        r = oof(p, X, y, splits(y, "kfold", 5, s), leaky, s, nested=False, n_jobs=1)
+        r.update(condition=name, seed=s); return r
+    jobs = [(f"main_{name}_{s}", name, s) for s in SEEDS_MAIN for name in PIPES]
+    runs = run_jobs(jobs, one)
     save(runs, "main", "XGBoost (published hyperparameters)", d, t0, feats, X, y)
 
 
@@ -128,14 +151,13 @@ def step_tuning():
     p = Pipe([Stage("impute", Median(), leak=""), Stage("rfe", RFEXGB(params=BEST), leak="L1")],
              XGBCfg(), grid={"est__cfg": cands},
              scorer=lambda yt, s: -float(np.sqrt(np.mean((np.asarray(s) - yt) ** 2))), inner=INNER_K)
-    jobs = [(name, leaky, nested, s) for s in SEEDS_TUNE
+    jobs = [(f"tune_{name}_{s}", name, leaky, nested, s) for s in SEEDS_TUNE
             for name, leaky, nested in (("A_tune", {"rfe", "tuning"}, False),
                                         ("C_tuning", {"rfe"}, True))]
     def one(name, leaky, nested, s):
         r = oof(p, X, y, splits(y, "kfold", 5, s), leaky, s, nested=nested, n_jobs=1)
         r.update(condition=name, seed=s); return r
-    from joblib import Parallel, delayed
-    runs = Parallel(NJOBS)(delayed(one)(*j) for j in jobs)
+    runs = run_jobs(jobs, one)
     save(runs, "tuning", f"XGBoost ({N_CAND}-candidate search)", d, t0, feats, X, y, a="A_tune", b="C_tuning")
 
 
@@ -144,13 +166,12 @@ def step_spatial():
     d, X, y, feats = load()
     g = d.State.to_numpy()
     t0 = time.time()
-    jobs = [(name, leaky, s) for s in SEEDS_SPATIAL
+    jobs = [(f"spatial_{name}_{s}", name, leaky, s) for s in SEEDS_SPATIAL
             for name, leaky in (("A_state", {"rfe"}), ("B_state", set()))]
     def one(name, leaky, s):
         r = oof(main_pipe(), X, y, splits(y, "group", 5, s, groups=g), leaky, s, nested=False, n_jobs=1)
         r.update(condition=name, seed=s); return r
-    from joblib import Parallel, delayed
-    runs = Parallel(NJOBS)(delayed(one)(*j) for j in jobs)
+    runs = run_jobs(jobs, one)
     save(runs, "spatial", "XGBoost, folds grouped by state", d, t0, feats, X, y, a="A_state", b="B_state")
 
 
@@ -201,6 +222,22 @@ def selection_summary(sets):
                 most_common=[[f, n] for f, n in c.most_common(20)])
 
 
+GROUPS = {"main": ("XGBoost (published hyperparameters)", "A", "B"),
+          "tuning": (f"XGBoost ({N_CAND}-candidate search)", "A_tune", "C_tuning"),
+          "spatial": ("XGBoost, folds grouped by state", "A_state", "B_state")}
+
+
+def step_resave():
+    """Rebuild every group's rows from the cached per-job results, so that the three groups cannot clobber
+    each other's rows in the shared metrics file when they finish at the same time."""
+    d, X, y, feats = load()
+    for tag, (model, a, b) in GROUPS.items():
+        runs = [pd.read_pickle(f) for f in sorted(CKPT.glob(f"{tag}_*.pkl"))]
+        if not runs:
+            print("no cached runs for", tag); continue
+        save(runs, tag, model, d, time.time(), feats, X, y, a=a, b=b)
+
+
 def step_report():
     parts = {t: json.loads((OUT / f"results_{t}.json").read_text())
              for t in ("a0", "main", "tuning", "spatial") if (OUT / f"results_{t}.json").exists()}
@@ -211,4 +248,4 @@ def step_report():
 
 if __name__ == "__main__":
     {"a0": step_a0, "main": step_main, "tuning": step_tuning, "spatial": step_spatial,
-     "report": step_report}[sys.argv[1]]()
+     "resave": step_resave, "report": step_report}[sys.argv[1]]()

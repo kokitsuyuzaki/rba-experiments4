@@ -1,0 +1,62 @@
+study_id: N0124
+doi: 10.3389/fmicb.2023.1125676
+pmid: 37032865
+pmcid: PMC10073597
+title: Artificial intelligence-aided rapid and accurate identification of clinical fungal infections by single-cell Raman spectroscopy
+year: 2023
+journal: Frontiers in Microbiology
+field: spectroscopy
+data:
+  accession: figshare 10.6084/m9.figshare.21081931.v1
+  source: https://doi.org/10.6084/m9.figshare.21081931.v1
+  files: Database_fungi_2022.csv (1,109,175,017 bytes, md5 141a3b8d9f5cdbe406ba2ccd6d3d58f7 matching figshare's supplied_md5); Data_Sheet_1.docx (Frontiers supplement, figshare 22314334)
+  n_samples: 115129
+  n_features: 960
+  target: >-
+    fungal species of the clinical isolate, 7 classes over 94 isolates from 94 patients
+    (Candida albicans 16977, C. krusei 16894, C. parapsilosis 16865, C. glabrata 15884,
+    C. guilliermondii 15792, C. tropicalis 15607, Cryptococcus neoformans 17110 spectra);
+    the Strain, Species, Genus and Instru columns are in the CSV
+  note: >-
+    the deposited spectra are already baseline-subtracted, area-normalised (each row sums to about 61.85)
+    and interpolated onto one 349.366-1899.92 cm-1 axis shared by the two spectrometers; those are
+    per-spectrum transforms, so this matrix is the input that goes into the scaling, centering and PCA
+    step under audit. The 350 fungal plus 300 bacterial spectra of the bacteria-versus-fungi task are
+    not deposited anywhere, so that task is skipped under section 5.2 of the plan.
+code:
+  url: ""
+  note: no code or repository is given; the paper names LabSpec/Project FIVE preprocessing, t-SNE, LDA, SVM, kNN and logistic regression
+leakage:
+  classes: [L2, L3]
+  evidence_level: E1
+  quotes:
+    - section: Classification models
+      text: "Prior to model training, all Raman spectra underwent pre-processing that included scaling, centering, and dimension reduction using principal component analysis (PCA) to the first 100 principal components."
+    - section: Classification models
+      text: "Ten-fold cross validation was used during model training. For each fold, 14 patient' isolates were assigned to the test set with 2 patients per each species, and the remaining 80 patients were assigned to the train set."
+  paths:
+    L2: the scaling and centering constants are computed over every spectrum in the database, including the spectra of the 14 isolates held out in each fold
+    L3: the 100 principal components are fitted on every spectrum before the folds are drawn, so the coordinates the classifier sees for a held-out cell come from a basis that cell helped define
+  not_leakage:
+    - quality control, cosmic-ray correction, polyline baseline subtraction and per-spectrum area normalisation act on one spectrum at a time
+    - the common wavenumber grid is a fixed interpolation target, not a fitted transform
+pipeline:
+  preprocessing: per-spectrum quality control, cosmic-ray correction, 8th-degree polyline baseline subtraction, area normalisation to unit sum, interpolation to 960 channels over 350-1900 cm-1; then scaling and centering over all spectra
+  feature_selection: none
+  dimension_reduction: PCA to the first 100 principal components, fitted on all spectra
+  model: linear discriminant analysis (chosen over SVM, kNN and logistic regression on cost; single-cell accuracies 91.2% LDA versus 91.1% SVM)
+  cv: 10-fold at patient level, 14 isolates held out per fold with 2 per species, 200 training spectra per training patient and 50 predicted spectra per test patient, whole dataset resampled 10 times
+primary:
+  task: species-level identification of the 94 clinical fungal isolates from single-cell Raman spectra
+  model: LDA on the first 100 principal components
+  metric: accuracy at patient level, by majority vote over 5 spectra with the feedback loop
+  published_value: 1.00
+  published_claim: "This protocol has achieved 100% accuracies for fungal identification at the species level"
+  claim_type: accuracy_level
+  note: >-
+    the first performance value in the abstract is the bacteria-versus-fungi task (100% sensitivity and
+    specificity, ROC-AUC 1), but its spectra are not deposited, so that task is recorded as skipped and
+    the species task is used instead
+reproduction:
+  fidelity: ""
+  note: "to be filled in after the pipeline is written; the feedback loop that pools further spectra when the majority vote is below 3 has to be reimplemented from the text and Supplementary Note 1"

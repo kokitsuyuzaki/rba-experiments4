@@ -55,16 +55,16 @@ def relief_order_from_pdf():
     col = " ".join(l[89:] for l in txt)            # the right-hand "Relief-features" column of the table
     tok = re.findall(r"\d+", col)
     # Every list in that column is a prefix of one ranking and starts 28, 234, 36; the longest recoverable
-    # one is the random-forest row, 209 of the 257 features. A page number glued to the next index gives a
-    # token above 256; its trailing digits are the index.
+    # one is the random-forest row, 209 of the 257 features. Page numbers land in the same column and show
+    # up as tokens above 256, which are skipped; a repeated index ends the run.
     best = []
     for s in (j for j in range(len(tok) - 2) if tok[j:j + 3] == ["28", "234", "36"]):
         v, seen = [], set()
         for t in tok[s:]:
             n = int(t)
             if n > 256:
-                n = next((int(t[-w:]) for w in (1, 2, 3) if int(t[-w:]) <= 256 and int(t[-w:]) not in seen), None)
-            if n is None or n in seen:
+                continue
+            if n in seen:
                 break
             v.append(n); seen.add(n)
         if len(v) > len(best):

@@ -38,7 +38,7 @@ def released_order_demo(seeds=range(5), n=996, p=28, n_sites=11):
 
     def loo_acc(F, y):
         return float(cross_val_score(SVC(C=1, class_weight="balanced"), F, y, cv=LeaveOneOut(),
-                                     n_jobs=8).mean())
+                                     n_jobs=4).mean())
 
     res = {k: [] for k in ("combat_no_label", "combat_with_label", "released_lda_pca_loo", "honest_loo")}
     for s in seeds:

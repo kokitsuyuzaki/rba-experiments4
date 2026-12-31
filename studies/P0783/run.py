@@ -27,13 +27,13 @@ MODEL = "random forest (scikit-learn defaults)"
 # over hyperparameters. Supplementary Tables 15/16, column Relief-AUC, are the same pipeline with default
 # hyperparameters, which is what this study can reproduce exactly.
 PUB = {"class1": dict(auroc_tuned=0.781, auroc_relief_default=0.765169092, n_selected=39),
-       "class123": dict(auroc_tuned=0.784, auroc_relief_default=0.7733, n_selected=209)}
+       "class123": dict(auroc_tuned=0.784, auroc_relief_default=0.7733, n_selected=208)}
 # The paper tried every feature count ("the number of feature subsets tested equals the total number of
 # features"); a coarser grid is used for the repeated conditions, and a fine one for the single A0 sweep.
 GRID = {"class1": [1, 2, 3, 5, 8, 12, 16, 20, 25, 30, 34, 39],
         "class123": [1, 2, 3, 5, 8, 12, 18, 26, 38, 55, 78, 110, 150, 209, 257]}
 KS_CURVE = {"class1": list(range(1, 40)),
-            "class123": sorted(set(range(1, 41)) | set(range(45, 105, 5)) | set(range(110, 258, 10)) | {209, 257})}
+            "class123": sorted(set(range(1, 41)) | set(range(45, 105, 5)) | set(range(110, 258, 10)) | {208, 209, 257})}
 SEEDS = {"class1": int(os.environ.get("RBA4_SEEDS", 3)), "class123": int(os.environ.get("RBA4_SEEDS", 3))}
 # A: the paper's order. B: ranking and feature count both inside the fold. C_relief: only the ranking moved
 # inside. C_tuning: only the feature count moved to an inner cross-validation.
@@ -145,8 +145,9 @@ def main(name, do_curve):
                                           jaccard_between_folds=float(np.mean([jac(a, b) for i, a in enumerate(v)
                                                                                for b in v[i + 1:]])) if len(v) > 1 else 1.0)
                                   for c, v in sel.items() if v}
-    if do_curve:
-        rows = curve(name)
+    cf = ROOT / f"results/reproduction/P0783_{name}_curve.tsv"
+    rows = curve(name) if do_curve else (pd.read_csv(cf, sep="\t").to_dict("records") if cf.exists() else None)
+    if rows:
         best_fm = max(rows, key=lambda r: r["auroc_fold_mean"])
         best_pl = max(rows, key=lambda r: r["auroc_pooled"])
         res["A0_full_k_sweep"] = dict(best_by_fold_mean=best_fm, best_by_pooled=best_pl,

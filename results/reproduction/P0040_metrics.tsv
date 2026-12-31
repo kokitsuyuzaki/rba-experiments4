@@ -8,3 +8,12 @@ P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	K_screen	0	cindex	0.741564	
 P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	A_fdrchoice	0	cindex	0.747192	survival
 P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	B_fdrchoice	0	cindex	0.649965	survival
 P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	D	0	cindex	0.652027	survival
+P0040	nodisease	ElasticNet-Cox (6% FDR screen)	A	0	cindex	0.766263	survival
+P0040	nodisease	ElasticNet-Cox (6% FDR screen)	B	0	cindex	0.638822	survival
+P0040	nodisease	ElasticNet-Cox (6% FDR screen)	C_scale	0	cindex	0.755007	survival
+P0040	nodisease	ElasticNet-Cox (6% FDR screen)	K_scale	0	cindex	0.637159	survival
+P0040	nodisease	ElasticNet-Cox (6% FDR screen)	C_screen	0	cindex	0.637159	survival
+P0040	nodisease	ElasticNet-Cox (6% FDR screen)	K_screen	0	cindex	0.755007	survival
+P0040	nodisease	ElasticNet-Cox (6% FDR screen)	A_fdrchoice	0	cindex	0.766263	survival
+P0040	nodisease	ElasticNet-Cox (6% FDR screen)	B_fdrchoice	0	cindex	0.629754	survival
+P0040	nodisease	ElasticNet-Cox (6% FDR screen)	D	0	cindex	0.621893	survival

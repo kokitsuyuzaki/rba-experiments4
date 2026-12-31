@@ -59,7 +59,7 @@
  "class123": {
   "name": "Supplementary Table 16, Relief-features",
   "n_features": 257,
-  "n_ranked": 209,
+  "n_ranked": 208,
   "order": [
    28,
    234,
@@ -164,7 +164,6 @@
    201,
    129,
    177,
-   21,
    122,
    134,
    133,

@@ -1,0 +1,59 @@
+study_id: N0123
+doi: 10.1136/jitc-2020-002226
+pmid: 34281986
+pmcid: PMC8291310
+title: DNA methylation-based prediction of response to immune checkpoint inhibition in metastatic melanoma
+year: 2021
+journal: Journal for ImmunoTherapy of Cancer
+field: epigenomics
+data:
+  accession: GSE175699
+  source: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE175699
+  files: GSE175699_series_matrix.txt.gz, GSE175699_beta_values.csv.gz, GSE175699_RAW.tar (130 IDATs = 65 samples x Grn/Red), filelist.txt
+  n_samples: 65
+  n_features: 866895
+  target: >-
+    allocation to the beneficial versus the less beneficial LMC-proportion-based cluster of the ICI cohort;
+    the clusters are obtained by hierarchical clustering of standardised LMC proportions and are not deposited,
+    so they must be recomputed. The deposited sample characteristics carry the related clinical outcome
+    "ici response (dc disease control, pd progressive disease, unk unknown)" plus sex, age, BRAF/NRAS status,
+    localisation, brain-metastasis status and timing relative to ICI treatment.
+  note: >-
+    the classifier is trained on the ICI cohort, but the 5000 variable CpGs and the MeDeCom components were
+    computed on the combined TCGA-SKCM (396) plus ICI (65) cohort, so the TCGA 450k IDATs have to be fetched
+    separately from the GDC to reproduce condition A faithfully
+code:
+  url: ""
+  note: no code or repository is given; the paper names RnBeads, wateRmelon (dasen), MeDeCom, minfi, MethylCIBERSORT, glmnet, JMP16 and R
+leakage:
+  classes: [L2, L3]
+  evidence_level: E1
+  quotes:
+    - section: Reference-free MeDeCom analysis
+      text: "The protocol selected the 5000 most variably methylated CpG sites across the samples as input to MeDeCom. Investigation of the cross-validation error and of the objective value for the parameter number of LMCs (kappa) and the regularization parameter (lambda) were performed, resulting in a set of LMCs."
+    - section: Reference-free MeDeCom analysis
+      text: "LMC proportion values were standardized by subtracting the respective column mean and dividing by the column SD. Standardization was performed for LMCs 1-8 of all samples collectively (TCGA and ICI cohort), and separately in the TCGA and ICI cohort."
+    - section: Patient classifier
+      text: "A patient classifier based on the 5000 most variable methylated CpGs selected for MeDeCom tumor deconvolution was developed for patient allocation to predictive LMC proportion-based clusters. ... We employed nested 10-fold cross-validation to estimate model performance and the hyperparameter lambda simultaneously."
+  paths:
+    L2: the 5000 most variably methylated CpG sites were chosen using the methylation values of every sample in the combined cohort, and the LMC proportions were z-standardised across samples
+    L3: the MeDeCom latent methylation components, and the hierarchical clustering of their standardised proportions that defines the target labels, were both fitted on all samples including the held-out ones
+  not_leakage:
+    - dasen normalisation and the detection-p-value, SNP, sex-chromosome and cross-reactive probe filters are applied per array or by fixed annotation
+    - LUMP and MethylCIBERSORT use fixed external reference methylomes and are not part of the classifier
+pipeline:
+  preprocessing: RnBeads quality control and probe filtering, dasen normalisation, then selection of the 5000 most variably methylated CpGs across all samples
+  feature_selection: Lasso shrinkage inside the logistic regression (20 of the 5000 CpGs retained)
+  dimension_reduction: MeDeCom reference-free deconvolution into 8 latent methylation components (kappa = 8, lambda = 0.001), followed by z-standardisation of the component proportions
+  model: Lasso-penalised logistic regression (glmnet)
+  cv: nested 10-fold
+primary:
+  task: allocation of the 65 ICI-treated stage IV melanoma patients to the predictive LMC-proportion-based cluster
+  model: Lasso logistic regression on 20 CpGs
+  metric: accuracy
+  published_value: 0.895
+  published_claim: "By means of this classifier model, we achieved a cross-validated accuracy of 89.5% as well as an area under the curve of the receiver operating characteristic curve of 0.9664 in our cohort of melanoma stage IV patients under ICI treatment"
+  claim_type: accuracy_level
+reproduction:
+  fidelity: ""
+  note: "to be filled in after the pipeline is written; the clustering rule that fixes the target in the corrected conditions will have to be stated as an assumption"

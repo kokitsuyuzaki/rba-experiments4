@@ -1,0 +1,56 @@
+study_id: N0150
+doi: 10.3390/diagnostics12040821
+pmid: 35453869
+pmcid: PMC9026809
+title: Development of a Machine Learning Based Web Application for Early Diagnosis of COVID-19 Based on Symptoms
+year: 2022
+journal: Diagnostics
+field: clinical
+data:
+  accession: kaggle:hemanthhari/symptoms-and-covid-presence
+  source: https://www.kaggle.com/datasets/hemanthhari/symptoms-and-covid-presence
+  files: symptoms-and-covid-presence.zip (26,431 bytes) containing "Covid Dataset.csv" (405,339 bytes); served by the Kaggle public download API with no login
+  n_samples: 5434
+  n_features: 20
+  target: >-
+    COVID-19 column, Yes 4383 / No 1051 (4.17:1, matching the paper's stated 4:1 imbalance);
+    the 20 predictors are the self-reported symptom and exposure items, two of whose column names
+    carry trailing spaces ("Fatigue ", "Gastrointestinal ")
+  note: >-
+    the paper drops "Wearing Masks" and "Sanitization from Market" by a variance threshold, leaving 18 features,
+    and reports 6136 training plus 2630 testing samples, which is exactly 2 x 4383 split 70:30, confirming that
+    SMOTE was applied to the whole file before the split
+code:
+  url: https://github.com/dearcharlyn/covid_predictor
+  note: the repository is cited for the web application and the prediction model
+leakage:
+  classes: [L1, L5]
+  evidence_level: E1
+  quotes:
+    - section: 1. Introduction / Figure 1
+      text: "The steps were importing dependencies, loading the dataset, data analysis, feature selection, data balancing, data splitting, modeling, comparative analysis, serialization, and finally, the developed prediction model to determine the presence of COVID-19."
+    - section: 2.3. Data Balancing and Dataset Splitting
+      text: "In preprocessing the dataset, we used data balancing, which is important to promote a balanced prediction rate. Dataset splitting was utilized to divide the samples into training and testing datasets. For the COVID-19 Symptoms and Presence dataset, the classes have a 4:1 class imbalance, and to address this, we make use of a data balancing technique named \"Synthetic Minority Oversampling Technique\" (SMOTE) proposed by Chawla et al. in 2002 to perform oversampling in the minority dataset."
+    - section: 2.3. Data Balancing and Dataset Splitting
+      text: "function, 6136 samples were included in the training dataset, and the remaining 2630 samples were taken to be used as the testing dataset, which makes the dataset ready for the next process, which is the modeling. We used the 10-fold cross-validation resampling method for all the experiments."
+  paths:
+    L5: SMOTE is fitted on the whole dataset before train_test_split, so synthetic minority samples interpolated from points that end up in training also populate the test set, and vice versa
+    L1: the Pearson correlation coefficient screen is computed between each attribute and the COVID-19 label over the whole dataset before the split
+  not_leakage:
+    - the variance threshold that removes "Wearing Masks" and "Sanitization from Market" uses no labels, but it is still fitted on all samples and is therefore kept as a labelled stage
+pipeline:
+  preprocessing: variance-threshold filter at 80% on the whole dataset (2 attributes removed), Pearson correlation screening against the target on the whole dataset, SMOTE oversampling of the minority class on the whole dataset
+  feature_selection: variance threshold plus Pearson correlation coefficient, both on all samples
+  dimension_reduction: none
+  model: random forest, support vector machine, k-nearest neighbours and a multilayer perceptron all reach the same best figures; J48 decision tree and naive Bayes are lower
+  cv: 70:30 hold-out of the SMOTE-expanded set, with GridSearchCV 10-fold cross-validation for hyperparameters
+primary:
+  task: presence versus absence of COVID-19 from 20 self-reported symptom and exposure items
+  model: random forest (tied with SVM, kNN and the neural network)
+  metric: accuracy
+  published_value: 0.9884
+  published_claim: "Results show that random forest, support vector machine, k-nearest neighbors, and artificial neural networks outweighed other algorithms by attaining 98.84% accuracy, 100% sensitivity, 98.79% specificity, and 98.84% area under the ROC curve."
+  claim_type: accuracy_level
+reproduction:
+  fidelity: ""
+  note: "to be filled in after the pipeline is written; the released repository should be checked for the exact SMOTE and split parameters"
