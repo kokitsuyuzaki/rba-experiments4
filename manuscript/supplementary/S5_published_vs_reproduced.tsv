@@ -44,6 +44,7 @@ N0266	10.1155/2022/5878460	2022	Genetics research	accuracy	0.9339	F3	0.947368	0.
 N0272	10.1186/s13148-022-01347-y	2022	Clinical epigenetics	balanced_accuracy	0.74	F2	0.650443	0.619966
 N0280	10.1097/js9.0000000000005038	2026	International journal of surgery (London, England)	auc_1y	0.976	F3	0.693775	0.609912
 N0286	10.1007/s12672-026-05167-x	2026	Discover Oncology	auroc	0.968	F2	0.9564	0.913794
+N0422	10.1093/molbev/msag183	2026	Molecular Biology and Evolution	r2_mean_env	0.5889	F2	0.588727	0.587211
 P0040	10.1186/s12920-026-02418-2	2026	BMC Medical Genomics	cindex	0.8	F3	0.734614	0.623752
 P0085	10.3390/diagnostics16203413	2026	Diagnostics	f1_macro	0.7364	F2	0.729437	0.710824
 P0172	10.3390/brainsci16020181	2026	Brain Sciences	accuracy	0.8323	not_attempted		

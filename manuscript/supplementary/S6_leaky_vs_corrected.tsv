@@ -376,6 +376,18 @@ N0110	external_male_tumour_vs_nontumour	random_forest_top50	mcc	mcc	0.505001	0.4
 N0110	external_male_tumour_vs_nontumour	random_forest_top50	precision	accuracy	0.978261	0.977766	0.00049525	20	0
 N0110	external_male_tumour_vs_nontumour	random_forest_top50	sensitivity	accuracy	0.6	0.586667	0.0133333	20	0
 N0110	external_male_tumour_vs_nontumour	random_forest_top50	specificity	accuracy	0.964286	0.964286	0.0	20	0
+N0110	merged_male_tumour_vs_nontumour	random_forest_top50	accuracy	accuracy	0.927446	0.937709	-0.0102626	10	0
+N0110	merged_male_tumour_vs_nontumour	random_forest_top50	auprc	auroc	0.994125	0.994496	-0.0003709	10	0
+N0110	merged_male_tumour_vs_nontumour	random_forest_top50	auroc	auroc	0.976779	0.978186	-0.0014073	10	0
+N0110	merged_male_tumour_vs_nontumour	random_forest_top50	balanced_accuracy	accuracy	0.902598	0.91943	-0.0168318	10	0
+N0110	merged_male_tumour_vs_nontumour	random_forest_top50	brier	error	0.0541944	0.0525889	-0.00160555	10	0
+N0110	merged_male_tumour_vs_nontumour	random_forest_top50	f1	accuracy	0.954263	0.96071	-0.0064468	10	0
+N0110	merged_male_tumour_vs_nontumour	random_forest_top50	f1_macro	accuracy	0.8894	0.905215	-0.0158151	10	0
+N0110	merged_male_tumour_vs_nontumour	random_forest_top50	logloss	error	0.19263	0.189881	-0.0027497	10	0
+N0110	merged_male_tumour_vs_nontumour	random_forest_top50	mcc	mcc	0.780237	0.811875	-0.0316377	10	0
+N0110	merged_male_tumour_vs_nontumour	random_forest_top50	precision	accuracy	0.965057	0.971994	-0.0069365	10	0
+N0110	merged_male_tumour_vs_nontumour	random_forest_top50	sensitivity	accuracy	0.94375	0.949702	-0.0059524	10	0
+N0110	merged_male_tumour_vs_nontumour	random_forest_top50	specificity	accuracy	0.861446	0.889157	-0.0277107	10	0
 N0119	GSE149440 DREAM sub-challenge 1	ridge regression on SVD-ranked genes (M_GA_Team1)	mae	error	3.87147	4.44561	0.57414	1	0
 N0119	GSE149440 DREAM sub-challenge 1	ridge regression on SVD-ranked genes (M_GA_Team1)	medae	error	3.31796	3.58583	0.26787	1	0
 N0119	GSE149440 DREAM sub-challenge 1	ridge regression on SVD-ranked genes (M_GA_Team1)	pearson	correlation	0.813329	0.771179	0.04215	1	1
@@ -618,6 +630,17 @@ N0286	merged_4_series	ten_algorithms	mcc	mcc	0.707586	0.635549	0.0720373	20	0
 N0286	merged_4_series	ten_algorithms	precision	accuracy	0.941214	0.922614	0.0185999	20	0
 N0286	merged_4_series	ten_algorithms	sensitivity	accuracy	0.949296	0.943662	0.0056338	20	0
 N0286	merged_4_series	ten_algorithms	specificity	accuracy	0.747059	0.664706	0.0823528	20	0
+N0422	Schmidlin et al. 12E fitness matrix (774 mutants x 12 environments)	SVD bi-cross-validation, 8 single-drug training environments, 100 training mutants	mae	error	0.328693	0.329468	0.00077495	20	0
+N0422	Schmidlin et al. 12E fitness matrix (774 mutants x 12 environments)	SVD bi-cross-validation, 8 single-drug training environments, 100 training mutants	medae	error	0.230606	0.230746	0.0001401	20	0
+N0422	Schmidlin et al. 12E fitness matrix (774 mutants x 12 environments)	SVD bi-cross-validation, 8 single-drug training environments, 100 training mutants	pearson	correlation	0.82581	0.82528	0.00053025	20	0
+N0422	Schmidlin et al. 12E fitness matrix (774 mutants x 12 environments)	SVD bi-cross-validation, 8 single-drug training environments, 100 training mutants	r2	correlation	0.679191	0.678074	0.00111695	20	0
+N0422	Schmidlin et al. 12E fitness matrix (774 mutants x 12 environments)	SVD bi-cross-validation, 8 single-drug training environments, 100 training mutants	r2_HRHF	correlation	0.624003	0.623381	0.00062175	20	0
+N0422	Schmidlin et al. 12E fitness matrix (774 mutants x 12 environments)	SVD bi-cross-validation, 8 single-drug training environments, 100 training mutants	r2_HRLF	correlation	0.610303	0.608944	0.0013587	20	0
+N0422	Schmidlin et al. 12E fitness matrix (774 mutants x 12 environments)	SVD bi-cross-validation, 8 single-drug training environments, 100 training mutants	r2_LRHF	correlation	0.415556	0.413584	0.00197215	20	0
+N0422	Schmidlin et al. 12E fitness matrix (774 mutants x 12 environments)	SVD bi-cross-validation, 8 single-drug training environments, 100 training mutants	r2_LRLF	correlation	0.705045	0.702935	0.00211095	20	0
+N0422	Schmidlin et al. 12E fitness matrix (774 mutants x 12 environments)	SVD bi-cross-validation, 8 single-drug training environments, 100 training mutants	r2_mean_env	correlation	0.588727	0.587211	0.0015159	20	1
+N0422	Schmidlin et al. 12E fitness matrix (774 mutants x 12 environments)	SVD bi-cross-validation, 8 single-drug training environments, 100 training mutants	rmse	error	0.461311	0.462113	0.00080235	20	0
+N0422	Schmidlin et al. 12E fitness matrix (774 mutants x 12 environments)	SVD bi-cross-validation, 8 single-drug training environments, 100 training mutants	spearman	correlation	0.830731	0.830016	0.00071475	20	0
 P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	cindex	cindex	0.734614	0.623752	0.110862	5	1
 P0040	nodisease	ElasticNet-Cox (6% FDR screen)	cindex	cindex	0.757122	0.630792	0.126329	5	0
 P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	accuracy	accuracy	0.732127	0.714039	0.018088	3	0

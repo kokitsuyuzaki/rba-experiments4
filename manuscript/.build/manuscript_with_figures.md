@@ -13,16 +13,16 @@ tensor factorisation, synthetic over-sampling — are often fitted on an entire 
 so that every held-out sample has already shaped the features and the coordinate system in which it is later
 predicted. How far this moves the numbers in the published life-science literature is not known. We searched the
 open full text of 18,509 papers, read 17,329 of them by machine, triaged 440 by hand and
-rebuilt 49 benchmarks from their own deposited data, comparing the authors' order of operations with
+rebuilt 50 benchmarks from their own deposited data, comparing the authors' order of operations with
 an otherwise identical analysis in which every fitted step is confined to the training part of each outer fold.
 The two runs share samples, folds, seeds, algorithms, hyperparameter grids, search budgets and metrics, so the
 only thing that differs between them is which samples each fitted step saw, and — for a paper that chose a
 feature count, a rank or a model on the folds it reported — where that choice was made. A paper whose two runs
 cannot be scored on the same samples is reported on its own and kept out of every pooled statistic. Single-step conditions separate the contribution of each step. Across the papers rebuilt so far the correction moves the headline accuracy-type result by a median
 of 1.7 points (interquartile range 0.0 to 2.9) and the area under the ROC
-curve by a median of 0.6 points (-0.1 to 4.3), with the largest change in any bounded family 34.5 points, in the accuracy family. Papers whose own metric has a different scale are not covered by either median: the largest such difference is a published Matthews correlation of 0.90 for a cheminformatics / QSAR classifier falling to 0.71, which is close to the value that paper's own external test set had already reported. Of the 48 papers whose two
+curve by a median of 0.6 points (-0.1 to 4.3), with the largest change in any bounded family 34.5 points, in the accuracy family. Papers whose own metric has a different scale are not covered by either median: the largest such difference is a published Matthews correlation of 0.90 for a cheminformatics / QSAR classifier falling to 0.71, which is close to the value that paper's own external test set had already reported. Of the 49 papers whose two
 runs are scored on the same samples,
-50% move by less than two points, 42% fall by more and
+51% move by less than two points, 41% fall by more and
 8% improve by more. Only 8 papers so far put several methods on one
 dataset and metric; across them 9 of 26 method pairs change order and the best
 method changes for 2, but every reversal comes from 2 of those papers,
@@ -99,10 +99,10 @@ full breakdown by individual code is in Supplementary Table S9.
 
 ![The audit. (a) The two orders of operations compared for every paper. In A, each step that learns from data is fitted once on all samples and the cross-validation is wrapped around the model alone, as the paper describes; in B the same steps are fitted inside the training part of each outer fold and applied unchanged to the held-out samples. Everything else is shared: the samples, the folds, the seeds, the algorithm, the hyperparameter grid, the search budget and the metric. (b) The number of papers surviving each stage of selection, on a logarithmic scale. (c) Leakage paths recorded in the ledger; a paper with several paths contributes to each. (d) The research fields of the papers rebuilt so far.](/home/ubuntu/rba-experiments4/manuscript/figures/fig1.png){width=100%}
 
-The study ledger holds 60 papers with their evidence recorded — the eligible papers from the triage
+The study ledger holds 61 papers with their evidence recorded — the eligible papers from the triage
 together with the seed candidates and the special cases carried from the start of the project — and
-49 of them have been rebuilt and evaluated end to end, across 15 fields. Of
-those, 7 were rebuilt from the authors' own code and data, 13 reimplemented from the
+50 of them have been rebuilt and evaluated end to end, across 16 fields. Of
+those, 7 were rebuilt from the authors' own code and data, 14 reimplemented from the
 text on the authors' data, and 27 reimplemented with an assumption about a setting the paper does
 not state. The fidelity code records how a paper was rebuilt, not how closely its number was matched; the
 published value beside the reproduced one is in Supplementary Table S5. Of the rebuilt papers, 1 is kept out of every
@@ -125,14 +125,14 @@ median difference is 1.7 points over 18 papers (interquartile range 0.0 to
 2.9, largest 34.5); for the area under the ROC curve it is 0.6 points
 over 17 papers (-0.1 to 4.3, largest 19.6).
 
-Pooling only the direction of the change, over the 48 papers with a representative comparison,
-42% fell by more than two points, 50% stayed within two points and
+Pooling only the direction of the change, over the 49 papers with a representative comparison,
+41% fell by more than two points, 51% stayed within two points and
 8% improved by more than two points.
-Widening the band to five points leaves 21% dropped and 79% unchanged;
-narrowing it to one point leaves 52% dropped and 35% unchanged. In
+Widening the band to five points leaves 20% dropped and 80% unchanged;
+narrowing it to one point leaves 51% dropped and 37% unchanged. In
 1 of these papers the two arms are identical by construction, because the leaking step
 does not touch the target the paper's primary comparison is scored on; dropping it leaves
-49% unchanged over 47 papers, so the share does not rest on that free
+50% unchanged over 48 papers, so the share does not rest on that free
 pass. The distribution is strongly right-skewed: most corrections change little, and a minority change a great
 deal. Several of the unchanged papers are small leave-one-out studies in which a single sample spans the whole
 two-point band, so "unchanged" there means the comparison could not have resolved a difference of that size
@@ -142,7 +142,7 @@ either way.
 
 ![Which step the difference comes from. (a) The contribution of each leaking step on its own, taken from the conditions that leave one step as published and correct the rest; points are coloured by metric family and the median is taken within a family, never across families. (b) The same effects grouped by what the step is allowed to see: the labels, or only the inputs. (c) Median contribution by step and downstream model; cells without a paper are left blank rather than drawn as zero. (d) The number of papers behind each cell of (c).](/home/ubuntu/rba-experiments4/manuscript/figures/fig3.png){width=100%}
 
-219 single-step conditions, covering 62 named steps that fall into
+225 single-step conditions, covering 64 named steps that fall into
 10 families, separate the contribution of each fitted step from their joint effect
 (Figure 3). Taking each paper at its own primary dataset and metric, the division that holds over the most
 papers is not between named techniques but between what a step is allowed to see while it is being fitted.
@@ -178,21 +178,21 @@ corrected arm — so the single-step conditions are reported alongside the joint
 ### How the result holds up under the pre-specified sensitivity analyses
 
 The plan names five subsets to recompute the primary comparison over, fixed before the results were seen. All
-48 papers give medians of 1.7 points in the accuracy family and
+49 papers give medians of 1.7 points in the accuracy family and
 0.6 in AUROC. Excluding the papers whose order of operations was settled only by released code
-rather than by the text leaves 46 and gives 1.5 and 0.9;
+rather than by the text leaves 47 and gives 1.5 and 0.9;
 excluding those reimplemented from the text with assumptions about settings the paper does not state leaves
-21 and gives 1.9 and 0.6; excluding those evaluated on a single
-split rather than a cross-validation leaves 24 and gives 2.1 and
+22 and gives 1.9 and 0.6; excluding those evaluated on a single
+split rather than a cross-validation leaves 25 and gives 2.1 and
 0.6; and restricting to papers whose published number we reproduced leaves
-29 and gives 2.4 and 1.2. No subset moves the conclusion
+30 and gives 2.4 and 1.2. No subset moves the conclusion
 that the median correction is small and the tail is long, and the subsets that cut the set roughly in half do
 not move the accuracy median by more than a point. Supplementary Table S10 gives every family in every subset.
 
 Repetition counts are a genuine departure to record. The plan asks for 20 repetitions of a randomised scheme,
 reducible to 5 with a recorded reason. 7 of the papers use a deterministic scheme — leave
 one out, or a split the paper itself publishes — where there is nothing to repeat. Of the rest,
-24 meet the floor and 17 do not, 5 of them falling below
+25 meet the floor and 17 do not, 5 of them falling below
 even the reduced floor, with a minimum of 2. In every case the reason is the cost of a single run
 on a shared machine, and in every case the same folds and seeds are shared between the conditions being
 compared, so the deficit widens the intervals rather than biasing the difference. The per-paper counts are in
@@ -215,6 +215,18 @@ eighteen non-constant binary symptoms could take, only 453 occur, so each row ap
 almost always an exact copy of a training row, and the reported 98 per cent is what a model scores for having
 memorised 453 patterns. The three leaking steps in that paper are, correspondingly, worth nothing at all. We
 verified the counts ourselves from the prepared matrix rather than taking them from the text.
+
+A second paper in the same batch shows the other way a published result can be solid in every respect the
+audit measures and still not mean what it appears to. That paper is exemplary on reproducibility — the code
+runs, the data is deposited, and every number the audit can check comes out right to the digit, including the
+1,075 proteins its random-forest importance threshold retains. But refitting that same selector on the same 53
+samples with the same labels, **changing only the forest's random seed, reproduces the published list at a
+Jaccard of 0.144**, against about 0.075 for two random subsets of the same size drawn from the 7,124 proteins.
+The published signature is therefore barely more reproducible than chance, and confining the selection to the
+training fold (Jaccard 0.123) changes almost nothing about that. No amount of attention to the fold boundary
+repairs a threshold set by the mean importance of a forest grown on 53 samples and 7,124 features, where no
+single protein can earn a stable importance in the first place. The leakage in that paper is real, visible in
+the released code, and the least of what is wrong with the analysis.
 
 These are not findings about data leakage, and we do not count them as such anywhere in the aggregates. They
 belong here because they bear on how the aggregates should be read. A reader who takes the median correction
@@ -394,8 +406,8 @@ recording is the mechanism rather than the rate: a method can lose its place in 
 accuracy of every method in it moves very little, because what the correction removes is shared across methods
 unevenly. Every metric of every such paper is in Supplementary Table S8. Figure 5a and 5b show where each method lands and what happens to the margin at the
 top. The verdict on each paper's own stated conclusion is adjudicated separately, by criteria fixed before the
-results were seen and applied in the order the plan sets. 47 of the 48 papers
-with a representative comparison have been adjudicated so far: 23 Maintained, 11 Inconclusive, 7 Attenuated, 5 Reversed, 1 Not assessable, with Figure 5d showing
+results were seen and applied in the order the plan sets. 48 of the 49 papers
+with a representative comparison have been adjudicated so far: 24 Maintained, 11 Inconclusive, 7 Attenuated, 5 Reversed, 1 Not assessable, with Figure 5d showing
 the distribution. Reapplying the rule mechanically to the aggregated tables now contradicts
 0 of those verdicts; when it was first run it contradicted one, where a paper whose
 reproduction had failed had been recorded as Maintained because the difference between its arms was inside the

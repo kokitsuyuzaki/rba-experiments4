@@ -216,6 +216,18 @@ almost always an exact copy of a training row, and the reported 98 per cent is w
 memorised 453 patterns. The three leaking steps in that paper are, correspondingly, worth nothing at all. We
 verified the counts ourselves from the prepared matrix rather than taking them from the text.
 
+A second paper in the same batch shows the other way a published result can be solid in every respect the
+audit measures and still not mean what it appears to. That paper is exemplary on reproducibility — the code
+runs, the data is deposited, and every number the audit can check comes out right to the digit, including the
+1,075 proteins its random-forest importance threshold retains. But refitting that same selector on the same 53
+samples with the same labels, **changing only the forest's random seed, reproduces the published list at a
+Jaccard of 0.144**, against about 0.075 for two random subsets of the same size drawn from the 7,124 proteins.
+The published signature is therefore barely more reproducible than chance, and confining the selection to the
+training fold (Jaccard 0.123) changes almost nothing about that. No amount of attention to the fold boundary
+repairs a threshold set by the mean importance of a forest grown on 53 samples and 7,124 features, where no
+single protein can earn a stable importance in the first place. The leakage in that paper is real, visible in
+the released code, and the least of what is wrong with the analysis.
+
 These are not findings about data leakage, and we do not count them as such anywhere in the aggregates. They
 belong here because they bear on how the aggregates should be read. A reader who takes the median correction
 in this paper as the size of the problem with a published number is reading only the part of the problem this

@@ -1,0 +1,205 @@
+study_id: N0422
+doi: 10.1093/molbev/msag183
+pmid: 42615478
+pmcid: PMC13487634
+title: Evolutionary adaptation proceeds through a small number of phenotypic modules.
+year: 2026
+journal: Molecular Biology and Evolution
+field: other
+data:
+  accession: OSF pxyv9
+  source: https://osf.io/pxyv9/
+  files: >-
+    Small_Fitness_Table_all12cond_9may23.csv (709,976 bytes) from the OSF deposit of Schmidlin et al. 2024,
+    which the deposit's own readme_required_tables.txt (814 bytes) names as the input of the published
+    figures; mutants_updated_neutrals_11923.csv (4,896 bytes) was fetched with it and is not used. The
+    released GitHub repository holds code only, and the file its notebook reads (notnorm_svd.csv) is not in
+    it, so the matrix is rebuilt from the OSF table.
+  n_samples: 774
+  n_features: 12
+  target: >-
+    fitness of each adaptive yeast mutant in the four double-drug environments (HRHF, HRLF, LRHF, LRLF),
+    predicted from its fitness in the eight single-drug environments
+  verified: >-
+    The long table pivots to exactly 774 barcodes x 12 conditions with no missing cell, and its twelve Drug
+    names are the twelve the released notebook lists. The paper's own description matches: "Fitness
+    measurements were averaged for each barcode across replicates, resulting in a dataset comprising fitness
+    values for 774 adaptive yeast mutants across all 12 conditions"; the deposited table's Replicate column
+    holds one value throughout, so it is that average. The reconstruction also reproduces two independent
+    published facts about the matrix: four dimensions carry 95% of its squared Frobenius norm ("just four
+    dimensions were sufficient to capture this threshold of variation"), and the median rank selected across
+    100 iterations of the paper's own procedure is 4 ("The median number of dimensions selected across
+    iterations, based on the lowest MSE, was 4").
+  assumptions:
+    - >-
+      the released notebook reads a file called notnorm_svd.csv, which is not deposited. Its name, and the
+      absence of any centring or scaling anywhere in the released code, indicate the untransformed fitness
+      table; the OSF table is used as deposited, with no transform.
+    - >-
+      the mapping of the double-drug labels to their single-drug components, needed only for the simple
+      baseline (condition D), is read off the paper's own concentrations: HR = 15 uM radicicol = "Med Rad",
+      LR = 5 uM = "Low Rad", HF = 8 ug/ml fluconazole = "High Flu", LF = 4 ug/ml = "Low Flu".
+code:
+  url: https://github.com/Russellrezagh/SVD-SSD-genotype-phenotype-mapping
+  note: >-
+    cloned to /data/rba4/src/N0422. python/tools_redeveloped_kinsler.py holds SVD_predictions and
+    find_best_rank, and "python/SVD_user part.ipynb" holds the figure-2 cell with the seed (85281), the 100
+    mutant folds and the 100 training mutants. The code settles the leak the text already states.
+leakage:
+  classes: [L4, L6]
+  evidence_level: E1
+  evidence_note: >-
+    E1 on the paper's own words: a single sentence of the Methods states both that the rank is chosen by
+    minimising the mean squared error of the held-out predictions and that those same held-out predictions
+    are what the reported performance summarises. The released code is identical
+    (find_best_rank(all_predictions, A, best_rank_metric='mse'), where A is the reported block), so text and
+    code agree and nothing had to be inferred.
+  quotes:
+    - section: "Methods > Predicting fitness in double-drug conditions from single-drug data > Choosing the optimal number of phenotypic dimensions"
+      text: "In each iteration, we chose the number of latent phenotypic dimensions ( r ) that minimized the MSE on the fitness predictions."
+    - section: "Methods > Predicting fitness in double-drug conditions from single-drug data > Choosing the optimal number of phenotypic dimensions"
+      text: "Because this rank is chosen from the same held-out predictions used to summarize performance, these values should be interpreted as best-rank held-out performance for this matrix rather than as a fully prospective rank-selection procedure."
+    - section: "Methods > Predicting fitness in double-drug conditions from single-drug data > Choosing the optimal number of phenotypic dimensions"
+      text: "We averaged the fitness predictions pertaining to each mutant across all iterations where it was held out. Comparing these averages to the measured fitness values provides the robust estimates of predictive performance that we report in"
+    - section: "Methods > Bi-cross-validation of SVD models"
+      text: "SVD is applied to the training submatrix (submatrix D), producing singular values and singular vectors that represent latent dimensions in the training data."
+    - section: "Results > A low-dimensional model predicts the fitness effects of 774 diverse mutations"
+      text: "The median number of dimensions selected across iterations, based on the lowest MSE, was 4"
+  quotes_code:
+    - file: python/tools_redeveloped_kinsler.py
+      text: "if not best_rank:\n        best_rank,fits = find_best_rank(all_predictions,A,best_rank_metric=best_rank_metric)"
+    - file: python/tools_redeveloped_kinsler.py
+      text: "if best_rank_metric == 'mse': # want the rank with lowest mean squared error\n        best_rank = np.where(fits == min(fits))[0][0] + 1"
+  paths:
+    L4: >-
+      the number of retained singular dimensions - the components of the decomposition - is selected by
+      comparing every candidate rank against the held-out block A, which contains the 674 held-out mutants'
+      measured fitness in the four double-drug environments. Those measurements are the quantity the R2 then
+      scores, so the component count is chosen with the answer in hand.
+    L6: >-
+      the same act, seen as hyperparameter selection on the reporting evaluation: there is one evaluation in
+      this analysis, and the rank is tuned on it. L4 and L6 are two readings of one step, not two steps.
+  not_leakage:
+    - >-
+      the decomposition itself is fitted correctly. SVD is applied to submatrix D, the 100 training mutants
+      in the 8 training environments, and no held-out mutant and no double-drug column enters it. The study's
+      own test destroys every held-out row and every double-drug column and asserts that the singular values
+      and the environment directions do not move.
+    - >-
+      a held-out mutant's fitness in the eight *training* environments (block B) is observed data that the
+      design deliberately makes available; using it to place that mutant in the training representation is
+      the out-of-sample extension, not a leak.
+    - >-
+      the loading of each latent dimension onto the four test environments (U_k^T C) is estimated from the
+      100 training mutants' own measured fitness in those environments. The held-out mutants' double-drug
+      values are used for nothing but scoring.
+    - >-
+      no centring and no scaling is fitted anywhere, so there is no sample-set-dependent location or scale to
+      leak.
+    - >-
+      the paper's separate whole-matrix analysis (R2 = 0.87 over all 774 x 12 entries) is explicitly a
+      reconstruction, not a prediction - "Rather than using bi-cross-validation, here we applied SVD directly
+      to the entire fitness dataset" - and is reported as an interpretation tool. It is not scored here and
+      is not counted as a leak.
+  group_structure: >-
+    rows are barcoded lineages, one row per lineage; replicate fitness assays were averaged before the matrix
+    was built, so no lineage appears twice. There is no split defect to separate from the rank-selection leak.
+  out_of_sample_extension: >-
+    Defined and verified, so NO_OOS_EXTENSION does not apply. With D = U s V^T fitted on the training
+    submatrix, a held-out mutant's row b over the eight training environments is carried into the training
+    representation by the fixed linear map V_k diag(1/s_k) - no centring and no scaling, because none was
+    fitted - and its coordinates are mapped to the four held-out environments by U_k^T C, the least-squares
+    loading of each dimension onto those environments estimated from the training mutants alone. The two maps
+    compose to exactly the paper's A_hat = B (D_k)^+ C. The verification section 9 requires is in
+    results.json:projection_check: a training mutant's own row, pushed through V_k diag(1/s_k), returns its
+    row of U_k to 2.2e-15 at every rank, and the same pathway applied to a training mutant reproduces the
+    rank-k model's own fit of its test-environment values to 2.7e-15.
+pipeline:
+  preprocessing: none; the deposited fitness values enter the decomposition untransformed
+  feature_selection: none
+  dimension_reduction: >-
+    SVD of the 100 x 8 training submatrix, truncated at rank r; r is the quantity under test. Held-out
+    mutants enter by least-squares projection onto the training environment directions.
+  model: >-
+    rank-r bi-cross-validation predictor A_hat = B (D_k)^+ C (Owen and Perry 2009, eqn 3.2), with per-mutant
+    predictions averaged over the iterations in which that mutant was held out
+  cv: >-
+    bi-cross-validation: 100 iterations, each drawing 100 of the 774 mutants as training mutants with the
+    remaining 674 held out, and holding out the 4 double-drug environments throughout. 20 repetitions of the
+    whole 100-iteration procedure here.
+primary:
+  task: >-
+    predicting the fitness of held-out yeast mutants in the four double-drug environments from their fitness
+    in the eight single-drug environments
+  model: SVD bi-cross-validation at the selected rank
+  metric: r2_mean_env
+  published_value: 0.5889
+  published_value_source: >-
+    The abstract reports no performance value, so by section 5 of the plan the primary target is the first
+    task of the Results, whose summary statistic is: "Prediction accuracy across the four double-drug
+    environments ranged from 46% to 71%, which is comparable to previous studies that used similar approaches
+    to show modularity in genotype-phenotype-fitness relationships". The paper gives the four
+    per-environment R2 values only as a range and as a figure panel, not as a mean, so the published entry
+    recorded here is the range and the reproduction verdict is taken on both of its endpoints; the single
+    number 0.5889 in published_value is this audit's A0 mean over the four environments, carried so that the
+    aggregation has a value on the same scale, and is NOT a number the paper prints. Its two endpoints,
+    0.4159 and 0.7043, are what the published 0.46 and 0.71 are compared against.
+  published_claim: "Prediction accuracy across the four double-drug environments ranged from 46% to 71%, which is comparable to previous studies that used similar approaches to show modularity in genotype-phenotype-fitness relationships"
+  claim_type: discrimination_level
+  secondary_published_values:
+    r2_min_double_drug: 0.46
+    r2_max_double_drug: 0.71
+    median_selected_rank: 4
+    whole_matrix_reconstruction_r2: 0.87
+    dimensions_for_95pc_variance: 4
+    replicate_r2_min: 0.42
+    replicate_r2_max: 0.59
+  metric_note: >-
+    R2 as the paper defines it, sklearn.metrics.r2_score of predicted against measured fitness, computed
+    separately in each of the four double-drug environments. The primary value is the mean of the four, and
+    every per-environment value is recorded beside it as r2_HRHF, r2_HRLF, r2_LRHF and r2_LRLF. The pooled R2
+    over all 3,096 entries is also written by the shared metrics contract.
+  ranking_comparable: true
+reproduction:
+  fidelity: F2
+  fidelity_note: >-
+    original data, re-implemented from the text with the released code read alongside it. The estimator, the
+    rank rule, the seed, the number of iterations and the number of training mutants are all taken from the
+    released notebook and its module, so the only assumption is the identity of notnorm_svd.csv.
+  a0: >-
+    the paper's own procedure at the released notebook's own seed, 85281: 100 iterations, 100 random training
+    mutants each, rank by lowest MSE against the reported block, per-mutant predictions averaged over the
+    iterations in which that mutant was held out.
+  verdict: reproduced
+  verdict_note: >-
+    A0 gives per-environment R2 of 0.6244 (HRHF), 0.6111 (HRLF), 0.4159 (LRHF) and 0.7043 (LRLF), so the
+    reproduced range is 42% to 70% against the published 46% to 71%. Both endpoints are inside the plan's 5 pp
+    band - 4.4 pp at the bottom, 0.6 pp at the top - so the verdict is reproduced, though the bottom endpoint
+    is close to the boundary and would be partial at the plan's stricter sensitivity threshold. Two
+    independent published facts about the same matrix come out exactly: the median selected rank is 4, and
+    four dimensions carry 95% of the whole matrix's squared Frobenius norm. Averaging the per-mutant
+    predictions the way the released notebook does, within (barcode, selected rank) groups rather than by
+    barcode, lowers every environment by 0.6 to 1.9 pp (0.6176, 0.6015, 0.4101, 0.6851) and so does not
+    explain the remaining gap either.
+  discrepancies:
+    - >-
+      the lowest of the four per-environment R2 values, LRHF, reproduces at 0.416 against the published 0.46.
+      The other three are within 1 pp. The paper prints the four values only in a figure panel, so which
+      environment holds the published minimum cannot be checked; LRHF is the minimum here by a wide margin
+      (the next lowest is 0.611).
+    - >-
+      the released notebook's groupby aggregates within (condition, genotype, n_components, barcode) rather
+      than within barcode, which the Methods text describes. Both are computed; neither closes the gap.
+  conclusion_verdict: Maintained
+  conclusion_verdict_note: >-
+    The plan's clauses in order. Not assessable: does not fire, the claim is recomputable. Inconclusive: A0
+    is reproduced and the 95% interval of Delta is 0.06 to 0.23 pp wide, far inside 20 pp. Reversed: the
+    claim has a ranking component - "SVD-based models also outperform simpler approaches in which fitness in
+    a double-drug environment is predicted by adding or averaging fitness across the corresponding
+    single-drug conditions" - and under the corrected arm the SVD model still beats both simple baselines by
+    0.69 and 2.63 in R2, each baseline being worse than predicting the mean (R2 -0.098 averaging, -2.041
+    adding); the predictability component likewise keeps a corrected R2 of 0.587 with a lower bound far above
+    0. Attenuated: Delta is +0.15 pp, below 5 pp, and the margin over the better baseline falls from 0.687 to
+    0.685, a ratio of 0.998. Maintained. Delta is also inside the plan's 2 pp no-change band, so this is a
+    genuine null and not a verdict of last resort.
+  reason_codes: {}

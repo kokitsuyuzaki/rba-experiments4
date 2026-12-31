@@ -11,6 +11,13 @@
 ##   pm_index.tsv      probe -> probe set, in the row order of pm.f32
 ##   arrays.tsv        array order, GSM id, series-matrix title, class
 ##   affy_rma.tsv.gz   affy::rma() on all twelve arrays, for the fidelity check in run.py
+##
+## Run as
+##   R_LIBS=/data/rba4/rlib_nothread /data/conda/envs/rba4-r/bin/Rscript studies/N0419/prepare.R
+## The conda build of preprocessCore in rba4-r aborts with "return code from pthread_create() is 22" on
+## this machine, which takes affy::rma()'s quantile normalisation and median polish with it.  The private
+## library holds preprocessCore 1.72.0 rebuilt with --disable-threading, which is the upstream workaround;
+## it is single-threaded and numerically identical, and the shared environment is left untouched.
 suppressMessages({library(affy); library(affxparser)})
 
 CEL <- "/data/rba4/tmp/N0419_cel"
