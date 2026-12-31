@@ -28,7 +28,7 @@ TRAIN = "GSE32863"
 SEEDS = range(int(sys.argv[1]) if len(sys.argv) > 1 else 5)
 NJOBS = 4
 K_CORE = 4                      # the paper reports four core genes
-GRID = {"sel__kind": ["rf", "lasso", "xgb"], "est__kind": ["rf", "nb", "svm", "lda"]}
+GRID = {"sel__kind": ["rf", "lasso", "ridge"], "est__kind": ["rf", "nb", "svm", "lda"]}
 
 
 def auroc(y, s): return M.roc_auc_score(y, s)

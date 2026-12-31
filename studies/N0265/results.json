@@ -1,0 +1,87 @@
+{
+ "reason_code": "RAW_MISSING",
+ "secondary_reason_code": "ENV_FAIL",
+ "cohort_identified": 229,
+ "cohort_published": 229,
+ "per_series": [
+  {
+   "series": "GSE110185",
+   "arrays": 6,
+   "selected": 2,
+   "table1": 2,
+   "data_rows": 866895,
+   "values_in_geo": true
+  },
+  {
+   "series": "GSE122126",
+   "arrays": 90,
+   "selected": 8,
+   "table1": 8,
+   "data_rows": 423213,
+   "values_in_geo": true
+  },
+  {
+   "series": "GSE130748",
+   "arrays": 37,
+   "selected": 37,
+   "table1": 37,
+   "data_rows": 866836,
+   "values_in_geo": true
+  },
+  {
+   "series": "GSE77056",
+   "arrays": 47,
+   "selected": 24,
+   "table1": 24,
+   "data_rows": 485577,
+   "values_in_geo": true
+  },
+  {
+   "series": "GSE77269",
+   "arrays": 60,
+   "selected": 20,
+   "table1": 20,
+   "data_rows": 0,
+   "values_in_geo": false
+  },
+  {
+   "series": "GSE99036",
+   "arrays": 32,
+   "selected": 15,
+   "table1": 15,
+   "data_rows": 485577,
+   "values_in_geo": true
+  },
+  {
+   "series": "GSE129374",
+   "arrays": 44,
+   "selected": 22,
+   "table1": 22,
+   "data_rows": 485512,
+   "values_in_geo": true
+  },
+  {
+   "series": "GSE40279",
+   "arrays": 656,
+   "selected": 101,
+   "table1": 101,
+   "data_rows": 473034,
+   "values_in_geo": true
+  }
+ ],
+ "samples_with_processed_values": 209,
+ "samples_without": 20,
+ "missing_series": "GSE77269",
+ "missing_group": "HCC solid tumour (20 of 35)",
+ "group_counts": {
+  "whole blood": 125,
+  "PBMC": 37,
+  "HCC solid tumour": 35,
+  "HCC cfDNA": 22,
+  "healthy cfDNA": 10
+ },
+ "published_value": 0.98,
+ "published_claim": "Using ANOVA in combination with random forest yielded an average accuracy score of 0.98 +/- 0.009 in a 10-fold cross validation",
+ "table1_correction": "Table 1 interchanges the accessions of the two healthy-cfDNA rows: cfDNA_NCF_pool_A/B (n=2) are GSE110185 and the eight pooled cf_Moss arrays are GSE122126; read that way every per-series count in Table 1 is reproduced exactly",
+ "note": "no A, B, C or K condition was run; see notes.md"
+}

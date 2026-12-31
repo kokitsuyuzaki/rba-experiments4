@@ -85,7 +85,7 @@ def main():
         ax["count"].set_xticklabels(cnt.columns, rotation=40, ha="right", fontsize=6)
         ax["count"].grid(False)
 
-    print(save(fig, FIG / "fig3_steps"))
+    print(save(fig, FIG / "fig3"))
 
 
 main()

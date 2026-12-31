@@ -1,0 +1,199 @@
+{
+ "conditions": [
+  "A",
+  "B",
+  "C_coexp",
+  "C_de",
+  "C_ucox",
+  "K_coexp",
+  "K_de",
+  "K_ucox"
+ ],
+ "cindex": {
+  "A": 0.6285595389322383,
+  "B": 0.6372307492892973,
+  "C_coexp": 0.6364266580634385,
+  "C_de": 0.630290637145938,
+  "C_ucox": 0.6274454464919604,
+  "K_coexp": 0.639004369245109,
+  "K_de": 0.6285111465941151,
+  "K_ucox": 0.6475991768514506
+ },
+ "auroc": {
+  "1y": {
+   "A": 0.6774240213301167,
+   "B": 0.6834426947155644,
+   "C_coexp": 0.676638782445226,
+   "C_de": 0.6827229657405577,
+   "C_ucox": 0.6766441203124776,
+   "K_coexp": 0.688904395663016,
+   "K_de": 0.6728423642930517,
+   "K_ucox": 0.6911673581036845
+  },
+  "3y": {
+   "A": 0.6260695516935663,
+   "B": 0.6285541736333653,
+   "C_coexp": 0.6340478599650569,
+   "C_de": 0.6232346031505395,
+   "C_ucox": 0.6230194581892035,
+   "K_coexp": 0.6295601531578208,
+   "K_de": 0.6216626850262381,
+   "K_ucox": 0.6452953689484896
+  },
+  "5y": {
+   "A": 0.5996407575369154,
+   "B": 0.5718166752614728,
+   "C_coexp": 0.596091636649634,
+   "C_de": 0.5904077489122912,
+   "C_ucox": 0.5821357531087916,
+   "K_coexp": 0.5830767826895908,
+   "K_de": 0.5737699587942929,
+   "K_ucox": 0.5990089357439042
+  }
+ },
+ "ci_A_vs_B": {
+  "auroc_1y": [
+   -0.0060186733854476985,
+   -0.1633440379305744,
+   0.20191786261445802
+  ],
+  "auroc_3y": [
+   -0.0024846219397989837,
+   -0.1448753845924104,
+   0.1544890708341451
+  ],
+  "auroc_5y": [
+   0.027824082275442523,
+   -0.13245340992668017,
+   0.2340042541072265
+  ],
+  "cindex": [
+   -0.008671210357059162,
+   -0.13046220583984935,
+   0.1044038280682256
+  ]
+ },
+ "n_test": 104,
+ "ci_A_vs_C": {
+  "de": [
+   -0.005298944410440881,
+   -0.12885600621687965,
+   0.1160951501522417
+  ],
+  "coexp": [
+   0.000785238884890882,
+   -0.15828747139233565,
+   0.15200841907483262
+  ],
+  "ucox": [
+   0.0007799010176393506,
+   -0.08821186565755586,
+   0.10504413879606997
+  ]
+ },
+ "selection_on_all_patients": {
+  "n_lncrna_in": 6386,
+  "n_differentially_expressed": 379,
+  "n_pr_lncrna_after_coexpression": 166,
+  "n_univariate_cox": 72,
+  "n_in_final_model": 4,
+  "final_model": [
+   {
+    "lncRNA": "AP003469.2",
+    "coef_standardised": 0.13842988093898678
+   },
+   {
+    "lncRNA": "AC009779.2",
+    "coef_standardised": 0.20759097651203784
+   },
+   {
+    "lncRNA": "AL049840.5",
+    "coef_standardised": 0.21875011881071074
+   },
+   {
+    "lncRNA": "AL117336.2",
+    "coef_standardised": 0.3408178711032994
+   }
+  ],
+  "lasso_alpha": 0.07090869065789306,
+  "paper": {
+   "n_pr_lncrna": 307,
+   "n_differentially_expressed": 209,
+   "n_univariate_cox": 71,
+   "n_in_final_model": 5,
+   "signature": {
+    "HPN-AS1": -0.49,
+    "MED8-AS1": 0.83,
+    "MKLN1-AS": 0.96,
+    "SREBF2-AS1": 0.27,
+    "ZNF232-AS1": 0.08
+   }
+  },
+  "signature_lncRNAs_surviving_each_step": {
+   "HPN-AS1": {
+    "in_matrix": true,
+    "differentially_expressed": false,
+    "pr_lncrna": false,
+    "univariate_cox": false,
+    "in_reproduced_model": false
+   },
+   "MED8-AS1": {
+    "in_matrix": true,
+    "differentially_expressed": false,
+    "pr_lncrna": false,
+    "univariate_cox": false,
+    "in_reproduced_model": false
+   },
+   "MKLN1-AS": {
+    "in_matrix": true,
+    "differentially_expressed": false,
+    "pr_lncrna": false,
+    "univariate_cox": false,
+    "in_reproduced_model": false
+   },
+   "SREBF2-AS1": {
+    "in_matrix": true,
+    "differentially_expressed": false,
+    "pr_lncrna": false,
+    "univariate_cox": false,
+    "in_reproduced_model": false
+   },
+   "ZNF232-AS1": {
+    "in_matrix": true,
+    "differentially_expressed": true,
+    "pr_lncrna": true,
+    "univariate_cox": true,
+    "in_reproduced_model": false
+   }
+  }
+ },
+ "published_formula_on_all_patients": {
+  "auroc": {
+   "1y": 0.7450628799080324,
+   "3y": 0.7122277654324926,
+   "5y": 0.7128125313697511
+  },
+  "cindex": 0.7041587150127226
+ },
+ "published": {
+  "auroc_test": {
+   "1y": 0.735,
+   "3y": 0.763,
+   "5y": 0.714
+  },
+  "auroc_train": {
+   "1y": 0.775,
+   "3y": 0.718,
+   "5y": 0.688
+  },
+  "auroc_entire": {
+   "1y": 0.76,
+   "3y": 0.726,
+   "5y": 0.683
+  },
+  "cindex_signature_entire": 0.707,
+  "n_training": 240,
+  "n_testing": 102,
+  "n_entire": 342
+ }
+}

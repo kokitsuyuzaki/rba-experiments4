@@ -105,10 +105,13 @@ names2 = lnc[de.mask_][co.mask_]
 uc = UniCox().fit(Z2, y); Z3 = uc.transform(Z2); names3 = names2[uc.mask_]
 est = CoxLassoAIC(cv=10).fit(Z3, y)
 chosen = names3[est.features_]
+# the co-expression filter on its own, i.e. the paper's 307 PR-lncRNAs before differential expression
+co_only = CoExpress(n_prg=n_prg).fit(X)
 summary["selection_on_all_patients"] = dict(
     n_lncrna_in=int(X.shape[1] - n_prg),
-    n_differentially_expressed=int(de.mask_.sum()),
-    n_pr_lncrna_after_coexpression=int(co.mask_.sum()),
+    n_pr_lncrna_coexpression_only=int(co_only.mask_.sum()),
+    n_differentially_expressed_of_all_lncrna=int(de.mask_.sum()),
+    n_after_both_filters=int(co.mask_.sum()),
     n_univariate_cox=int(uc.mask_.sum()),
     n_in_final_model=int(len(chosen)),
     final_model=[{"lncRNA": str(g), "coef_standardised": float(c)} for g, c in zip(chosen, est.coef_)],

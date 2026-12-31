@@ -45,7 +45,7 @@ def studies():
 
 def main():
     meta_rows, prim, abl = [], [], []
-    metric_of, model_of = {}, {}
+    metric_of, model_of, dataset_of = {}, {}, {}
     for m in studies():
         sid = m["study_id"]; p = ROOT / f"results/reproduction/{sid}_metrics.tsv"
         lk = m.get("leakage", {}) or {}; pr = m.get("primary", {}) or {}; rp = m.get("reproduction", {}) or {}
@@ -64,6 +64,7 @@ def main():
                               n_selected=pl.get("n_selected", ""),
                               target=dt.get("target", ""), has_results=p.exists()))
         metric_of[sid] = pr.get("metric", ""); model_of[sid] = pr.get("model", "")
+        dataset_of[sid] = pr.get("dataset", "")
         if not p.exists(): continue
         t = pd.read_csv(p, sep="\t")
         for (ds, mod, metric), g in t.groupby(["dataset", "model", "metric"], dropna=False):
@@ -84,6 +85,10 @@ def main():
         want = {r["study_id"]: r for r in meta_rows}
         for sid, g in P0.groupby("study_id"):
             pm = str(metric_of.get(sid, "")).strip(); pmod = str(model_of.get(sid, "")).strip()
+            pds = str(dataset_of.get(sid, "")).strip()
+            if pds:                              # a study that names its primary dataset is not left to sort order
+                named = g[g.dataset.astype(str) == pds]
+                if not named.empty: g = named
             cand = g[g.metric.astype(str) == pm] if pm else g.iloc[0:0]
             if cand.empty:                       # the declared metric is absent: fall back to the family
                 cand = g[g.family == family_of(pm)] if pm else g

@@ -171,6 +171,18 @@ N0051	TCGA-LIHC (n=344)	five-PR-lncRNA Cox risk score	auroc_1y	auroc	0.677424	0.
 N0051	TCGA-LIHC (n=344)	five-PR-lncRNA Cox risk score	auroc_3y	auroc	0.62607	0.628554	-0.0024845	20	0
 N0051	TCGA-LIHC (n=344)	five-PR-lncRNA Cox risk score	auroc_5y	auroc	0.599641	0.571817	0.027824	20	0
 N0051	TCGA-LIHC (n=344)	five-PR-lncRNA Cox risk score	cindex	cindex	0.628559	0.637231	-0.0086712	20	0
+N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	accuracy	accuracy	0.854891	0.852446	0.00244565	20	1
+N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	auprc	auroc	0.921849	0.918625	0.0032235	20	0
+N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	auroc	auroc	0.917778	0.916822	0.00095625	20	0
+N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	balanced_accuracy	accuracy	0.851303	0.849038	0.0022658	20	0
+N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	brier	error	0.109078	0.109597	0.000518495	20	0
+N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	f1	accuracy	0.871177	0.868741	0.00243565	20	0
+N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	f1_macro	accuracy	0.852448	0.849985	0.0024628	20	0
+N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	logloss	error	0.368149	0.371088	0.00293905	20	0
+N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	mcc	accuracy	0.706206	0.701717	0.00448885	20	0
+N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	precision	accuracy	0.859021	0.858423	0.0005981	20	0
+N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	sensitivity	accuracy	0.884314	0.880392	0.0039216	20	0
+N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	specificity	accuracy	0.818293	0.817683	0.0006097	20	0
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	accuracy	accuracy	0.659692	0.677533	-0.0178414	20	1
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	auprc	auroc	0.692962	0.721441	-0.0284791	20	0
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	auroc	auroc	0.718398	0.740705	-0.0223071	20	0
@@ -241,6 +253,12 @@ P0417	twoblocks_mutation:aggregate	VarProb	mean_cindex_across_datasets	cindex	0.
 P0417	twoblocks_mutation:aggregate	VarProb	mean_rank	other	5.68	5.65	0.03	1	0
 P0417	twoblocks_mutation:aggregate	priorityLasso	mean_cindex_across_datasets	cindex	0.611	0.584	0.027	1	0
 P0417	twoblocks_mutation:aggregate	priorityLasso	mean_rank	other	3.68	3.95	-0.27	1	0
+P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperparameters)	mae	error	0.558225	0.56053	0.002305	5	0
+P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperparameters)	medae	other	0.407749	0.410954	0.0032052	5	0
+P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperparameters)	pearson	correlation	0.838682	0.836264	0.002418	5	0
+P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperparameters)	r2	correlation	0.70332	0.699273	0.0040468	5	0
+P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperparameters)	rmse	error	0.788491	0.793804	0.0053126	5	1
+P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperparameters)	spearman	correlation	0.825508	0.824686	0.0008222	5	0
 P0798	deposited_409bit	RandomForestClassifier(random_state=42) on the deposited PubChem matrix	accuracy	accuracy	0.970043	0.928872	0.0411709	20	0
 P0798	deposited_409bit	RandomForestClassifier(random_state=42) on the deposited PubChem matrix	auprc	auroc	0.999248	0.983744	0.0155044	20	0
 P0798	deposited_409bit	RandomForestClassifier(random_state=42) on the deposited PubChem matrix	auroc	auroc	0.99667	0.936229	0.0604411	20	0

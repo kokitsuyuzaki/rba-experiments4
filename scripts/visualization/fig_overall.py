@@ -70,7 +70,7 @@ def main():
     ax["share"].legend(frameon=False, ncols=3, loc="upper center")
     annotate_n(ax["share"], len(d))
 
-    print(save(fig, FIG / "fig2_overall"))
+    print(save(fig, FIG / "fig2"))
 
 
 main()

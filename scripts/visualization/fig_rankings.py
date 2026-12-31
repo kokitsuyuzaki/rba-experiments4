@@ -90,7 +90,7 @@ def main():
     else:
         ax["verdict"].set_title("d  The original conclusion (not yet adjudicated)")
 
-    print(save(fig, FIG / "fig5_rankings"))
+    print(save(fig, FIG / "fig5"))
 
 
 main()

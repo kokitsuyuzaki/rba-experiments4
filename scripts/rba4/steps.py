@@ -129,8 +129,13 @@ class ComBat(BaseEstimator, TransformerMixin):
         self.g_, self.d_ = [], []
         for i in range(k):
             z = Z[B[:, i] == 1]; n = len(z); gh = z.mean(0); dh = z.var(0, ddof=1) if n > 1 else np.ones(D.shape[1]); dh = np.where(dh > 0, dh, 1)
-            gb, t2, m, s2 = gh.mean(), gh.var(ddof=1), dh.mean(), dh.var(ddof=1); a, c = (2 * s2 + m**2) / s2, (m * s2 + m**3) / s2
+            gb, t2, m, s2 = gh.mean(), gh.var(ddof=1), dh.mean(), dh.var(ddof=1)
             g, d = gh, dh
+            if n < 2 or not np.isfinite(s2) or s2 <= 0:
+                # a batch with one row, or one whose scale estimate carries no spread across features, gives the
+                # empirical-Bayes prior nothing to estimate from; its own estimates are used unshrunk instead
+                self.g_.append(g); self.d_.append(d); continue
+            a, c = (2 * s2 + m**2) / s2, (m * s2 + m**3) / s2
             for _ in range(500):
                 g1 = (t2 * n * gh + d * gb) / (t2 * n + d); d1 = (0.5 * ((z - g1) ** 2).sum(0) + c) / (n / 2 + a - 1)
                 e = max(np.abs((g1 - g) / np.where(g == 0, 1, g)).max(), np.abs((d1 - d) / d).max()); g, d = g1, d1

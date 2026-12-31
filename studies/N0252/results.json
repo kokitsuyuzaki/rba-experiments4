@@ -1,0 +1,119 @@
+{
+ "published_value": 0.72,
+ "published_claim": "On the test set, we saw strong predictive performance (AUC = 0.72)",
+ "A0": {
+  "A0": {
+   "n_train": 163,
+   "n_test": 100,
+   "n_severe_test": 40,
+   "n_features": 233,
+   "auc_test": 0.7241666666666667,
+   "auc_train": 0.8796686746987951
+  },
+  "A0_all_features": {
+   "n_train": 163,
+   "n_test": 100,
+   "n_severe_test": 40,
+   "n_features": 707,
+   "auc_test": 0.7191666666666666,
+   "auc_train": 0.922289156626506
+  }
+ },
+ "evaluated": {
+  "n": 227,
+  "n_severe": 104,
+  "batches": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "n_context_rows": 389,
+  "n_metabolites": 707
+ },
+ "auroc": {
+  "A": 0.7183982176360226,
+  "K_combat": 0.7183982176360226,
+  "B": 0.7407051282051282,
+  "C_combat": 0.7407051282051282,
+  "B_self": 0.7095762976860538,
+  "D": 0.6616869918699188
+ },
+ "accuracy": {
+  "A": 0.6596916299559471,
+  "K_combat": 0.6596916299559471,
+  "B": 0.6775330396475772,
+  "C_combat": 0.6775330396475772,
+  "B_self": 0.6513215859030838,
+  "D": 0.6449339207048458
+ },
+ "ci_A_vs_B": {
+  "auroc": [
+   -0.022306910569105685,
+   -0.06838125772644763,
+   0.033214610145396326
+  ],
+  "accuracy": [
+   -0.017841409691629957,
+   -0.08370044052863435,
+   0.048458149779735726
+  ]
+ },
+ "ci_A_vs_B_self": {
+  "auroc": [
+   0.008821919949968704,
+   -0.001094804968612811,
+   0.020676958732057445
+  ],
+  "accuracy": [
+   0.008370044052863429,
+   -0.026431718061673992,
+   0.04405286343612336
+  ]
+ },
+ "ci_B_self_vs_B": {
+  "auroc": [
+   -0.03112883051907439,
+   -0.08023946326016179,
+   0.02452866805325836
+  ],
+  "accuracy": [
+   -0.026211453744493386,
+   -0.11024229074889876,
+   0.05737885462555056
+  ]
+ },
+ "n_selected_median": {
+  "A": 233.0,
+  "K_combat": 233.0,
+  "B": 233.0,
+  "C_combat": 233.0,
+  "B_self": 233.0
+ },
+ "prepare_report": {
+  "deposit_shape": [
+   707,
+   700
+  ],
+  "deposit_d0_covpos": 263,
+  "deposit_d0_covpos_severe": 123,
+  "deposit_train_batches_1_6": 163,
+  "deposit_test_batches_7_9": 100,
+  "deposit_log2_sd_of_batch_means": 0.0176,
+  "deposit_log2_within_batch_sd": 1.0151,
+  "prebatch_shape": [
+   707,
+   616
+  ],
+  "prebatch_d0_covpos": 227,
+  "prebatch_columns_without_metadata": 5,
+  "prebatch_d0_covpos_severe": 104,
+  "prebatch_log2_sd_of_batch_means": 0.677,
+  "prebatch_log2_within_batch_sd": 1.009,
+  "rba4_combat_vs_authors_combat_max_abs_diff_log2": 0.001006
+ }
+}

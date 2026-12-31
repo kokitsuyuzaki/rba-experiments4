@@ -90,7 +90,7 @@ def main():
                         plt.Line2D([], [], marker="o", ls="", color=PALETTE["gain"], label="only this step corrected"),
                         plt.Line2D([], [], marker="o", ls="", color=PALETTE["corrected"], label="leakage-free")],
                loc="lower center", ncols=4, frameon=False, fontsize=7)
-    print(save(fig, FIG / "fig6_cases"))
+    print(save(fig, FIG / "fig6"))
 
 
 main()

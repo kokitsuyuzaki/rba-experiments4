@@ -42,9 +42,75 @@ primary:
   model: stacking ensemble (LR, CB, XGB, RF, ET)
   metric: accuracy
   published_value: 0.9353
-  published_claim: "On the original dataset, which provides a more realistic representation of practical deployment conditions, it attained an accuracy of 93.53%."
+  published_value_source: >-
+    Abstract and Table 10: "On the original dataset, which provides a more realistic representation of practical
+    deployment conditions, it attained an accuracy of 93.53%"; Table 10 repeats "93.53 (stacking)" with AUC 92.78
+    for the 309-row dataset
+  published_claim: >-
+    "On the original dataset, which provides a more realistic representation of practical deployment conditions,
+    it attained an accuracy of 93.53%."
   claim_type: accuracy_level
-  note: the 93.53% headline is the original (unaugmented) dataset, where no resampling leak applies. The audit target is the same stacking model on the balanced and upsampled datasets, whose accuracies the paper reports only in Fig 4, Fig 6 and Fig 13 and not as text.
+  note: >-
+    By section 5 of the plan the primary target is the first performance value of the abstract, which is the
+    93.53% on the original, unaugmented 309-row dataset. No resampling is applied there, so the L5 path does not
+    touch the primary value and condition A equals condition B exactly. The leak acts on the two augmented
+    variants, whose accuracies the paper gives in Table 9 and Table 10; the A/B contrast is reported on those and
+    is written to the same metrics file under the suffixed dataset names.
+  leak_affected_published_values:
+    balanced_before_splitting_accuracy: 0.9378
+    balanced_after_splitting_accuracy: 0.9567
+    upsampled_before_splitting_accuracy: 0.9743
+    upsampled_after_splitting_accuracy: 0.9994
+    note: >-
+      Table 9 reports both protocols for the augmented datasets. "Before splitting" is the paper's main protocol
+      and the leaking one; "after splitting" is the authors' own correction, and Table 10 quotes its values
+      (95.67 and 99.94) as the paper's headline augmented results. The authors found the corrected protocol gave
+      the higher number ("An interesting observation is that the stricter resampling protocol did not reduce
+      performance").
 reproduction:
-  fidelity: ""
-  note: to be filled in later; triage only. No pipeline has been written and no condition has been run.
+  fidelity: F3
+  verdict: reproduced
+  verdict_note: >-
+    The primary value reproduces: condition A0 on the original dataset gives 0.9019 accuracy against the
+    published 0.9353, a gap of 3.3 pp, inside the 5 pp band of section 7 of the plan. Reproduced AUROC is 0.9271
+    against the published 92.78%, which is a 0.07 pp gap. Nothing was tuned. On the balanced dataset condition A0
+    gives 0.9593, against 0.9378 for the paper's leaking protocol and 0.9567 for its corrected one.
+  conclusion: Maintained
+  conclusion_note: >-
+    For the primary target the resampling leak cannot act, because the original dataset is not resampled: A - B
+    is exactly 0.0 pp on accuracy with a paired bootstrap interval of [0.0, 0.0], so the 93.53% claim stands
+    whatever the protocol. On the balanced dataset A - B on accuracy is +0.83 pp, 95% paired bootstrap
+    [-2.56, +5.13], which is below the 2 pp threshold of section 8 and is therefore "no change" as well; on AUROC
+    it is +2.84 pp [0.00, +9.46]. What inflates the published augmented numbers is not training on synthetic
+    rows derived from test rows but scoring synthetic rows: A0, which evaluates the augmented test partition the
+    way the paper does, is 4.1 pp above A, which evaluates only the 78 real test rows, and 5.0 pp above B.
+  assumptions:
+    - >-
+      The 75:25 split is taken from section 5.3.1 ("the data were first partitioned into 75% training and 25%
+      testing"). Table 8's confusion matrices do not fit it: they total 93, 159 and 717 samples for the actual,
+      balanced and upsampled datasets, which are exactly 30% of 309, 528 and 2,387, so the published numbers
+      appear to come from a 70:30 split. 93.53% is reproduced from Table 8's actual-dataset matrix as
+      (78 + 9) / 93 = 93.548%. The audit keeps the documented 75:25; nothing was refitted to the 70:30 reading.
+    - >-
+      Table 7's hyperparameters are used verbatim for the five base learners. The meta-learner is not named, so
+      sklearn's default logistic regression is used, and the stacking cross-validation is sklearn's default of
+      5 folds.
+    - >-
+      Section 5.3.1 says scaling was fitted on the training partition of each fold, while section 4 describes
+      normalisation of the whole dataset. Condition A follows section 4 (global scaling) and condition B follows
+      section 5.3.1; the per-step conditions C_scale and K_scale isolate the difference, which is exactly zero.
+    - >-
+      The upsampled dataset is described only by its size (2,387 rows). It is reproduced as SMOTE with
+      sampling_strategy = {0: 1194, 1: 1193}, which reaches 2,387 rows with the classes balanced. Table 8's
+      upsampled confusion matrix (81 positives against 636 negatives of 717) cannot be reconciled with any
+      balanced 2,387-row dataset and is not reproduced.
+    - >-
+      Metrics are averaged over 20 random splits per section 6 of the plan, rather than the single split the
+      paper reports, so the comparison is of the paper's one draw against a mean.
+  conditions:
+    A0: >-
+      the paper's own protocol as described: resample and scale the whole dataset, then draw a stratified 75:25
+      split and score the augmented test partition, synthetic rows included. Only on the augmented datasets does
+      this differ from A.
+    A: the same fitting order, but scoring only the real test rows, so that A and B evaluate the same samples
+  reason_code: ""

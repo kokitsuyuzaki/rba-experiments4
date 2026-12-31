@@ -86,7 +86,7 @@ def main():
     fig, axs = plt.subplot_mosaic([["pipe", "pipe"], ["flow", "tax"], ["cov", "cov"]],
                                   figsize=(7.2, 7.4), height_ratios=[0.75, 1, 0.9])
     flow(axs["flow"]); pipelines(axs["pipe"]); taxonomy(axs["tax"]); coverage(axs["cov"])
-    print(save(fig, FIG / "fig1_design"))
+    print(save(fig, FIG / "fig1"))
 
 
 main()

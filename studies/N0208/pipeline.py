@@ -85,11 +85,9 @@ def _importance(kind, X, y, seed):
     if kind == "lasso":
         m = LogisticRegression(penalty="l1", solver="liblinear", C=0.1, max_iter=2000).fit(X, y)
         return np.abs(m.coef_).ravel()
-    if kind == "xgb":
-        from xgboost import XGBClassifier
-        m = XGBClassifier(n_estimators=100, max_depth=3, learning_rate=0.3, tree_method="hist",
-                          random_state=seed, n_jobs=1, verbosity=0).fit(X, y)
-        return np.asarray(m.feature_importances_, float)
+    if kind == "ridge":
+        m = LogisticRegression(penalty="l2", solver="lbfgs", C=1.0, max_iter=2000).fit(X, y)
+        return np.abs(m.coef_).ravel()
     raise ValueError(kind)
 
 
@@ -115,7 +113,7 @@ class Model(BaseEstimator, ClassifierMixin):
     def _make(self):
         if self.kind == "nb": return GaussianNB()
         if self.kind == "rf": return RandomForestClassifier(200, random_state=self.random_state, n_jobs=1)
-        if self.kind == "svm": return SVC(kernel="rbf", probability=False, random_state=self.random_state)
+        if self.kind == "svm": return SVC(kernel="rbf", random_state=self.random_state)
         if self.kind == "lda": return LinearDiscriminantAnalysis()
         raise ValueError(self.kind)
 

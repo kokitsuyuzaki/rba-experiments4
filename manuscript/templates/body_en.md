@@ -72,7 +72,11 @@ text was retrieved for {{n_fulltext}} of them. A sentence-level screen for a fit
 across, the evaluation split flagged {{n_screened_flagged}} papers for reading. Of the {{n_triaged}} read in full
 so far, {{n_eligible}} were eligible, {{n_excluded}} were excluded and {{n_uncertain}} could not be decided. The
 dominant reasons for exclusion were not access but design and reporting: {{reasons}} (Figure 1a; Supplementary
-Table S9). In particular, a large group of papers report every performance figure on the same samples used to
+Table S9).
+
+<!-- FIGURE 1 -->
+
+In particular, a large group of papers report every performance figure on the same samples used to
 select the features, with no split at all, so there is no out-of-sample estimate to correct.
 
 {{n_ledger}} papers are in the ledger with their evidence recorded, and {{n_reanalysed}} have been rebuilt and
@@ -81,6 +85,8 @@ set is therefore purposive: it supports statements about how much the numbers mo
 rebuild, and not an estimate of how common leakage is in the literature.
 
 ### How far the headline numbers move
+
+<!-- FIGURE 2 -->
 
 Figure 2 shows every rebuilt paper as a pair: the value under the authors' order of operations and the value when
 the same analysis confines each fitted step to the training folds. Differences are reported so that a positive
@@ -97,6 +103,8 @@ distribution is strongly right-skewed: most corrections change little, and a min
 
 ### Which step is responsible
 
+<!-- FIGURE 3 -->
+
 {{n_ablation_rows}} single-step conditions across {{ablation_steps}} distinct steps separate the contribution of
 each fitted step from their joint effect (Figure 3). Steps are grouped by what they are allowed to see. The
 largest single-step effects come from batch correction and from scaling or normalisation fitted across the whole
@@ -106,12 +114,18 @@ the joint difference rather than summed.
 
 ### What the size of the change travels with
 
+<!-- FIGURE 4 -->
+
 Figure 4 relates each paper's difference to the number of samples, the number of features per sample, the fraction
 of features kept by the selection step, and the number of coexisting leakage paths. With {{n_primary}} papers
 rebuilt, the associations are not yet estimated; the plan fixes a minimum of ten papers per association and the
 panels state the count rather than showing a correlation that the data cannot support.
 
 ### Whether the conclusions survive
+
+<!-- FIGURE 5 -->
+
+<!-- FIGURE 6 -->
 
 Figure 5 asks what happens to the comparisons that the papers rest on: the rank of each method, the margin between
 the best method and the runner-up, and the verdict on each paper's own stated conclusion by criteria fixed before

@@ -1,0 +1,258 @@
+---
+title: "What changes when published life-science machine-learning benchmarks are rebuilt without preprocessing leakage"
+subtitle: "Interim report of a retrospective audit"
+date: 2026-12-31
+bibliography: references.bib
+csl: csl/nature.csl
+---
+
+## Abstract
+
+Preprocessing steps that learn from data — scaling, imputation, batch correction, feature selection, matrix and
+tensor factorisation, synthetic over-sampling — are often fitted on an entire dataset before cross-validation,
+so that every held-out sample has already shaped the features and the coordinate system in which it is later
+predicted. How far this moves the numbers in the published life-science literature is not known. We searched the
+open full text of 18,509 papers, read 17,329 of them by machine, triaged 280 by hand and
+rebuilt 15 benchmarks from their own deposited data, comparing the authors' order of operations with
+an otherwise identical analysis in which every fitted step is confined to the training part of each outer fold.
+The two runs share samples, folds, seeds, algorithms, hyperparameter grids, search budgets and metrics, so the
+difference between them is attributable to the order alone, and single-step conditions separate the contribution
+of each step. Across the papers rebuilt so far the correction moves the headline accuracy-type result by a median
+of 0.0 points (interquartile range -0.4 to 1.6) and the area under the ROC
+curve by a median of 1.3 points (-0.0 to 6.6), with the largest single change
+19.0 points; 62% of papers move by less than two points and
+31% by more. The effect is therefore neither universal nor negligible, and its size is a
+property of the individual analysis rather than of the leakage path alone. This is an interim report: the audit
+continues, and every number here is regenerated from the deposited tables.
+
+## Background
+
+A predictive model is useful only if it works on data it has not seen. Cross-validation is the usual way to
+estimate that: the samples are divided into parts, the model is built without one part and judged on it, and the
+procedure is repeated until every sample has been judged once. The estimate is honest only if everything the
+prediction depends on was built without the sample being predicted.
+
+Most analyses of biological data do not go straight from measurements to a model. Values are put on a common
+scale, missing entries are filled in, differences between batches or sites are removed, features that vary little
+are dropped, and the many thousands of measured quantities are reduced to a manageable number, either by keeping
+the features that differ most between the groups or by replacing them with a few components, factors or
+embeddings. These steps are not neutral descriptions of the data: each one is fitted, and what it learns depends
+on which samples it was given. When they are carried out once on the whole dataset and the cross-validation is
+wrapped around the modelling step alone, every held-out sample has already contributed to the features, the scale
+and the coordinate system in which it is later predicted.
+
+That this inflates the estimate has been known in genomics for more than twenty years, since Ambroise and
+McLachlan showed that selecting genes on all samples before cross-validation made a classifier of noise look
+almost perfect [@ambroise2002], and it has been rediscovered in neuroimaging as circular analysis
+[@kriegeskorte2009], in model selection as the bias of choosing hyperparameters on the same folds that report the
+result [@varma2006], in unsupervised preprocessing [@moscovich2022], and in a survey of leakage across many fields
+of applied machine learning [@kapoor2023]. What is not known is how much it matters for the literature as it
+stands: how far the numbers that readers see move when the same analysis is rerun with its fitted steps confined
+to the training samples, which steps are responsible, and whether the comparisons that papers draw their
+conclusions from — this method beats that one, these features are biomarkers, this signature predicts survival —
+survive the correction. The answer cannot be read off a simulation, because it depends on how much real signal
+each dataset carries, and it cannot be read off a single reanalysis, because the effect ranges from nothing to
+everything.
+
+Two recent studies come close. One applied a global-versus-nested comparison across fifty radiomics datasets and
+found that over-sampling before the split inflated the area under the ROC curve substantially [@garciahidalgo2026];
+another inspected the code of thirty-two drug-response methods and found leakage in most of them [@asiaee2026].
+Neither rebuilt the original analyses from the original deposited data to ask what the published claims become.
+That is what we do here. The contribution is the design — reproduce first, then correct one step at a time, on
+each paper's own data with its own metric — rather than the number of papers, and nothing in this report should
+be read as the first demonstration that the mechanism exists.
+
+## Results
+
+### What the search found and what could be rebuilt
+
+Twelve full-text queries over six publication periods returned 36,619 records, 18,509 after merging on
+identifier and normalised title and removing reviews, editorials, letters, comments, errata and retractions. Full
+text was retrieved for 17,329 of them. A sentence-level screen for a fitted step placed before, or applied
+across, the evaluation split flagged 3,271 papers for reading. Of the 280 read in full
+so far, 42 were eligible, 226 were excluded and 12 could not be decided. The
+dominant reasons for exclusion were not access but design and reporting: OTHER 72; DATA_REQUEST 46; NO_CV_METRIC 37; LEAK_ABSENT 34; DATA_NONPUBLIC 24; METHOD_UNDERSPECIFIED 7; LEAK_UNCERTAIN 5; RAW_MISSING 5 (Figure 1a; Supplementary
+Table S9).
+
+![The audit. (a) The two orders of operations compared for every paper. In A, each step that learns from data is fitted once on all samples and the cross-validation is wrapped around the model alone, as the paper describes; in B the same steps are fitted inside the training part of each outer fold and applied unchanged to the held-out samples. Everything else is shared: the samples, the folds, the seeds, the algorithm, the hyperparameter grid, the search budget and the metric. (b) The number of papers surviving each stage of selection, on a logarithmic scale. (c) Leakage paths recorded in the ledger; a paper with several paths contributes to each. (d) The research fields of the papers rebuilt so far.](/home/ubuntu/rba-experiments4/manuscript/figures/fig1.png){width=100%}
+
+In particular, a large group of papers report every performance figure on the same samples used to
+select the features, with no split at all, so there is no out-of-sample estimate to correct.
+
+58 papers are in the ledger with their evidence recorded, and 15 have been rebuilt and
+evaluated end to end, spanning 18 fields. Availability decided which papers reached this stage, and the
+set is therefore purposive: it supports statements about how much the numbers move in the analyses we could
+rebuild, and not an estimate of how common leakage is in the literature.
+
+### How far the headline numbers move
+
+![What correcting the leakage does. (a) Each paper's primary comparison, with the value under the published order of operations on the horizontal axis and the value when every fitted step is confined to the training folds on the vertical axis; the dashed line is equality, and the colour gives the metric family. (b) The difference A − B, separately for each metric family; the vertical tick is the median. Positive means the corrected run performed worse. (c) The same papers as segments running from the leaky value to the corrected value, coloured by direction. (d) The share of papers that dropped, held or improved, at the pre-specified unchanged band of two percentage points and at the one- and five-point sensitivity analyses.](/home/ubuntu/rba-experiments4/manuscript/figures/fig2.png){width=100%}
+
+Figure 2 shows every rebuilt paper as a pair: the value under the authors' order of operations and the value when
+the same analysis confines each fitted step to the training folds. Differences are reported so that a positive
+value means the corrected run performed worse, and metric families are never pooled. For accuracy-type metrics the
+median difference is 0.0 points over 8 papers (interquartile range -0.4 to
+1.6, largest 19.0); for the area under the ROC curve it is 1.3 points
+over 4 papers (-0.0 to 6.6, largest 19.6).
+
+Pooling only the direction of the change, 31% of papers fell by more than two points,
+62% stayed within two points and 8% improved by more than two points.
+Widening the band to five points leaves 15% dropped and 85% unchanged;
+narrowing it to one point leaves 38% dropped and 46% unchanged. The
+distribution is strongly right-skewed: most corrections change little, and a minority change a great deal.
+
+### Which step is responsible
+
+![Which step the difference comes from. (a) The contribution of each leaking step on its own, taken from the conditions that leave one step as published and correct the rest; points are coloured by metric family and the median is taken within a family, never across families. (b) The same effects grouped by what the step is allowed to see: the labels, or only the inputs. (c) Median contribution by step and downstream model; cells without a paper are left blank rather than drawn as zero. (d) The number of papers behind each cell of (c).](/home/ubuntu/rba-experiments4/manuscript/figures/fig3.png){width=100%}
+
+844 single-step conditions across 19 distinct steps separate the contribution of
+each fitted step from their joint effect (Figure 3). Steps are grouped by what they are allowed to see. The
+largest single-step effects come from batch correction and from scaling or normalisation fitted across the whole
+cohort, not only from supervised feature selection, which is the path the methodological literature emphasises.
+Where several paths coexist, their effects are not additive, and the single-step conditions are reported alongside
+the joint difference rather than summed.
+
+### What the size of the change travels with
+
+![What the size of the difference travels with. The difference A − B against (a) the number of samples, (b) the number of features per sample, (c) the fraction of features the selection step keeps, and (d) the number of leakage paths the paper contains. A rank correlation is shown only where at least ten papers contribute; otherwise the panel states the count.](/home/ubuntu/rba-experiments4/manuscript/figures/fig4.png){width=100%}
+
+Figure 4 relates each paper's difference to the number of samples, the number of features per sample, the fraction
+of features kept by the selection step, and the number of coexisting leakage paths. With 13 papers
+rebuilt, the associations are not yet estimated; the plan fixes a minimum of ten papers per association and the
+panels state the count rather than showing a correlation that the data cannot support.
+
+### Whether the conclusions survive
+
+![Whether the comparisons survive. (a) The rank of each method under the published order against its rank when corrected, for the papers that put several methods on the same data and metric; points are jittered. (b) The margin between the best method and the runner-up before and after correction, with papers whose winner changes drawn in red. (c) The share of method pairs whose order swaps, and the share of papers whose best method changes. (d) The verdict on each paper's own stated conclusion, by criteria fixed before the results were seen.](/home/ubuntu/rba-experiments4/manuscript/figures/fig5.png){width=100%}
+
+![Representative papers in full. Each panel shows one paper's whole ladder of conditions for its primary comparison: the published order, the conditions that leak in exactly one step, the conditions that correct exactly one step, and the fully corrected analysis. The first panels are chosen by the kind of leaking step and not by how far the number moved; the last two are the largest and the smallest change observed.](/home/ubuntu/rba-experiments4/manuscript/figures/fig6.png){width=100%}
+
+Figure 5 asks what happens to the comparisons that the papers rest on: the rank of each method, the margin between
+the best method and the runner-up, and the verdict on each paper's own stated conclusion by criteria fixed before
+the results were seen. Figure 6 shows the full ladder of conditions for representative papers, one per kind of
+leaking step together with the largest and the smallest change observed.
+
+## Discussion
+
+The correction is not a uniform tax on published performance. In the analyses rebuilt so far it leaves most
+results close to where they were and moves a minority a long way, and in a few cases the corrected estimate is
+higher than the leaky one, which is what should be expected when a step fitted on the whole dataset dilutes a
+training-set-specific advantage rather than manufacturing one. Reporting only the cases that fell would
+misrepresent the distribution, and we report all three directions by the same standard.
+
+Three consequences follow for practice. First, the order of operations belongs in the Methods section as
+explicitly as the model and the metric: a large part of the ambiguity we met was not disagreement about what is
+correct but silence about what was done. Second, the steps most often treated as harmless housekeeping —
+normalisation, harmonisation, filtering — carry effects comparable with or larger than supervised selection, so
+confining only the selection step is not enough. Third, a performance drop is a statement about an estimate, not
+a verdict on a paper's biology: a signature whose cross-validated accuracy falls may still be a real signature,
+and we classify each paper's conclusion separately from its number.
+
+### Limitations
+
+The set of papers rebuilt here was determined by what could be downloaded, loaded and matched to labels, and no
+rate of leakage in the literature can be estimated from it. The screen finds papers that say what they did and
+misses papers that do not. Where a paper's text and code disagreed, we report both rather than choosing. Several
+analyses could not be rebuilt at all, for reasons recorded individually in Supplementary Table S9. Our reading of
+the prior literature was assembled by hand after an automated search that missed most of the closest work, which
+is itself a caution about screen-based claims of novelty.
+
+## Methods
+
+### Finding candidate papers
+
+Europe PMC was searched on 2026-12-30 with twelve queries over the whole open full text, not only titles and
+abstracts, each split into six publication periods (up to 2009, 2010-2014, 2015-2019, 2020-2022, 2023-2024,
+2025-2026) so that older work was not crowded out by recent work. The queries pair wording that places a step
+before the evaluation split ("before cross-validation", "prior to splitting", "on the entire dataset") with the
+name of a step that learns from data: feature or variable selection, differential expression, univariate screening,
+standardisation, normalisation, imputation, batch correction, principal component analysis, independent component
+analysis, matrix and tensor factorisation, autoencoders, and synthetic over-sampling. Two further queries catch
+papers that describe a fixed feature set carried into cross-validation without saying when it was fixed. Every
+query, its period, the time of retrieval, the number of hits and the number of records actually retrieved are in
+Supplementary Table S1; where a period returned more records than the retrieval cap, the shortfall is listed there,
+and those records are missing from the screen. Records were merged on digital object identifier, PubMed identifier,
+PubMed Central identifier and normalised title. Reviews, editorials, letters, comments, errata and retractions were
+removed by publication type.
+
+### Deciding which papers to read
+
+Full text was fetched for every record in PubMed Central that survived the type filter. Each document was split
+into sentences, keeping the title of the section each sentence came from, and a sentence was kept when it named a
+step that learns from data and either placed it before the evaluation split or applied it to the whole dataset,
+cohort or sample. Papers were then separated into those that contain such a step and those whose subject is
+leakage itself; the latter are prior work, not audit material, and are listed separately. The screen is a way of
+ordering reading, not a measurement: papers that use the whole data without saying so are not found by it, and the
+set that reaches the audit is therefore not a sample from which a rate of leakage in the literature could be
+estimated.
+
+### Reading a paper
+
+For every paper that was read in full, the sentences that fix the order of operations were recorded verbatim with
+their section titles, and each path by which information from held-out samples reaches a fitted step was classified:
+supervised feature selection (L1), unsupervised preprocessing such as standardisation, imputation or batch
+correction (L2), representation learning such as principal component analysis, matrix or tensor factorisation or an
+autoencoder (L3), selection of components by their relation to the outcome (L4), resampling such as synthetic
+over-sampling (L5), and selection of features, ranks, models or hyperparameters using the same cross-validation that
+is reported as the result (L6). The strength of the evidence was recorded separately: stated in the text with the
+cross-validation it refers to (E1), fixed unambiguously by the text, an equation or a figure (E2), ambiguous in the
+text but settled by released code (E3), suspected but not established (E4), correct handling confirmed (E5), or a
+different evaluation aim, so outside the scope (E6). Papers settled only by code are counted separately throughout.
+
+A step that uses nothing beyond the sample it transforms is not a path: scaling each sample to its own mean and
+variance, logarithms, fixed external references, projections used only for a figure, and selection carried out
+inside a training set. Where a paper's text and its released code disagree, both are reported and the paper is held
+until the version that produced the published numbers can be identified.
+
+### Rebuilding a benchmark
+
+Each audited paper was rebuilt from its own data with its own model, cross-validation scheme, hyperparameters,
+search budget and metric. Five conditions were compared. P is the value printed in the paper. A0 reproduces the
+authors' analysis as closely as their code, environment and split allow, including, where they did so, evaluation
+on synthetic samples. A keeps the authors' order of operations but uses the outer folds, seeds and evaluation
+samples shared with the corrected run. B fits every step that learns from data inside the training part of each
+outer fold and applies the fixed result to the held-out samples; where the paper chooses a feature count, a rank, a
+model or a hyperparameter, B makes that choice by an inner cross-validation within each outer training set, and
+where the paper fixed them, no inner loop was added. Conditions of the form C correct one step and leave the rest as
+published; conditions of the form K leave one step as published and correct the rest, which together separate the
+contribution of each step from their joint effect. Simple baselines were added where a paper's claim rests on a
+comparison. The difference of interest is A minus B; the difference between the printed value and the corrected run
+mixes it with everything that failed to reproduce, and is never reported as the effect of the correction.
+
+For a decomposition, placing a held-out sample in a space built from the training samples is part of the method and
+is stated explicitly: for principal components, the centring, scaling and directions estimated on the training rows
+are applied unchanged; for non-negative factorisation, the basis is held fixed and the coordinates of a new sample
+are found by non-negative least squares; for canonical polyadic and Tucker decompositions, the factors of the modes
+other than the sample mode, and the core, are held fixed and the sample's coordinates are found by least squares on
+the sample-mode unfolding. Each implementation was checked by confirming that it returns the training samples'
+own coordinates when applied to the training data. Where no such extension exists, because the construction of the
+input itself needs the held-out label, the paper is reported as a structural case rather than forced into a
+substitute analysis.
+
+### What was measured
+
+Each paper's own metric decides its result. Classification was summarised by accuracy, balanced accuracy, the area
+under the ROC curve, average precision, F1, Matthews correlation, sensitivity, specificity, log loss and the Brier
+score; regression by root mean squared error, mean absolute error, the coefficient of determination and rank and
+product-moment correlation; survival by Harrell's concordance. Areas under curves were computed from the pooled
+held-out predictions of all folds rather than averaged over folds, which for leave-one-out is the only definition
+available. Differences are reported so that a positive value means the corrected run performed worse: for a metric
+where larger is better, A minus B, and for an error, B minus A. Metrics are never averaged across families; a
+difference in the area under a ROC curve and a difference in a root mean squared error are reported separately,
+and only the counts of papers whose result dropped, held or improved are pooled, using a band of two percentage
+points, with one and five points as sensitivity analyses. One comparison represents each paper, chosen by a rule
+fixed before the results were seen: the task and metric the paper's abstract reports first for the model it
+proposes or singles out. Intervals around a paper's own difference come from a paired bootstrap over its samples,
+resampling the same samples for both conditions; intervals across papers come from a bootstrap over papers,
+repeated with papers that share a public dataset resampled as one cluster.
+
+## Data and code availability
+
+Every accession, retrieval time and checksum is recorded in Supplementary Table S3. The analysis code, the study
+ledger, the aggregated tables and the per-sample held-out predictions for every condition accompany this report.
+No data were obtained under restricted access, and no authors were contacted.
+
+# References
+
+::: {#refs}
+:::

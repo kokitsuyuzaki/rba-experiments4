@@ -136,6 +136,9 @@ if __name__ == "__main__":
                             "the leading left singular vectors, sum_k (d_k V[g,k])^2, over the "
                             "components whose squared singular value is above the average",
                             "removeBatchEffect is implemented as recentring each batch on the mean of "
-                            "the fitting rows"])
+                            "the fitting rows",
+                            "team 1 'filtered out samples considered as outliers'; no list of the excluded "
+                            "arrays is published, so all 735 are kept here. This cannot favour either "
+                            "condition, since the same arrays are used in all of them."])
     (ROOT / "studies/N0119/results.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))

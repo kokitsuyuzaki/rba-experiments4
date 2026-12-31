@@ -4,44 +4,100 @@ pmid: 32752173
 pmcid: PMC7465093
 title: "CpG-Islands as Markers for Liquid Biopsies of Cancer Patients."
 year: 2020
-journal: "Cells"
+journal: Cells
 field: epigenomics
 data:
   accession: "GSE110185;GSE122126;GSE130748;GSE77056;GSE77269;GSE99036;GSE129374;GSE40279"
   source: "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE40nnn/GSE40279/matrix/GSE40279_series_matrix.txt.gz"
-  files: "seven of the eight GEO series matrices (GSE40279, GSE77269, GSE77056, GSE129374, GSE130748, GSE99036, GSE110185); GSE122126 has no series matrix"
+  files: >-
+    seven series matrices with beta values (GSE40279, GSE77056, GSE129374, GSE130748, GSE99036, GSE110185 and
+    GSE122126-GPL21145, the last added by this audit: the per-platform file, not GSE122126_series_matrix,
+    which does not exist) plus GSE77269, whose series matrix declares 0 data rows per array
   n_samples: 229
   n_features: ""
-  target: "tissue of origin of cell-free DNA / blood versus solid tissue CpG island methylation"
+  target: "cancerous (35 HCC solid tumours + 22 HCC cfDNA) versus healthy (10 healthy cfDNA + 125 whole blood + 37 PBMC) CpG-island methylation"
   download_ok: "partial"
-  download_bytes: 1705303334
+  download_bytes: 1812890123
 code:
   url: ""
-  note: "no code or repository is given"
+  note: >-
+    section 2.4 says "The scripts are available in a Github repository linked in the Supplementary Materials",
+    but the article carries no supplementary-material section and no repository URL; CODE_MISSING.
 leakage:
-  classes: [L1, L2]
+  classes: [L1, L6]
   evidence_level: E1
   quotes:
-    - section: "2. Materials and Methods > 2.2. Data Processing"
+    - section: "Table 2 caption"
+      text: "The features were selected from the complete dataset."
+    - section: "3.2. Feature Selection and Supervised Analysis Can Differentiate between Liquid Biopsies of Healthy Individuals and HCC Patients"
+      text: "Given a set composed of all the datasets shown above, a random forest trained with features selected by all three feature selections was able to identify cfDNA samples as healthy or cancerous. The dataset was split randomly to a training set of 60% of the sample size and a test set of 40%. Using ANOVA in combination with random forest yielded an average accuracy score of 0.98 +/- 0.009 in a 10-fold cross validation"
+    - section: "3.2 (same paragraph)"
+      text: "The AUROC and average precision score are nearly 1 in all three combinations, which is due to using AUROC as a scoring function for the hyperparameter tuning."
+    - section: "2.2. Data Processing"
       text: "The normalisation was done with all samples in one set after combining them and discarding sites that do not occur in all samples."
   paths:
-    L1: "the ANOVA, mutual-information and LASSO feature selection runs over all samples before the 60/40 split and the 10-fold cross-validation"
-    L2: "normalisation is fitted with all samples in one set after merging the eight series, and the CpG sites retained are those present in all samples"
+    L1: >-
+      the ANOVA F-value, mutual-information and LASSO selections of 1-10 CpG islands run over all 229 samples
+      and all their labels before the 60/40 split and before the 10-fold cross-validation whose accuracy is
+      reported; the Table 2 caption states it outright
+    L6: >-
+      the random forest's hyperparameters are chosen by a 500-iteration random search scored by AUROC on the
+      same evaluation whose AUROC is then reported, and the authors themselves attribute the near-1 AUROC to it
   not_leakage:
     - "beta-value computation from methylated and unmethylated intensities is per-sample"
+    - >-
+      BMIQ, the normalisation named in section 2.2, rescales each array's type II probes onto a beta mixture
+      fitted to that same array's type I probes (Teschendorff et al. 2013) and RnBeads applies it array by
+      array, so on this audit's reading the quoted sentence describes the combined RnBeads set and the
+      intersection of shared sites rather than a cross-sample estimator.  The triage row classified that
+      sentence as L2; it is recorded here as LEAK_UNCERTAIN rather than established, and in any case it could
+      not be tested for the same data reason as the rest.
+    - >-
+      averaging the CpG sites of an island into one island value is a within-sample operation
+  note: >-
+    the per-series subsets are in fact fully specified (see reproduction.cohort below); the triage warning
+    about them does not hold.
 pipeline:
-  preprocessing: "normalisation of all samples together after merging the eight series, followed by ANOVA, mutual-information and LASSO feature selection applied before the 60/40 split and the 10-fold cross-validation"
-  feature_selection: "ANOVA, mutual information and LASSO selection over all samples before the split"
-  dimension_reduction: "ANOVA / mutual information / LASSO feature selection on all samples"
-  model: "Random Forest"
-  cv: "10-fold inside a 60/40 split"
+  preprocessing: "RnBeads import of the eight series, SNP-site filtering and per-series quality control, BMIQ normalisation, sites not present in all samples discarded, CpG-island value = mean of its sites"
+  feature_selection: "ANOVA F-value, mutual information or LASSO (l1 logistic regression), k = 1..10 islands, fitted on all 229 samples"
+  dimension_reduction: "the feature selection itself"
+  model: "Random Forest, hyperparameters by 500-iteration random search scored by AUROC"
+  cv: "10-fold cross-validation inside a 60/40 split"
 primary:
-  task: "tissue of origin from CpG island methylation"
-  model: "Random Forest"
+  task: "cancerous versus healthy CpG-island methylation over the complete set of samples"
+  model: "Random Forest with ANOVA feature selection"
   metric: "accuracy"
   published_value: 0.98
-  published_claim: "accuracy of 0.98 with ANOVA feature selection"
+  published_claim: "Using ANOVA in combination with random forest yielded an average accuracy score of 0.98 +/- 0.009 in a 10-fold cross validation, in which specificity was 0.96 +/- 0.048 and sensitivity was 0.97 +/- 0.038"
   claim_type: metric_value
 reproduction:
   fidelity: ""
-  note: "not yet reproduced; triage only"
+  verdict: not_assessable
+  reason_code: RAW_MISSING
+  secondary_reason_code: ENV_FAIL
+  cohort:
+    identified: 229
+    published: 229
+    detail: >-
+      prepare.py names all 229 samples and reproduces every per-series count of Table 1 exactly: GSE110185 2,
+      GSE122126 8, GSE130748 37, GSE77056 24, GSE77269 20, GSE99036 15, GSE129374 22, GSE40279 101.  Table 1
+      interchanges the accessions of its two healthy-cfDNA rows -- "cfDNA_NCF_pool_x" is GSE110185's own
+      naming for its two no-colorectal-finding pools and "cf_Moss_x" is Moss et al., GSE122126, whose healthy
+      cfDNA is eight pooled arrays -- which also explains the "8 listed, 6 deposited" discrepancy flagged at
+      triage.  The GSE40279 subset ("patients younger than 49", 101 arrays), the GSE77056 subset (the 24
+      non-addict controls), the GSE99036 subset (15 arrays titled "Hepatocellular carcinoma YSHxxx"), the
+      GSE129374 subset (22 Cirrhosis_with_HCC plasma samples) and the GSE77269 subset (20 primary tumours)
+      all follow from fields deposited in GEO.
+  blocker: >-
+    GSE77269 deposits no processed values: its series matrix declares 0 data rows for all 60 arrays and the
+    only supplementary file is a 932 MB tar of 450k IDATs.  Those 20 arrays are 20 of the 35 HCC solid
+    tumours, one of the two cancerous groups.  Converting IDATs to beta values needs minfi, sesame, RnBeads or
+    methylprep; none is present in either environment.  Moreover the other 209 samples' beta values come from
+    eight different submitter pipelines, whereas the paper normalised all 229 together in RnBeads, so
+    reproducing the matrix that enters the feature selection would mean re-running the authors' pipeline from
+    IDATs for every series, not only for GSE77269.  Running the conditions on the 209 available samples would
+    leave 15 of 35 solid tumours and so evaluate a different cohort, which section 3 of the analysis plan
+    excludes.
+  note: >-
+    No condition was run and nothing was tuned towards the published 0.98.  The leak itself is recorded at E1
+    on the authors' own words and is a strong L1 + L6 case; what is missing is the input matrix.

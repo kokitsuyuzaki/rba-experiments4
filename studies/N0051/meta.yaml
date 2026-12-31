@@ -9,39 +9,144 @@ field: transcriptomics
 data:
   accession: TCGA-LIHC
   source: https://portal.gdc.cancer.gov/projects/TCGA-LIHC
-  files: 424 open-access STAR gene-count files (371 primary tumour, 3 recurrent tumour, 50 solid tissue normal) plus the GDC case clinical table with vital status and follow-up days
-  n_samples: 342
-  n_features: "" # not stated by the paper; 16901 GENCODE v36 lncRNA genes are available, and the paper reports 307 PR-lncRNAs, 209 differentially expressed and 71 univariate-Cox candidates
-  target: overall survival (time and event) of TCGA-LIHC hepatocellular carcinoma patients; patients with survival time < 30 days or missing expression were excluded (n = 35 of 377)
+  files: >-
+    424 open-access STAR gene-count files (369 primary tumour 01A, 2 01B, 2 02A, 1 02B, 50 solid-tissue-normal
+    11A; 371 unique patients) plus two GDC case tables, TCGA-LIHC.clinical.tsv and
+    TCGA-LIHC.clinical_followups.tsv (see downloads.tsv)
+  n_samples: 344
+  n_features: 6386
+  target: >-
+    overall survival (days and event) of TCGA-LIHC hepatocellular carcinoma patients; days_to_death for the dead,
+    the latest recorded follow-up day otherwise
+  sample_count_note: >-
+    The paper reports 377 cases and excludes 35 for "survival time of patients less than those of 30 days or
+    those who have missing expression data", leaving 342. Applying that rule to the GDC release of 2026-12-31
+    leaves 344: of 377 cases, 6 have no tumour RNA-seq, 1 has no survival time at all and 26 have an overall
+    survival under 30 days. The 2-patient difference is not reconciled and nothing was adjusted to close it; the
+    first clinical table fetched, which carries only diagnoses.0.days_to_last_follow_up, is missing a follow-up
+    day for 34 of the 245 living patients, and the follow_ups entity of the same open endpoint was fetched to
+    fill them (one case remains without any time and is dropped).
+  feature_count_note: >-
+    The paper reports "the matrix expression of 52 PRGs and 4,668 lncRNAs" and gives no annotation release or
+    filter. GENCODE v36, which the current GDC STAR files use, annotates 16,901 genes with gene_type "lncRNA".
+    This audit keeps the 6,386 of them with TPM > 0 in at least half the tumour samples. All five lncRNAs of the
+    published signature are present. The paper's 4,668 cannot be reconstructed from the text.
 code:
   url: ""
   note: no code or repository is given; the paper names R 4.1.0, Perl, caret, glmnet, survival, rms, RCircos and GSVA
 leakage:
-  classes: [L1]
+  classes: [L1, L2]
   evidence_level: E1
   quotes:
-    - section: Development of a Risk Model Based on PR-lncRNAs Along With Validation Among HCC Patients
-      text: "Then, using univariate Cox regression analysis, 71 pyroptosis-associated prognostic lncRNAs were filtered from the entire dataset (Figure 3B, Supplementary Table 3)."
-    - section: Construction and Validation of the Risk Signature
-      text: "The screening process was conducted using the univariate Cox regression (P < 0.05) analysis to further investigate the correlation of PR-lncRNAs to OS among HCC patients. The complete dataset enrolled for training and testing at a ratio of 7:3 was chosen randomly"
+    - section: "Results: Development of a Risk Model Based on PR-lncRNAs Along With Validation Among HCC Patients"
+      text: >-
+        Then, using univariate Cox regression analysis, 71 pyroptosis-associated prognostic lncRNAs were filtered
+        from the entire dataset (Figure 3B, Supplementary Table 3).
+    - section: "Materials and Methods: Construction and Validation of the Risk Signature"
+      text: >-
+        The screening process was conducted using the univariate Cox regression (P < 0.05) analysis to further
+        investigate the correlation of PR-lncRNAs to OS among HCC patients. The complete dataset enrolled for
+        training and testing at a ratio of 7:3 was chosen randomly employing the R project "caret" package
+    - section: "Materials and Methods: Identification Pyroptosis-Related Genes and PR-lncRNAs"
+      text: >-
+        The corelation between PRGs and the lncRNAs was identified using Pearson's correlation analysis while
+        keeping |Pearson R| > 0.4 and P < 0.001. We conducted a differential expression analysis of PR-lncRNAs
+        using the P < 0.05 and |log2FC| >= 1 criterion.
   paths:
-    L1: the univariate Cox screen that reduced 209 differentially expressed PR-lncRNAs to 71 candidates used the survival labels of all 342 patients, including the 102 patients of the testing set on which the reported AUCs were computed; the differential expression step that produced those 209 lncRNAs likewise used the tumour/normal labels of every sample
+    L1: >-
+      the univariate Cox screen that cut 209 differentially expressed PR-lncRNAs down to 71 candidates used the
+      survival labels of the entire dataset, the 102 testing patients on whom the reported AUCs were computed
+      included, before the 7:3 split was drawn
+    L2: >-
+      the Pearson co-expression filter against the 52 pyroptosis-related genes and the tumour-versus-normal
+      differential expression filter are both computed on every sample, so each held-out patient's own
+      expression values decide which features the model may use. Neither uses the survival outcome, which is why
+      they are recorded as L2 and not L1.
   not_leakage:
-    - the principal component analyses in Figure 7 are used only to visualise the separation of the risk groups and do not enter the risk score
-    - the 10-fold cross-validation inside glmnet is used only to pick the LASSO penalty within the training set
+    - >-
+      the LASSO penalty is chosen by 10-fold cross-validation inside the training set only, and the multivariate
+      Cox model is reduced on the training set only
+    - >-
+      the principal component analyses of Figure 7 only visualise the separation of the risk groups and do not
+      enter the risk score
+    - >-
+      the 50 solid-tissue-normal arrays are a fixed reference panel in every condition: they are never
+      evaluated, carry no survival outcome and are not rows of the matrix, so they cannot carry a held-out
+      patient's label. Only the tumour side of the differential-expression comparison is refitted in condition B.
 pipeline:
-  preprocessing: Pearson co-expression filter of lncRNAs against 52 pyroptosis-related genes (|R| > 0.4, P < 0.001) and differential expression of the resulting PR-lncRNAs (P < 0.05, |log2FC| >= 1), both on all samples
-  feature_selection: univariate Cox regression (P < 0.05) on the entire dataset, then LASSO Cox in the training set, then multivariate Cox with the lowest AIC
+  preprocessing: >-
+    Pearson co-expression filter of lncRNAs against the 52 pyroptosis-related genes (|R| > 0.4, P < 0.001) and
+    differential expression of the resulting PR-lncRNAs against solid-tissue normal (P < 0.05, |log2FC| >= 1),
+    both on all samples
+  feature_selection: >-
+    univariate Cox regression (P < 0.05) on the entire dataset, then LASSO Cox in the training set with the
+    penalty from a 10-fold cross-validation, then a multivariate Cox model at the lowest AIC
   dimension_reduction: none for prediction (PCA is visualisation only)
   model: linear risk score from the multivariate Cox coefficients of five PR-lncRNAs
-  cv: single random 7:3 training/testing split of the 342 TCGA-LIHC patients (cv_type = holdout); results are also reported on the entire dataset
+  cv: >-
+    single random 7:3 training/testing split of the 342 patients (cv_type = holdout); results are also reported
+    on the training set and on the entire dataset
 primary:
   task: overall survival of TCGA-LIHC hepatocellular carcinoma patients in the testing set
-  model: five-PR-lncRNA Cox risk score
-  metric: time-dependent AUROC at 1 year in the testing dataset
+  model: the five-PR-lncRNA Cox risk score
+  metric: auroc_1y
   published_value: 0.735
-  published_claim: "The AUC values of the OS were found out to be 0.735, 0.763, and 0.714 for the 1, 3, and 5 years of survival in the test dataset, respectively"
+  published_value_source: >-
+    Results, Prognostic Risk Model Evaluation: "The AUC values of the OS were found out to be 0.735, 0.763, and
+    0.714 for the 1, 3, and 5 years of survival in the test dataset, respectively (Figure 5B)". The 1-year value
+    is the first of the testing-set series, which is the first set the abstract-level claim rests on; the 3- and
+    5-year values are reported alongside as secondary.
+  published_claim: >-
+    "The AUC values of the OS were found out to be 0.735, 0.763, and 0.714 for the 1, 3, and 5 years of survival
+    in the test dataset, respectively"
   claim_type: discrimination_level
+  secondary_published_values:
+    auroc_1y_training: 0.775
+    auroc_3y_training: 0.718
+    auroc_5y_training: 0.688
+    auroc_1y_entire: 0.760
+    auroc_3y_entire: 0.726
+    auroc_5y_entire: 0.683
+    auroc_3y_testing: 0.763
+    auroc_5y_testing: 0.714
+    cindex_signature_entire: 0.707
+    n_training: 240
+    n_testing: 102
 reproduction:
-  fidelity: ""
-  note: "to be filled in later; triage only. No pipeline has been written. Downloads verified on 2026-12-31: 425 files, 1787425722 bytes, all status ok (see downloads.tsv). The 424 STAR gene-count files parse (GENCODE v36, 60660 genes of which 16901 annotated lncRNA, with counts, TPM and FPKM), covering 369 01A + 2 01B + 2 02A + 1 02B tumour and 50 11A normal samples from 371 unique patients, all of which match a submitter_id in the GDC clinical table; that table holds all 377 TCGA-LIHC cases with vital_status (245 alive, 132 dead) and days_to_death / days_to_last_follow_up."
+  fidelity: F3
+  assumptions:
+    - >-
+      The lncRNA matrix is TPM from the GDC STAR gene counts, restricted to GENCODE v36 genes of type "lncRNA"
+      that are expressed (TPM > 0 in at least half the tumour samples). The paper names no annotation release,
+      no quantification and no filter, and its 4,668 lncRNAs cannot be reproduced.
+    - >-
+      Supplementary Table 1, which lists the 52 pyroptosis-related genes, is not part of the fetched full text.
+      The union of the MSigDB REACTOME_PYROPTOSIS set and the pyroptosis list of the paper's reference (13) is
+      used; it has exactly 52 symbols and all 52 match a protein-coding gene in GENCODE v36.
+    - >-
+      The differential-expression test is the Mann-Whitney U test on TPM with log2 fold change of the group
+      means, which is one of the two tests the paper's Statistical Analysis section names ("The t-test or
+      Mann-Whitney U test was used to compare two independent groups"); the paper does not say which was used
+      for this step, nor which software.
+    - >-
+      The LASSO penalty is chosen by 10-fold cross-validation of the Cox partial-likelihood deviance, computed
+      as cv.glmnet does for Cox (full-data partial likelihood minus the leave-fold-out one). The multivariate
+      Cox model is then reduced by backward selection on the AIC; the paper says only "multivariate Cox
+      regression analysis and the lowest Akaike information criterion (AIC) value" and does not give a direction.
+    - >-
+      The 7:3 split is a plain random split (ShuffleSplit), repeated over 20 seeds per section 6 of the plan.
+      caret::createDataPartition, which the paper names, has no stated stratification variable here.
+    - >-
+      The time-dependent AUC is Heagerty's Kaplan-Meier estimator, the method of R survivalROC, validated
+      against lifelines' Kaplan-Meier fit. The paper says only "time-dependent receiver operating curves (ROC)"
+      and names no package.
+    - >-
+      The co-expression and differential-expression filters are applied in the opposite order from the paper's.
+      Both are per-feature criteria that do not depend on which other features are present, so their
+      intersection - and therefore the feature set - is identical in either order; the reordering only lets the
+      fixed normal panel keep the full set of lncRNA columns.
+  a0_note: >-
+    A0 is identical to A here. The authors released no code and give no seed for the single random 7:3 split, so
+    the exact split cannot be rerun; there are no synthetic samples and no separate evaluation set, so the
+    paper's order of operations on the same cohort with the same split scheme is condition A itself. The verdict
+    below therefore compares A with P.

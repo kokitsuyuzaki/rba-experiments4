@@ -50,7 +50,7 @@ def main():
     if d.leak_count.notna().any():
         axs[1, 1].set_xticks(sorted(int(v) for v in d.leak_count.dropna().unique()))
 
-    print(save(fig, FIG / "fig4_factors"))
+    print(save(fig, FIG / "fig4"))
 
 
 main()

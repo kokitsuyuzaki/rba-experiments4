@@ -54,11 +54,13 @@ def extend(nm):
         g1 = min(g0 + step, ng)
         a, b = bounds[g0], bounds[g1]
         blk = np.asarray(Y[a:b], np.float32)
-        sub = g[a:b] - g0
         for k in range(g1 - g0):
-            ii = np.flatnonzero(sub == k)
-            aff = np.median(blk[ii][:, fitj] - fit[g0 + k][None, :], axis=1)
-            res[g0 + k, rest] = np.median(blk[ii][:, rest] - aff[:, None], axis=0)
+            ii = slice(bounds[g0 + k] - a, bounds[g0 + k + 1] - a)
+            p = blk[ii]
+            # probe affinities held fixed at the fitting arrays' median residual, then one polish step
+            # for the held-out arrays: the single-pass out-of-sample extension frozen RMA uses
+            aff = np.median(p[:, fitj] - fit[g0 + k][None, :], axis=1)
+            res[g0 + k, rest] = np.median(p[:, rest] - aff[:, None], axis=0)
         print(f"  extend {nm} {g1}/{ng}", flush=True)
     np.save(OUT / f"expr_{nm}.npy", res)
     print(f"expr_{nm}.npy written", res.shape)
