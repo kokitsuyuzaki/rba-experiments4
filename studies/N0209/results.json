@@ -1,0 +1,207 @@
+{
+ "n_samples": 941,
+ "n_sle": 763,
+ "n_ctl": 178,
+ "n_samples_published": 943,
+ "n_genes_merged": 12726,
+ "n_genes_published": 13111,
+ "n_features": 186,
+ "n_gene_set_members": 211,
+ "n_features_published": 189,
+ "cohort_check": [
+  {
+   "batch": "GSE110174",
+   "sle_rebuilt": 144,
+   "sle_published": 144,
+   "ctl_rebuilt": 10,
+   "ctl_published": 10
+  },
+  {
+   "batch": "GSE39088",
+   "sle_rebuilt": 20,
+   "sle_published": 20,
+   "ctl_rebuilt": 46,
+   "ctl_published": 46
+  },
+  {
+   "batch": "GSE61635",
+   "sle_rebuilt": 64,
+   "sle_published": 64,
+   "ctl_rebuilt": 30,
+   "ctl_published": 30
+  },
+  {
+   "batch": "GSE45291",
+   "sle_rebuilt": 292,
+   "sle_published": 292,
+   "ctl_rebuilt": 20,
+   "ctl_published": 20
+  },
+  {
+   "batch": "GSE185047",
+   "sle_rebuilt": 87,
+   "sle_published": 87,
+   "ctl_rebuilt": 10,
+   "ctl_published": 10
+  },
+  {
+   "batch": "GSE29536_b1",
+   "sle_rebuilt": 16,
+   "sle_published": 16,
+   "ctl_rebuilt": 11,
+   "ctl_published": 11
+  },
+  {
+   "batch": "GSE29536_b2",
+   "sle_rebuilt": 80,
+   "sle_published": 80,
+   "ctl_rebuilt": 14,
+   "ctl_published": 14
+  },
+  {
+   "batch": "GSE22098",
+   "sle_rebuilt": 28,
+   "sle_published": 28,
+   "ctl_rebuilt": 17,
+   "ctl_published": 17
+  },
+  {
+   "batch": "GSE72326",
+   "sle_rebuilt": 32,
+   "sle_published": 34,
+   "ctl_rebuilt": 20,
+   "ctl_published": 20
+  }
+ ],
+ "published_value": 0.979,
+ "published_claim": "Our best model achieved an AUC of 0.979 (Figure 2B) using the combination of IFN, TNF induced genes, and Mito Large Ribo gene sets",
+ "seeds": 20,
+ "grid": {
+  "est__C": [
+   0.03125,
+   1.0,
+   32.0,
+   1024.0,
+   32768.0
+  ],
+  "est__gamma": [
+   0.0001,
+   0.001,
+   0.01
+  ]
+ },
+ "conditions": {
+  "A": {
+   "accuracy": 0.9259717314487631,
+   "balanced_accuracy": 0.824415736697396,
+   "mcc": 0.7454391442487358,
+   "f1_macro": 0.8636710305448874,
+   "auroc": 0.9698285621866407,
+   "auprc": 0.992347381873936,
+   "f1": 0.9558156585128451,
+   "sensitivity": 0.9886462882096069,
+   "specificity": 0.6601851851851851,
+   "precision": 0.9251803638087444
+  },
+  "B": {
+   "accuracy": 0.9245583038869256,
+   "balanced_accuracy": 0.8200044476791202,
+   "mcc": 0.7400915088262646,
+   "f1_macro": 0.860257564751951,
+   "auroc": 0.9747290959081351,
+   "auprc": 0.9937423714560893,
+   "f1": 0.9550347724534403,
+   "sensitivity": 0.9890829694323143,
+   "specificity": 0.6509259259259259,
+   "precision": 0.9233468787995545
+  },
+  "K_combat": {
+   "accuracy": 0.9259717314487631,
+   "balanced_accuracy": 0.824415736697396,
+   "mcc": 0.7454391442487358,
+   "f1_macro": 0.8636710305448874,
+   "auroc": 0.9698285621866407,
+   "auprc": 0.992347381873936,
+   "f1": 0.9558156585128451,
+   "sensitivity": 0.9886462882096069,
+   "specificity": 0.6601851851851851,
+   "precision": 0.9251803638087444
+  },
+  "C_combat": {
+   "accuracy": 0.9245583038869256,
+   "balanced_accuracy": 0.8200044476791202,
+   "mcc": 0.7400915088262646,
+   "f1_macro": 0.860257564751951,
+   "auroc": 0.9747290959081351,
+   "auprc": 0.9937423714560893,
+   "f1": 0.9550347724534403,
+   "sensitivity": 0.9890829694323143,
+   "specificity": 0.6509259259259259,
+   "precision": 0.9233468787995545
+  }
+ },
+ "auroc_per_seed": {
+  "A": [
+   0.9843118227397702,
+   0.9585152838427948,
+   0.9668445738314735,
+   0.9700792495552322,
+   0.9670871745107553,
+   0.9735565259582726,
+   0.9788128740093806,
+   0.9743651948892124,
+   0.9693514475173864,
+   0.9753355976063399,
+   0.9719391880963933,
+   0.9802684780850719,
+   0.9830179524502669,
+   0.9604560892770501,
+   0.9700792495552321,
+   0.977438136826783,
+   0.9674915089762252,
+   0.9471939188096393,
+   0.9695940481966683,
+   0.9508329289988678
+  ],
+  "B": [
+   0.9852822254568979,
+   0.9640950994662785,
+   0.9772764030405952,
+   0.9787320071162865,
+   0.9725052563480511,
+   0.9754973313925279,
+   0.9802684780850719,
+   0.9766294678958434,
+   0.9759016658579978,
+   0.9782468057577227,
+   0.9735565259582726,
+   0.9830988193433609,
+   0.9839883551673945,
+   0.9690279799450106,
+   0.9722626556687691,
+   0.9786511402231926,
+   0.9749312631408702,
+   0.9621542940320233,
+   0.9758207989649037,
+   0.9566553453016335
+  ]
+ },
+ "A0_note": "the authors' own 70/30 split is not identifiable, so condition A -- the paper's order of operations over repeated stratified 70/30 splits -- stands in for A0",
+ "A0_auroc": 0.9698285621866407,
+ "A0_auroc_range": [
+  0.9471939188096393,
+  0.9843118227397702
+ ],
+ "delta_A_minus_B_pp": {
+  "auroc": -0.4900533721494349,
+  "accuracy": 0.1413427561837488,
+  "f1": 0.07808860594048506
+ },
+ "ci_A_vs_B": {
+  "auroc": [
+   -0.004900533721494393,
+   -0.01783992493390552,
+   0.0019413579368024007
+  ]
+ }
+}

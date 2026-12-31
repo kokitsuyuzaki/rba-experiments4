@@ -73,9 +73,10 @@ def one_fold(X, genes, y, groups, string_by_gene, tr, te, leaky, seed, fold):
     Xtr, ytr, Xte, fitted = transform_fold(p, X, y, tr, te, frozenset(leaky), seed)
     keep = surviving(fitted, X.shape[1])
     gsel = genes[keep]
-    ea, eb, ec = string_by_gene
-    m = np.isin(ea, gsel) & np.isin(eb, gsel)
-    ei, ew = build_graph(Xtr, gsel, list(zip(ea[m], eb[m], ec[m])))
+    ea, eb, ec, gname = string_by_gene          # endpoints as positions in the full gene axis
+    kept = np.zeros(len(gname), bool); kept[keep] = True
+    m = kept[ea] & kept[eb]
+    ei, ew = build_graph(Xtr, gsel, list(zip(gname[ea[m]], gname[eb[m]], ec[m])))
     # inner validation partition for the honest epoch choice: one group-stratified fifth of the training rows
     inner = next(iter(StratifiedGroupKFold(5, shuffle=True, random_state=seed * 97 + fold)
                       .split(tr, y[tr], groups[tr])))
@@ -98,7 +99,10 @@ def _safe_auc(y, s):
 
 def main():
     X, genes, y, groups, ids, edf = load()
-    string_by_gene = (edf["a"].to_numpy(), edf["b"].to_numpy(), edf["confidence"].to_numpy(float))
+    pos = {g: i for i, g in enumerate(genes)}
+    ia = edf["a"].map(pos).to_numpy(); ib = edf["b"].map(pos).to_numpy()
+    ok = ~(pd.isna(ia) | pd.isna(ib))
+    string_by_gene = (ia[ok].astype(int), ib[ok].astype(int), edf["confidence"].to_numpy(float)[ok], genes)
     print("participants", X.shape, "ADHD", int(y.sum()), "twin groups",
           int(sum(g.startswith("pair_") for g in np.unique(groups))), flush=True)
 

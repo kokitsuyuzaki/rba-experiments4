@@ -1,0 +1,407 @@
+{
+ "n_samples": 107,
+ "n_genes": 13101,
+ "class_counts": {
+  "tumour": 58,
+  "normal": 49
+ },
+ "published": {
+  "value": "",
+  "note": "the AUC, accuracy, sensitivity and specificity of the eleven methods on the real datasets are shown only in figure panels (Fig. 3G-H, 4C-F, 6F-I) and in the appendix tables A.1-A.3, which are not in the open-access record, so no printed number can be quoted",
+  "claim": "MSPJ had the best performance in most small gene expression datasets"
+ },
+ "mspj_on_all_samples": {
+  "n_meta_list": 5688,
+  "n_permutation_list": 7560,
+  "n_intersection": 5688,
+  "n_subsets_used": 40,
+  "top10_by_pvalue": [
+   "FAM107A",
+   "EDNRB",
+   "CA4",
+   "CD36",
+   "NPR1",
+   "CDH5",
+   "HIGD1B",
+   "JAM2",
+   "VWF",
+   "TCF21"
+  ],
+  "top10_by_released_code_row_order": [
+   "AACS",
+   "AAMP",
+   "AARS",
+   "AASDHPPT",
+   "AATF",
+   "ABCA12",
+   "ABCA4",
+   "ABCB4",
+   "ABCB6",
+   "ABCB8"
+  ],
+  "top10_inside_svmrfe_top30pct": {
+   "FAM107A": true,
+   "EDNRB": true,
+   "CA4": true,
+   "CD36": true,
+   "NPR1": true,
+   "CDH5": true,
+   "HIGD1B": true,
+   "JAM2": true,
+   "VWF": true,
+   "TCF21": true
+  }
+ },
+ "selected_on_all_samples": {
+  "limma": [
+   "AGER",
+   "CA4",
+   "CD36",
+   "CDH5",
+   "EDNRB",
+   "FAM107A",
+   "HIGD1B",
+   "JAM2",
+   "NPR1",
+   "TCF21"
+  ],
+  "t-test": [
+   "AGER",
+   "CD36",
+   "CDH5",
+   "FAM107A",
+   "HIGD1B",
+   "LDB2",
+   "PECAM1",
+   "SPP1",
+   "STARD13",
+   "VWF"
+  ],
+  "Wilcoxon": [
+   "A2M",
+   "CD93",
+   "CDH5",
+   "EDNRB",
+   "LDB2",
+   "PECAM1",
+   "RAMP2",
+   "TACC1",
+   "VWF",
+   "ZNF106"
+  ],
+  "SNR": [
+   "CA4",
+   "CD36",
+   "CDH5",
+   "EDNRB",
+   "FAM107A",
+   "FHL1",
+   "HIGD1B",
+   "NPR1",
+   "PECAM1",
+   "VWF"
+  ],
+  "RF": [
+   "ARHGEF26",
+   "FZD4",
+   "HYOU1",
+   "KANK2",
+   "LAMP3",
+   "MMP12",
+   "PAFAH1B3",
+   "PKP3",
+   "SFTPD",
+   "SYNPO"
+  ],
+  "MSPJ": [
+   "FAM107A",
+   "EDNRB",
+   "CA4",
+   "CD36",
+   "NPR1",
+   "CDH5",
+   "HIGD1B",
+   "JAM2",
+   "VWF",
+   "TCF21"
+  ]
+ },
+ "metrics": {
+  "MSPJ": {
+   "auroc": {
+    "A": 1.0,
+    "B": 0.998011963406052
+   },
+   "accuracy": {
+    "A": 1.0,
+    "B": 0.9742990654205608
+   },
+   "sensitivity": {
+    "A": 1.0,
+    "B": 0.9870689655172413
+   },
+   "specificity": {
+    "A": 1.0,
+    "B": 0.9591836734693878
+   }
+  },
+  "limma": {
+   "auroc": {
+    "A": 0.9996305418719211,
+    "B": 0.9978712174524983
+   },
+   "accuracy": {
+    "A": 0.9897196261682243,
+    "B": 0.974766355140187
+   },
+   "sensitivity": {
+    "A": 0.9991379310344828,
+    "B": 0.9879310344827585
+   },
+   "specificity": {
+    "A": 0.9785714285714284,
+    "B": 0.9591836734693878
+   }
+  },
+  "t-test": {
+   "auroc": {
+    "A": 0.9995777621393385,
+    "B": 0.9989444053483462
+   },
+   "accuracy": {
+    "A": 0.9817757009345793,
+    "B": 0.9752336448598131
+   },
+   "sensitivity": {
+    "A": 0.9844827586206897,
+    "B": 0.9887931034482758
+   },
+   "specificity": {
+    "A": 0.9785714285714284,
+    "B": 0.9591836734693878
+   }
+  },
+  "Wilcoxon": {
+   "auroc": {
+    "A": 1.0,
+    "B": 0.999313863476425
+   },
+   "accuracy": {
+    "A": 1.0,
+    "B": 0.9850467289719627
+   },
+   "sensitivity": {
+    "A": 1.0,
+    "B": 0.9879310344827585
+   },
+   "specificity": {
+    "A": 1.0,
+    "B": 0.9816326530612244
+   }
+  },
+  "SNR": {
+   "auroc": {
+    "A": 1.0,
+    "B": 0.9972906403940887
+   },
+   "accuracy": {
+    "A": 1.0,
+    "B": 0.9714953271028037
+   },
+   "sensitivity": {
+    "A": 1.0,
+    "B": 0.9810344827586206
+   },
+   "specificity": {
+    "A": 1.0,
+    "B": 0.960204081632653
+   }
+  },
+  "RF": {
+   "auroc": {
+    "A": 0.9989971850809288,
+    "B": 0.9982582688247712
+   },
+   "accuracy": {
+    "A": 0.9845794392523365,
+    "B": 0.9827102803738319
+   },
+   "sensitivity": {
+    "A": 0.9939655172413794,
+    "B": 0.9913793103448276
+   },
+   "specificity": {
+    "A": 0.9734693877551021,
+    "B": 0.9724489795918367
+   }
+  }
+ },
+ "ranking_by_auroc": {
+  "A": [
+   [
+    "MSPJ",
+    1.0
+   ],
+   [
+    "Wilcoxon",
+    1.0
+   ],
+   [
+    "SNR",
+    1.0
+   ],
+   [
+    "limma",
+    0.9996305418719211
+   ],
+   [
+    "t-test",
+    0.9995777621393385
+   ],
+   [
+    "RF",
+    0.9989971850809288
+   ]
+  ],
+  "B": [
+   [
+    "Wilcoxon",
+    0.999313863476425
+   ],
+   [
+    "t-test",
+    0.9989444053483462
+   ],
+   [
+    "RF",
+    0.9982582688247712
+   ],
+   [
+    "MSPJ",
+    0.998011963406052
+   ],
+   [
+    "limma",
+    0.9978712174524983
+   ],
+   [
+    "SNR",
+    0.9972906403940887
+   ]
+  ]
+ },
+ "ci_A_vs_B": {
+  "MSPJ": [
+   0.001988036593947967,
+   0.0,
+   0.009111899476771802
+  ],
+  "limma": [
+   0.001759324419422964,
+   -1.1102230246251565e-16,
+   0.008963673046144052
+  ],
+  "t-test": [
+   0.0006333567909922843,
+   -0.00036954915003673536,
+   0.004195804195804231
+  ],
+  "Wilcoxon": [
+   0.0006861365235749817,
+   -1.1102230246251565e-16,
+   0.0035090188525499968
+  ],
+  "SNR": [
+   0.0027093596059113876,
+   0.0,
+   0.011186570855205458
+  ],
+  "RF": [
+   0.000738916256157629,
+   -0.0024563131967851397,
+   0.009104762594693127
+  ]
+ },
+ "ci_A_vs_B_accuracy": {
+  "MSPJ": [
+   0.025700934579439255,
+   0.0,
+   0.06542056074766356
+  ],
+  "limma": [
+   0.014953271028037386,
+   0.0,
+   0.04672897196261683
+  ],
+  "t-test": [
+   0.0065420560747663555,
+   -0.01869158878504673,
+   0.028037383177570097
+  ],
+  "Wilcoxon": [
+   0.014953271028037386,
+   0.0,
+   0.04672897196261683
+  ],
+  "SNR": [
+   0.028504672897196263,
+   0.0,
+   0.06542056074766356
+  ],
+  "RF": [
+   0.0018691588785046732,
+   -0.028037383177570097,
+   0.03738317757009346
+  ]
+ },
+ "selection_stability": {
+  "MSPJ/A": {
+   "jaccard_to_all_sample_set": 1.0,
+   "n": 10
+  },
+  "MSPJ/B": {
+   "jaccard_to_all_sample_set": 0.6845870795870798,
+   "n": 10
+  },
+  "limma/A": {
+   "jaccard_to_all_sample_set": 1.0,
+   "n": 10
+  },
+  "limma/B": {
+   "jaccard_to_all_sample_set": 0.6478255078255079,
+   "n": 10
+  },
+  "t-test/A": {
+   "jaccard_to_all_sample_set": 1.0,
+   "n": 10
+  },
+  "t-test/B": {
+   "jaccard_to_all_sample_set": 0.5707459207459208,
+   "n": 10
+  },
+  "Wilcoxon/A": {
+   "jaccard_to_all_sample_set": 1.0,
+   "n": 10
+  },
+  "Wilcoxon/B": {
+   "jaccard_to_all_sample_set": 0.7281052281052279,
+   "n": 10
+  },
+  "SNR/A": {
+   "jaccard_to_all_sample_set": 1.0,
+   "n": 10
+  },
+  "SNR/B": {
+   "jaccard_to_all_sample_set": 0.7014235764235766,
+   "n": 10
+  },
+  "RF/A": {
+   "jaccard_to_all_sample_set": 0.0608187134502924,
+   "n": 10
+  },
+  "RF/B": {
+   "jaccard_to_all_sample_set": 0.030447907355802092,
+   "n": 10
+  }
+ }
+}
