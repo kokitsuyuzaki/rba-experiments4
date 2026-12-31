@@ -45,3 +45,10 @@ primary:
 reproduction:
   fidelity: F2
   note: reimplemented from the text; the choice rule for the component in the corrected conditions is this audit's assumption
+published_feature_list:
+  file: published_table_s1_accessions.txt
+  source: https://res.mdpi.com/d_attachment/genes/genes-08-00243/article_deploy/genes-08-00243-s001.xlsx
+  sha256: 9b2c1462bdf2ac70942c7c734a8d6d265bf087e60c2bd22c2fe3fd56562c4dcd
+  retrieved_utc: 2026-12-31
+  content: 101 GenBank accessions, no probe-set identifiers and no statistics
+  comparison: see compare_published.json

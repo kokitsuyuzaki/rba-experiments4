@@ -1,0 +1,46 @@
+{
+ "chip_definition_order": {
+  "n_with_accession": 68,
+  "reproduced": 0,
+  "extra": [
+   "AF002280",
+   "AF020768",
+   "AF020769",
+   "AF059180",
+   "AF072098",
+   "AF105974",
+   "AF220153",
+   "AF349114",
+   "AF349571",
+   "AJ011712",
+   "AL565449",
+   "AU144167",
+   "AU146889",
+   "AW007532",
+   "BC001116",
+   "BC003655",
+   "BC005863",
+   "BC005931",
+   "BG498776",
+   "M20643"
+  ]
+ },
+ "alphabetical_order": {
+  "n_with_accession": 91,
+  "reproduced": 91,
+  "extra": []
+ },
+ "published_entries": 101,
+ "unmatched_under_alphabetical": [
+  "AA910306",
+  "AC004857",
+  "AI054381",
+  "AI357401",
+  "AI656493",
+  "AI762113",
+  "AI862445",
+  "AK021738",
+  "AK026191",
+  "BF732638"
+ ]
+}
