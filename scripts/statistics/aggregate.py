@@ -48,7 +48,22 @@ def verdict_of(m: dict) -> str:
     Agents have written these in several casings and with either a space or an underscore; the figures group
     on the string, so they are normalised here rather than by editing fifteen study files.
     """
-    for block in (m, m.get("conclusion") if isinstance(m.get("conclusion"), dict) else None,
+    # a study that reports several settings records a verdict under each; the plan names one representative
+    # comparison per paper, so the setting whose name the primary block gives is the one read here
+    # the verdict sits under whichever block the study used for its results; "result" is the common one
+    cj = m.get("conclusion")
+    if not isinstance(cj, (str, dict)) or (isinstance(cj, dict) and not cj):
+        cj = m.get("result") if isinstance(m.get("result"), dict) else cj
+    named = None
+    if isinstance(cj, dict):
+        task = str((m.get("primary") or {}).get("task", "")).lower()
+        for k, v in cj.items():
+            if isinstance(v, dict) and v.get("conclusion") and (
+                    k.lower() in task or k.lower().replace("_", "-") in task
+                    or k.lower().replace("_", " ") in task or k.lower().replace("_", "") in task.replace("-", "")):
+                named = v
+                break
+    for block in (m, named, cj if isinstance(cj, dict) else None, m.get("result") or {},
                   m.get("reproduction") or {}, m.get("primary") or {}):
         if not isinstance(block, dict):
             continue
@@ -110,6 +125,20 @@ def summary_gate(sid: str, classes, has_results: bool) -> dict:
     return dict(in_summary=0, out_of_summary_reason="no A and B predictions to compare")
 
 
+def gate_note(m: dict) -> str:
+    """A study's own statement of why its two conditions cannot be pooled with the rest, if it makes one.
+
+    A paper whose leaking step is the exclusion of a whole cohort after its results were seen has A and B on
+    different patients by construction. That is not a defect in the comparison, and the generic message the
+    gate produces would read as though it were, so the study may state the reason itself under
+    `result.not_pooled`.
+    """
+    for block in (m.get("result") or {}, m.get("reproduction") or {}, m):
+        if isinstance(block, dict) and isinstance(block.get("not_pooled"), str):
+            return " ".join(block["not_pooled"].split())
+    return ""
+
+
 def studies():
     for f in sorted(ROOT.glob("studies/*/meta.yaml")):
         try: m = yaml.safe_load(open(f))
@@ -135,7 +164,10 @@ def main():
                               claim_type=pr.get("claim_type", ""), fidelity=rp.get("fidelity", ""),
                               conclusion_verdict=verdict_of(m), reproduction_verdict=str(rp.get("verdict", "")),
                               leak_count=len(classes),
-                              **summary_gate(sid, classes, p.exists()),
+                              **{**summary_gate(sid, classes, p.exists()),
+                                 **({"out_of_summary_reason": gate_note(m)}
+                                    if gate_note(m) and not summary_gate(sid, classes, p.exists())["in_summary"]
+                                    else {})},
                               preprocessing=pl.get("preprocessing", ""),
                               feature_selection=pl.get("feature_selection", ""),
                               dimension_reduction=pl.get("dimension_reduction", ""),

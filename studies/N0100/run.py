@@ -85,8 +85,13 @@ def fit_ncp(T, mn, rg, rows_mask, key):
 
 
 def features(T, mn, rg, key):
-    """Age factors of every fish-day in the factors stored under `key`."""
+    """Age factors of every fish-day in the factors stored under `key`, cached on disk.
+
+    `key` is a hash of (mn, rg, fitting rows), so it identifies the scaling and the factors together."""
+    fc = CACHE / f"{key}_feat.npy"
     z = np.load(CACHE / f"{key}.npz")
+    if fc.exists():
+        return np.load(fc), float(z["obj"])
     m = NonNegCP(RANK)
     m.factors_ = [None, z["time"], z["syllable"]]
     m.K_ = np.einsum("tr,sr->tsr", z["time"], z["syllable"]).reshape(144 * 100, RANK)
@@ -94,6 +99,7 @@ def features(T, mn, rg, key):
     for i in range(0, len(T), 2000):
         sl = slice(i, min(i + 2000, len(T)))
         out[sl] = m.transform((T[sl].astype(np.float32) - mn) / rg)
+    np.save(fc, out)
     return out, float(z["obj"])
 
 

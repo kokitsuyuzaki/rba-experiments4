@@ -1,0 +1,4 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0431	GSE10971_RAW.tar	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE10nnn/GSE10971/suppl/GSE10971_RAW.tar	164495360	37646576333b2b450d0c6eadb4525113b180b9455db60f5ab1193d12bc58a4da	2026-12-31T04:36:20+00:00	ok
+N0431	GSE10971_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE10nnn/GSE10971/matrix/GSE10971_series_matrix.txt.gz	7421333	d433a0840135d52483cbd063ad27b7afdd3f6b0447666e1c87d1ebe59c711669	2026-12-31T04:36:12+00:00	ok
+N0431	filelist.txt	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE10nnn/GSE10971/suppl/filelist.txt	2091	c00886cdd845a0b2b12194cbfad658ed755add8c1d3b7f5c77d74cc1ed730861	2026-12-31T04:36:10+00:00	ok

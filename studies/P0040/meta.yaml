@@ -115,6 +115,13 @@ reproduction:
     - "The screening p-value is the Rao score test of the gene added to the covariate model, computed for all genes at once. Validated against survival::coxph Wald p-values on the full cohort: Spearman correlation of log p 0.99999, Jaccard 0.97 of the sets kept at 6% FDR (studies/P0040/check_screening.json)."
     - "The inner cross-validation that chooses the FDR threshold in condition B_fdrchoice is 3-fold; the paper has no inner loop at all, so any value is an assumption, and 3 keeps the nested condition inside the compute budget on a heavily shared machine."
     - "5 rather than 20 repetitions of the 10-fold cross-validation, because one repetition of the nested condition B_fdrchoice takes more than 10 min (plan section 6 allows the reduction, which is recorded here)."
+  verdict: reproduced
+  verdict_note: >
+    On the covariate set the paper itself reports without MYC/MYCN amplification and without LCA, condition A gives
+    C = 0.757 against the published 0.797 (4.0 pp) and the baseline D gives 0.623 against the published 0.633
+    (1.0 pp): both inside the plan's 5 pp band. On canonical_noamp, which still lacks the two amplification
+    covariates, A = 0.735 against 0.800 is 6.5 pp, i.e. partial; that set is reported alongside but the verdict
+    is taken from the exactly comparable one.
   known_gap:
     gene_counts: >
       The screen keeps 42 genes at 1% FDR and 424 at 6% against the published 15 and 146 (nodisease covariates: 131
@@ -123,3 +130,53 @@ reproduction:
       signal. The remaining covariate coefficients agree with Table 2 in sign and roughly in size
       (age group, metastatic status, Group 3, Group 4, WNT, LCA), so the cohort and the coding are right.
       This is reported, not tuned away.
+result:
+  conditions: >
+    A = the paper's order (z-score and univariate-Cox screen fitted on all 487 patients, Elastic Net Cox refitted
+    in each fold); B = both learned steps fitted inside the outer training set; C_<step> = only that step moved
+    inside the fold; K_<step> = only that step still leaking; D = the clinical/molecular Cox baseline with no genes;
+    A_fdrchoice / B_fdrchoice = the FDR threshold treated as a tuned parameter, chosen on the reporting
+    cross-validation (as the paper does) or in a 3-fold inner loop. Five repetitions of 10-fold cross-validation,
+    identical folds, seeds, model and metric across all conditions.
+  canonical_noamp:
+    cindex: {A: 0.735, B: 0.624, C_screen: 0.624, C_scale: 0.736, K_screen: 0.736, K_scale: 0.624,
+             A_fdrchoice: 0.741, B_fdrchoice: 0.635, D: 0.658, published_A: 0.800, published_D: 0.690}
+    ibs: {A: 0.146, B: 0.181, D: 0.155, published_A: 0.115, published_D: 0.160}
+    delta_A_minus_B: 0.111
+    paired_bootstrap_95ci_A_minus_B: [0.111, 0.080, 0.152]
+    paired_bootstrap_95ci_A_minus_D: [0.076, 0.009, 0.143]
+    paired_bootstrap_95ci_B_minus_D: [-0.034, -0.107, 0.029]
+    reproduction_verdict: partial            # 0.735 against 0.800, 6.5 pp; MYC/MYCN amplification is missing
+  nodisease:
+    cindex: {A: 0.757, B: 0.631, C_screen: 0.630, C_scale: 0.756, K_screen: 0.756, K_scale: 0.630,
+             A_fdrchoice: 0.759, B_fdrchoice: 0.638, D: 0.623, published_A: 0.797, published_D: 0.633}
+    ibs: {A: 0.143, B: 0.182, D: 0.160, published_A: 0.118, published_D: 0.166}
+    delta_A_minus_B: 0.126
+    paired_bootstrap_95ci_A_minus_B: [0.126, 0.094, 0.164]
+    paired_bootstrap_95ci_A_minus_D: [0.134, 0.067, 0.201]
+    paired_bootstrap_95ci_B_minus_D: [0.008, -0.069, 0.079]
+    reproduction_verdict: reproduced         # 0.757 against 0.797 (4.0 pp) and D 0.623 against 0.633 (1.0 pp)
+  per_step_attribution: >
+    The screen is the whole effect: C_screen lands on B and K_screen lands on A to within 0.001 in both covariate
+    sets, while C_scale lands on A and K_scale on B. The interaction term (A-B) - sum(A-C_i) is 0.001, i.e. the
+    two steps are additive and the cohort-wide z-scoring contributes nothing (the Elastic Net standardises
+    internally). Choosing the FDR threshold on the reporting cross-validation (L6) adds a further 0.5 pp on top of
+    the fixed 6% threshold; the honest counterpart B_fdrchoice sits 0.106 / 0.116 below it.
+  instability_of_the_selected_set: >
+    At 6% FDR the all-sample screen keeps 424 genes (771 without LCA). Fitted inside the folds the count ranges
+    from 66 to 816 (144 to 1315) and the mean Jaccard overlap with the all-sample set is 0.47 (0.54), so the
+    "stable pool of candidate predictors" is largely a function of which patients are in the data.
+  conclusion: Reversed
+  conclusion_note: >
+    The paper's claim is comparative: "Model 1B showed clearly improved predictive performance relative to Model
+    1 A, with a higher C-index (0.800 vs. 0.690)". In the paper's own order that improvement reproduces
+    (A - D = +0.076 [0.009, 0.143] and +0.134 [0.067, 0.201]). With the screen fitted inside the folds it is gone:
+    B - D = -0.034 [-0.107, 0.029] and +0.008 [-0.069, 0.079], i.e. nominally negative on the covariate set closest
+    to Model 1B and with an interval covering zero on both. The Integrated Brier Score agrees (B 0.181 against
+    D 0.155, and 0.182 against 0.160). The direction of the reported comparison does not survive the correction.
+stopping:
+  reason_codes: [DATA_NONPUBLIC, CODE_MISSING]
+  note: >
+    DATA_NONPUBLIC concerns MYC and MYCN amplification only, which is why the paper's own covariate set without
+    them (nodisease) is reported alongside; CODE_MISSING is why the fidelity is F3. Neither prevented the
+    experiment: the pre-selection input, the GSE85217 expression matrix, is public and complete.

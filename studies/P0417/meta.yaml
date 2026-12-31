@@ -155,6 +155,11 @@ reproduction:
     - "the only loose check is the excluded cohort PRAD, where our mean C index values differ from the nine published ones by up to 0.09 (RSF 0.675 against 0.584, VarProb 0.502 against 0.467, BlockForest 0.540 against 0.522, Boost 0.500 exactly). PRAD has seven observed events among 425 patients, several iterations are missing from the appendix, and the paper itself calls its estimates \"extremely unstable\"."
     - "residual differences are consistent with the C index implementation: the authors used survcomp::concordance.index, this audit lifelines.concordance_index"
 result:
+  not_pooled: >
+    the leaking step here is the exclusion of a whole cohort after its results were seen, so condition A covers
+    20 cohorts and condition B covers 21. The two arms are therefore not scored on the same patients, by
+    construction rather than by any defect of the comparison, and this paper is reported on its own instead of
+    entering the pooled per-paper statistics.
   tested_condition: >
     A = the paper's order, in which PRAD is dropped from the comparison after its results have been seen;
     B = the same statistics with all 21 cohorts. Same predictions, same folds, same models, same metric; only the

@@ -1,0 +1,5 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0401	crc_eo_2020_sample_clinical.json	https://www.cbioportal.org/api/studies/crc_eo_2020/clinical-data?clinicalDataType=SAMPLE&projection=SUMMARY&pageSize=1000000	8012569	2783755e7280624abf95b28389e9cca5ddd57485cdd2749499fb0dc5b56bc51b	2026-12-31T04:35:58+00:00	ok
+N0401	crc_eo_2020_patient_clinical.json	https://www.cbioportal.org/api/studies/crc_eo_2020/clinical-data?clinicalDataType=PATIENT&projection=SUMMARY&pageSize=1000000	3997787	7697b93534b3226909a0604ca6b5d911637652682536e92f9b74e3833f203720	2026-12-31T04:35:59+00:00	ok
+N0401	coadread_cass_2020_sample_clinical.json	https://www.cbioportal.org/api/studies/coadread_cass_2020/clinical-data?clinicalDataType=SAMPLE&projection=SUMMARY&pageSize=1000000	422221	2702d1eca92c48d6b8c8bf9868c5412ba08b65520336ae1c9d9fe6529653492c	2026-12-31T04:35:58+00:00	ok
+N0401	coadread_cass_2020_patient_clinical.json	https://www.cbioportal.org/api/studies/coadread_cass_2020/clinical-data?clinicalDataType=PATIENT&projection=SUMMARY&pageSize=1000000	428331	5aa602297b2e2ad3301f91ccc87734daea3e78f5087626ab2d797d72ff568b2b	2026-12-31T04:35:59+00:00	ok

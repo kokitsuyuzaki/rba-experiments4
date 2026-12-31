@@ -228,6 +228,19 @@ paper's own record gives that interval. The remaining papers are not yet adjudic
 concerns predictive performance alone, not the whole of a paper's biological finding. Figure 6 shows the full ladder of conditions for representative papers, one per kind of leaking step
 together with the largest and the smallest change observed.
 
+Two reversals are worth stating in full, because they show the two different ways a conclusion can fail. In a
+paediatric brain-tumour survival study, the claim is that a gene-expression signature improves on a clinical
+baseline. The gene screen is run on the whole cohort, which the authors disclose. In their order the signature
+reaches a concordance index of 0.735 against the baseline's 0.658, an advantage of +0.076
+(+0.009 to +0.143); with the screen confined to each training fold it reaches 0.624, which is
+-0.034 (-0.107 to +0.029) against the same baseline — nominally worse, with an interval
+covering zero, and the integrated Brier score agrees. The whole of the claimed advantage over routine clinical
+variables is the screen. In a multi-omics benchmarking study the failure is of a different kind: the authors
+exclude one cohort after seeing its results, saying so themselves and calling it a delicate thing to do.
+Restoring it leaves the method ordering intact — their method still ranks first — but the adjusted p-value
+supporting its advantage moves from 0.031 to 0.330 and the interval of the mean difference comes to include
+zero. The ranking survives; the evidence for it does not.
+
 ## Discussion
 
 The correction is not a uniform tax on published performance. In the analyses rebuilt so far it leaves most

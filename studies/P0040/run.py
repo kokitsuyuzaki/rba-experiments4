@@ -129,7 +129,8 @@ for dsname, cov in COVSETS.items():
     F = set(np.flatnonzero(full.mask_))
     jac = float(np.mean([len(set(s) & F) / len(set(s) | F) for s in v])) if v else None
 
-    piv = tab.pivot_table(index="condition", columns="metric", values="value", aggfunc="mean")
+    # record(append=True) returns the whole accumulated table, so keep this covariate set's rows only
+    piv = tab[tab.dataset == dsname].pivot_table(index="condition", columns="metric", values="value", aggfunc="mean")
     cx = piv["cindex"].to_dict()
     summary[dsname] = dict(
         n=len(y), n_events=int(y[:, 1].sum()), n_covariates=ncov, n_genes=X.shape[1] - ncov,

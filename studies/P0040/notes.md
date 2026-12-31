@@ -71,3 +71,73 @@ finite-difference gradients and Hessians of the Breslow partial likelihood.
 published 15 and 146 (with `nodisease` covariates, 131 and 771). The direction is exactly what omitting MYC and
 MYCN amplification predicts — both are strongly prognostic in the paper's Table 2 (HR 2.16 and 2.03) and correlate
 with expression, so adjusting for them absorbs gene signal. No setting was moved to close it.
+
+## The experiment
+Conditions follow the plan: **A** is the paper's order (z-score and screen fitted on all 487 patients, Elastic Net
+Cox refitted inside each fold), **B** puts both learned steps inside the outer training set, **C_step** moves one
+step inside, **K_step** leaves one step leaking, **D** is the clinical/molecular Cox baseline, and the
+`*_fdrchoice` pair adds the FDR threshold as a tuned parameter — leaky (chosen on the reporting cross-validation,
+as the paper does) in `A_fdrchoice`, honest (chosen in a 3-fold inner loop) in `B_fdrchoice`. Five repetitions of
+10-fold cross-validation, identical folds across conditions, Harrell's C-index on pooled out-of-fold risk scores,
+plus the Integrated Brier Score the paper also reports.
+
+| condition | C-index, canonical_noamp | C-index, nodisease |
+|---|---|---|
+| published | 0.800 (Model 1B) | 0.797 |
+| **A** (paper's order) | **0.735** | **0.757** |
+| **B** (nothing leaks) | **0.624** | **0.631** |
+| C_screen (screen inside the fold) | 0.624 | 0.630 |
+| C_scale (z-score inside the fold) | 0.736 | 0.756 |
+| K_screen (only the screen leaks) | 0.736 | 0.756 |
+| K_scale (only the z-score leaks) | 0.624 | 0.630 |
+| A_fdrchoice (threshold chosen on the reporting CV) | 0.741 | 0.759 |
+| B_fdrchoice (threshold chosen in an inner loop) | 0.635 | 0.638 |
+| D (clinical/molecular Cox, no genes) | 0.658 | 0.623 |
+| published baseline | 0.690 (Model 1A) | 0.633 |
+
+### Reproduction
+On `nodisease`, the covariate set the paper itself reports separately, **A = 0.757 against the published 0.797**
+(4.0 pp) and **D = 0.623 against the published baseline 0.633** (1.0 pp): both inside the plan's 5 pp band, so
+**reproduced**. On `canonical_noamp` A = 0.735 against 0.800 is 6.5 pp, **partial**, which is the expected cost of
+the two missing covariates (MYC and MYCN amplification). The reproduction is F3 — the text alone, with assumptions
+for the Elastic Net mixing parameter, the inner tuning scheme and the exact screening statistic.
+
+### What the correction changes
+**A − B = 0.111 (canonical_noamp), 95% paired bootstrap CI [0.080, 0.152]; 0.126 (nodisease), [0.094, 0.164].**
+Eleven to thirteen points of C-index — far above the plan's 2 pp threshold, and the interval is nowhere near zero.
+The Integrated Brier Score moves the same way: 0.146 to 0.181 and 0.143 to 0.182 (lower is better).
+
+Per-step attribution is unambiguous. `C_screen` lands on `B` and `K_screen` lands on `A` to within 0.001; `C_scale`
+lands on `A` and `K_scale` on `B`. The whole effect is the screen; the cohort-wide z-scoring contributes nothing
+(the Elastic Net standardises internally anyway), and the interaction term (A−B) − Σ(A−C_i) is 0.001 — additive.
+The L6 threshold choice adds a further half point on its own: letting the reporting cross-validation pick the FDR
+(`A_fdrchoice` 0.741 / 0.759) beats fixing it at the paper's 6% (`A` 0.735 / 0.757), and the gap between
+`A_fdrchoice` and `B_fdrchoice` is 0.106 / 0.116.
+
+Why the screen matters so much is visible in the gene sets. At 6% FDR the all-sample screen keeps 424 genes
+(771 without LCA); inside the folds the count swings from 66 to 816 (144 to 1315) and the average Jaccard overlap
+with the all-sample set is only **0.47** (0.54). The "stable pool of candidate predictors" is not stable: it is
+largely a function of which patients happen to be in the data.
+
+### The claim does not survive
+The paper's claim is comparative — "Model 1B showed clearly improved predictive performance relative to Model 1 A,
+with a higher C-index (0.800 vs. 0.690)". Reproduced in the paper's own order, that improvement is there:
+**A − D = +0.076 [0.009, 0.143]** on canonical_noamp and **+0.134 [0.067, 0.201]** on nodisease. Evaluated without
+the leak it disappears: **B − D = −0.034 [−0.107, 0.029]** and **+0.008 [−0.069, 0.079]**. On the covariate set
+closest to Model 1B the honest signature is nominally *worse* than the clinical baseline it was supposed to beat,
+and on both sets the interval covers zero. The IBS agrees (B 0.181 against D 0.155; 0.182 against 0.160).
+
+By the plan's ladder this is **Reversed**: the direction of the reported comparison does not hold once the gene
+screen is fitted inside the folds. The gene signature's apparent value was the screen having seen the outcomes of
+the patients it was later scored on.
+
+### What could not be done
+- **MYC and MYCN amplification** are not in any public table of this cohort, so Model 1 could not be reproduced
+  exactly; `nodisease`, which the paper reports without them, is the clean anchor (`DATA_NONPUBLIC`).
+- **No code was released** (`CODE_MISSING`), so the screening statistic, the Elastic Net mixing parameter and the
+  inner tuning scheme are reconstructions from the text, and the gene counts at a given FDR do not match (42/424
+  against 15/146). That gap is reported, not tuned away; it does not touch the A-versus-B comparison, which uses
+  the same screen in both arms.
+- **5 repetitions instead of 20**, because one repetition of the nested condition exceeds ten minutes on a heavily
+  shared machine (plan section 6 permits this and requires it to be recorded). The paired bootstrap that carries
+  the uncertainty is over samples, not repetitions, so this does not widen the intervals.

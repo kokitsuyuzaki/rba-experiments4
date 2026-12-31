@@ -119,6 +119,17 @@ def collect() -> dict:
             d.update(stab_n=ints(sb.study_id.str.replace("_state", "", regex=False).nunique()),
                      stab_lo=f"{v.iloc[0]:.2f}", stab_hi=f"{v.iloc[-1]:.2f}",
                      stab_median=f"{v.median():.2f}")
+    # The clearest conclusion reversal: a survival signature's advantage over the clinical baseline, with and
+    # without the leak. Read from that study's own result file so the text cannot drift from what was computed.
+    try:
+        g = json.loads((R / "studies/P0040/results.json").read_text())["canonical_noamp"]
+        ad, bd = g["ci_A_vs_D_cindex"], g["ci_B_vs_D_cindex"]
+        d.update(rev_a=f"{g['cindex']['A']:.3f}", rev_b=f"{g['cindex']['B']:.3f}",
+                 rev_d=f"{g['cindex']['D']:.3f}",
+                 rev_ad=f"{ad[0]:+.3f}", rev_ad_lo=f"{ad[1]:+.3f}", rev_ad_hi=f"{ad[2]:+.3f}",
+                 rev_bd=f"{bd[0]:+.3f}", rev_bd_lo=f"{bd[1]:+.3f}", rev_bd_hi=f"{bd[2]:+.3f}")
+    except Exception as e:
+        print(f"P0040 reversal facts not read: {type(e).__name__}")
     ca = s.get("conclusion_audit") or {}
     if ca.get("n_recorded"):
         d.update(verdict_recorded=ints(ca["n_recorded"]), verdict_checked=ints(ca["n_checked"]),

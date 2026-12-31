@@ -1,0 +1,5 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0361	GSE275471_AC083023.10x2.metadata.tsv.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE275nnn/GSE275471/suppl/GSE275471_AC083023.10x2.metadata.tsv.gz	1465306	2ff67215e297d11329ae53abc5b138151058bb29e355d7f99a0a1f479640eaa6	2026-12-31T04:34:53+00:00	ok
+N0361	GSE275471_filelist.txt	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE275nnn/GSE275471/suppl/filelist.txt	73489	7a1392b7c42720d37ff2dd22f8b11ab017dfc1d8673473cfea0d0a46935ef9fc	2026-12-31T04:34:52+00:00	ok
+N0361	GSE253000_readme.txt	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE253nnn/GSE253000/suppl/GSE253000_readme.txt	2718	c66a5291dcc06289b480a7395e5a0043771d806941da42df447d20337692d5cb	2026-12-31T04:34:52+00:00	ok
+N0361	GSE253000_filelist.txt	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE253nnn/GSE253000/suppl/filelist.txt	992	5421f9dcfb3e49d19812e366075097141184f21a10c4cd7960aef94e786694d6	2026-12-31T04:34:53+00:00	ok

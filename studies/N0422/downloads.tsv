@@ -1,0 +1,4 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0422	Small_Fitness_Table_all12cond_9may23.csv	https://osf.io/download/57cx9/	709976	abb6d8e522df81960144106fe069f5036a5e6fe3cec9369a534eceff06be0ce3	2026-12-31T04:33:24+00:00	ok
+N0422	mutants_updated_neutrals_11923.csv	https://osf.io/download/wsyga/	4896	3139dd17be553c22e4ace4895d73ca4f529c8174c84448783ff2817dedcb0edd	2026-12-31T04:33:23+00:00	ok
+N0422	readme_required_tables.txt	https://osf.io/download/whpbn/	814	39a3a75fd49a7d78aa1decc06cc165bc3e73b961cd7b27642700355db59f8a77	2026-12-31T04:33:22+00:00	ok

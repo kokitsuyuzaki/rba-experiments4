@@ -1,0 +1,5 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0382	GSE58144_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE58nnn/GSE58144/matrix/GSE58144_series_matrix.txt.gz	21020292	a47b7d308e93d4742b31a6950588d7701950917c30d9edc58236221169f390b6	2026-12-31T04:31:51+00:00	ok
+N0382	GSE58144_rawfiles_dye_orientation.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE58nnn/GSE58144/suppl/GSE58144_rawfiles_dye_orientation.txt.gz	707	87716596a96556ed32dbde5453e87bdd04aeadea782047f297c018afe9f1cba9	2026-12-31T04:31:49+00:00	ok
+N0382	filelist.txt	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE58nnn/GSE58144/suppl/filelist.txt	15043	d8c1ba90a51aadc0f2230c439f22965e508db6ef3a8c5818097d77bdc24c6d88	2026-12-31T04:31:49+00:00	ok
+N0382	GSE58144_RAW.tar	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE58nnn/GSE58144/suppl/GSE58144_RAW.tar	421191680	8e28a6e678578179cb77c811f31ecf158b3044381a68e1b36103ddd5a58e330f	2026-12-31T04:32:16+00:00	ok
