@@ -46,11 +46,33 @@ pipeline:
 primary:
   task: osteoporosis versus control in the combined GSE56815 + GSE56814 dataset
   model: support vector machine on the 18 HBV-related genes
-  metric: AUROC
+  metric: auroc
   published_value: 0.83
   published_claim: "The AUC values in the training set, validation set, GSE7429, and GSE7158 were 0.92, 0.83, 0.74, and 0.7, respectively."
   claim_type: accuracy_level
   note: the abstract lists the training-set AUC (0.92) first; 0.83 is the internal validation (held-out) value and is the figure the audit can recompute under conditions A and B
 reproduction:
-  fidelity: ""
-  note: to be filled in later; prepare.py, run.py and notes.md not yet written
+  fidelity: F3
+  note: >-
+    Reimplemented from the text (no code was released), with assumptions where the paper is silent: the
+    probe-to-gene collapsing and the merged gene universe (the paper gives neither; 10,997 genes here), the SVM
+    kernel width (scikit-learn's gamma='scale' in place of kernlab's sigest) and caret's default C grid
+    {0.25, 0.5, 1}. There is no A0 condition: without code the authors' own 0.8:0.2 split cannot be rerun, so the
+    published 0.83 is compared with condition A.
+  verdict: reproduced
+  verdict_basis: >-
+    condition A gives AUROC 0.863 on the held-out fifth against the published 0.83 for the internal validation
+    set, a difference of 3.3 pp, inside the 5 pp band of analysis_plan section 7.
+  conclusion: attenuated
+  conclusion_basis: >-
+    Delta (A - B) = +19.6 pp of AUROC with a sample-level paired bootstrap 95 % interval that excludes zero, well
+    past the 5 pp threshold of analysis_plan section 9; the interval is wider than 20 pp but does not contain
+    zero, so the result is not inconclusive.
+  intermediate_counts_not_matched: >-
+    822 differentially expressed genes in the paper against 1,497 here, 43 intersecting genes against 91, and 18
+    LASSO-selected genes against 31; seven of the seventeen published HBV-related genes that exist in the merged
+    gene space are recovered. The cascade has the same shape but is about twice as permissive, which is
+    attributable to the undocumented probe collapsing and merged gene universe. Nothing was tuned to close this.
+  per_step: >-
+    the whole effect is the supervised gene selection (C_select 0.667, K_select 0.868); quantile normalisation
+    and ComBat each move the AUROC by less than 0.5 pp, and there is no appreciable interaction.

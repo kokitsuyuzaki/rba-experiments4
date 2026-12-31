@@ -1,6 +1,6 @@
 {
  "multiomics": {
-  "A_published_20": {
+  "A": {
    "n_datasets": 20,
    "mean_cindex": {
     "RSF": 0.616,
@@ -84,7 +84,7 @@
     0.0457
    ]
   },
-  "B_all_21": {
+  "B": {
    "n_datasets": 21,
    "mean_cindex": {
     "RSF": 0.6188,
@@ -168,7 +168,7 @@
     0.0415
    ]
   },
-  "A_pooled_oof_20": {
+  "A_pooled_oof": {
    "n_datasets": 20,
    "mean_cindex": {
     "RSF": 0.602,
@@ -390,7 +390,7 @@
   }
  },
  "twoblocks": {
-  "A_published_20": {
+  "A": {
    "n_datasets": 20,
    "mean_cindex": {
     "RSF": 0.6281,
@@ -474,7 +474,7 @@
     0.0471
    ]
   },
-  "B_all_21": {
+  "B": {
    "n_datasets": 21,
    "mean_cindex": {
     "RSF": 0.6262,
@@ -558,7 +558,7 @@
     0.0442
    ]
   },
-  "A_pooled_oof_20": {
+  "A_pooled_oof": {
    "n_datasets": 20,
    "mean_cindex": {
     "RSF": 0.6138,
@@ -679,7 +679,7 @@
   }
  },
  "twoblocks_mutation": {
-  "A_published_20": {
+  "A": {
    "n_datasets": 19,
    "mean_cindex": {
     "RSF": 0.5779,
@@ -763,7 +763,7 @@
     0.0711
    ]
   },
-  "B_all_21": {
+  "B": {
    "n_datasets": 20,
    "mean_cindex": {
     "RSF": 0.5852,
@@ -847,7 +847,7 @@
     0.0668
    ]
   },
-  "A_pooled_oof_20": {
+  "A_pooled_oof": {
    "n_datasets": 19,
    "mean_cindex": {
     "RSF": 0.5514,

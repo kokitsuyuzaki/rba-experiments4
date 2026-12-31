@@ -1,0 +1,21 @@
+study_id	status	assigned	note
+N0150	queued		SMOTE and a correlation screen on the whole file; 26 KB; accuracy 0.9884
+N0187	queued		DE screen and LASSO on all 47 samples; the authors call the 0.98 likely optimistic
+N0124	queued		scaling and 100 principal components over 115,129 spectra before patient-level folds
+N0123	queued		variable CpGs, MeDeCom deconvolution and standardisation; the labels are clusters of the components
+N0205	queued		univariate Cox over all 494 patients before a 2:1 split
+N0234	queued		differential expression and univariate Cox over all cases before a 1:1 split
+N0223	queued		co-expression modules and tumour/normal contrast over all 568 samples
+N0280	queued		batch correction and selection over merged cohorts; subtypes from clustering everything
+N0211	queued		imputation, standardisation and phenotypes from clustering all records
+N0266	queued		batch correction on merged series, selection on the merged set, gene count from the reported CV
+N0263	queued		best of 101 algorithm combinations chosen on the validation cohorts
+N0061	queued		library-size normalisation, filter and batch correction on all samples
+N0063	queued		batch correction across three series, differential expression, gene count by CV
+N0070	queued		quantile normalisation over all arrays, then selection
+N0073	queued		normalisation, co-expression modules and module choice
+N0110	queued		z-scores including the test sets, then an external filter
+N0163	queued		univariate Cox and LASSO on all cases; no performance value outside a figure
+N0212	queued		per-cancer centring, scaling and power transform before the split; data not yet fetched
+N0218	queued		variance-stabilising transform and variance filter outside the nested CV; needs requantification
+N0229	queued		variance filter over all 9,075 tumours

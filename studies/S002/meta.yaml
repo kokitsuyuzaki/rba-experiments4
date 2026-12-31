@@ -234,9 +234,38 @@ reproduction:
       arises in any condition reported here: results.json:site_coverage gives, per task and over all 20
       repetitions, the smallest site in the cohort, the smallest site in the training split, and the sites
       absent from the training split (none).
+  imbalance_correction_check: >-
+    Section 2.5: "To mitigate imbalance overfitting concerns, prior to pipeline construction (Section 2.6), we
+    randomly selected ROI dataset samples (structural or diffusion) in the majority group to equal the number of
+    minority (i.e., TLE) ROI dataset samples. This size-matching control cohort was randomly chosen from the
+    larger pool of control participants at each of the 1000 iterations described below, maximizing selection by
+    chance in each instance." cohort() in pipeline.py does exactly this, re-drawing once per repetition seed
+    (20 rather than 1000) and before the split, so every condition of a repetition scores identical rows - which
+    is what metrics.paired_ci requires.
   combat_implementation_check: >-
     rba4.steps.ComBat and the authors' neurocombat_sklearn.CombatModel, fitted on the same structural cohort
     with the same batch and covariates, differ by at most 5.3e-7 of a standard deviation (fidelity.json).
+site_is_confounded_with_diagnosis:
+  measured_by: studies/S002/site_confound.py -> site_confound.json
+  method: >-
+    No imaging data at all: each site is given the majority label of its training rows and that rule is scored on
+    the held-out rows, over the same 20 repetitions, the same 80/20 splits and the same per-seed balanced cohorts
+    that run.py uses.
+  site_only_accuracy:
+    "all:TLE_HS_vs_HC": [0.7241, 0.0407]
+    "all:TLE_HS_vs_HC_sitefilter": [0.7311, 0.0474]
+    "all:TLE_HS_L_vs_TLE_HS_R": [0.608, 0.0575]
+    "FA:TLE_HS_vs_HC": [0.613, 0.0344]
+  per_site_imbalance_primary_task: >-
+    16 sites; 3 of them contribute only one of the two classes to the balanced cohort; the patient fraction per
+    site runs from 0.000 to 0.917.
+  why_it_matters: >-
+    On the primary task the scanning site alone reaches 0.724 accuracy, against a published 0.75. ComBat's
+    purpose is to remove exactly that nuisance, so the more completely it is removed the lower the measured
+    accuracy, which is why the conditions order monotonically: D (no harmonisation) > B (ComBat in the fold) >
+    A (ComBat on everyone). The leak in this paper is therefore conservative with respect to the paper's own
+    headline number - correcting it raises accuracy - and the authors anticipated the direction: "relatively
+    lower classification accuracy (i.e. 50 to 70%) could be an indicator of site bias removal".
 stopping:
   reason_codes: [LEAK_UNCERTAIN]
   explanation: >-

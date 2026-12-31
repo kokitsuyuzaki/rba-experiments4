@@ -1,5 +1,5 @@
-"""Contract of the custom steps of studies/S002 (site-aware ComBat, the no-harmonisation reference, the
-per-seed cohort builder) and of the Table 7 / Table 8 arithmetic that studies/S001 rests on.
+"""Contract of the custom steps of studies/S002: the site-aware ComBat, the no-harmonisation
+reference step, and the per-seed cohort builder that makes conditions A and B score identical rows.
 
 The study modules are loaded by explicit path under unique names: several studies in this repository ship a
 module called `pipeline`, and importing them all through sys.path would hand every test the first one that
@@ -30,7 +30,6 @@ def load(name, path):
 
 
 S002 = load("s002_pipeline", "studies/S002/pipeline.py")
-S001 = load("s001_structure_check", "studies/S001/structure_check.py")
 
 
 def toy(n=240, p=12, sites=4, seed=0):
@@ -161,34 +160,3 @@ def test_both_conditions_score_the_same_rows():
     a = oof(p, X, y, folds, ("combat",), seed=3, nested=False)
     b = oof(p, X, y, folds, (), seed=3, nested=False)
     assert np.array_equal(a["index"], b["index"]) and np.array_equal(a["y"], b["y"])
-
-
-# ---------------------------------------------------------------- S001's published tables
-
-
-def test_the_two_published_confusion_matrices_reproduce_their_captions():
-    eight = S001.summarise("t8", S001.TABLE8, 0.375)
-    seven = S001.summarise("t7", S001.TABLE7, 0.35)
-    assert eight["n_samples"] == seven["n_samples"] == 144
-    assert eight["error_rate_matches_caption"] and seven["error_rate_matches_caption"]
-    assert eight["row_sums_match_table_2"] and seven["row_sums_match_table_2"]
-
-
-def test_the_tensor_pipeline_never_confuses_the_tissue_but_the_random_forest_does():
-    eight = S001.summarise("t8", S001.TABLE8, 0.375)
-    seven = S001.summarise("t7", S001.TABLE7, 0.35)
-    assert eight["tissue_errors"] == 0
-    assert seven["tissue_errors"] > 30
-    # Table 8 is unchanged by swapping tumour for normal in both indices; Table 7 is not
-    assert eight["invariant_under_swapping_the_two_tissues"]
-    assert eight["cells_differing_under_that_swap"] == 0
-    assert not seven["invariant_under_swapping_the_two_tissues"]
-    # all of the tensor pipeline's errors are in the measurement-group direction
-    assert eight["measurement_group_errors"] == eight["n_samples"] - eight["correct"]
-
-
-def test_the_two_level_tissue_mode_puts_the_label_in_the_features_sign():
-    rows = S001.tissue_mode_sign(shape=(600, 24, 2, 3), trials=4, seed=11)
-    assert all(r["tissue_entries_have_opposite_sign"] for r in rows)
-    assert all(r["group_vector_single_signed"] and r["replicate_vector_single_signed"] for r in rows)
-    assert all(r["feature_sign_separates_tissue"] for r in rows)

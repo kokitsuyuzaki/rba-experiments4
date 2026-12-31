@@ -1,4 +1,6 @@
 study_id	file	url	bytes	sha256	retrieved_utc	status
-N0089	GSE159104_DGE_raw_154samples.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE159nnn/GSE159104/suppl/GSE159104_DGE_raw_154samples.txt.gz	20773172	a5ecdeabf71d31e8fb513afa0b5d46a8a9384afed7fd592689695c7cde006b29	2026-12-31T00:28:51+00:00	ok
-N0089	GSE159104_samples.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE159nnn/GSE159104/suppl/GSE159104_samples.txt.gz	2220	4ff8a3717541dea351b57f749f8fd221ededcdff73d5d3863a55306773c4f615	2026-12-31T00:28:49+00:00	ok
-N0089	GSE159104_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE159nnn/GSE159104/matrix/GSE159104_series_matrix.txt.gz	8261	e4321f9c6d2dc22bd106e719a338bd825ef31bd6f14a69951ef9a914ddfe10ca	2026-12-31T00:28:49+00:00	ok
+N0089	GSE159104_DGE_raw_154samples.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE159nnn/GSE159104/suppl/GSE159104_DGE_raw_154samples.txt.gz	20773172	a5ecdeabf71d31e8fb513afa0b5d46a8a9384afed7fd592689695c7cde006b29	2026-12-31T01:36:37+00:00	ok
+N0089	GSE159104_samples.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE159nnn/GSE159104/suppl/GSE159104_samples.txt.gz	2220	4ff8a3717541dea351b57f749f8fd221ededcdff73d5d3863a55306773c4f615	2026-12-31T01:36:37+00:00	ok
+N0089	GSE159104_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE159nnn/GSE159104/matrix/GSE159104_series_matrix.txt.gz	8261	e4321f9c6d2dc22bd106e719a338bd825ef31bd6f14a69951ef9a914ddfe10ca	2026-12-31T01:36:37+00:00	ok
+N0089	string/9606.protein.links.v11.5.txt.gz	https://stringdb-downloads.org/download/protein.links.v11.5/9606.protein.links.v11.5.txt.gz	72718210	79d49a10b566760ddc157534a02ef23d2c6b882a24b99f221663460b61cc8486	2026-12-31T01:36:45+00:00	ok
+N0089	string/9606.protein.info.v11.5.txt.gz	https://stringdb-downloads.org/download/protein.info.v11.5/9606.protein.info.v11.5.txt.gz	1901833	b0d3ae6cab0059ac08a6a6c53828d61dd3cababf7798ae7d6f922876da7f3ec7	2026-12-31T01:36:40+00:00	ok

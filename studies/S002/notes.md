@@ -88,13 +88,25 @@ Structural ROIs, all TLE-HS versus healthy controls, linear support vector class
 paper's own 80/20 split with the C grid searched inside the 80%. The majority class is sub-sampled once per
 repetition before the split, so every condition of a repetition scores the same participants.
 
-<!-- RESULTS_TABLE -->
+Published value for this target: **75 ± 3.4%** (section 3.1, SVM).
+
+| condition | ComBat fitted on | min-max scaler fitted on | accuracy | AUROC | sensitivity | specificity |
+|---|---|---|---|---|---|---|
+| **A** (the paper's order) | all 672 participants | the 80% training split | 0.6607 ± 0.0364 | 0.7322 ± 0.0305 | 0.6646 | 0.6566 |
+| **B** (everything in fold) | the 80% training split | the 80% training split | **0.7030 ± 0.0358** | 0.7780 ± 0.0356 | 0.7017 | 0.7041 |
+| K_scale | the 80% training split | all 672 | 0.7030 ± 0.0389 | 0.7763 ± 0.0366 | 0.6972 | 0.7085 |
+| K_both | all 672 | all 672 | 0.6622 ± 0.0369 | 0.7314 ± 0.0321 | 0.6676 | 0.6566 |
+| D (no harmonisation) | — | the 80% training split | 0.7726 ± 0.0373 | 0.8642 ± 0.0322 | 0.7476 | 0.7976 |
+
+Delta = A − B = **−4.22 pp** accuracy (paired bootstrap 95% CI −9.63 to +1.48) and **−4.57 pp** AUROC (CI −9.94
+to −1.14), over 20 repetitions of the 80/20 split on 336 TLE-HS patients and 336 controls from 16 sites. The C
+grid picked 0.1 in 16 of 20 repetitions under A and 11 of 20 under B.
 
 Three things stand out.
 
 **The correction makes the number go up, not down.** Delta = A − B is **negative**. Fitting ComBat inside the
-fold *raises* accuracy. This is the first paper in this audit where the leak is conservative with respect to the
-paper's own headline value, and the authors predicted it: the same Limitations paragraph that confesses the leak
+fold *raises* accuracy, so here the leak is conservative with respect to the paper's own headline value rather
+than flattering to it, and the authors predicted the direction: the same Limitations paragraph that confesses the leak
 argues that whole-cohort ComBat *mitigated* a different problem, and ends "relatively lower classification
 accuracy (i.e. 50 to 70%) could be an indicator of site bias removal."
 
@@ -110,6 +122,12 @@ no harmonisation (D) > ComBat fitted in the fold (B) > ComBat fitted on everyone
 a point, so the ambiguity in section 2.6.1 is immaterial; the whole effect is ComBat's.
 
 ## Reproduction verdict and what it does not prove
+
+There is no separate A0 here: the paper's own evaluation protocol — ComBat on everything, then a stratified
+80/20 split with the scaler and the grid search inside it, repeated — *is* condition A, so A carries the
+reproduction verdict. Against the published 0.75, A is 8.9 pp away, B 4.7 pp and D 2.3 pp; by
+`docs/analysis_plan.md` section 7 that makes A and B both **partial** reproductions, and only D would count as
+reproduced — and D is not a reading of the paper.
 
 Condition A sits furthest from the published 0.75 and condition D closest. It is tempting to read that as
 evidence about which version produced the published numbers, and it is not strong enough to: the
@@ -135,3 +153,17 @@ across features is zero, so the empirical-Bayes prior parameters `a = (2 s2 + m^
 blow up. `ComBatSite.fit` in this study's `pipeline.py` falls back to the unshrunk `gamma = ` batch mean,
 `delta = 1` for such a batch, which is the limit the iteration converges to as the prior variance goes to zero.
 The shared library was left untouched.
+
+## Verdict
+
+Leak class L2, evidence level E1, attribution held (`LEAK_UNCERTAIN`), reproduction **partial**. Delta = A − B
+= −4.22 pp accuracy, above the 2 pp "no change" band of the plan but in the direction that favours the corrected
+run; the paired interval for accuracy still straddles zero (−9.63 to +1.48), while the AUROC interval does not
+(−9.94 to −1.14), so the direction is better supported than the exact size. The interval is 11 pp wide and A is
+a partial rather than a failed reproduction, so section 9's Inconclusive condition does not apply. The
+paper's claim is a level claim — "Artificial intelligence might allow for the classification and lateralizing of
+TLE using ROI-level data, with moderate accuracy" — and 0.70 is as moderate as 0.75, so on the ladder of section
+9 the conclusion is **Maintained**. The finding worth carrying forward is not the size of the Delta but its
+sign, and the reason for it: where the nuisance a preprocessing step removes is itself correlated with the
+outcome, fitting that step on the whole cohort removes more of the outcome's proxy and *lowers* the reported
+score. A leak is not automatically an inflation.

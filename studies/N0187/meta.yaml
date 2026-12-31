@@ -1,0 +1,64 @@
+study_id: N0187
+doi: 10.3390/cimb48101039
+pmid: 42939577
+pmcid: PMC13703613
+title: Integrative Single-Cell Transcriptomic Analysis Identifies Candidate Endothelial Activation Signatures in Atopic Dermatitis
+year: 2026
+journal: Current Issues in Molecular Biology
+field: transcriptomics
+data:
+  accession: GSE121212
+  source: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE121212
+  files: GSE121212_readcount.txt.gz (raw gene counts), GSE121212_series_matrix.txt.gz; GSE269981 series matrix and file list for the single-cell part
+  n_samples: 47
+  n_features: 31364
+  target: >-
+    lesional versus non-lesional atopic dermatitis skin; the paper states 20 lesional and 27 non-lesional
+    samples with 20 patients contributing both
+  verified: >-
+    GSE121212_readcount.txt.gz parses to 147 samples x 31364 genes. Column names and the series matrix both
+    carry the labels: "patient's condition" (AD / PSO / CTRL) and "skin type" (lesional / non-lesional /
+    healthy / chronic_lesion). The AD block is 21 AD lesional, 6 AD chronic_lesion and 27 AD non-lesional,
+    against the paper's 20 lesional and 27 non-lesional, so one lesional sample (and the six chronic lesions)
+    must have been dropped; which one is not stated and has to be recorded as an assumption. Patient identity
+    is recoverable from the AD_0NN prefix of each column name, which is what any patient-level fold would need.
+code:
+  url: ""
+  note: no code or repository is given; the paper names Seurat, DoubletFinder, Harmony, Monocle, CellChat, NMF, glmnet and SHAP
+leakage:
+  classes: [L1]
+  evidence_level: E1
+  quotes:
+    - section: 2.6. Machine Learning Classification and SHAP Interpretation
+      text: "Genes from the AD-associated gene set that differed significantly between lesional and non-lesional samples were used as candidate features. ... LASSO logistic regression with cross-validated selection of the penalty parameter was used to select a reduced feature set. Samples were then randomly divided into a training set (70%; n = 33) and a held-out test set (30%; n = 14; 6 lesional and 8 non-lesional samples)."
+    - section: 3.7. Machine Learning Classification and SHAP Interpretation
+      text: "In the held-out test set (n = 14; 6 lesional and 8 non-lesional samples), AUC values ranged from approximately 0.70 to 0.98 (likely optimistic estimates, as LASSO feature selection preceded the training-test split and paired lesional and non-lesional samples from the same patients may span both partitions; Figure 7F): logistic regression at 0.98, PLS-DA at 0.96, KNN at 0.86, glmBoost at 0.85, RF at 0.83, SVM at 0.77, DTS at 0.75 and the neural network at 0.70."
+  paths:
+    L1: the differential-expression screen that defines the candidate features, and the LASSO that reduces them to 14, both use the lesional/non-lesional labels of all 47 samples before the 70:30 split that the test AUCs are computed on
+  not_leakage:
+    - the 134-gene AD-associated set comes from GeneCards, OMIM, DisGeNET and TCMSP, i.e. a fixed external reference
+    - the single-cell normalisation, Harmony integration and UMAP concern GSE269981 and feed only the candidate-gene list, not the bulk classifier's fitted steps
+    - the NMF of the lesional samples is used to explore molecular subtypes and does not enter the classifier
+  group_structure: >-
+    20 patients contributed both a lesional and a non-lesional sample, so sample-level folds put the same
+    patient on both sides of the split; the authors name this themselves. It is not one of L1-L6 and is
+    handled separately, by patient-level folds, in every condition.
+pipeline:
+  preprocessing: restriction of the candidate features to the 134-gene AD-associated set, then a differential-expression screen between lesional and non-lesional samples over all 47 samples
+  feature_selection: LASSO logistic regression with cross-validated lambda, retaining 14 features, fitted on all 47 samples before the split
+  dimension_reduction: none for prediction
+  model: "logistic regression (best of eight: logistic regression, PLS-DA, kNN, glmBoost, random forest, SVM, decision tree, neural network)"
+  cv: single random 70:30 split, 33 training and 14 test samples
+primary:
+  task: lesional versus non-lesional atopic dermatitis skin in GSE121212
+  model: logistic regression on the 14 LASSO-selected genes
+  metric: AUC
+  published_value: 0.98
+  published_claim: "In bulk skin, classifiers based on 14 LASSO-selected genes separated lesional from non-lesional AD skin in a small test set (AUC 0.70-0.98; likely optimistic estimates, as feature selection preceded the training-test split and paired samples from the same patients may span both partitions), with SELE, TOP2A and IRF1 ranked highest by SHAP."
+  claim_type: discrimination_level
+  note: >-
+    the authors themselves call the estimate likely optimistic, so the audit measures a drop they have already
+    predicted qualitatively; accuracy 0.93 (13 of 14 correct) is reported alongside the AUC
+reproduction:
+  fidelity: ""
+  note: "to be filled in after the pipeline is written; which AD lesional sample the paper dropped, and the DE screen's significance threshold, are not stated and will be recorded as assumptions"

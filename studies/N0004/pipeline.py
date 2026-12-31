@@ -188,8 +188,11 @@ class Univariate(BaseEstimator, TransformerMixin):
             score = -np.abs(np.divide(a.mean(0) - b.mean(0), s, out=np.zeros(A.shape[1]), where=s > 0))
             p = score
         elif self.method == "rf":
+            # Chunk08 step 9: randomForest(mtry = 2, ntree = 1000, importance = TRUE), ranked by the importance.
+            # The released ranking uses MeanDecreaseAccuracy; the impurity importance is used here instead,
+            # because a permutation importance over 13,101 genes inside every fold is not affordable.
             from sklearn.ensemble import RandomForestClassifier
-            rf = RandomForestClassifier(500, random_state=self.random_state, n_jobs=1).fit(A, yy)
+            rf = RandomForestClassifier(1000, max_features=2, random_state=self.random_state, n_jobs=1).fit(A, yy)
             score = -rf.feature_importances_; p = score
         else:
             raise ValueError(self.method)

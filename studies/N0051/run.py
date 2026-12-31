@@ -32,7 +32,7 @@ def pipe():
                 CoxLassoAIC(cv=10))
 
 
-runs = run_conditions(pipe(), X, y, "holdout_reg", seeds=SEEDS, test_size=TEST_SIZE, n_jobs=8)
+runs = run_conditions(pipe(), X, y, "holdout_reg", seeds=SEEDS, test_size=TEST_SIZE, n_jobs=2)
 t = record("N0051", runs, "survival", dataset="TCGA-LIHC (n=%d)" % len(y),
            model="five-PR-lncRNA Cox risk score", ids=ids)
 

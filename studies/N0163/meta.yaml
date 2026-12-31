@@ -1,0 +1,82 @@
+study_id: N0163
+doi: 10.1016/j.tranon.2024.101889
+pmid: 38382228
+pmcid: PMC10900934
+title: Multi-omics analysis-based macrophage differentiation-associated papillary thyroid cancer patient classifier
+year: 2024
+journal: Translational Oncology
+field: transcriptomics
+data:
+  accession: TCGA-THCA (GDC); GSE154763
+  source: https://portal.gdc.cancer.gov/projects/TCGA-THCA
+  files: >-
+    572 open-access STAR-Counts gene expression files from the GDC API (one per sample, each 60,660 ENSG rows
+    plus 4 N_* summary rows, with unstranded counts and TPM/FPKM columns); TCGA-THCA_clinical_cases.tsv from
+    the GDC /cases endpoint; GSE154763_THCA_metadata.csv.gz and GSE154763_THCA_normalized_expression.csv.gz
+    and GSE154763_series_matrix.txt.gz
+  n_samples: 505
+  n_features: 60660
+  target: >-
+    overall survival (demographic.vital_status Alive 491 / Dead 16, days_to_death for the 16 and
+    days_to_last_follow_up for 450, so 464 of the 507 cases have a survival time); the three IMPTCC
+    subtypes that the paper's main claim rests on are not deposited and have to be recomputed by
+    rerunning the consensus clustering
+  verified: >-
+    572 files downloaded with no login, 0 parse failures: 505 primary tumours, 8 metastases and 59
+    solid-tissue normals over 505 distinct cases. The GSE154763 thyroid slice gives 5,312 cells x 15,211
+    genes from 10 patients (GSM4679325-GSM4679334) with tissue T 4,171 / N 1,141 and MajorCluster labels,
+    matching the paper's stated 5,312 cells from 10 patients exactly.
+  note: >-
+    the paper says 512 tumour tissues and 5 metastases and later 503 samples for the Cox step; the current
+    GDC release gives 505 primary tumours and 8 metastases, so the exact cohort definition cannot be
+    reproduced and must be recorded as an assumption
+code:
+  url: ""
+  note: >-
+    the data-availability statement says "supplementary materials containing clinical data confirmed by
+    pathological histology and the original code of this study have been uploaded", so the code is in the
+    Elsevier supplementary files rather than at a repository URL; the paper names Seurat, Scanorama,
+    Monocle/DDRTree, survminer, limma, igraph, ConsensusClusterPlus and glmnet
+leakage:
+  classes: [L1]
+  evidence_level: E1
+  quotes:
+    - section: Survival analysis and prediction model construction and diagnosis
+      text: "Survival-associated genes were identified through univariate Cox regression analysis, and the top 20 prognostic genes were determined using Lasso regression based on the survival-associated genes. A multifactorial prognostic model was established by identifying the differentiation cell fate genomic signature in THCA. Subsequently, we employed random number table allocation to divide all samples into a training set and a validation set in a 6:4 ratio, and the prior model was trained based on the training set. Finally, the hypothesis was validated using the cross-validation set to determine the optimal Receiver Operating Characteristic (ROC) area."
+    - section: Consistency cluster analysis
+      text: "Through the correlation of gene expression data with prognostic information derived from clinical samples, we utilized the survminer and limma packages to calculate Cox proportional hazards models for each gene."
+  paths:
+    L1: >-
+      the univariate Cox screen and the LASSO that reduces it to the top 20 prognostic genes both use the
+      survival times and events of every TCGA-THCA sample, and only afterwards are the samples split 6:4,
+      so the held-out patients have already chosen the genes the model is scored on
+  not_leakage:
+    - the single-cell batch correction (Scanorama) was done by the original depositors and concerns GSE154763, not the bulk prognostic model
+    - the UMAP of the single-cell data is used for visualisation only
+  also_noted: >-
+    the three IMPTCC subtypes are themselves defined by consensus clustering of all TCGA samples, so the
+    subtype label the paper treats as a discovery is not independent of the cohort either; that is recorded
+    but the audited step is the supervised gene selection
+pipeline:
+  preprocessing: selection of macrophage-differentiation genes from the single-cell trajectory, then intersection with TCGA bulk expression; differential expression between primary tumour and metastasis
+  feature_selection: univariate Cox regression over all samples, then LASSO retaining the top 20 prognostic genes, both before the split
+  dimension_reduction: none for the prognostic model (PCA and UMAP are used on the single-cell side only)
+  model: multivariate Cox proportional-hazards risk score over the LASSO-selected genes, with samples dichotomised at the median risk score
+  cv: single random 6:4 split into a training and a validation (called cross-validation) set
+primary:
+  task: overall survival of TCGA-THCA papillary thyroid carcinoma patients from the macrophage-differentiation and prognosis-related gene signature
+  model: multivariate Cox risk score on the LASSO-selected genes
+  metric: AUROC
+  published_value: ""
+  published_claim: "Finally, the hypothesis was validated using the cross-validation set to determine the optimal Receiver Operating Characteristic (ROC) area. ... The area under the ROC curve was used to evaluate the predictive accuracy of the model."
+  claim_type: discrimination_level
+  note: >-
+    no performance number appears in the abstract or anywhere in the Results text; the ROC areas are only
+    plotted, so published_value is left empty rather than guessed and the audit will have to compare its
+    own condition-A value against the figure
+reproduction:
+  fidelity: ""
+  note: >-
+    to be filled in after the pipeline is written; the exact cohort (the paper's 512 + 5 versus the 505 + 8
+    now in the GDC), the random-number-table split seed and the per-gene Cox p-value threshold are all
+    unstated and will be recorded as assumptions

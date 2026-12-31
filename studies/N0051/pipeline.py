@@ -33,6 +33,23 @@ def _order(time, event):
     o = np.argsort(time, kind="stable"); return o
 
 
+def _risk_index(ts):
+    """Index, for each row of a descending-time ordering, of the last row sharing its event time."""
+    uniq, first = np.unique(ts[::-1], return_index=True)
+    last = len(ts) - 1 - first
+    pos = np.searchsorted(-uniq[::-1], -ts, side="left")
+    return last[::-1][pos]
+
+
+def cox_loglik(beta, X, time, event):
+    """Breslow partial log-likelihood only (no derivatives); O(n p)."""
+    eta = X @ beta; eta = eta - eta.max()
+    o = np.argsort(-time, kind="stable")
+    ws = np.exp(eta[o]); es = event[o].astype(bool); ts = time[o]
+    S0 = np.cumsum(ws)[_risk_index(ts)]
+    return float(eta[o][es].sum() - np.log(np.maximum(S0[es], EPS)).sum())
+
+
 def cox_negloglik_grad(beta, X, time, event):
     """Breslow partial log-likelihood, its gradient and Hessian for a linear risk score."""
     eta = X @ beta; eta = eta - eta.max()
@@ -42,11 +59,7 @@ def cox_negloglik_grad(beta, X, time, event):
     cw = np.cumsum(ws)
     cwx = np.cumsum(ws[:, None] * Xs, 0)
     cwxx = np.cumsum(ws[:, None, None] * (Xs[:, :, None] * Xs[:, None, :]), 0)
-    # ties: all rows with the same time share the risk set of the last row of that block
-    uniq, first = np.unique(ts[::-1], return_index=True)
-    last = len(ts) - 1 - first                                  # index in ts of the last row with that time
-    pos = np.searchsorted(-uniq[::-1], -ts, side="left")         # block index of each row
-    idx = last[::-1][pos]
+    idx = _risk_index(ts)     # ties: rows sharing an event time share the risk set of the last of them
     S0, S1, S2 = cw[idx], cwx[idx], cwxx[idx]
     d = es.astype(bool)
     ll = float((eta[o][d]).sum() - np.log(np.maximum(S0[d], EPS)).sum())
@@ -66,7 +79,7 @@ def cox_fit(X, time, event, max_iter=50, tol=1e-8, ridge=1e-8):
         t = 1.0
         for _ in range(30):
             nb = b + t * step
-            if cox_negloglik_grad(nb, X, time, event)[0] <= nll + 1e-12: break
+            if -cox_loglik(nb, X, time, event) <= nll + 1e-12: break
             t /= 2
         if np.max(np.abs(t * step)) < tol: b = nb; break
         b = nb
@@ -177,9 +190,7 @@ class CoxLassoAIC(BaseEstimator, RegressorMixin):
                 j = int(np.argmin(np.abs(mk.alphas_ - a)))
                 b = C[:, j]
                 # cv.glmnet's Cox deviance: full-data partial likelihood minus the leave-fold-out one
-                ll_all = -cox_negloglik_grad(b, Z, t, e)[0]
-                ll_tr = -cox_negloglik_grad(b, Z[tr], t[tr], e[tr])[0]
-                dev[i] += -2 * (ll_all - ll_tr); cnt[i] += 1
+                dev[i] += -2 * (cox_loglik(b, Z, t, e) - cox_loglik(b, Z[tr], t[tr], e[tr])); cnt[i] += 1
         dev = np.where(cnt > 0, dev / np.maximum(cnt, 1), np.inf)
         self.alpha_ = float(alphas[int(np.argmin(dev))]); self.dev_ = dev
         j = int(np.argmin(np.abs(full.alphas_ - self.alpha_)))

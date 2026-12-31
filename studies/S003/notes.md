@@ -60,8 +60,11 @@ refitted on the sub-tensor (line 230–237), as the text says. One loose end is 
 like a problem and is not: the held-out patient's vector at line 276 comes from `t_full` and is never passed
 through `scale_function`. In `MOR_scaling_ChIPseq.py` both steps are scalar divisions of a sample's location
 vector (`t[i,j,k,:] /= s[i,j,k]` at line 29; `t[:,:,k,:] /= assay_weight` at line 36), and the projection vector
-is l2-normalised per sample and assay immediately after (lines 281–282), so the scalars cancel exactly. The
-features are unaffected.
+is l2-normalised per sample and assay immediately after (lines 281–282), so the scalars cancel exactly. They
+are positive because `DeCET_get_data_tensor.py` line 410 clamps the tensor at zero ("Set resulting negative
+entries to zero"). `projection_check.py` checks this rather than asserting it: calling the authors' own
+`scale_function`, multiplying the held-out slice by arbitrary positive per-(condition, assay) scalars moves the
+normalised projection by at most 3.3e-16 over five random tensors. The features are unaffected.
 
 **The ANOVA selection of the 4th location vector.** This *does* use all 42 samples and both condition labels,
 and the 99.9th-percentile cut for a vector entry is likewise set on the full data. It is used to identify the

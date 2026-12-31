@@ -98,22 +98,22 @@ for an in ["multiomics", "twoblocks", "twoblocks_mutation"]:
     w_pub = w_all.drop(index=["PRAD"], errors="ignore")                      # the paper's 20 data sets
     e = {}
     # A: the published order -- PRAD removed after its results were seen.  B: every data set kept.
-    e["A_published_20"] = stats_of(w_pub)
-    e["B_all_21"] = stats_of(w_all)
-    e["A_pooled_oof_20"] = stats_of(wide(an, pooled).drop(index=["PRAD"], errors="ignore"))
+    e["A"] = stats_of(w_pub)
+    e["B"] = stats_of(w_all)
+    e["A_pooled_oof"] = stats_of(wide(an, pooled).drop(index=["PRAD"], errors="ignore"))
     if an == "multiomics":
         e["sens_without_4block_datasets"] = stats_of(w_pub.drop(index=FOURBLOCK, errors="ignore"))
         e["prad_mean_cindex"] = w_all.loc["PRAD"].round(3).dropna().to_dict() if "PRAD" in w_all.index else {}
     e["published"] = PUBLISHED[an]
     bf = ("BlockForest", "RSF")
     e["L6_dataset_exclusion"] = {
-        "holm_p_BlockForest": [e["A_published_20"]["holm_p"].get("BlockForest"), e["B_all_21"]["holm_p"].get("BlockForest")],
-        "mean_diff_BlockForest_minus_RSF": [e["A_published_20"]["mean_diff_vs_rsf"].get("BlockForest"),
-                                            e["B_all_21"]["mean_diff_vs_rsf"].get("BlockForest")],
-        "mean_rank_BlockForest": [e["A_published_20"]["mean_ranks"].get("BlockForest"), e["B_all_21"]["mean_ranks"].get("BlockForest")],
+        "holm_p_BlockForest": [e["A"]["holm_p"].get("BlockForest"), e["B"]["holm_p"].get("BlockForest")],
+        "mean_diff_BlockForest_minus_RSF": [e["A"]["mean_diff_vs_rsf"].get("BlockForest"),
+                                            e["B"]["mean_diff_vs_rsf"].get("BlockForest")],
+        "mean_rank_BlockForest": [e["A"]["mean_ranks"].get("BlockForest"), e["B"]["mean_ranks"].get("BlockForest")],
     }
     # paired bootstrap over data sets of the BlockForest - RSF difference, with and without PRAD
-    for tag, w in [("A_published_20", w_pub), ("B_all_21", w_all)]:
+    for tag, w in [("A", w_pub), ("B", w_all)]:
         v = (w["BlockForest"] - w["RSF"]).dropna().values
         g = np.random.default_rng(0)
         bs = np.array([v[g.integers(0, len(v), len(v))].mean() for _ in range(10000)])
@@ -128,7 +128,7 @@ for an, src, cond in [("multiomics", per_ds, "A0"), ("twoblocks", per_ds, "A0"),
     for _, r in t.iterrows():
         rows.append(["P0417", f"{an}:{r.dataset}", r.method, cond, 0, "cindex", r.cindex, "survival"])
 for an, e in res.items():
-    for cond in ["A_published_20", "B_all_21"]:
+    for cond in ["A", "B"]:
         for m, v in e[cond]["mean_ranks"].items():
             rows.append(["P0417", f"{an}:aggregate", m, cond, 0, "mean_rank", v, "survival"])
         for m, v in e[cond]["mean_cindex"].items():

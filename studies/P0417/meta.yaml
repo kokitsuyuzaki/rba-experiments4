@@ -28,6 +28,18 @@ code:
   appendix: "Additional file 2 (Electronic Appendix), https://static-content.springer.com/esm/art%3A10.1186%2Fs12859-019-2942-y/MediaObjects/12859_2019_2942_MOESM2_ESM.zip"
   appendix_sha256_note: see downloads.tsv
 leakage:
+  classes: [L2, L6]
+  evidence_level: E1
+  quotes:
+    - section: "Methods / Comparison study / Data"
+      text: "Note that by performing the imputation before the cross-validation used for performance estimation, we performed incomplete cross-validation, which, depending on the analysis step performed outside of the cross-validation, can lead to overoptimism in the resulting prediction performance estimates [33]."
+    - section: "Results / Comparison study"
+      text: "We excluded the data set PRAD a posteriori from the results. The survival times in this data set were censored for more than 98% of the patients, leaving merely seven observed events as opposed to 418 censored events. This resulted in extremely unstable performance estimates, since the C index cannot compare pairs of observations for which the shorter time is censored. Note, however, that it is a very delicate issue to exclude a data set from a study after having observed the results for this data set. Doing so offers potential for mechanisms related to fishing for significance [23, 24]."
+  paths:
+    L2: the clinical block is imputed, and the RNA, miRNA and copy-number blocks are filtered and normalised, on all patients of a cohort before the cross-validation; neither step uses the outcome
+    L6: the cohort PRAD was removed from the comparison after its results had been seen, and that removal is what carries the paper's headline significance claim
+  not_leakage:
+    - the 2500-variable univariate Cox pre-selection, which the suspicion was about, is fitted on the training rows of each fold in both the text and the released code
   suspected:
     class: L1
     description: a variable pre-filtering step applied to the whole data set before cross-validation of the survival models
@@ -69,9 +81,8 @@ leakage:
       step: expression filter and voom/TMM normalisation of the RNA and miRNA blocks
       scope: all patients of a cohort, before the cross-validation
       evidence_level: E2
-      text_evidence:
-        - section: ""
-          text: "not described in the paper; it is in the released pre-processing code only"
+      text_evidence: []
+      disclosure: not described in the paper; it is in the released pre-processing code only
       code_evidence:
         - file: Additional_file_2_HornungWright/Data/Download_FirstPreprocessing/Build_RNA_Matrices.R
           lines: "26-33"
@@ -92,8 +103,10 @@ leakage:
       scope: the 21-cohort comparison that produces every headline number
       evidence_level: E1
       text_evidence:
-        - section: "Results / Multi-omics data"
-          text: "We excluded the data set PRAD a posteriori from the results. The survival times in this data set were censored for more than 98% of the patients, leaving merely seven observed events as opposed to 418 censored events. This resulted in extremely unstable performance estimates, since the C index cannot compare pairs of observations for which the shorter time is censored. Note, however, that it is a very delicate issue to exclude a data set from a study after having observed the results for this data set. Doing so offers potential for mechanisms related to fishing for significance [23, 24]. ... Note that the variant BlockForest that performed best overall, performed worst in comparison to RSF for this data set among all data sets."
+        - section: "Results / Comparison study"
+          text: "We excluded the data set PRAD a posteriori from the results. The survival times in this data set were censored for more than 98% of the patients, leaving merely seven observed events as opposed to 418 censored events. This resulted in extremely unstable performance estimates, since the C index cannot compare pairs of observations for which the shorter time is censored. Note, however, that it is a very delicate issue to exclude a data set from a study after having observed the results for this data set. Doing so offers potential for mechanisms related to fishing for significance [23, 24]."
+        - section: "Results / Comparison study"
+          text: "Note that the variant BlockForest that performed best overall, performed worst in comparison to RSF for this data set among all data sets."
       information_that_crossed: the performance of the compared methods on PRAD decided whether PRAD contributes to the reported test
       tested: true
       note: >
@@ -113,7 +126,8 @@ pipeline:
 primary:
   task: multi-omics survival prediction across the 20 TCGA cohorts (the first task of the Results section)
   model: BlockForest
-  metric: Harrell's C index (mean over the 25 cross-validation iterations, per cohort)
+  metric: cindex
+  metric_definition: Harrell's C index per fold, averaged over the five folds and the five repetitions, per cohort
   published_value: null
   published_value_note: >
     the paper gives no single numeric C index for BlockForest; Fig. 1 is a boxplot. The checkable published

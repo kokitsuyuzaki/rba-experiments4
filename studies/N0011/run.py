@@ -40,15 +40,12 @@ r0.update(condition="A0", seed=42); runs.append(r0)
 t = record("N0011", runs, TASK, dataset=DATASET, model=MODEL, ids=ids)
 
 # --- the published comparison row: the same split with *no* feature selection ("Entire Dataset", Table 2) ---
+# One grid search over all 7124 proteins takes minutes, so this secondary arm uses 5 repetitions instead of 20
+# (analysis_plan section 6 allows the reduction when one repetition exceeds ten minutes).
 plain = Pipe([Stage("scale", StandardScaler(), leak="L2")], TunedRF())
-d_runs = []
-for s in SEEDS:
-    r = oof(plain, X, y, splits(y, "holdout_reg", seed=s, test_size=0.3), ("scale",), seed=s, nested=False)
-    r.update(condition="A", seed=s); d_runs.append(r)
+D_SEEDS = range(5)
+d_runs = run_conditions(plain, X, y, "holdout_reg", seeds=D_SEEDS, test_size=0.3, n_jobs=8)
 r = oof(plain, X, y, folds42, ("scale",), seed=42, nested=False); r.update(condition="A0", seed=42); d_runs.append(r)
-for s in SEEDS:
-    r = oof(plain, X, y, splits(y, "holdout_reg", seed=s, test_size=0.3), (), seed=s, nested=False)
-    r.update(condition="B", seed=s); d_runs.append(r)
 record("N0011", d_runs, TASK, dataset=DATASET, model="RandomForest on the entire dataset", ids=ids,
        suffix="_entire", append=True)
 
@@ -64,6 +61,7 @@ jacc = {c: float(np.mean([jac(x, full) for x in v])) for c, v in per_fold.items(
 best = {r["condition"]: pd.Series([json.dumps(p, sort_keys=True) for p in r["params"]]).tolist() for r in runs}
 
 D2 = summarise(d_runs, TASK); acc2 = D2[D2.metric == METRIC].groupby("condition").value.mean()
+n_seeds = {"feature_selected": len(list(SEEDS)), "entire_dataset": len(list(D_SEEDS))}
 out = dict(
     n_samples=int(len(y)), n_proteins=int(X.shape[1]), classes=le.classes_.tolist(),
     published=dict(n_selected=1075, accuracy_rf_feature_selection=0.56, accuracy_entire_dataset=0.50,
@@ -74,7 +72,7 @@ out = dict(
     ci_A_vs_B={m: list(map(float, paired_ci(runs, m, TASK))) for m in ("accuracy", "balanced_accuracy", "f1_macro")},
     ci_A_vs_C={c: list(map(float, paired_ci(runs, METRIC, TASK, a="A", b=c)))
                for c in ("C_select", "C_scale")},
-    grid_size=int(np.prod([len(v) for v in GRID.values()])),
+    grid_size=int(np.prod([len(v) for v in GRID.values()])), n_repetitions=n_seeds,
 )
 (ROOT / "studies/N0011/results.json").write_text(json.dumps(out, indent=1))
 print(json.dumps(out, indent=1))

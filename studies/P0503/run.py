@@ -235,6 +235,14 @@ def step_resave():
         runs = [pd.read_pickle(f) for f in sorted(CKPT.glob(f"{tag}_*.pkl"))]
         if not runs:
             print("no cached runs for", tag); continue
+        # keep only the repetitions that every condition of the group finished, so that A and B are paired
+        by_cond = {}
+        for r in runs: by_cond.setdefault(r["condition"], set()).add(int(r["seed"]))
+        keep = set.intersection(*by_cond.values())
+        runs = [r for r in runs if int(r["seed"]) in keep]
+        print(tag, "conditions", {c: len(s) for c, s in by_cond.items()}, "-> paired seeds", sorted(keep))
+        if not runs or not {a, b} <= set(by_cond):
+            print("  not enough cached runs for", tag); continue
         save(runs, tag, model, d, time.time(), feats, X, y, a=a, b=b)
 
 

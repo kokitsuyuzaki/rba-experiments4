@@ -27,11 +27,13 @@ TABLE5 = ["FAM26F", "MYOF", "LAP3", "HLA-DMA", "WARS", "RARRES3", "HLA-DMB", "PS
           "CD74", "IQWD1", "APOL3", "DUSP3", "SEPT4", "CFH", "HLA-DPA1", "AIF1", "OLR1", "ASPHD2", "LGALS3BP",
           "PSMB2", "TMSB10", "STX11", "ZAK", "PSMB8", "MSRB2", "HLA-DRB3", "ELMO2", "SSB", "UBE2L3",
           "C16orf75", "AGPAT9", "MTHFD2", "PSMA5", "ZNF281", "ROBLD3"]
-ALIAS = {"AGPAT9": "HMFN0839", "C16orf75": "MGC24665", "ROBLD3": "MAPBPIP", "FER1L3": "MYOF"}
-wanted = set(TABLE5) | {ALIAS[k] for k in ALIAS if k in TABLE5} | {"FER1L3"}   # FER1L3 is the old symbol of MYOF
+# the symbol each Table 5 gene carries in the 2008 BeadStudio annotation of the Hu6 V2 chip
+ALIAS = {"FAM26F": "C6orf32", "MYOF": "FER1L3", "AGPAT9": "HMFN0839", "C16orf75": "MGC24665",
+         "ROBLD3": "MAPBPIP"}
+wanted = {ALIAS.get(g, g) for g in TABLE5}
 pub_mask = np.isin(symbol, list(wanted))
 found = sorted(set(symbol[pub_mask]))
-missing = sorted(g for g in TABLE5 if g not in set(symbol) and ALIAS.get(g, g) not in set(symbol))
+missing = sorted(g for g in TABLE5 if ALIAS.get(g, g) not in set(symbol))
 print("Table 5 symbols matched on the chip: %d of 37 (%d probes); not on the chip: %s"
       % (len(found), int(pub_mask.sum()), missing))
 

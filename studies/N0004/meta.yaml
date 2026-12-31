@@ -42,6 +42,31 @@ leakage:
   not_leakage:
     - the simulated datasets (94 of them) are generated data and are never evaluated as real samples
     - the per-dataset probe-to-gene collapsing is a fixed mapping and carries no information between samples
+  not_evaluated:
+    - >-
+      Quantile normalisation of the whole expression matrix ("the original datasets and subsets were further
+      normalized by the upper quantile method using the preprocessCore package", 2.3.3 Data preprocessing; the
+      released Chunk03 calls normalize.quantiles on the microarray matrix as a whole) is itself an all-sample
+      step. It is applied once in prepare.py and is left identical in every condition, because MSPJ re-normalises
+      each of its 40 resampled sub-datasets internally, so the step cannot be separated from the method without
+      changing the method. Only the gene selection (L1) is moved between conditions.
+  code_findings:
+    - >-
+      Chunk05 sets `deg.svm <- top.features$FeatureName`, which is the *complete* ranked feature list of the
+      multiple SVM-RFE, so the third of MSPJ's three lists removes nothing and `deg.int` equals the
+      meta-analysis list intersected with the permutation-test list. run.py reproduces the ranking once on the
+      full data and reports whether the ten chosen genes also fall inside the top 30 % of it, the rank cut-off
+      the paper states for rank-based lists.
+    - >-
+      Chunk07 takes `deg.int[1:10]`, and R's `intersect` keeps the order of its first argument, so the released
+      code's "top ten biomarkers" are the first ten genes of the meta-analysis list in matrix row order, not the
+      ten smallest p-values. The paper's text says "The top 10 DEGs from five DEG identification methods were
+      ranked by the p-value", so the p-value ranking is used for the audited conditions and the row-order list is
+      reported alongside it.
+    - >-
+      Chunk07 uses ten outer folds (`folds <- 10`) and pools the held-out probabilities into a single ROC, while
+      section 2.5 says "nested 5-fold cross-validation"; the `cross = 5` argument of `e1071::svm` is the inner
+      accuracy estimate and tunes nothing. The ten-fold pooled-ROC scheme of the code is used.
 pipeline:
   preprocessing: probe-to-gene collapsing of the GEO expression matrix; no fitted scaling is described
   feature_selection: MSPJ (multiple random sampling with meta-analysis, SVM-RFE, permutation test; intersection of the three lists), compared with ten classical methods; top ten genes retained
@@ -51,7 +76,7 @@ pipeline:
 primary:
   task: lung adenocarcinoma versus normal lung tissue in GSE10072, with the ten genes selected by each method
   model: SVM with radial kernel on the top ten genes selected by MSPJ
-  metric: AUC
+  metric: auroc
   published_value: ""
   published_claim: "The results showed that, among these methods MSPJ had the best performance in most small gene expression datasets, especially those with sample size below 30."
   claim_type: ranking

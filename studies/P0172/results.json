@@ -25,13 +25,31 @@
   "The released scripts report the maximum over 100 repetitions, and sweep the PCA retained variance over 99 settings, rather than reporting a single pre-specified configuration.",
   "The released scripts split with LeaveOneOut over pooled subjects, not leave-one-site-out as the text describes."
  ],
- "combat_label_mechanism": {
-  "n": 240,
+ "released_order_on_null_data": {
+  "n": 996,
   "p": 28,
-  "n_sites": 4,
-  "note": "features contain no class signal before harmonisation",
-  "best_single_feature_auroc_raw": 0.5407,
-  "best_single_feature_auroc_combat_without_label": 0.5639,
-  "best_single_feature_auroc_combat_with_label_as_covariate": 0.5555
+  "n_sites": 11,
+  "seeds": 5,
+  "note": "synthetic features with site shift and scale but no class difference; chance accuracy 0.5",
+  "combat_no_label": {
+   "mean": 0.4998,
+   "min": 0.4588,
+   "max": 0.5291
+  },
+  "combat_with_label": {
+   "mean": 0.4815,
+   "min": 0.4408,
+   "max": 0.505
+  },
+  "released_lda_pca_loo": {
+   "mean": 0.554,
+   "min": 0.5271,
+   "max": 0.5683
+  },
+  "honest_loo": {
+   "mean": 0.4849,
+   "min": 0.4588,
+   "max": 0.502
+  }
  }
 }

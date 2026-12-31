@@ -31,6 +31,8 @@ FDR = 0.06                 # "the 6% FDR Elastic Net model was selected as the f
 GRID = [0.01, 0.02, 0.03, 0.04, 0.05, 0.06]
 NJOBS = 16                 # the machine is shared with other work; the gene screen is chunked to bound memory
 
+PRIMARY = "canonical_noamp"   # the covariate set closest to the paper's Model 1B; its predictions are
+                             # written to results/predictions/P0040.tsv.gz, the path the study contract checks
 COVSETS = {
     # closest reproducible form of the paper's Model 1 (canonical subgroup); MYC/MYCN amplification is not
     # recoverable from public data, see meta.yaml
@@ -97,7 +99,7 @@ for dsname, cov in COVSETS.items():
         r.update(condition="D", seed=sd); runs.append(r)
 
     tab = record("P0040", runs, task="survival", dataset=dsname, model="ElasticNet-Cox (6% FDR screen)",
-                 ids=ids, suffix="_" + dsname, append=True)
+                 ids=ids, suffix="" if dsname == PRIMARY else "_" + dsname, append=True)
 
     # ---- integrated Brier score for the conditions the paper reports -------------------------------------------
     ev = np.sort(y[y[:, 1] == 1, 0])

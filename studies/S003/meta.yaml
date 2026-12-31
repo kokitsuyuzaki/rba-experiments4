@@ -120,8 +120,13 @@ leakage:
         sample's location vector by a single scalar (`t[i,j,k,:] /= s[i,j,k]`, line 29) and then each assay
         sub-tensor by another single scalar (line 36). Both are scalar multiples of a sample's location vector,
         and the projection vector is l2-normalised per sample and assay immediately afterwards (lines 281-282),
-        so the scalars cancel exactly in the features. The scaling that matters - the relative weighting of
-        samples inside the decomposition - is refitted on the sub-tensor, as the text says.
+        so the scalars cancel exactly in the features. The scalars are positive because
+        DeCET_get_data_tensor.py line 410 clamps the tensor at zero ("Set resulting negative entries to zero").
+        Verified numerically in projection_check.py / projection_check.json, which calls the authors' own
+        scale_function and confirms over five random tensors that multiplying the held-out slice by arbitrary
+        positive per-(condition, assay) scalars changes the normalised projection by at most 3.3e-16. The
+        scaling that matters - the relative weighting of samples inside the decomposition - is refitted on the
+        sub-tensor, as the text says.
   text_code_discrepancies:
     - section: "STAR Methods / Classification cross-validation"
       text: "For classifying subpopulations of leiomyoma samples, the full set of patient data (including matched healthy tissue) was included in the HOSVD. The classifier was then trained and tested using only the projections for leiomyoma samples."
