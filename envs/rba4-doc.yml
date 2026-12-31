@@ -1,0 +1,3 @@
+name: rba4-doc
+channels: [conda-forge]
+dependencies: [quarto, pandoc, typst, python=3.12, pyyaml, pandas, poppler]

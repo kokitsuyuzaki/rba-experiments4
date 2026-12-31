@@ -1,0 +1,3 @@
+name: rba4-r
+channels: [conda-forge, bioconda]
+dependencies: [r-base, r-data.table, r-survival, r-glmnet, r-randomforest, r-ranger, r-randomforestsrc, r-caret, r-e1071, r-proc, r-xgboost, r-boruta, r-mass, r-jsonlite, bioconductor-affy, bioconductor-affxparser, bioconductor-limma, bioconductor-edger, bioconductor-deseq2, bioconductor-sva, bioconductor-geoquery]

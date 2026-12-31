@@ -1,0 +1,113 @@
+study_id	doi	seed_section	seed_tier	repo_hint
+P1291	10.3390/genes8100243	4.1	pilot_done	
+P1221	10.1016/j.acax.2019.100005	4.2	public_candidate	https://github.com/kkpsiren/vesi
+P0783	10.1038/s41746-026-02413-y	4.2	public_candidate	
+P1365	10.1186/s13321-025-01066-5	4.2	public_candidate	https://github.com/srijitseal/PKSmart
+P0321	10.3390/metabo16070516	4.2	public_candidate	
+P0040	10.1186/s12920-026-02418-2	4.2	public_candidate	
+P0798	10.17179/excli2022-5602	4.2	public_candidate	https://github.com/tlerksuthirat/data_driven_PARP1
+P0849	10.1038/s41598-025-26583-z	4.2	public_candidate	
+P1287	10.3390/ijms17050696	4.2	public_candidate	
+P1008	10.1080/20008066.2025.2594266	4.2	public_candidate	
+P0181	10.1093/bioinformatics/btag873	4.2	public_candidate	https://github.com/zppaper/PathDUET
+P0291	10.3390/ijms27188315	4.2	public_candidate	
+W2102	10.1038/s41598-026-67949-1	4.2	public_candidate	
+P0068	10.1093/bioadv/vbag213	4.2	public_candidate	https://github.com/kangk1204/MLHeatmap
+P0503	10.1177/25424823261449503	4.2	public_candidate	https://github.com/martinsria7/Alzheimers-Environment-Analysis
+P0855	10.1371/journal.pone.0336764	4.2	public_candidate	
+P0085	10.3390/diagnostics16203413	4.2	public_candidate	https://github.com/SibelKervanci/nsclc-driver-mutation-classification
+P0315	10.3389/fped.2026.1853322	4.2	public_candidate	
+P0441	10.1093/nar/gks771	4.2	public_candidate	
+P0172	10.3390/brainsci16020181	4.2	public_candidate	https://github.com/TalhaImtiaz/SVC-and-ComBat-Scripts
+P0217	10.3390/biomedicines14081708	4.2	public_candidate	
+P0417	10.1186/s12859-019-2942-y	4.2	public_candidate	https://github.com/bips-hb/blockForest
+W2208	10.1371/journal.pone.0011900	4.2	public_candidate	
+P0743	10.3390/ijms272310726	4.2	public_candidate	
+P0047	10.1016/j.bbrep.2026.102683	4.2	public_candidate	
+P0108	10.3389/fonc.2026.1951823	4.2	public_candidate	https://github.com/chenlei1982/PDAC
+P0008	10.3389/fnut.2026.1933838	4.2	public_candidate	
+P0174	10.1038/s41598-026-66914-2	4.2	public_candidate	
+P0958	10.3390/bioengineering13040475	4.2	public_candidate	
+P0336	10.3389/fmicb.2026.1824965	4.2	public_candidate	
+P0337	10.1186/s12967-026-08138-6	4.2	public_candidate	
+W2006	10.1038/s41598-026-59906-9	4.2	public_candidate	
+P0740	10.1002/tpg2.70254	4.2	public_candidate	
+P0725	10.1098/rsos.170058	4.2	public_candidate	
+P0934	10.21873/cgp.20589	4.2	public_candidate	
+P0345	10.1186/s12935-026-04370-8	4.2	public_candidate	
+P0493	10.1093/bioinformatics/btag585	4.2	public_candidate	https://github.com/netrias/ReadinessClassification
+P0501	10.3389/fnagi.2026.1981076	4.2	public_candidate	
+P0053	10.1093/g3journal/jkag124	4.3	unknown	
+P0745	10.3390/ani16193098	4.3	unknown	
+P0354	10.1088/1361-6560/abfa34	4.3	unknown	
+P1056	10.1016/j.invent.2025.100879	4.3	unknown	
+P1052	10.3389/fpsyg.2026.1654996	4.3	unknown	
+P0259	10.1167/tvst.15.8.26	4.3	unknown	
+P1045	10.3389/fimmu.2026.1889452	4.3	unknown	
+P1080	10.1371/journal.pmed.1004889	4.3	unknown	
+P0664	10.3389/fendo.2026.1890712	4.3	unknown	
+P0365	10.3390/tropicalmed8030157	4.3	unknown	
+P1072	10.1016/j.invent.2024.100773	4.3	unknown	
+P0398	10.3390/mps3040077	4.3	unknown	
+P0273	10.3389/fpls.2026.1935881	4.3	unknown	
+P0302	10.7555/JBR.39.20250294	4.3	unknown	
+P0124	10.1038/s41598-026-57746-1	4.3	unknown	
+P0527	10.3389/fimmu.2026.1985840	4.3	unknown	
+P1339	10.1371/journal.pone.0320921	4.3	unknown	
+P0013	10.3389/fneur.2026.1954414	4.3	unknown	
+P0523	10.3390/biomedicines14030663	4.3	unknown	
+P0735	10.3390/foods15173139	4.3	unknown	
+P1030	10.2147/IJGM.S250334	4.3	unknown	
+P0799	10.3389/fvets.2021.620327	4.3	unknown	
+P0078	10.1556/2006.2026.00060	4.3	unknown	
+P0075	10.3389/fmed.2026.1930976	4.3	unknown	
+P0576	10.1371/journal.pone.0262098	4.3	unknown	
+P1510	10.1007/s00330-020-06991-7	4.3	unknown	
+W2206	10.29313/gmhc.v11i3.12119	4.3	unknown	
+P0281	10.1016/j.euros.2026.11.001	4.4	request_or_terms	
+P1050	10.3390/ani16223648	4.4	request_or_terms	
+P0776	10.1186/s12916-026-04919-4	4.4	request_or_terms	
+W2205	10.1186/s41100-026-00702-6	4.4	request_or_terms	
+P0203	10.1038/s41598-025-32776-3	4.4	request_or_terms	
+P0257	10.3390/metabo16080589	4.4	request_or_terms	
+P0524	10.1016/j.heliyon.2024.e41404	4.4	request_or_terms	
+P0402	10.1016/j.ebiom.2022.104243	4.4	request_or_terms	
+P0155	10.3390/diagnostics16132078	4.4	request_or_terms	
+P0911	10.1093/ageing/afaf156	4.4	request_or_terms	
+P0030	10.1186/s41747-026-00766-3	4.4	request_or_terms	
+P0102	10.1136/bmjhci-2025-101874	4.4	request_or_terms	
+P0122	10.1186/s12887-026-06891-7	4.4	request_or_terms	
+P0079	10.3390/molecules31040750	4.4	request_or_terms	
+P0516	10.2196/86025	4.4	request_or_terms	
+P0256	10.1038/s43856-026-01417-9	4.4	request_or_terms	
+P0804	10.1038/s41537-021-00162-3	4.4	request_or_terms	
+P1040	10.3390/bioengineering13040434	4.4	request_or_terms	
+P0926	10.1097/MD.0000000000046828	4.4	request_or_terms	
+P0304	10.3389/fcvm.2026.1805304	4.4	request_or_terms	
+P1560	10.1038/s41598-024-81652-z	4.4	request_or_terms	
+W2013	10.1038/s41598-026-80627-6	4.4	request_or_terms	
+W2012	10.1002/cem.70091	4.4	request_or_terms	
+P0483	10.3390/jcdd13110552	4.4	request_or_terms	
+P0824	10.1186/s12911-026-03827-0	4.4	request_or_terms	
+P0033	10.1016/j.isci.2026.116269	4.4	request_or_terms	
+P0032	10.3390/bioengineering13111346	4.4	request_or_terms	
+P0957	10.2147/IJGM.S595659	4.4	request_or_terms	
+P0947	10.2147/RMHP.S535933	4.4	request_or_terms	
+P0854	10.3389/fonc.2026.1910803	4.4	request_or_terms	
+P0388	10.1038/s44220-024-00259-5	4.4	request_or_terms	
+P0272	10.3390/brainsci16080834	4.4	request_or_terms	
+P0833	10.1186/s12885-026-17332-0	4.4	request_or_terms	
+P0045	10.3390/biomedicines14102188	4.4	request_or_terms	
+P0127	10.2147/DDDT.S655367	4.4	request_or_terms	
+P0091	10.1016/j.ejro.2026.100828	4.4	request_or_terms	
+P0241	10.3390/diagnostics16223759	4.4	request_or_terms	
+P0286	10.3389/ftox.2026.1989281	4.4	request_or_terms	
+P0326	10.1186/s12880-026-02537-3	4.4	request_or_terms	
+P0456	10.3389/fnagi.2026.1816733	4.4	request_or_terms	
+P0541	10.3390/ijms262311688	4.4	request_or_terms	
+P1042	10.21037/acs-2026-0350	4.4	request_or_terms	
+P0092	10.3390/jcm15176822	4.5	non_public	
+P0145	10.3389/fonc.2026.1955800	4.5	non_public	
+P0314	10.3390/metabo15030204	4.5	non_public	
+P0320	10.3390/proteomes13030035	4.5	non_public	
+P0905	10.1002/acm2.70225	4.5	non_public	

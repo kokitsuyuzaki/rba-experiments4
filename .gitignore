@@ -1,0 +1,9 @@
+data/raw/
+data/processed/
+__pycache__/
+.pytest_cache/
+.snakemake/
+*.log
+.Rhistory
+manuscript/*_files/
+.quarto/

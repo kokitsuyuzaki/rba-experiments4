@@ -1,0 +1,220 @@
+{
+ "n_samples": 19,
+ "n_probes": 22283,
+ "n_selected_all_samples": 101,
+ "selection_component": 2,
+ "pc_loading_t_pvalues": {
+  "PC1": 0.7330284164519209,
+  "PC2": 9.438761118987479e-07,
+  "PC3": 0.32275493894239804,
+  "PC4": 0.9400714066282684,
+  "PC5": 0.6305596677451663
+ },
+ "resubstitution_accuracy": 1.0,
+ "correct_of_19": {
+  "published": 18,
+  "global": 18,
+  "global_select": 18,
+  "train_fixed": 18,
+  "train_select": 18,
+  "train_both": 18,
+  "K_feat": 18
+ },
+ "confusion_pred_by_true": {
+  "published": [
+   [
+    10,
+    1
+   ],
+   [
+    0,
+    8
+   ]
+  ],
+  "global": [
+   [
+    10,
+    1
+   ],
+   [
+    0,
+    8
+   ]
+  ],
+  "global_select": [
+   [
+    10,
+    1
+   ],
+   [
+    0,
+    8
+   ]
+  ],
+  "train_fixed": [
+   [
+    10,
+    1
+   ],
+   [
+    0,
+    8
+   ]
+  ],
+  "train_select": [
+   [
+    10,
+    1
+   ],
+   [
+    0,
+    8
+   ]
+  ],
+  "train_both": [
+   [
+    10,
+    1
+   ],
+   [
+    0,
+    8
+   ]
+  ],
+  "K_feat": [
+   [
+    10,
+    1
+   ],
+   [
+    0,
+    8
+   ]
+  ]
+ },
+ "auroc": {
+  "published": 1.0,
+  "global": 1.0,
+  "global_select": 1.0,
+  "train_fixed": 1.0,
+  "train_select": 1.0,
+  "train_both": 1.0,
+  "K_feat": 1.0
+ },
+ "selected_probes_all_samples": [
+  "200650_s_at",
+  "200717_x_at",
+  "200966_x_at",
+  "201030_x_at",
+  "201033_x_at",
+  "201251_at",
+  "201318_s_at",
+  "201348_at",
+  "201525_at",
+  "201540_at",
+  "201852_x_at",
+  "201968_s_at",
+  "202403_s_at",
+  "202587_s_at",
+  "203012_x_at",
+  "203107_x_at",
+  "203861_s_at",
+  "203872_at",
+  "204018_x_at",
+  "204083_s_at",
+  "204173_at",
+  "204179_at",
+  "204483_at",
+  "204631_at",
+  "204737_s_at",
+  "204776_at",
+  "205054_at",
+  "205163_at",
+  "205177_at",
+  "205388_at",
+  "205391_x_at",
+  "205444_at",
+  "205553_s_at",
+  "205577_at",
+  "205589_at",
+  "205693_at",
+  "205766_at",
+  "205826_at",
+  "205951_at",
+  "206116_s_at",
+  "206117_at",
+  "206323_x_at",
+  "206393_at",
+  "206394_at",
+  "206559_x_at",
+  "206891_at",
+  "207148_x_at",
+  "208195_at",
+  "208856_x_at",
+  "209116_x_at",
+  "209458_x_at",
+  "209621_s_at",
+  "209742_s_at",
+  "209888_s_at",
+  "209904_at",
+  "210976_s_at",
+  "211696_x_at",
+  "211699_x_at",
+  "211720_x_at",
+  "211745_x_at",
+  "211943_x_at",
+  "211959_at",
+  "211972_x_at",
+  "212284_x_at",
+  "212361_s_at",
+  "213201_s_at",
+  "213564_x_at",
+  "213782_s_at",
+  "214027_x_at",
+  "214087_s_at",
+  "214327_x_at",
+  "214365_at",
+  "214414_x_at",
+  "214505_s_at",
+  "214687_x_at",
+  "215076_s_at",
+  "216265_x_at",
+  "216520_s_at",
+  "217232_x_at",
+  "217414_x_at",
+  "217781_s_at",
+  "219645_at",
+  "221798_x_at",
+  "AFFX-CreX-3_at",
+  "AFFX-CreX-5_at",
+  "AFFX-HUMGAPDH/M33197_5_at",
+  "AFFX-HUMGAPDH/M33197_M_at",
+  "AFFX-LysX-3_at",
+  "AFFX-LysX-5_at",
+  "AFFX-LysX-M_at",
+  "AFFX-PheX-3_at",
+  "AFFX-PheX-5_at",
+  "AFFX-PheX-M_at",
+  "AFFX-r2-Bs-lys-3_at",
+  "AFFX-r2-Bs-lys-5_at",
+  "AFFX-r2-Bs-lys-M_at",
+  "AFFX-r2-Bs-phe-3_at",
+  "AFFX-r2-Bs-phe-5_at",
+  "AFFX-r2-Bs-phe-M_at",
+  "AFFX-r2-P1-cre-3_at",
+  "AFFX-r2-P1-cre-5_at"
+ ],
+ "delta_published_minus_train_both_pp": 0.0,
+ "ci_A_vs_B": {
+  "accuracy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "auroc": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+}

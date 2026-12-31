@@ -1,0 +1,24 @@
+Q1: >-
+  ("before cross-validation" OR "prior to cross-validation" OR "outside cross-validation" OR "outside the cross-validation loop") AND ("feature selection" OR "variable selection" OR "gene selection" OR "feature extraction")
+Q2: >-
+  ("feature selection was performed on the entire" OR "feature selection was performed on the full" OR "features were selected using the entire" OR "selected on the full dataset" OR "selected on the entire dataset") AND ("cross-validation" OR LOOCV)
+Q3: >-
+  ("PCA was performed on the entire" OR "PCA was applied to the entire" OR "PCA on the entire dataset" OR "PCA was performed on the full" OR "PCA was performed on all samples" OR "PCA was fitted on the full") AND ("cross-validation" OR LOOCV)
+Q4: >-
+  ("before cross-validation" OR "prior to cross-validation" OR "outside the cross-validation" OR "prior to data splitting" OR "before data splitting") AND (PCA OR "principal component analysis" OR "dimensionality reduction" OR autoencoder OR "matrix factorization" OR "tensor decomposition" OR "independent component analysis")
+Q5: >-
+  ("before cross-validation" OR "prior to cross-validation" OR "prior to splitting" OR "before splitting" OR "before the train-test split" OR "before data splitting") AND (SMOTE OR oversampling OR augmentation) AND "cross-validation"
+Q6: >-
+  ("before cross-validation" OR "prior to cross-validation" OR "outside the cross-validation loop" OR "prior to data splitting" OR "before data splitting") AND (imputation OR standardization OR normalization OR normalisation OR harmonization OR ComBat)
+Q7: >-
+  ("tensor decomposition" OR "tensor factorization" OR "higher-order singular value decomposition" OR HOSVD OR "Tucker decomposition" OR PARAFAC) AND ("leave-one-out cross-validation" OR "k-fold cross-validation" OR "fold cross-validation") AND (classification OR prediction)
+Q8: >-
+  ("non-negative matrix factorization" OR "nonnegative matrix factorization" OR NMF OR "singular value decomposition" OR "matrix decomposition" OR "matrix factorization") AND ("cross-validation" OR LOOCV) AND (classification OR prediction)
+Q9: >-
+  ("differentially expressed genes" OR "differential expression" OR "univariate analysis" OR "univariate Cox" OR "significant features") AND ("cross-validation" OR LOOCV) AND ("machine learning" OR classifier OR prediction) AND (GEO OR TCGA OR GitHub)
+Q10: >-
+  ("feature selection" OR PCA OR normalization OR SMOTE) AND ("entire cohort" OR "whole dataset" OR "all subjects") AND ("cross-validation" OR LOOCV) AND (GitHub OR Zenodo OR Figshare OR Dryad)
+Q11: >-
+  ("selected features were then" OR "selected genes were then" OR "using the selected genes" OR "using the selected features" OR "features identified above") AND ("leave-one-out cross-validation" OR "10-fold cross-validation" OR "5-fold cross-validation" OR "ten-fold cross-validation" OR "five-fold cross-validation") AND (classifier OR "support vector machine" OR "random forest") AND ("gene expression omnibus" OR ArrayExpress OR UCI OR GitHub)
+Q12: >-
+  ("SMOTE was applied to the entire" OR "SMOTE was applied to the dataset" OR "after applying SMOTE" OR "balanced dataset was then" OR "after balancing the dataset") AND ("cross-validation") AND (Kaggle OR UCI OR GitHub OR "publicly available")

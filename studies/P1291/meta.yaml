@@ -1,0 +1,47 @@
+study_id: P1291
+doi: 10.3390/genes8100243
+pmid: 29048354
+pmcid: PMC5664093
+title: Genetic Association between Amyotrophic Lateral Sclerosis and Cancer
+year: 2017
+journal: Genes
+field: transcriptomics
+data:
+  accession: E-MEXP-3260
+  source: https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MEXP-3260
+  files: 19 CHP files (01a-19a) plus the sample table and the CEL-level AffyBatch
+  n_samples: 19
+  n_features: 22283
+  target: amyotrophic lateral sclerosis (9) vs control (10), from the sample table's DiseaseState column
+code:
+  url: ""
+  note: no code or repository is given; the paper names R, affxparser, scale, prcomp, t.test and MASS::lda
+leakage:
+  classes: [L3, L4]
+  evidence_level: E1
+  quotes:
+    - section: 2. Materials and Methods
+      text: "PC loading was recomputed using only the selected probes and was attributed to 19 samples. Then samples were discriminated using linear discriminate analysis (LDA) with the second PC loading. Leave one out cross-validation was employed."
+    - section: 2. Materials and Methods
+      text: "Since we could identify that the second PC loading is distinct between healthy controls and ALS patients with a p-value 9.4 x 10^-7 by the Student's t-test, we decided to select genes with the second PC score."
+  paths:
+    L3: the singular vectors used both to select probes and to build the discriminant feature come from all 19 samples
+    L4: the component carrying the selection, and the component used as the feature, were chosen by a t-test on all 19 labels
+  not_leakage:
+    - per-sample standardisation over probes is a fixed within-sample transform and is left in place in every condition
+pipeline:
+  preprocessing: per-sample standardisation (mean 0, sd 1 over the 22283 probes)
+  feature_selection: chi-square(1) on squared scaled elements of the second gene-space singular vector, BH-adjusted p < 0.01
+  dimension_reduction: PCA on the selected probes; the second sample-side loading is the single feature
+  model: linear discriminant analysis with a pooled within-class variance
+  cv: leave-one-out
+primary:
+  task: ALS versus control in E-MEXP-3260
+  model: LDA on the second PC loading of the selected probes
+  metric: accuracy
+  published_value: 0.947
+  published_claim: "101 probes were selected as biomarkers for ALS with 95% high accuracy to discriminate between ALS patients and controls"
+  claim_type: accuracy_level
+reproduction:
+  fidelity: F2
+  note: reimplemented from the text; the choice rule for the component in the corrected conditions is this audit's assumption
