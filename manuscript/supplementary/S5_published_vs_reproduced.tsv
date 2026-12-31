@@ -44,7 +44,18 @@ N0266	10.1155/2022/5878460	2022	Genetics research	accuracy	0.9339	F3	0.947368	0.
 N0272	10.1186/s13148-022-01347-y	2022	Clinical epigenetics	balanced_accuracy	0.74	F2	0.650443	0.619966
 N0280	10.1097/js9.0000000000005038	2026	International journal of surgery (London, England)	auc_1y	0.976	F3	0.693775	0.609912
 N0286	10.1007/s12672-026-05167-x	2026	Discover Oncology	auroc	0.968	F2	0.9564	0.913794
+N0338	10.1371/journal.pone.0165508	2016	PloS one	accuracy	0.956	F3	0.873027	0.843568
+N0346	10.3233/jad-191163	2020	Journal of Alzheimer's Disease	sensitivity	0.487			
+N0350	10.1371/journal.pntd.0002298	2013	PLoS neglected tropical diseases	balanced_accuracy	0.91	F3	0.91904	0.8853
+N0362	10.1038/s41467-022-33291-z	2022	Nature Communications	pearson	0.88	F2	0.712572	0.716425
+N0419	10.1016/j.placenta.2008.09.015	2009	Placenta	accuracy	1.0	F3	0.833333	0.583333
 N0422	10.1093/molbev/msag183	2026	Molecular Biology and Evolution	r2_mean_env	0.5889	F2	0.588727	0.587211
+N0428	10.3390/ijms25042102	2024	International Journal of Molecular Sciences	accuracy	1.0	F2	0.957812	0.947656
+N0431	10.1530/erc-10-0235	2011	Endocrine-related cancer	accuracy	0.973	F3	1.0	1.0
+N0453	10.1155/2019/7294582	2019	Journal of Healthcare Engineering	mcc	0.956	F2	0.926195	0.92999
+N0464	10.3390/genes17070830	2026	Genes	auroc	0.984	F2	0.970153	0.947266
+N0513	10.1016/j.xcrm.2026.102919	2026	Cell Reports Medicine	auroc	0.951			
+N0516	10.1038/s41598-024-65161-7	2024	Scientific Reports	balanced_accuracy	0.86	F3	0.835803	0.846296
 P0040	10.1186/s12920-026-02418-2	2026	BMC Medical Genomics	cindex	0.8	F3	0.734614	0.623752
 P0085	10.3390/diagnostics16203413	2026	Diagnostics	f1_macro	0.7364	F2	0.729437	0.710824
 P0172	10.3390/brainsci16020181	2026	Brain Sciences	accuracy	0.8323	not_attempted		

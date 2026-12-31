@@ -108,7 +108,8 @@ trials, identical in every arm. MCC, the metric the abstract names first:
 
 Three things, and none of them is the one the audit usually finds.
 
-**A − B is zero on Wbcd (0.9048 against 0.9048) and −0.38 points on Bcwo (0.9262 against 0.9300).** Correcting
+**A − B is zero on Wbcd (0.9048 against 0.9048, 95% CI −3.63 to +3.35 points) and −0.38 points on Bcwo
+(0.9262 against 0.9300, −2.53 to +1.37).** Correcting
 the fit scope of the selection changes nothing, and on Bcwo it makes the result very slightly better. That is
 the substitutive claim coming out in numbers: once the rule is no longer allowed to choose who is evaluated,
 whether it was fitted on everything or on the training fold is of no consequence. A paper of this kind cannot
@@ -126,16 +127,40 @@ using K-Boosted C5.0 and SMOTE-Boosted C5.0 over small-scale datasets shows that
 undersampling method is better than SMOTE." On the same samples, the same folds, the same seeds and the same
 classifier, SMOTE is better: 0.9227 against 0.9048 on Wbcd and 0.9352 against 0.9262 on Bcwo under condition A,
 and 0.9141 against 0.9048 on Wbcd under condition B. On Wbcd, plain boosted C5.0 with no resampling at all
-(0.9201) also beats the proposed method. Note that this is a failure of the claim *under A* - it is not
+(0.9201) also beats the proposed method. The intervals are wide — A − A_smote is −1.79 points (−6.18 to
++2.20) on Wbcd and −0.90 (−3.74 to +2.06) on Bcwo — so what this establishes is that the claimed advantage is
+absent rather than that a disadvantage is proven. Either way it is a failure of the claim *under A*: it is not
 something the correction did, and it is reported as a reproduction result rather than as a correction effect.
 
 ## The diagnostic that says what the split is worth
 
 Condition D's out-of-fold predictions — an honest model, trained without the rule at all — are scored
 separately on the samples the rule would have called interior (its test set) and on those it would have called
-border (its training set). If the published figure were high because the interior is easy, that shows up here
-as a gap between the two, measured by a model that never saw the rule. This is the nearest thing to a
-quantification of the substitutive part, and unlike A − B it does not pretend to be a correction effect.
+border (its training set). If the published figure is high because the interior is easy, that shows up as a
+gap between the two, measured by a model that never saw the rule. Unlike A − B it does not pretend to be a
+correction effect, and it is the only honest measurement of the substitutive part available.
+
+| dataset | interior (the paper's test set) | border (its training set) | gap |
+|---|---|---|---|
+| Wbcd | MCC 0.9040 | 0.9199 | **−1.6 points** |
+| Bcwo | MCC 0.9481 | 0.8811 | **+6.7 points** |
+
+The two datasets answer differently, and both answers are informative.
+
+On **Bcwo the rule hands the evaluation the easier half**, by 6.7 points of MCC as judged by a model that never
+saw it. That is why A0 reproduces the published 0.936 exactly while an honest 10-fold cross-validation of the
+same method on the same data gives 0.9300. The published figure is only 0.6 points above the honest one even
+though the easiness gap is 6.7, and the reason is that the two effects pull against each other: the rule's own
+training set is 248 samples where ten-fold cross-validation trains on about 615. The leak buys an easier test
+set and pays for it with a smaller training set, and on this dataset the two nearly cancel.
+
+On **Wbcd the interior is 1.6 points harder**, not easier. So there the substitutive leak confers no easiness
+advantage at all, and the 5.8 points between the published 0.956 and this audit's 0.8978 are not an easiness
+effect — they are the variance of a single 65-sample draw. One error more or less in 55 to 65 samples moves MCC
+by three to six points, and the paper reports one such draw with no repetition. **The damage a substitutive
+leak does is not always bias; here it is variance, dressed as a point estimate.** That distinction would have
+been invisible without running both directions of the diagnostic, and it is the reason the diagnostic was run
+rather than assumed.
 
 ## Verdict
 

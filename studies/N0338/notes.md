@@ -103,4 +103,55 @@ delta stays interpretable whatever the reproduction verdict turns out to be.
 
 ## The result
 
-See `meta.yaml` and `results.json`.
+The chance arm lands on the published number; both signal arms are low by the same amount:
+
+| | published | here |
+|---|---|---|
+| SVM-RFE, best size | 95.6% at 48 features | **0.8572 at 6 features** |
+| random selection in each fold, best size | 95.3% at 126 features | 0.8528 at 35 features |
+| Y-randomised chance, averaged over sizes | 49.3% | **0.5030** |
+
+The chance curve reproduces to 1.0 pp, so the protocol, the folds, the classifier and the label
+randomisation are right. The gap between the two signal arms reproduces too — 0.4 pp here against the
+paper's 0.3 pp — which is the paper's own finding that the signal is in the eye-movement features and
+scarcely at all in the selection. What does not reproduce is the level, and a level that is 10 points low in
+*both* signal arms while chance is exact can only come from the features themselves. The reproduction verdict
+is `partial` (9.9 pp, by a tenth of a point).
+
+**The audited comparison, on the same folds, seeds, grid and classifier:**
+
+| condition | accuracy | balanced accuracy | sensitivity | specificity | features kept (median, IQR) |
+|---|---|---|---|---|---|
+| **A** operating point from the reporting CV | **0.8730** | 0.8728 | 0.868 | 0.877 | 7 (5–9) |
+| **B** operating point from an inner CV | **0.8436** | 0.8429 | 0.829 | 0.857 | 6 (4–9) |
+
+**Delta A − B = 2.95 pp accuracy [−2.2, 8.1]**, 2.99 pp balanced accuracy, over 100 repetitions of a 10-fold
+stratified cross-validation — the paper's own repetition count, five times the plan's floor.
+
+**Why it is small, and it is not because the leak is harmless.** The curve is flat near its top: seven of the
+168 model sizes sit within 1 pp of the maximum and fifteen within 2 pp. A maximum taken over candidates that
+barely differ cannot buy much. The same mechanism was worth 3.3 pp in N0350, where the choice ran over 196
+candidate *models* rather than 168 sizes of one model. **L6's cost scales with how much the candidates really
+differ** — which is a more useful statement than any single delta, and it is only visible because the plan
+asked for the whole curve instead of its maximum.
+
+Condition A is worth a note of its own. The paper's construction — the maximum over sizes of the
+100-repetition mean — gives 0.8572. Condition A takes the maximum *within* each repetition and then averages,
+and gives 0.8730, 1.6 pp higher. Both are the same leak; the second is the stricter reading, and it is the
+one the delta uses, because A and B must choose their operating point on the same footing.
+
+## Conclusion: Maintained
+
+By the plan's rule applied in its order: A0 `partial` rather than `not_reproduced`, the Delta interval 10.3 pp
+wide against a 20 pp bar, both arms far above the 0.524 majority-class rate, Delta below 5 pp with B keeping
+92% of A's margin over chance.
+
+What this study can and cannot say should be stated plainly. It **cannot** settle the paper's screening claim:
+the features could not be rebuilt to the published level, and the most likely missing piece is a segmentation
+state the paper's own figure names and its Methods omit. It **can** say that the one shortcut the authors did
+leave in place is worth about three accuracy points here, that their warning about feature selection outside
+the folds was acted on, and that their own random-selection control — whose *relationship* to SVM-RFE this
+audit reproduces exactly — already told the reader that the selection was not where the signal lived.
+
+この論文は難しいほうを正しくやっている。残ったのは報告点の選び方だけで、その代償は約3ポイントだった。
+小さいからといって省いてよい手順ではない。

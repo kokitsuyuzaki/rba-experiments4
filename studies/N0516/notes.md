@@ -4,7 +4,9 @@ doi:10.1038/s41598-024-65161-7, *Scientific Reports* 14:14180. Label-free α/β-
 fluorescence-lifetime imaging, XGBoost, SMOTE, Optuna.
 
 Three things came out of this paper, and the order matters, because the first one takes away the leak the
-triage recorded and the second one puts a different leak in its place.
+triage recorded and the second one puts a different leak in its place. The short version: **the paper's
+published pipeline leaks essentially nothing — A − B = −0.0105, a correction that makes the result very
+slightly better — while the pipeline its own text describes would have leaked 6.2 points.**
 
 ## 1. The leak the text describes was not the one that produced 0.86
 
@@ -134,7 +136,9 @@ cells**, and the largest of the five was reported:
 
 That is L6 at E1 — a hyperparameter chosen on the evaluation that is then reported — and it is the one leak in
 this paper that is both real and in the published pipeline. The mean over the five cutoffs is 0.84 on the
-authors' numbers and 0.84 on this audit's, so the selection is worth about 2 points on its own. Grid Search
+authors' numbers and 0.838 on this audit's, so on their numbers the selection is worth about 2 points and on
+this audit's about 1; measured as a condition inside the A/B design it is worth −1.05 points, that is, nothing
+separable from zero (see section 5). Grid Search
 and Optuna, by contrast, run inside the training split in the released code and are not part of this path;
 the triage did not flag them and nor does this study.
 
@@ -165,7 +169,64 @@ main result.
 P2H1 190, P2H2 214, P2H3 38, P3H1 101), split without regard to either. Leave-one-islet-out is run and
 reported.
 
-## 5. What the paper does that this audit should say plainly
+## 5. What came out
+
+Five repetitions of the paper's own stratified 75/25 holdout, 861 cells, one fixed XGBoost setting throughout.
+Balanced accuracy — the quantity the paper calls ROC_AUC — with the genuine AUROC beside it:
+
+| condition | balanced accuracy | AUROC | what it is |
+|---|---|---|---|
+| `A_text` | 0.9086 | 0.9690 | the order the paper's **text** describes: all four steps over every cell |
+| `C_scale` | 0.9062 | 0.9686 | `A_text` with the scaler in-fold |
+| `C_tuning` | 0.9049 | 0.9679 | `A_text` with the feature count chosen in-fold |
+| `C_outliers` / `C_topk` | 0.9031 | 0.9682 / 0.9662 | `A_text` with the outlier step / the ranking in-fold |
+| `K_smote` | 0.8994 | 0.9659 | only SMOTE before the split |
+| `C_smote` | 0.8506 | 0.9394 | `A_text` with **SMOTE** in-fold |
+| `K_topk` | 0.8506 | 0.9362 | only the ranking on all cells |
+| **`B`** | **0.8463** | 0.9354 | every fitted step in-fold |
+| `D` | 0.8451 | 0.9509 | XGBoost on all 151 features, no preprocessing |
+| **`A0`** | **0.8438** | 0.9398 | the **released code**, verbatim (published 0.86) |
+| `K_scale` | 0.8432 | 0.9350 | only the scaler on all cells |
+| **`A`** | **0.8358** | 0.9375 | the paper's **published** order: only the feature count unconfined |
+| `K_outliers` | 0.8333 | 0.9313 | only the outlier step on all cells |
+
+**A − B = −0.0105.** Correcting the one leak the published pipeline commits makes the result very slightly
+*better*. A0, the released code run line for line, lands at 0.8438, within 0.25 points of the fully corrected
+arm and 1.6 points below the published 0.86. That is the whole story of this paper in three numbers: what the
+authors did leaks essentially nothing.
+
+**A_text − B = +0.0623**, and the decomposition says where every point of it comes from. Against `A_text`:
+SMOTE +0.0580, the outlier step +0.0055, the ranking +0.0055, the feature count +0.0037, the scaler +0.0024.
+Against `B`: SMOTE +0.0531, the ranking +0.0043, the scaler −0.0031, the feature count −0.0105, the outlier
+step −0.0130. The single-step contributions sum to +0.0751 against +0.0623, so the interaction is −0.0128 and
+the steps are mildly sub-additive. **Oversampling before the split is the entire effect.** Scaling on all cells
+is worth a quarter of a point, outlier handling on all cells is worth nothing or less, and the feature ranking —
+which the triage flagged as a selection leak — is worth nothing either. That matters beyond this paper: the
+step that leaks in a resample-then-split pipeline is the resampler, and the rest of the chain can be moved
+without moving the number.
+
+A note on the L6 condition, which deserves care because it is the one leak this paper does commit. Measured as
+a condition, `K_tuning − B = −0.0105`: choosing the feature count on the reported evaluation did not help. On
+the authors' own spreadsheet the same choice is worth about 2 points (0.86 against a five-cutoff mean of 0.84),
+and in this audit's reconstruction of that scan about 1 point. The honest summary is that the mechanism is real
+and documented at E1 on the authors' own numbers, and that its size on this data is somewhere between one and
+two points and not separable from zero in a five-repetition design. `K_tuning` also reproduces condition A to
+four decimals in every metric, which is the internal check that the condition machinery did what it was told.
+
+## 6. Verdict
+
+**Reproduced**, and **Maintained**, and for once the rule and the reading say the same thing. The clause is in
+`meta.yaml` under `conclusion_rule`: A0 lands 1.6 points from the published figure so the claim is assessable,
+the interval is not 20 points wide, the claim is a performance level rather than a ranking and the corrected
+arm is nowhere near chance, and Delta is −1.05 points, inside even the plan's 2-point no-change band. The
+reason is not luck: the published pipeline splits before it preprocesses.
+
+What remains to be said against the paper is therefore narrower than the triage expected, and it is three
+things — a text that describes a 6-point leak the code does not commit, a headline metric that is not the
+quantity it is named after, and a feature count chosen on the test set. None of them is fatal; all three are
+the kind of thing a reader cannot check without the deposit, and this paper has one.
+
+## 7. What the paper does that this audit should say plainly
 
 The authors ran a label-shuffling (Salzberg) test and got 0.53, classified the cells their cleaning had
 excluded and got 0.64, and reported both. They deposited the feature matrix, the drop list, the train and test

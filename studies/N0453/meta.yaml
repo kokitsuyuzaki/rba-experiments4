@@ -143,6 +143,7 @@ reproduction:
   condition_a0: 0.8978
   verdict: partial
   delta_a_minus_b: 0.0000
+  delta_ci: [-0.0363, 0.0335]
   delta_metric: mcc
   conclusion: maintained
   conclusion_rule: >-
@@ -168,12 +169,28 @@ reproduction:
     condition_a0: 0.9361
     verdict: reproduced
     delta_a_minus_b: -0.0038
+    delta_ci: [-0.0253, 0.0137]
     conclusion: maintained
     conclusion_rule: >-
       the same clause order gives the same answer, with Not assessable and Inconclusive failing more clearly
       still: A0 reproduces the published MCC of 0.936 to four decimals. Reversed does not fire - the proposed
       method is not best under A (SMOTE-Boosted C5.0 is, 0.9352 against 0.9262) - and Attenuated does not fire
       on a Delta of -0.38 points. Maintained, by the final clause.
+  substitutive_part_measured: >-
+    The size of the substitutive leak cannot be a delta, so it is measured the only honest way available: an
+    out-of-fold model that never saw the border rule (condition D) is scored separately on the samples the
+    rule would have called interior - the paper's test set - and on those it would have called border. On
+    **Bcwo the interior is easier by 6.7 points of MCC** (0.9481 against 0.8811), so the rule hands the
+    evaluation the 435 samples that an honest model finds easiest, and the published 0.936 - reproduced
+    exactly by A0 at 0.9361 - sits above the honest 10-fold figure of 0.9300 for that reason. On **Wbcd the
+    interior is 1.6 points HARDER** (0.904 against 0.9199), so there the split confers no easiness advantage
+    and the published 0.956 is a small-sample draw from a 65-sample test set rather than an easiness effect.
+    Both directions are reported; the mechanism is not assumed to inflate.
+  partition_counts: >-
+    A0 on Wbcd: 504 training samples of which 200 cancer, 65 test of which 12 cancer (18.5% positive, from a
+    37% dataset), identical at every seed. A0 on Bcwo: 248-249 training of which 129 cancer against 119 benign,
+    434-435 test of which 110 cancer. A0_refit shrinks Bcwo's training set to 91 and costs 16.2 points of MCC
+    (95% CI +10.8 to +21.7), which is the rule compounding when applied twice, not a correction.
   note: >-
     Nothing was tuned towards a published value. The reading of the selection rule was fixed from the paper's
     prose before any condition was run and is corroborated, not chosen, by the Bcwo reproduction. The

@@ -80,3 +80,141 @@ assumptions:
     direction nor a spanning distance"
   - "the deposited gaze signal's unit is not recorded; the threshold is applied as 0.5 in the deposit's own
     units, the literal reading, with sensitivity_units.json reporting three other readings"
+reproduction:
+  fidelity: F3
+  fidelity_note: "the authors' raw recordings, with the whole feature extraction and the segmentation
+    rebuilt from the Methods (no code or feature matrix was released) and the assumptions above"
+  cohort_check:
+    n_subjects: 185
+    n_hr: 97
+    published_n_hr: 97
+    n_lr: 88
+    published_n_lr: 88
+    n_features: 168
+    published_n_features: 168
+  a0_value: 0.8572
+  a0_ci_sd_over_repetitions: 0.0172
+  a0_note: "A0 is the paper's own construction: the maximum over the 168 model sizes of the accuracy
+    averaged over 100 repetitions of a 10-fold stratified cross-validation. It comes out at 0.8572, at six
+    features. Condition A is the stricter reading of the same leak - the maximum is taken within each
+    repetition and then averaged - and gives 0.8730; both are L6 and the delta uses the second, because A
+    and B must select their operating point on the same footing."
+  verdict: partial
+  verdict_note: "0.8572 against the published 0.956 is 9.9 pp (plan section 7: partial, by 0.1 pp). The
+    published value is not inside A0's interval either (the per-repetition standard deviation is 0.017 and
+    the sample-level bootstrap interval of condition A is [0.827, 0.919]). The shortfall is in the rebuilt
+    features and is not a property of anything this audit changes - see feature_reconstruction_evidence."
+  feature_reconstruction_evidence:
+    y_randomisation_chance_here: 0.5030
+    y_randomisation_chance_published: 0.493
+    random_selection_best_here: 0.8528
+    random_selection_best_published: 0.953
+    svm_rfe_best_here: 0.8572
+    svm_rfe_best_published: 0.956
+    note: "the paper's own two comparison arms localise the gap precisely. The Y-randomised chance curve
+      reproduces to 1.0 pp (0.5030 against 0.493), so the protocol, the folds, the classifier and the
+      randomisation are right. Both signal arms are low by the same ~10 pp, and their *relationship*
+      reproduces: random selection reaches 0.8528 against SVM-RFE's 0.8572, a gap of 0.4 pp, where the paper
+      reports 0.953 against 0.956, a gap of 0.3 pp. The paper's own finding - that the signal lies in the
+      features and barely at all in the selection - is reproduced exactly. What is not reproduced is the
+      level, and a level that is low in the random arm and the RFE arm by the same amount while chance is
+      exact can only come from the features themselves."
+    likely_cause: "Figure 1's caption names a fifth state, 'Light blue stripes represent sweeping movements
+      (most commonly return sweeps)', which the four-state list in the same paragraph does not include and
+      which the Methods never define. This reconstruction has no sweep state, so return sweeps fall in with
+      regressive saccades (0.39 of all saccades at every dispersion setting tried). Half of the 168 features
+      are built on the two regressive distributions."
+    unit_sensitivity: "studies/N0338/sensitivity_units.json: rebuilding the features at dispersion 2, 5 and
+      10 raises the best accuracy to 0.8724, 0.8616 and 0.9059 and lowers the saccade count per subject from
+      109 to 57, but never reaches 0.956 and never moves the regressive share out of 0.39-0.41. The
+      undeclared unit does not explain the gap."
+  metric: accuracy
+  n_folds: 10
+  seeds: 100
+  seeds_note: "the paper's own 100 repetitions, five times the plan's floor of 20"
+  conditions:
+    A: {accuracy: 0.8730, balanced_accuracy: 0.8728, sensitivity: 0.868, specificity: 0.877, auroc: 0.930,
+        f1: 0.8668, mcc: 0.7459, n_features_median: 7, n_features_iqr: [5, 9], n_features_max: 23,
+        note: "the number of features read off the reporting cross-validation"}
+    B: {accuracy: 0.8436, balanced_accuracy: 0.8429, sensitivity: 0.829, specificity: 0.857, auroc: 0.916,
+        f1: 0.8342, mcc: 0.6868, n_features_median: 6, n_features_iqr: [4, 9], n_features_max: 130,
+        note: "the number of features chosen by a 5-fold inner cross-validation of each training set"}
+  no_c_or_k_conditions: "only one path leaks, so C and K would duplicate B and A"
+  deltas:
+    A_minus_B: {accuracy: [0.0295, -0.0216, 0.0811], balanced_accuracy: [0.0299, -0.0216, 0.0829],
+                auroc: [0.0145, -0.0171, 0.0589], f1: [0.0325, -0.0219, 0.0922]}
+    ci: "point estimate then the 2.5th and 97.5th percentiles of a 2000-draw sample-level paired bootstrap"
+  interaction_accuracy: null
+  interaction_note: "a single leaking path, so there is nothing to interact"
+  dominant_path: tuning
+  n_selected_all_samples: null
+  n_selected_A: 6
+  n_selected_note: "nothing is selected on all samples in this paper - the elimination is inside every
+    training fold in both arms, which is the point of the study. n_selected_A is the model size the paper's
+    own construction lands on (6 features, against the published 48); condition A's per-fold choices have a
+    median of 7 and an interquartile range of 5 to 9."
+  curve:
+    svm_rfe_max: 0.8572
+    svm_rfe_argmax: 6
+    svm_rfe_at_48: 0.8033
+    svm_rfe_at_168: 0.7937
+    svm_rfe_mean_over_sizes: 0.8039
+    random_max: 0.8528
+    random_argmax: 35
+    y_randomised_mean: 0.5030
+    n_sizes_within_1pp_of_max: 7
+    n_sizes_within_2pp_of_max: 15
+    note: "the whole 168-point curve, for all three arms, with sensitivity and specificity, is in
+      results.json - the plan's queue asked for the curve rather than its maximum, and this is it. Its shape
+      is what makes the delta small: seven model sizes sit within 1 pp of the maximum and fifteen within
+      2 pp, so reading the operating point off the reporting loop rather than an inner loop can only buy a
+      point or two. The published curve rises to 48 features and plateaus; this one peaks at six and
+      declines to 0.794 at 168, and SVM-RFE beats random selection only below about ten features (at the
+      paper's 48 the random arm is 3.9 pp *better* here, where the paper reports it 4.5 pp worse)."
+  chance:
+    majority_class_accuracy: 0.5243
+    y_randomisation_mean: 0.5030
+    accuracy_A: [0.8757, 0.8270, 0.9189]
+    accuracy_B: [0.8486, 0.7946, 0.8973]
+  conclusion: Maintained
+  conclusion_rule: "plan section 9 applied from the top. Not assessable: no, the claim is recomputable.
+    Inconclusive: no - A0 is partial rather than not_reproduced, and the Delta 95% interval is 10.3 pp wide
+    against the clause's 20 pp bar (both conditions must hold). Reversed: no - this is a predictability
+    claim, A's 95% lower bound is 0.8270 against a 0.5243 majority-class rate and B's interval
+    [0.7946, 0.8973] does not come near chance. Attenuated: no - Delta is 2.95 pp, below 5 pp, and B keeps
+    92% of A's margin over chance (0.3193 against 0.3487). Maintained."
+  conclusion_note: "This is the audit's clean measurement of L6 with nothing else attached, and the answer
+    is 2.95 pp [-2.2, 8.1] - outside the plan's 2 pp no-change band, inside its 5 pp sensitivity band, with
+    an interval that includes zero. Reading the number of features off the reporting cross-validation,
+    rather than off an inner one, buys about three points of accuracy on this dataset. That is small, and
+    the reason is in the curve rather than in the method: with fifteen of 168 model sizes within 2 pp of the
+    maximum there is not much for the maximum to gain. The same mechanism was worth 3.3 pp in N0350, where
+    the choice ran over 196 candidate *models* rather than 168 sizes of one. L6's cost scales with how much
+    the candidates really differ, and a paper that does the hard part right - as this one does, and says
+    why - is left with a small residue."
+  what_this_changes: "nothing about the paper's screening claim can be settled from this reconstruction,
+    because the features could not be rebuilt to the published level (partial, 9.9 pp) and the missing piece
+    is most likely a fifth segmentation state that Figure 1 names and the Methods omit. What can be said is
+    narrower and still useful: on these features the published procedure's one remaining shortcut is worth
+    about three accuracy points, the authors' own warning about selecting features outside the folds was
+    acted on and is visible in the code-free description, and their own random-selection control - which
+    this audit reproduces as a relationship - already said that the eye-movement features and not the
+    selection carry the signal."
+  not_done:
+    - "the reported model's level could not be reproduced; the feature extraction lacks the sweep state
+      Figure 1 names (METHOD_UNDERSPECIFIED)"
+    - "no C or K conditions: a single leaking path"
+    - "no baseline D: the deposit carries gaze recordings and a risk-group code and no covariates; the
+      majority-class and Y-randomisation rates stand in its place"
+  paths:
+    - studies/N0338/prepare.py
+    - studies/N0338/pipeline.py
+    - studies/N0338/run.py
+    - studies/N0338/sensitivity_units.py
+    - studies/N0338/sensitivity_units.json
+    - studies/N0338/results.json
+    - studies/N0338/notes.md
+    - studies/N0338/downloads.tsv
+    - tests/test_N0338.py
+    - results/reproduction/N0338_metrics.tsv
+    - results/predictions/N0338.tsv.gz

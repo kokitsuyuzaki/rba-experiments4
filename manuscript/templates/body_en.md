@@ -155,6 +155,29 @@ deal. Several of the unchanged papers are small leave-one-out studies in which a
 two-point band, so "unchanged" there means the comparison could not have resolved a difference of that size
 either way.
 
+### A paper that had already measured it
+
+One paper lets the audit's central construction be checked against a number its own authors computed. It
+reports both arms, in consecutive sentences: two-level cross-validation over all its data returned 88 per
+cent, and the one-level analysis — the model chosen on the same cross-validation that reports it — returned
+91 per cent, which is the figure in its section heading. The difference between a paper's leaky arm and its
+corrected arm is exactly what this report calls A − B, and here it had been published before we began.
+
+Rebuilt from the deposited arrays, both arms reproduce: the leaky arm gives 91.9 per cent balanced accuracy
+against the published 91, and the corrected arm 88.5 against the published 88. The measured difference is
+**3.4 points, interval −0.5 to 7.3**, against the 3 points the paper's own two numbers differ by. Essentially
+all of it is the model choice (correcting that alone costs 3.3 points; correcting the ANOVA filter alone
+costs 0.2, interval −1.8 to 2.4), and the two paths are additive to within a tenth of a point — the one place
+in this audit where they are.
+
+We draw two things from this. The first is a validation that does not depend on us: an independent
+computation of the same quantity, by the authors of the analysis, in the same paper, agrees with the audit's
+to within half a point. The second is about what kind of failure this is. The honest estimate was computed,
+published, and then not used: the number that reached the section heading, and the number a reader carries
+away, is the larger one. Nothing was hidden and nothing was wrong with the modelling. What went wrong is
+which of two correct numbers got to be the result — which is a failure of reporting, and the only kind of
+failure in this audit that costs an author nothing to avoid.
+
 ### Which step is responsible
 
 <!-- FIGURE 3 -->
@@ -268,6 +291,40 @@ procedure is not an ideal that papers approximate: it is something a substantial
 described in a sentence a reader can find, with no apparent cost to what they were able to publish. Where the
 rest of this report measures what the wrong order of operations was worth, this count measures something the
 measurements cannot — that the right order was available, and taken.
+
+### Seeing the labels matters only where there is room
+
+The label-visibility finding above needs one qualification, and the audit supplies it from a paper at the
+opposite extreme. That paper's differential-expression screen is supervised in the strongest sense — it is run
+on every sample, with every held-out patient's diagnosis in hand, before the folds are drawn. Correcting it is
+worth **−0.0004 of AUROC**: nothing, in the direction of a trivial improvement. The reason is that its
+candidate universe is 23 genes wide and it keeps 20 of them. Across 20 derivation sets the per-fold selections
+overlap the all-sample selection at a Jaccard of 0.953, and 17 of the 21 genes ever chosen are chosen in all
+20. There is nothing for the labels to tell the selection that the derivation set does not already say.
+Compare the paper where the same kind of step is worth 41.5 points: it chooses three features out of 59,197.
+
+A supervised step fitted on all samples is therefore not expensive in itself. It is expensive when the
+selection has room to overfit, and the room is set by how many candidates the step chooses from and how
+sharply they separate. Twenty of twenty-three has none; three of fifty-nine thousand is nothing but room. The
+unstable step in that same paper is the one nobody would flag — an unsupervised correlation filter, which
+produces 17 distinct selections in 20 folds at a Jaccard of 0.717, because its threshold falls in the middle
+of that gene set's correlation distribution. The supervised step sees the answer and cannot use it; the
+unsupervised step sees no answer and cannot be relied on.
+
+This is the sharpest practical reading the audit offers, and it is not a licence either way. It does not say
+that a supervised step on all samples is safe, because whether it is safe depends on a quantity — the room in
+the selection — that an author cannot know before doing the analysis correctly and comparing. It says that
+the quantity exists, that it is measurable, and that per-fold selection stability measures it without any
+test set at all.
+
+The same principle governs the choice of a model rather than a feature set, and the audit has it at both ends.
+In one paper the reported operating point is the maximum of an accuracy-versus-feature-count curve read off
+the same cross-validation that reports it — the textbook form of this leak, isolated here with no other path
+present — and it is worth 3.0 points. In another, the identical mechanism is worth nothing, because the curve
+is flat: seven of its 168 model sizes sit within one point of the maximum and fifteen within two. Taking a
+maximum over candidates that barely differ costs what the differences are worth, which can be nothing. This
+was visible only because the plan required the whole curve to be reported rather than its maximum, and it is
+the reason the plan required it.
 
 ### What the authors said about their own leaks
 

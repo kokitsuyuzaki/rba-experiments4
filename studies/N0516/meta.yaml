@@ -218,3 +218,36 @@ reproduction:
   note: >-
     Nothing was tuned towards 0.86. The split, the cohort counts and the five-cutoff table were reproduced from
     the deposited artefacts before any condition was run.
+  condition_a0: 0.8438
+  delta_a_minus_b: -0.0105
+  delta_metric: balanced_accuracy
+  delta_a_text_minus_b: 0.0623
+  conclusion: maintained
+  conclusion_rule: >-
+    docs/analysis_plan.md section 9, applied from the top. **Not assessable: no** - A0, the released code run
+    verbatim, gives a balanced accuracy of 0.8438 against the published 0.86, a gap of 1.6 points.
+    **Inconclusive: no** - A0 is reproduced and the clause's other limb needs an interval both wider than
+    20 points and containing 0. **Reversed: no** - the claim is a level of performance rather than a ranking,
+    and the corrected arm's balanced accuracy of 0.8463 is nowhere near the 0.5 chance level; no comparator
+    overtakes either, condition D being 0.8451. **Attenuated: no** - Delta is **-0.0105**, that is, correcting
+    the one leak this paper's published pipeline commits makes the result very slightly BETTER, and -1.05
+    points is both below the plan's 5-point threshold and inside its 2-point no-change band. **Maintained**, by
+    the final clause. The reason the rule and the reading agree here, unusually, is the attribution: the
+    published pipeline splits before it preprocesses, so the only unconfined step is the feature-count choice,
+    and on this data that choice is worth nothing measurable. The counterfactual A_text - the order the paper's
+    text describes - gives +0.0623, and that number is reported as what the paper would have gained had it done
+    what it says, never as its correction effect.
+  per_step:
+    note: >-
+      the C_ and K_ conditions decompose A_text (the text's order), not A, because A has only one leaking step.
+      Balanced accuracy, five repetitions.
+      A_text - C_outliers +0.0055, - C_scale +0.0024, - C_smote +0.0580, - C_topk +0.0055, - C_tuning +0.0037;
+      K_outliers - B -0.0130, K_scale - B -0.0031, K_smote - B +0.0531, K_topk - B +0.0043,
+      K_tuning - B -0.0105. The single-step contributions sum to +0.0751 against A_text - B of +0.0623, so the
+      interaction is -0.0128 and the steps are mildly sub-additive. **Oversampling before the split is the
+      whole of it**; the outlier handling, the scaling and the feature ranking contribute nothing
+      distinguishable from zero, which is worth saying because the triage recorded the scaling and the outlier
+      step as leaks of their own.
+    consistency_check: >-
+      K_tuning is condition A by construction (only the tuning unconfined) and comes out identical to four
+      decimals in every metric, which is the internal check that the condition machinery did what it was told.

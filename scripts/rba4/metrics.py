@@ -48,12 +48,20 @@ def paired_ci(runs, metric, task="binary", a="A", b="B", n=1000, seed=0):
     A, B = [aligned(d[a, s]) for s in seeds], [aligned(d[b, s]) for s in seeds]
     for x, z in zip(A, B): assert np.array_equal(x[0], z[0]), "A and B evaluate different samples"
     val = lambda R, i: evaluate(R[1][i], R[2][i], R[3][i], task)[metric]
-    point = np.mean([delta(metric, val(x, slice(None)), val(z, slice(None))) for x, z in zip(A, B)]); bs = []
+    point = np.mean([delta(metric, val(x, slice(None)), val(z, slice(None))) for x, z in zip(A, B)])
+    bs, dropped = [], 0
     for t in range(n):
         j = t % len(seeds); m = len(A[j][0]); i = g.integers(0, m, m)
+        # A bootstrap draw can contain one class only. The metrics then raise variously - ValueError from
+        # sklearn's own checks, IndexError where a metric indexes np.unique(y)[1] for the positive class - and
+        # a draw that cannot be scored is skipped rather than allowed to end the run. Catching ValueError
+        # alone let IndexError through, which crashed every small-n study that reached a one-class draw.
         try: bs.append((j, delta(metric, val(A[j], i), val(B[j], i))))
-        except ValueError: continue
-    v = np.array([q for _, q in bs]); return point, *np.nanpercentile(v, [2.5, 97.5])
+        except (ValueError, IndexError, ZeroDivisionError): dropped += 1
+    v = np.array([q for _, q in bs])
+    if not len(v): raise ValueError(f"every one of {n} bootstrap draws failed to score {metric!r}")
+    if dropped: print(f"  paired_ci({metric}): {dropped} of {n} draws dropped for holding one class only")
+    return point, *np.nanpercentile(v, [2.5, 97.5])
 
 def save_predictions(study, runs, ids=None, suffix=""):
     """Per-sample OOF predictions (gzip TSV) plus folds; multiclass scores as JSON."""

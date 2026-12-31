@@ -630,6 +630,39 @@ N0286	merged_4_series	ten_algorithms	mcc	mcc	0.707586	0.635549	0.0720373	20	0	1.
 N0286	merged_4_series	ten_algorithms	precision	accuracy	0.941214	0.922614	0.0185999	20	0	1.0	1.0
 N0286	merged_4_series	ten_algorithms	sensitivity	accuracy	0.949296	0.943662	0.0056338	20	0	1.0	1.0
 N0286	merged_4_series	ten_algorithms	specificity	accuracy	0.747059	0.664706	0.0823528	20	0	1.0	1.0
+N0338	figshare 4204824 (n=185: 97 high-risk, 88 low-risk)	linear SVM with SVM-RFE inside each training fold	accuracy	accuracy	0.873027	0.843568	0.0294594	100	1	1.0	1.0
+N0338	figshare 4204824 (n=185: 97 high-risk, 88 low-risk)	linear SVM with SVM-RFE inside each training fold	auprc	auroc	0.913822	0.89759	0.0162321	100	0	1.0	1.0
+N0338	figshare 4204824 (n=185: 97 high-risk, 88 low-risk)	linear SVM with SVM-RFE inside each training fold	auroc	auroc	0.930122	0.915656	0.0144658	100	0	1.0	1.0
+N0338	figshare 4204824 (n=185: 97 high-risk, 88 low-risk)	linear SVM with SVM-RFE inside each training fold	balanced_accuracy	accuracy	0.872813	0.84288	0.0299327	100	0	1.0	1.0
+N0338	figshare 4204824 (n=185: 97 high-risk, 88 low-risk)	linear SVM with SVM-RFE inside each training fold	f1	accuracy	0.866762	0.83423	0.0325329	100	0	1.0	1.0
+N0338	figshare 4204824 (n=185: 97 high-risk, 88 low-risk)	linear SVM with SVM-RFE inside each training fold	f1_macro	accuracy	0.872718	0.843013	0.0297051	100	0	1.0	1.0
+N0338	figshare 4204824 (n=185: 97 high-risk, 88 low-risk)	linear SVM with SVM-RFE inside each training fold	mcc	mcc	0.745855	0.686781	0.0590743	100	0	1.0	1.0
+N0338	figshare 4204824 (n=185: 97 high-risk, 88 low-risk)	linear SVM with SVM-RFE inside each training fold	precision	accuracy	0.865567	0.840549	0.0250175	100	0	1.0	1.0
+N0338	figshare 4204824 (n=185: 97 high-risk, 88 low-risk)	linear SVM with SVM-RFE inside each training fold	sensitivity	accuracy	0.868409	0.82875	0.039659	100	0	1.0	1.0
+N0338	figshare 4204824 (n=185: 97 high-risk, 88 low-risk)	linear SVM with SVM-RFE inside each training fold	specificity	accuracy	0.877216	0.85701	0.0202062	100	0	1.0	1.0
+N0350	GSE43777-GPL201 (HG-Focus), n=168 samples from 50 subjects: 47 early acute, 73 late acute, 48 convalescent	ANOVA filter + best of KNN(1-25) / nearest centroid / discriminant analysis / linear SVM	accuracy	accuracy	0.917262	0.883333	0.0339285	20	0	1.0	1.0
+N0350	GSE43777-GPL201 (HG-Focus), n=168 samples from 50 subjects: 47 early acute, 73 late acute, 48 convalescent	ANOVA filter + best of KNN(1-25) / nearest centroid / discriminant analysis / linear SVM	auroc	auroc	0.968317	0.954456	0.0138607	20	0	1.0	1.0
+N0350	GSE43777-GPL201 (HG-Focus), n=168 samples from 50 subjects: 47 early acute, 73 late acute, 48 convalescent	ANOVA filter + best of KNN(1-25) / nearest centroid / discriminant analysis / linear SVM	balanced_accuracy	accuracy	0.91904	0.8853	0.0337398	20	1	1.0	1.0
+N0350	GSE43777-GPL201 (HG-Focus), n=168 samples from 50 subjects: 47 early acute, 73 late acute, 48 convalescent	ANOVA filter + best of KNN(1-25) / nearest centroid / discriminant analysis / linear SVM	f1_macro	accuracy	0.918657	0.884924	0.0337331	20	0	1.0	1.0
+N0350	GSE43777-GPL201 (HG-Focus), n=168 samples from 50 subjects: 47 early acute, 73 late acute, 48 convalescent	ANOVA filter + best of KNN(1-25) / nearest centroid / discriminant analysis / linear SVM	mcc	mcc	0.873095	0.821174	0.0519213	20	0	1.0	1.0
+N0362	CCLE/GDSC2 (550 cell lines x 173 drugs, 80056 pairs)	Ridge regression on the same pathway and drug features	mae	error	1.56654	1.54999	-0.016556	5	0	1.0	1.0
+N0362	CCLE/GDSC2 (550 cell lines x 173 drugs, 80056 pairs)	Ridge regression on the same pathway and drug features	medae	error	1.28778	1.27577	-0.012012	5	0	1.0	1.0
+N0362	CCLE/GDSC2 (550 cell lines x 173 drugs, 80056 pairs)	Ridge regression on the same pathway and drug features	pearson	correlation	0.712572	0.716425	-0.0038526	5	1	1.0	1.0
+N0362	CCLE/GDSC2 (550 cell lines x 173 drugs, 80056 pairs)	Ridge regression on the same pathway and drug features	r2	correlation	0.489289	0.496704	-0.0074154	5	0	1.0	1.0
+N0362	CCLE/GDSC2 (550 cell lines x 173 drugs, 80056 pairs)	Ridge regression on the same pathway and drug features	rmse	error	1.9949	1.98073	-0.014168	5	0	1.0	1.0
+N0362	CCLE/GDSC2 (550 cell lines x 173 drugs, 80056 pairs)	Ridge regression on the same pathway and drug features	spearman	correlation	0.656242	0.661981	-0.0057394	5	0	1.0	1.0
+N0419	GSE12767 (n=12: 4 preeclampsia, 8 control)	Gaussian naive Bayes	accuracy	accuracy	0.833333	0.583333	0.25	1	1	1.0	1.0
+N0419	GSE12767 (n=12: 4 preeclampsia, 8 control)	Gaussian naive Bayes	auprc	auroc	0.579167	0.527083	0.052084	1	0	1.0	1.0
+N0419	GSE12767 (n=12: 4 preeclampsia, 8 control)	Gaussian naive Bayes	auroc	auroc	0.71875	0.53125	0.1875	1	0	1.0	1.0
+N0419	GSE12767 (n=12: 4 preeclampsia, 8 control)	Gaussian naive Bayes	balanced_accuracy	accuracy	0.8125	0.5	0.3125	1	0	1.0	1.0
+N0419	GSE12767 (n=12: 4 preeclampsia, 8 control)	Gaussian naive Bayes	brier	error	0.166705	0.412698	0.245993	1	0	1.0	1.0
+N0419	GSE12767 (n=12: 4 preeclampsia, 8 control)	Gaussian naive Bayes	f1	accuracy	0.75	0.285714	0.464286	1	0	1.0	1.0
+N0419	GSE12767 (n=12: 4 preeclampsia, 8 control)	Gaussian naive Bayes	f1_macro	accuracy	0.8125	0.495798	0.316702	1	0	1.0	1.0
+N0419	GSE12767 (n=12: 4 preeclampsia, 8 control)	Gaussian naive Bayes	logloss	error	1.89407	3.99063	2.09656	1	0	1.0	1.0
+N0419	GSE12767 (n=12: 4 preeclampsia, 8 control)	Gaussian naive Bayes	mcc	mcc	0.625	0.0	0.625	1	0	1.0	1.0
+N0419	GSE12767 (n=12: 4 preeclampsia, 8 control)	Gaussian naive Bayes	precision	accuracy	0.75	0.333333	0.416667	1	0	1.0	1.0
+N0419	GSE12767 (n=12: 4 preeclampsia, 8 control)	Gaussian naive Bayes	sensitivity	accuracy	0.75	0.25	0.5	1	0	1.0	1.0
+N0419	GSE12767 (n=12: 4 preeclampsia, 8 control)	Gaussian naive Bayes	specificity	accuracy	0.875	0.75	0.125	1	0	1.0	1.0
 N0422	Schmidlin et al. 12E fitness matrix (774 mutants x 12 environments)	SVD bi-cross-validation, 8 single-drug training environments, 100 training mutants	mae	error	0.328693	0.329468	0.00077495	20	0	1.0	1.0
 N0422	Schmidlin et al. 12E fitness matrix (774 mutants x 12 environments)	SVD bi-cross-validation, 8 single-drug training environments, 100 training mutants	medae	error	0.230606	0.230746	0.0001401	20	0	1.0	1.0
 N0422	Schmidlin et al. 12E fitness matrix (774 mutants x 12 environments)	SVD bi-cross-validation, 8 single-drug training environments, 100 training mutants	pearson	correlation	0.82581	0.82528	0.00053025	20	0	1.0	1.0
@@ -641,6 +674,95 @@ N0422	Schmidlin et al. 12E fitness matrix (774 mutants x 12 environments)	SVD bi
 N0422	Schmidlin et al. 12E fitness matrix (774 mutants x 12 environments)	SVD bi-cross-validation, 8 single-drug training environments, 100 training mutants	r2_mean_env	correlation	0.588727	0.587211	0.0015159	20	1	1.0	1.0
 N0422	Schmidlin et al. 12E fitness matrix (774 mutants x 12 environments)	SVD bi-cross-validation, 8 single-drug training environments, 100 training mutants	rmse	error	0.461311	0.462113	0.00080235	20	0	1.0	1.0
 N0422	Schmidlin et al. 12E fitness matrix (774 mutants x 12 environments)	SVD bi-cross-validation, 8 single-drug training environments, 100 training mutants	spearman	correlation	0.830731	0.830016	0.00071475	20	0	1.0	1.0
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	SVM-SMOTE + random forests	accuracy	accuracy	0.957812	0.947656	0.0101562	20	1	1.0	1.0
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	SVM-SMOTE + random forests	auroc	auroc	0.997334	0.99473	0.0026041	20	0	1.0	1.0
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	SVM-SMOTE + random forests	balanced_accuracy	accuracy	0.960115	0.949173	0.0109424	20	0	1.0	1.0
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	SVM-SMOTE + random forests	f1_macro	accuracy	0.958046	0.947037	0.0110094	20	0	1.0	1.0
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	SVM-SMOTE + random forests	mcc	mcc	0.944374	0.93097	0.0134044	20	0	1.0	1.0
+N0431	A: non-malignant FTE versus HGSC (n=37)	PAM shrunken centroid, shrinkage threshold 0	accuracy	accuracy	1.0	1.0	0.0	1	1	1.0	1.0
+N0431	A: non-malignant FTE versus HGSC (n=37)	PAM shrunken centroid, shrinkage threshold 0	auprc	auroc	1.0	1.0	0.0	1	0	1.0	1.0
+N0431	A: non-malignant FTE versus HGSC (n=37)	PAM shrunken centroid, shrinkage threshold 0	auroc	auroc	1.0	1.0	0.0	1	0	1.0	1.0
+N0431	A: non-malignant FTE versus HGSC (n=37)	PAM shrunken centroid, shrinkage threshold 0	balanced_accuracy	accuracy	1.0	1.0	0.0	1	0	1.0	1.0
+N0431	A: non-malignant FTE versus HGSC (n=37)	PAM shrunken centroid, shrinkage threshold 0	brier	error	0.0	0.0	0.0	1	0	1.0	1.0
+N0431	A: non-malignant FTE versus HGSC (n=37)	PAM shrunken centroid, shrinkage threshold 0	f1	accuracy	1.0	1.0	0.0	1	0	1.0	1.0
+N0431	A: non-malignant FTE versus HGSC (n=37)	PAM shrunken centroid, shrinkage threshold 0	f1_macro	accuracy	1.0	1.0	0.0	1	0	1.0	1.0
+N0431	A: non-malignant FTE versus HGSC (n=37)	PAM shrunken centroid, shrinkage threshold 0	logloss	error	1e-06	1e-06	0.0	1	0	1.0	1.0
+N0431	A: non-malignant FTE versus HGSC (n=37)	PAM shrunken centroid, shrinkage threshold 0	mcc	mcc	1.0	1.0	0.0	1	0	1.0	1.0
+N0431	A: non-malignant FTE versus HGSC (n=37)	PAM shrunken centroid, shrinkage threshold 0	precision	accuracy	1.0	1.0	0.0	1	0	1.0	1.0
+N0431	A: non-malignant FTE versus HGSC (n=37)	PAM shrunken centroid, shrinkage threshold 0	sensitivity	accuracy	1.0	1.0	0.0	1	0	1.0	1.0
+N0431	A: non-malignant FTE versus HGSC (n=37)	PAM shrunken centroid, shrinkage threshold 0	specificity	accuracy	1.0	1.0	0.0	1	0	1.0	1.0
+N0431	B: FTEn versus FTEb (n=24)	PAM shrunken centroid, shrinkage threshold 0	accuracy	accuracy	0.291667	0.291667	0.0	1	0	1.0	1.0
+N0431	B: FTEn versus FTEb (n=24)	PAM shrunken centroid, shrinkage threshold 0	auprc	auroc	0.420012	0.420012	0.0	1	0	1.0	1.0
+N0431	B: FTEn versus FTEb (n=24)	PAM shrunken centroid, shrinkage threshold 0	auroc	auroc	0.378472	0.378472	0.0	1	0	1.0	1.0
+N0431	B: FTEn versus FTEb (n=24)	PAM shrunken centroid, shrinkage threshold 0	balanced_accuracy	accuracy	0.291667	0.291667	0.0	1	0	1.0	1.0
+N0431	B: FTEn versus FTEb (n=24)	PAM shrunken centroid, shrinkage threshold 0	brier	error	0.708333	0.708333	0.0	1	0	1.0	1.0
+N0431	B: FTEn versus FTEb (n=24)	PAM shrunken centroid, shrinkage threshold 0	f1	accuracy	0.26087	0.26087	0.0	1	0	1.0	1.0
+N0431	B: FTEn versus FTEb (n=24)	PAM shrunken centroid, shrinkage threshold 0	f1_macro	accuracy	0.290435	0.290435	0.0	1	0	1.0	1.0
+N0431	B: FTEn versus FTEb (n=24)	PAM shrunken centroid, shrinkage threshold 0	logloss	error	9.78599	9.78599	0.0	1	0	1.0	1.0
+N0431	B: FTEn versus FTEb (n=24)	PAM shrunken centroid, shrinkage threshold 0	mcc	mcc	-0.418121	-0.418121	0.0	1	0	1.0	1.0
+N0431	B: FTEn versus FTEb (n=24)	PAM shrunken centroid, shrinkage threshold 0	precision	accuracy	0.272727	0.272727	0.0	1	0	1.0	1.0
+N0431	B: FTEn versus FTEb (n=24)	PAM shrunken centroid, shrinkage threshold 0	sensitivity	accuracy	0.25	0.25	0.0	1	0	1.0	1.0
+N0431	B: FTEn versus FTEb (n=24)	PAM shrunken centroid, shrinkage threshold 0	specificity	accuracy	0.333333	0.333333	0.0	1	0	1.0	1.0
+N0431	C: luteal versus follicular FTE (n=24)	PAM shrunken centroid, shrinkage threshold 0	accuracy	accuracy	0.875	0.875	0.0	1	0	1.0	1.0
+N0431	C: luteal versus follicular FTE (n=24)	PAM shrunken centroid, shrinkage threshold 0	auprc	auroc	0.951389	0.951389	0.0	1	0	1.0	1.0
+N0431	C: luteal versus follicular FTE (n=24)	PAM shrunken centroid, shrinkage threshold 0	auroc	auroc	0.9375	0.9375	0.0	1	0	1.0	1.0
+N0431	C: luteal versus follicular FTE (n=24)	PAM shrunken centroid, shrinkage threshold 0	balanced_accuracy	accuracy	0.875	0.875	0.0	1	0	1.0	1.0
+N0431	C: luteal versus follicular FTE (n=24)	PAM shrunken centroid, shrinkage threshold 0	brier	error	0.125	0.125	0.0	1	0	1.0	1.0
+N0431	C: luteal versus follicular FTE (n=24)	PAM shrunken centroid, shrinkage threshold 0	f1	accuracy	0.857143	0.857143	0.0	1	0	1.0	1.0
+N0431	C: luteal versus follicular FTE (n=24)	PAM shrunken centroid, shrinkage threshold 0	f1_macro	accuracy	0.873016	0.873016	0.0	1	0	1.0	1.0
+N0431	C: luteal versus follicular FTE (n=24)	PAM shrunken centroid, shrinkage threshold 0	logloss	error	1.72694	1.72694	0.0	1	0	1.0	1.0
+N0431	C: luteal versus follicular FTE (n=24)	PAM shrunken centroid, shrinkage threshold 0	mcc	mcc	0.774597	0.774597	0.0	1	0	1.0	1.0
+N0431	C: luteal versus follicular FTE (n=24)	PAM shrunken centroid, shrinkage threshold 0	precision	accuracy	1.0	1.0	0.0	1	0	1.0	1.0
+N0431	C: luteal versus follicular FTE (n=24)	PAM shrunken centroid, shrinkage threshold 0	sensitivity	accuracy	0.75	0.75	0.0	1	0	1.0	1.0
+N0431	C: luteal versus follicular FTE (n=24)	PAM shrunken centroid, shrinkage threshold 0	specificity	accuracy	1.0	1.0	0.0	1	0	1.0	1.0
+N0453	Bcwo (UCI Breast Cancer Wisconsin Original, n=683)	boosted C5.0 (10 trials)	accuracy	accuracy	0.966179	0.967862	-0.00168365	20	0	1.0	1.0
+N0453	Bcwo (UCI Breast Cancer Wisconsin Original, n=683)	boosted C5.0 (10 trials)	auprc	auroc	0.970503	0.970227	0.00027595	20	0	1.0	1.0
+N0453	Bcwo (UCI Breast Cancer Wisconsin Original, n=683)	boosted C5.0 (10 trials)	auroc	auroc	0.989228	0.989074	0.0001539	20	0	1.0	1.0
+N0453	Bcwo (UCI Breast Cancer Wisconsin Original, n=683)	boosted C5.0 (10 trials)	balanced_accuracy	accuracy	0.96539	0.967699	-0.00230915	20	0	1.0	1.0
+N0453	Bcwo (UCI Breast Cancer Wisconsin Original, n=683)	boosted C5.0 (10 trials)	brier	error	0.0265603	0.0268948	0.00033455	20	0	1.0	1.0
+N0453	Bcwo (UCI Breast Cancer Wisconsin Original, n=683)	boosted C5.0 (10 trials)	f1	accuracy	0.952202	0.954669	-0.0024671	20	0	1.0	1.0
+N0453	Bcwo (UCI Breast Cancer Wisconsin Original, n=683)	boosted C5.0 (10 trials)	f1_macro	accuracy	0.963016	0.964888	-0.0018719	20	0	1.0	1.0
+N0453	Bcwo (UCI Breast Cancer Wisconsin Original, n=683)	boosted C5.0 (10 trials)	logloss	error	0.162074	0.16076	-0.00131385	20	0	1.0	1.0
+N0453	Bcwo (UCI Breast Cancer Wisconsin Original, n=683)	boosted C5.0 (10 trials)	mcc	mcc	0.926195	0.92999	-0.0037947	20	1	1.0	1.0
+N0453	Bcwo (UCI Breast Cancer Wisconsin Original, n=683)	boosted C5.0 (10 trials)	precision	accuracy	0.941912	0.942536	-0.00062455	20	0	1.0	1.0
+N0453	Bcwo (UCI Breast Cancer Wisconsin Original, n=683)	boosted C5.0 (10 trials)	sensitivity	accuracy	0.962761	0.967155	-0.0043932	20	0	1.0	1.0
+N0453	Bcwo (UCI Breast Cancer Wisconsin Original, n=683)	boosted C5.0 (10 trials)	specificity	accuracy	0.968018	0.968243	-0.00022515	20	0	1.0	1.0
+N0453	Wbcd (UCI Breast Cancer Wisconsin Diagnostic, n=569)	boosted C5.0 (10 trials)	accuracy	accuracy	0.955536	0.955536	0.0	20	0	1.0	1.0
+N0453	Wbcd (UCI Breast Cancer Wisconsin Diagnostic, n=569)	boosted C5.0 (10 trials)	auprc	auroc	0.984961	0.985403	-0.00044175	20	0	1.0	1.0
+N0453	Wbcd (UCI Breast Cancer Wisconsin Diagnostic, n=569)	boosted C5.0 (10 trials)	auroc	auroc	0.988219	0.989034	-0.00081455	20	0	1.0	1.0
+N0453	Wbcd (UCI Breast Cancer Wisconsin Diagnostic, n=569)	boosted C5.0 (10 trials)	balanced_accuracy	accuracy	0.951634	0.951346	0.0002874	20	0	1.0	1.0
+N0453	Wbcd (UCI Breast Cancer Wisconsin Diagnostic, n=569)	boosted C5.0 (10 trials)	brier	error	0.0356396	0.0352016	-0.00043806	20	0	1.0	1.0
+N0453	Wbcd (UCI Breast Cancer Wisconsin Diagnostic, n=569)	boosted C5.0 (10 trials)	f1	accuracy	0.940099	0.940033	6.55e-05	20	0	1.0	1.0
+N0453	Wbcd (UCI Breast Cancer Wisconsin Diagnostic, n=569)	boosted C5.0 (10 trials)	f1_macro	accuracy	0.952372	0.95235	2.155e-05	20	0	1.0	1.0
+N0453	Wbcd (UCI Breast Cancer Wisconsin Diagnostic, n=569)	boosted C5.0 (10 trials)	logloss	error	0.146243	0.14552	-0.000723	20	0	1.0	1.0
+N0453	Wbcd (UCI Breast Cancer Wisconsin Diagnostic, n=569)	boosted C5.0 (10 trials)	mcc	mcc	0.904818	0.904797	2.135e-05	20	0	1.0	1.0
+N0453	Wbcd (UCI Breast Cancer Wisconsin Diagnostic, n=569)	boosted C5.0 (10 trials)	precision	accuracy	0.943993	0.945311	-0.00131835	20	0	1.0	1.0
+N0453	Wbcd (UCI Breast Cancer Wisconsin Diagnostic, n=569)	boosted C5.0 (10 trials)	sensitivity	accuracy	0.936321	0.934905	0.0014151	20	0	1.0	1.0
+N0453	Wbcd (UCI Breast Cancer Wisconsin Diagnostic, n=569)	boosted C5.0 (10 trials)	specificity	accuracy	0.966947	0.967787	-0.00084045	20	0	1.0	1.0
+N0464	GSE43292 + GSE100927 merged training cohort (n=168)	logistic regression on seven hub genes	accuracy	accuracy	0.941369	0.909226	0.0321427	20	0	1.0	1.0
+N0464	GSE43292 + GSE100927 merged training cohort (n=168)	logistic regression on seven hub genes	auprc	auroc	0.970166	0.94567	0.0244963	20	0	1.0	1.0
+N0464	GSE43292 + GSE100927 merged training cohort (n=168)	logistic regression on seven hub genes	auroc	auroc	0.970153	0.947266	0.022887	20	1	1.0	1.0
+N0464	GSE43292 + GSE100927 merged training cohort (n=168)	logistic regression on seven hub genes	balanced_accuracy	accuracy	0.938802	0.9029	0.0359023	20	0	1.0	1.0
+N0464	GSE43292 + GSE100927 merged training cohort (n=168)	logistic regression on seven hub genes	brier	error	0.049019	0.074702	0.025683	20	0	1.0	1.0
+N0464	GSE43292 + GSE100927 merged training cohort (n=168)	logistic regression on seven hub genes	f1	accuracy	0.951232	0.925219	0.0260126	20	0	1.0	1.0
+N0464	GSE43292 + GSE100927 merged training cohort (n=168)	logistic regression on seven hub genes	f1_macro	accuracy	0.938863	0.904852	0.0340113	20	0	1.0	1.0
+N0464	GSE43292 + GSE100927 merged training cohort (n=168)	logistic regression on seven hub genes	logloss	error	0.257373	0.327784	0.0704119	20	0	1.0	1.0
+N0464	GSE43292 + GSE100927 merged training cohort (n=168)	logistic regression on seven hub genes	mcc	mcc	0.877844	0.810256	0.0675885	20	0	1.0	1.0
+N0464	GSE43292 + GSE100927 merged training cohort (n=168)	logistic regression on seven hub genes	precision	accuracy	0.951055	0.916623	0.0344325	20	0	1.0	1.0
+N0464	GSE43292 + GSE100927 merged training cohort (n=168)	logistic regression on seven hub genes	sensitivity	accuracy	0.951485	0.934158	0.0173267	20	0	1.0	1.0
+N0464	GSE43292 + GSE100927 merged training cohort (n=168)	logistic regression on seven hub genes	specificity	accuracy	0.92612	0.871642	0.0544778	20	0	1.0	1.0
+N0516	human islet single cells, manually cleaned (n=861)	XGBoost on the top-k features by embedded importance	accuracy	accuracy	0.885185	0.889815	-0.0046296	5	0	1.0	1.0
+N0516	human islet single cells, manually cleaned (n=861)	XGBoost on the top-k features by embedded importance	auprc	auroc	0.975426	0.974636	0.00079	5	0	1.0	1.0
+N0516	human islet single cells, manually cleaned (n=861)	XGBoost on the top-k features by embedded importance	auroc	auroc	0.937471	0.935437	0.0020348	5	0	1.0	1.0
+N0516	human islet single cells, manually cleaned (n=861)	XGBoost on the top-k features by embedded importance	balanced_accuracy	accuracy	0.835803	0.846296	-0.0104936	5	1	1.0	1.0
+N0516	human islet single cells, manually cleaned (n=861)	XGBoost on the top-k features by embedded importance	brier	error	0.0876694	0.0879966	0.00032722	5	0	1.0	1.0
+N0516	human islet single cells, manually cleaned (n=861)	XGBoost on the top-k features by embedded importance	f1	accuracy	0.924364	0.927072	-0.0027076	5	0	1.0	1.0
+N0516	human islet single cells, manually cleaned (n=861)	XGBoost on the top-k features by embedded importance	f1_macro	accuracy	0.843	0.850839	-0.0078396	5	0	1.0	1.0
+N0516	human islet single cells, manually cleaned (n=861)	XGBoost on the top-k features by embedded importance	logloss	error	0.302893	0.30749	0.0045966	5	0	1.0	1.0
+N0516	human islet single cells, manually cleaned (n=861)	XGBoost on the top-k features by embedded importance	mcc	mcc	0.687196	0.702305	-0.0151084	5	0	1.0	1.0
+N0516	human islet single cells, manually cleaned (n=861)	XGBoost on the top-k features by embedded importance	precision	accuracy	0.914477	0.920978	-0.0065006	5	0	1.0	1.0
+N0516	human islet single cells, manually cleaned (n=861)	XGBoost on the top-k features by embedded importance	sensitivity	accuracy	0.934568	0.933333	0.0012346	5	0	1.0	1.0
+N0516	human islet single cells, manually cleaned (n=861)	XGBoost on the top-k features by embedded importance	specificity	accuracy	0.737037	0.759259	-0.0222222	5	0	1.0	1.0
 P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	cindex	cindex	0.734614	0.623752	0.110862	5	1	1.0	1.0
 P0040	nodisease	ElasticNet-Cox (6% FDR screen)	cindex	cindex	0.757122	0.630792	0.126329	5	0	1.0	1.0
 P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	accuracy	accuracy	0.732127	0.714039	0.018088	3	0	1.0	2.0
