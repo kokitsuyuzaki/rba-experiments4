@@ -59,10 +59,34 @@ pipeline:
 primary:
   task: ADHD versus control from whole-blood RNA-seq in GSE159104
   model: graph attention network
-  metric: mean AUC over the 20 repeated cross-validation splits
+  metric: auroc
+  metric_as_reported: mean AUC over the 20 repeated cross-validation splits (each split's five fold AUCs averaged)
   published_value: 0.624
   published_claim: "Across 20 repeated cross-validation splits, GAT achieved a slightly higher mean AUC than a graph convolutional network (mean AUC 0.624 vs. 0.599) and outperformed five classical machine-learning models on a prespecified split."
   claim_type: ranking
 reproduction:
-  fidelity: ""
-  note: "to be filled in after the pipeline is written"
+  fidelity: F2
+  condition_a0: 0.6108
+  verdict: reproduced
+  delta_a_minus_b: 0.1516
+  delta_metric: auroc (mean of the per-fold AUCs, the paper's own statistic)
+  delta_ci: [0.1271, 0.1801]
+  conclusion: reversed
+  sample_dependence:
+    kind: 16 discordant monozygotic twin pairs among the 76 participants
+    respected_by_the_folds: true
+    how: >-
+      every split is a StratifiedGroupKFold(5) on the pair identifier and run.py asserts for each of the 100
+      folds that no pair straddles the boundary, which is what the paper says it does; the dependence is
+      therefore held constant and contributes to none of the differences reported here
+  note: >-
+    A0 reproduces the published mean AUC (0.6108 against 0.624, 1.3 pp). Moving both fitted choices inside the
+    fold drops it to 0.4591, below chance, a paired difference of 0.1516 (95% bootstrap over the 20 repeats
+    0.1271 to 0.1801) that is positive in all 20 repeats. The best-epoch rule accounts for all of it and the
+    cohort-wide low-expression filter for none: the 300 variance-ranked nodes are identical in 99 of the 100
+    folds whether the filter is fitted on all 76 participants or on the fold's training rows, so A and
+    C_filter are bit-identical runs. The best epoch is a median of 7.5 of 150 and the mean test AUC at the
+    final epoch is 0.438, so the published figure is largely the maximum of a noisy 150-point curve read off
+    the evaluation partition. The sample-level paired bootstrap on the pooled out-of-fold AUC gives a smaller
+    difference (0.060, -0.075 to 0.227) because pooling the folds discards the per-fold advantage the epoch
+    rule buys; the paper reports the mean of per-fold AUCs, which is the statistic quoted here.

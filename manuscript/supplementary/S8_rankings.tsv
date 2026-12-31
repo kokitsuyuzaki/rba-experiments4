@@ -205,7 +205,7 @@ N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble 
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	specificity	accuracy	0.818293	0.817683	0.0006097	20	0	1.0	1.0
 N0080	TCGA-CESC	seven-gene VM LASSO-Cox score	cindex	cindex	0.660056	0.645383	0.0146736	6	1	1.0	1.0
 N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	mae	error	7.09937	7.19884	0.09947	1	0	1.0	1.0
-N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	medae	other	5.18313	5.23084	0.04771	1	1	1.0	1.0
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	medae	error	5.18313	5.23084	0.04771	1	1	1.0	1.0
 N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	pearson	correlation	0.750546	0.72683	0.023716	1	0	1.0	1.0
 N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	r2	correlation	0.508923	0.491835	0.017088	1	0	1.0	1.0
 N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	rmse	error	9.60462	9.77029	0.16567	1	0	1.0	1.0

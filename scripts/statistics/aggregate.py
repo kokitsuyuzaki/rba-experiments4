@@ -10,7 +10,8 @@ FAMILY = {"auroc": "auroc", "auprc": "auroc", "accuracy": "accuracy", "balanced_
           "precision": "accuracy", "recall": "accuracy", "ppv": "accuracy", "npv": "accuracy",
           "kappa": "accuracy", "youden": "accuracy", "dice": "accuracy", "iou": "accuracy",
           "cindex": "cindex", "mean_cindex": "cindex", "concordance": "cindex", "c_index": "cindex", "r2": "correlation", "pearson": "correlation", "spearman": "correlation",
-          "rmse": "error", "mae": "error", "brier": "error", "logloss": "error", "ibs": "error"}
+          "rmse": "error", "mae": "error", "brier": "error", "logloss": "error", "ibs": "error",
+          "medae": "error", "mse": "error", "mape": "error", "smape": "error"}
 
 def flat(v):
     """TSV cells hold no newlines or tabs: a quoted block in a study file would otherwise break the table."""

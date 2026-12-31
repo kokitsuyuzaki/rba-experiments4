@@ -63,5 +63,21 @@
    -0.07692508710801399,
    0.16253472222222223
   ]
+ },
+ "mean_fold_auc_paired_over_repeats": {
+  "A": 0.6107557397959185,
+  "B": 0.45911670918367353,
+  "delta": 0.15163903061224496,
+  "ci": [
+   0.12706257971938778,
+   0.1800519770408163
+  ],
+  "repeats_with_a_positive_difference": 20,
+  "repeats": 20,
+  "per_repeat_difference_min_max": [
+   0.060714285714285776,
+   0.3071428571428571
+  ],
+  "note": "the paper's own statistic: the AUC of each of the 5 folds, averaged, then bootstrapped over the 20 repeated splits as paired values"
  }
 }

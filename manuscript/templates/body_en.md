@@ -108,7 +108,10 @@ rebuild, and not an estimate of how common leakage is in the literature.
 
 Figure 2 shows every rebuilt paper as a pair: the value under the authors' order of operations and the value when
 the same analysis confines each fitted step to the training folds. Differences are reported so that a positive
-value means the corrected run performed worse, and metric families are never pooled. For accuracy-type metrics the
+value means the corrected run performed worse, and metric families are never pooled. For a metric bounded in
+zero to one the difference is given in points of that metric; for an unbounded error, where a point has no
+fixed meaning, it is given as a percentage of the error itself. The share of papers that moved by more than a
+given band is a count of papers, each judged on its own family's scale, and not an average across families. For accuracy-type metrics the
 median difference is {{accuracy_median}} points over {{accuracy_n}} papers (interquartile range {{accuracy_q1}} to
 {{accuracy_q3}}, largest {{accuracy_max_drop}}); for the area under the ROC curve it is {{auroc_median}} points
 over {{auroc_n}} papers ({{auroc_q1}} to {{auroc_q3}}, largest {{auroc_max_drop}}).

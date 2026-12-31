@@ -22,7 +22,7 @@ cannot be scored on the same samples is reported on its own and kept out of ever
 of 1.8 points (interquartile range 0.0 to 2.5) and the area under the ROC
 curve by a median of 0.2 points (-0.5 to 1.1), with the largest change in either family 19.6 points. Papers whose own metric has a different scale are not covered by either median: the largest such difference is a published Matthews correlation of 0.90 for a cheminformatics / QSAR classifier falling to 0.71, which is close to the value that paper's own external test set had already reported. Of the 27 papers whose two
 runs are scored on the same samples,
-52% move by less than two points, 41% fall by more and
+56% move by less than two points, 37% fall by more and
 7% improve by more. Only 4 papers so far put several methods on one
 dataset and metric; across them 7 of 15 method pairs change order and the best
 method changes for 1, but 12 of those pairs come from a single paper,
@@ -108,16 +108,19 @@ rebuild, and not an estimate of how common leakage is in the literature.
 
 Figure 2 shows every rebuilt paper as a pair: the value under the authors' order of operations and the value when
 the same analysis confines each fitted step to the training folds. Differences are reported so that a positive
-value means the corrected run performed worse, and metric families are never pooled. For accuracy-type metrics the
+value means the corrected run performed worse, and metric families are never pooled. For a metric bounded in
+zero to one the difference is given in points of that metric; for an unbounded error, where a point has no
+fixed meaning, it is given as a percentage of the error itself. The share of papers that moved by more than a
+given band is a count of papers, each judged on its own family's scale, and not an average across families. For accuracy-type metrics the
 median difference is 1.8 points over 12 papers (interquartile range 0.0 to
 2.5, largest 15.8); for the area under the ROC curve it is 0.2 points
 over 9 papers (-0.5 to 1.1, largest 19.6).
 
 Pooling only the direction of the change, over the 27 papers with a representative comparison,
-41% fell by more than two points, 52% stayed within two points and
+37% fell by more than two points, 56% stayed within two points and
 7% improved by more than two points.
 Widening the band to five points leaves 15% dropped and 85% unchanged;
-narrowing it to one point leaves 52% dropped and 41% unchanged. The
+narrowing it to one point leaves 48% dropped and 44% unchanged. The
 distribution is strongly right-skewed: most corrections change little, and a minority change a great deal.
 
 ### Which step is responsible
