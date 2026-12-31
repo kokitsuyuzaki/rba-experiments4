@@ -16,9 +16,9 @@ N0070	10.1186/s13036-024-00437-0	2024	Journal of Biological Engineering	AUC	0.84
 N0073	10.1016/j.jgeb.2026.100715	2026	Journal of Genetic Engineering & Biotechnology	balanced accuracy	0.914			
 N0080	10.3390/ijms272210482	2026	International Journal of Molecular Sciences	cindex	0.752	F1	0.660056	0.645383
 N0084	10.1016/j.isci.2023.108558	2023	iScience	medae	4.2	F3	5.18313	5.23084
-N0089	10.1371/journal.pone.0359656	2026	PLOS One	auroc	0.624	F2	0.519993	0.459702
+N0089	10.1371/journal.pone.0359656	2026	PLOS One	auroc_foldmean	0.624	F2	0.610756	0.459117
 N0097	10.1186/1479-5876-6-44	2008	Journal of Translational Medicine	accuracy	0.857	F3	0.714286	0.678571
-N0100	10.1126/science.aea9795	2026	Science	pearson	0.94		0.927304	0.945563
+N0100	10.1126/science.aea9795	2026	Science	pearson	0.94	F1 for A0, F2 for A/B and the per-step conditions	0.927304	0.945563
 N0110	10.3389/fbinf.2026.1794098	2026	Frontiers in Bioinformatics	AUROC	0.932			
 N0119	10.1016/j.xcrm.2021.100323	2021	Cell Reports Medicine	pearson	0.83	F3	0.813329	0.771179
 N0123	10.1136/jitc-2020-002226	2021	Journal for ImmunoTherapy of Cancer	accuracy	0.895			
@@ -26,7 +26,7 @@ N0124	10.3389/fmicb.2023.1125676	2023	Frontiers in Microbiology	accuracy at pati
 N0150	10.3390/diagnostics12040821	2022	Diagnostics	accuracy	0.9884			
 N0163	10.1016/j.tranon.2024.101889	2024	Translational Oncology	AUROC				
 N0187	10.3390/cimb48101039	2026	Current Issues in Molecular Biology	AUC	0.98			
-N0203	10.3390/genes15030312	2024	Genes	accuracy	1.0		0.922591	0.578073
+N0203	10.3390/genes15030312	2024	Genes	accuracy	1.0	F3	0.922591	0.578073
 N0205	10.1186/s12920-024-01916-5	2024	BMC medical genomics	AUC	0.633			
 N0208	10.1007/s12672-026-04505-3	2026	Discover oncology	auroc	1.0	F3	0.967913	0.961637
 N0209	10.1016/j.isci.2023.108042	2023	iScience	auroc	0.979	F3	0.969829	0.974729

@@ -29,9 +29,23 @@ leakage:
     - section: "3. Results and Discussion > 3.1.2"
       text: "Among the top two MRMR-selected genes from the 5-fold cross-validation, only the VWCE and CLDN15 combination is observed in more than one fold (see Table 6). In fold 1, this combination is followed by the ADCYAP1R1 gene, whereas in fold 4, it is followed by SERTM1. ... Therefore, the genes VWCE, CLDN15, and ADCYAP1R1 were selected to compose a gene signature, with which the 5-fold cross-validation was repeated."
   quotes_code:
-    - file: "Preprocessing_CERVIX_CORPUS_HEALTHY.Rmd via KnowSeq::batchEffectRemoval"
-      text: "mod = model.matrix(~labels); n.sv = num.sv(qualityMatrix, mod, method = \"leek\"); svobj = sva(qualityMatrix, mod, mod0, n.sv = n.sv)"
-      note: "the design matrix carries every sample's class label, so the correction is fitted with the held-out labels as well as the held-out expression"
+    - file: "Preprocessing_CERVIX_CORPUS_HEALTHY.Rmd line 159"
+      text: "batchMatrix <- batchEffectRemoval(qualityMatrix, qualityLabels, method = \"sva\")"
+      note: "KnowSeq's batchEffectRemoval(method = \"sva\") builds mod <- model.matrix(~labels), calls
+        num.sv(..., method = \"leek\") and then sva() and fsva() over the whole matrix at once, so the
+        correction is fitted with the held-out samples' expression and their class labels"
+    - file: "Classification_CERVIX_CORPUS_HEALTHY.Rmd lines 438-439 and 679"
+      text: "cv.Index <- createFolds(qualityLabels,5,returnTrain = T) ... selecc <- c('VWCE', 'CLDN15', 'ADCYAP1R1')"
+      note: "expressionMatrixCorrected is split fold by fold and the correction is never refitted; the
+        signature is hard-coded after inspecting the per-fold MRMR rankings of those same folds"
+    - file: "Classification_CERVIX_CORPUS_HEALTHY.Rmd lines 157-175, the modified knn_test"
+      text: "train <- train[,vars_selected]; test <- test[,vars_selected]; train_plus_test <- rbind(train,test) ... x <- ((x - min) / (max - min)) * 2 - 1"
+      note: "constant columns are left alone; studies/N0203/pipeline.py:minmax reproduces this"
+  evidence_level_by_path:
+    sva: "E3 for the mechanism (the Methods say only that a batch effect was corrected with sva) and E1 for
+      the scope, since the released code applies it to the whole matrix once"
+    minmax: E1
+    genes: E1
   paths:
     sva: "L2 with an L1 component: KnowSeq's batchEffectRemoval(method = \"sva\") estimates the surrogate variables over every quality sample at once, and its design matrix is model.matrix(~labels), so each sample's own class takes part in the correction applied to it"
     minmax: "L2: the modified knn_test rescales to [-1, 1] with the minimum and maximum of rbind(train, test), which the paper states verbatim"
@@ -59,5 +73,91 @@ primary:
   secondary_published_values:
     per_fold_mrmr_genes: "test F1 97.26 percent and precision 99.5 percent, with 14.28 percent of healthy samples called uterine corpus cancer, before the signature was fixed"
 reproduction:
-  fidelity: ""
-  note: "not yet reproduced; triage only"
+  fidelity: F3
+  fidelity_note: "the authors' data and their own preprocessing code (their sample sheet, their set.seed(3)
+    undersampling, countsToMatrix, calculateGeneExpressionValues, RNAseqQA and batchEffectRemoval through
+    KnowSeq 1.24.0), with two assumptions: the Ensembl BioMart annotation is the live 2026 release, not the
+    one the authors queried, and bestK is picked by KnowSeq's 10-fold-by-3 default rather than their LOOCV=T,
+    on the same caret grid 5, 7, ..., 23 and the same training rows"
+  cohort_check:
+    undersampled: "300 CERVIX_TUMOR + 300 CORPUS_TUMOR + 25 HEALTHY, exactly Table 1"
+    quality: "296 + 285 + 21 = 602 against Table 1's 295 + 284 + 21 = 600; RNAseqQA's outlier rules depend on
+      the KnowSeq release and 1.24.0 keeps two more"
+    n_genes: 59197
+    n_sv_leek: 279
+  a0_value: null
+  a0_reason_code: METHOD_UNDERSPECIFIED
+  a0_note: "the authors' folds come from createFolds(qualityLabels, 5, returnTrain = T) under set.seed(22)
+    in R; the condition grid is in Python on StratifiedKFold, so A is their order of operations on their
+    preprocessing but not their fold indices and no separate A0 is claimed"
+  verdict: partial
+  verdict_note: "A, the published triple VWCE/CLDN15/ADCYAP1R1 under the paper's order of operations, gives
+    accuracy 0.9226 against the published 1.00, a shortfall of 7.7 pp (plan section 7: partial). A_sig, the
+    same order of operations with the signature the paper's own procedure yields on this gene annotation
+    (ZMYM4, AC087235.2, DUSP5-DT), gives 0.9960: 0.4 pp, reproduced. Neither was tuned toward the published
+    value; A_sig's genes come from prepare.py's all-sample DEG and MRMR step."
+  annotation_limit: "getGenesAnnotation queries Ensembl BioMart live. On the 2026 release the all-sample
+    DEGsExtraction yields 33 DEGs where the paper reports 19, and VWCE, CLDN15 and ADCYAP1R1, though all
+    present in the 59,197-gene universe, are not among them, so the paper's exact triple cannot be
+    re-derived. The order of operations is reproduced; the gene names are not."
+  metric: accuracy
+  n_folds: 25
+  seeds: 5
+  seeds_reason_code: COMPUTE
+  seeds_note: "5 repetitions rather than the plan's 20 and the paper's 20: each fold needs its own
+    sva(n.sv = 279) and fsva() over 59,197 genes by 602 samples, about 150-220 s, plus two DEGsExtraction
+    and MRMR passes; 25 folds took 48 minutes across 4 R processes at machine load 100-250"
+  conditions:
+    A: {accuracy: 0.9226, balanced_accuracy: 0.7932, f1_macro: 0.8317, auroc: 0.9477,
+        note: "the paper's order of operations with the published triple"}
+    A_sig: {accuracy: 0.9960, balanced_accuracy: 0.9973, f1_macro: 0.9972, auroc: 0.9998,
+        note: "the same order of operations with the triple the paper's own procedure yields here"}
+    B: {accuracy: 0.5781, balanced_accuracy: 0.5435, f1_macro: 0.5099, auroc: 0.6739}
+    C_sva: {accuracy: 0.4070, balanced_accuracy: 0.3198, f1_macro: 0.3088, auroc: 0.4704}
+    C_genes: {accuracy: 0.9930, balanced_accuracy: 0.9952, f1_macro: 0.9952, auroc: 0.9977}
+    C_minmax: {accuracy: 0.9219, balanced_accuracy: 0.7928, f1_macro: 0.8289, auroc: 0.9477}
+    K_sva: {accuracy: 0.9927, balanced_accuracy: 0.9920, f1_macro: 0.9934, auroc: 0.9979}
+    K_genes: {accuracy: 0.3980, balanced_accuracy: 0.3103, f1_macro: 0.3030, auroc: 0.4667}
+    K_minmax: {accuracy: 0.5767, balanced_accuracy: 0.5485, f1_macro: 0.5135, auroc: 0.6678}
+  deltas:
+    A_minus_B: {accuracy: [0.3445, 0.2907, 0.4053], balanced_accuracy: [0.2497, 0.1366, 0.3638],
+                f1_macro: [0.3218, 0.2237, 0.4233]}
+    A_minus_C_sva: {accuracy: [0.5156, 0.4618, 0.5664], balanced_accuracy: [0.4734, 0.3758, 0.5656],
+                    f1_macro: [0.5229, 0.4343, 0.5915]}
+    A_minus_C_genes: {accuracy: [-0.0704, -0.0980, -0.0449], balanced_accuracy: [-0.2019, -0.2874, -0.1259],
+                      f1_macro: [-0.1635, -0.2523, -0.0968]}
+    A_minus_C_minmax: {accuracy: [0.0007, -0.0066, 0.0083], balanced_accuracy: [0.0005, -0.0045, 0.0060],
+                       f1_macro: [0.0028, -0.0045, 0.0212]}
+    ci: "point estimate then the 2.5th and 97.5th percentiles of a 1000-draw sample-level paired bootstrap"
+  interaction_accuracy: -0.1013
+  interaction_note: "(A - B) - sum over steps of (A - C_step) = 0.3445 - 0.4459. Strongly sub-additive:
+    K_sva alone already gives 0.9927, so once the all-sample surrogate-variable correction leaks the other
+    two paths add nothing. K_genes 0.3980 and K_minmax 0.5767 sit at or below B."
+  dominant_path: sva
+  path_attribution: "the 100 percent belongs to the all-sample sva correction essentially alone; the min-max
+    leak the paper states verbatim contributes 0.0007 accuracy [-0.0066, 0.0083]"
+  selection_stability: "over the 25 folds the top-three MRMR genes taken from the all-sample corrected matrix
+    form 15 distinct triples but ZMYM4 appears in 22 of 25 and AC087235.2 in 20 of 25, the same stable-pair
+    pattern Table 6 reports for VWCE and CLDN15; taken from the in-fold corrected matrix the same procedure
+    gives 24 distinct triples in 25 folds with no gene in more than 11"
+  secondary_check: "the paper's pre-signature per-fold-MRMR run reports test F1 97.26 percent and precision
+    99.5 percent; that is condition C_genes, which gives F1 macro 0.9952 here"
+  conclusion: Reversed
+  conclusion_note: "the claim is a seed-invariant 100 percent accuracy from three genes. With the three steps
+    fitted inside the fold the same three genes give 0.5781 accuracy and 0.5435 balanced accuracy, and a
+    per-fold MRMR signature gives 0.3980."
+  not_done:
+    - "no A0: the authors' fold indices are not reproducible from Python (METHOD_UNDERSPECIFIED)"
+    - "5 repetitions instead of 20 (COMPUTE)"
+    - "the paper's second task, ICA1L for adenocarcinoma versus squamous cervix cancer, is not audited"
+  paths:
+    - studies/N0203/prepare.R
+    - studies/N0203/folds.R
+    - studies/N0203/prepare.py
+    - studies/N0203/pipeline.py
+    - studies/N0203/run.py
+    - studies/N0203/results.json
+    - studies/N0203/notes.md
+    - tests/test_N0203.py
+    - results/reproduction/N0203_metrics.tsv
+    - results/predictions/N0203.tsv.gz

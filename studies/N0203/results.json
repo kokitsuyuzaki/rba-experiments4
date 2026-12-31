@@ -1,0 +1,738 @@
+{
+ "published_value": 1.0,
+ "published_claim": "The mean training and test accuracy values achieved through 5-fold cross-validation using VWCE, CLDN15, and ADCYAP1R1 as selected features were 100%. This optimal result remained constant across the 20 iterations",
+ "A0": "identical to condition A: the authors' preprocessing, their published signature and their joint min-max; only the fold generator differs (sklearn StratifiedKFold, 5 seeds). A_sig is the same order of operations with the signature the paper's own procedure yields on this gene annotation, which is not the published triple.",
+ "all_sample_signature": [
+  "ZMYM4",
+  "AC087235.2",
+  "DUSP5-DT"
+ ],
+ "cohort": {
+  "n": 602,
+  "classes": {
+   "CERVIX_TUMOR": 296,
+   "CORPUS_TUMOR": 285,
+   "HEALTHY": 21
+  },
+  "paper_quality_samples": {
+   "CERVIX_TUMOR": 295,
+   "CORPUS_TUMOR": 284,
+   "HEALTHY": 21
+  },
+  "n_genes": 59197,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "k": 5,
+  "n_sv": 279
+ },
+ "accuracy": {
+  "A": 0.9225913621262458,
+  "A_sig": 0.9960132890365448,
+  "B": 0.5780730897009967,
+  "C_sva": 0.4069767441860465,
+  "C_genes": 0.9930232558139535,
+  "C_minmax": 0.9219269102990033,
+  "K_sva": 0.9926910299003321,
+  "K_genes": 0.39800664451827245,
+  "K_minmax": 0.5767441860465117
+ },
+ "f1_macro": {
+  "A": 0.831698483193953,
+  "A_sig": 0.9972453534726163,
+  "B": 0.5099420765253183,
+  "C_sva": 0.308799487950923,
+  "C_genes": 0.9951789355754743,
+  "C_minmax": 0.828898012224603,
+  "K_sva": 0.9934373545983481,
+  "K_genes": 0.30300235164578904,
+  "K_minmax": 0.51351083614876
+ },
+ "balanced_accuracy": {
+  "A": 0.7932334213913161,
+  "A_sig": 0.997271218587008,
+  "B": 0.543530899320373,
+  "C_sva": 0.3198149653412811,
+  "C_genes": 0.9951833412359727,
+  "C_minmax": 0.7927655851340061,
+  "K_sva": 0.9920087380613696,
+  "K_genes": 0.3102803179118968,
+  "K_minmax": 0.54845921109079
+ },
+ "auroc": {
+  "A": 0.9477390130431489,
+  "A_sig": 0.999755702074314,
+  "B": 0.6739416300075185,
+  "C_sva": 0.4704407210400653,
+  "C_genes": 0.9976589740921199,
+  "C_minmax": 0.9477102993987,
+  "K_sva": 0.9978758651130185,
+  "K_genes": 0.46668335616912343,
+  "K_minmax": 0.6677648252417652
+ },
+ "ci": {
+  "A_vs_B": {
+   "accuracy": [
+    0.3445182724252492,
+    0.29065614617940194,
+    0.4053156146179402
+   ],
+   "f1_macro": [
+    0.32175640666863475,
+    0.22373285161748116,
+    0.42332626826317027
+   ],
+   "balanced_accuracy": [
+    0.2497025220709431,
+    0.13661454045190569,
+    0.3637580201034775
+   ]
+  },
+  "A_vs_C_sva": {
+   "accuracy": [
+    0.5156146179401992,
+    0.46179401993355484,
+    0.5664451827242525
+   ],
+   "f1_macro": [
+    0.52289899524303,
+    0.4342568980084539,
+    0.5914819924822479
+   ],
+   "balanced_accuracy": [
+    0.4734184560500349,
+    0.3758027897911874,
+    0.5656319035007381
+   ]
+  },
+  "A_vs_C_genes": {
+   "accuracy": [
+    -0.07043189368770766,
+    -0.09800664451827246,
+    -0.04485049833887045
+   ],
+   "f1_macro": [
+    -0.16348045238152134,
+    -0.2522567232146541,
+    -0.09677404302458559
+   ],
+   "balanced_accuracy": [
+    -0.20194991984465674,
+    -0.287371393193175,
+    -0.12587481782692816
+   ]
+  },
+  "A_vs_C_minmax": {
+   "accuracy": [
+    0.0006644518272425071,
+    -0.006644518272425293,
+    0.008347176079734288
+   ],
+   "f1_macro": [
+    0.0028004709693499664,
+    -0.004531428420382466,
+    0.021154721928872227
+   ],
+   "balanced_accuracy": [
+    0.0004678362573099726,
+    -0.004495782865991879,
+    0.006037354558774512
+   ]
+  }
+ },
+ "interaction_accuracy": -0.10132890365448499,
+ "degs_all_samples": [
+  "ZIC2",
+  "CNNM3-DT",
+  "CDK11A",
+  "AL118522.1",
+  "TRAJ23",
+  "RBM24",
+  "USP17L10",
+  "DAXX",
+  "FAM83C",
+  "LENG9",
+  "EMG1",
+  "SCEL",
+  "MAPRE3",
+  "ZMYM4",
+  "CNN2P9",
+  "IQCB1",
+  "RNA5SP472",
+  "RNU1-62P",
+  "GMEB2",
+  "SCD5",
+  "AC087235.2",
+  "RAB43",
+  "SERTM1",
+  "DUSP5-DT",
+  "AL354984.3",
+  "NCAPH",
+  "AC018659.2",
+  "RPS3A",
+  "RERG-AS1",
+  "CD46",
+  "DUS4L-BCAP29",
+  "ZNF700",
+  "PRAMEF31P"
+ ],
+ "mrmr_top3_all_samples": [
+  "ZMYM4",
+  "AC087235.2",
+  "DUSP5-DT"
+ ],
+ "fold_signatures": {
+  "s0_f1": {
+   "from_all": [
+    "CD46",
+    "AC087235.2",
+    "ZMYM4"
+   ],
+   "from_fold": [
+    "RNU1-62P",
+    "FAM216B",
+    "SERTM1"
+   ],
+   "n_degs": [
+    41,
+    36
+   ]
+  },
+  "s0_f2": {
+   "from_all": [
+    "CD46",
+    "AC087235.2",
+    "ZMYM4"
+   ],
+   "from_fold": [
+    "RNU1-62P",
+    "CNNM3-DT",
+    "DUSP5-DT"
+   ],
+   "n_degs": [
+    31,
+    15
+   ]
+  },
+  "s0_f3": {
+   "from_all": [
+    "SCD5",
+    "ZMYM4",
+    "AC087235.2"
+   ],
+   "from_fold": [
+    "AC093899.2",
+    "RAET1G",
+    "MSX1"
+   ],
+   "n_degs": [
+    35,
+    53
+   ]
+  },
+  "s0_f4": {
+   "from_all": [
+    "ZMYM4",
+    "SCD5",
+    "CCDC85C"
+   ],
+   "from_fold": [
+    "SCD5",
+    "PRSS37",
+    "CDKN2A"
+   ],
+   "n_degs": [
+    35,
+    56
+   ]
+  },
+  "s0_f5": {
+   "from_all": [
+    "ZMYM4",
+    "DUSP5-DT",
+    "RNU1-62P"
+   ],
+   "from_fold": [
+    "CDKN2A",
+    "AC087235.2",
+    "RNU1-62P"
+   ],
+   "n_degs": [
+    36,
+    27
+   ]
+  },
+  "s1_f1": {
+   "from_all": [
+    "CD46",
+    "RNU1-62P",
+    "AC087235.2"
+   ],
+   "from_fold": [
+    "S100A8",
+    "AL445531.1",
+    "MTND1P5"
+   ],
+   "n_degs": [
+    42,
+    33
+   ]
+  },
+  "s1_f2": {
+   "from_all": [
+    "SCD5",
+    "ZMYM4",
+    "DUSP5-DT"
+   ],
+   "from_fold": [
+    "ZMYM4",
+    "CDKN2A",
+    "CD46"
+   ],
+   "n_degs": [
+    32,
+    32
+   ]
+  },
+  "s1_f3": {
+   "from_all": [
+    "ZMYM4",
+    "AC087235.2",
+    "RNU1-62P"
+   ],
+   "from_fold": [
+    "AC093899.2",
+    "CDKN2A",
+    "CD46"
+   ],
+   "n_degs": [
+    31,
+    47
+   ]
+  },
+  "s1_f4": {
+   "from_all": [
+    "ZMYM4",
+    "AC087235.2",
+    "RBM24"
+   ],
+   "from_fold": [
+    "AC087235.2",
+    "CDK11A",
+    "RNU1-62P"
+   ],
+   "n_degs": [
+    38,
+    40
+   ]
+  },
+  "s1_f5": {
+   "from_all": [
+    "ZMYM4",
+    "SCD5",
+    "AC087235.2"
+   ],
+   "from_fold": [
+    "AC126182.2",
+    "RNU1-62P",
+    "MRTFB"
+   ],
+   "n_degs": [
+    32,
+    33
+   ]
+  },
+  "s2_f1": {
+   "from_all": [
+    "ZMYM4",
+    "AC087235.2",
+    "RNU1-62P"
+   ],
+   "from_fold": [
+    "RN7SL278P",
+    "ZMYM4",
+    "NRAD1"
+   ],
+   "n_degs": [
+    32,
+    29
+   ]
+  },
+  "s2_f2": {
+   "from_all": [
+    "ZMYM4",
+    "AC087235.2",
+    "RNU1-62P"
+   ],
+   "from_fold": [
+    "S100A8",
+    "AC087235.2",
+    "CDKN2A"
+   ],
+   "n_degs": [
+    33,
+    20
+   ]
+  },
+  "s2_f3": {
+   "from_all": [
+    "RNU1-62P",
+    "DUSP5-DT",
+    "AC087235.2"
+   ],
+   "from_fold": [
+    "RNU1-62P",
+    "DUS4L-BCAP29",
+    "CD46"
+   ],
+   "n_degs": [
+    36,
+    25
+   ]
+  },
+  "s2_f4": {
+   "from_all": [
+    "ZMYM4",
+    "SCD5",
+    "AC087235.2"
+   ],
+   "from_fold": [
+    "ZMYM4",
+    "RN7SL278P",
+    "CNNM3-DT"
+   ],
+   "n_degs": [
+    37,
+    31
+   ]
+  },
+  "s2_f5": {
+   "from_all": [
+    "ZMYM4",
+    "AC087235.2",
+    "RNU1-62P"
+   ],
+   "from_fold": [
+    "CDKN2A",
+    "CDK11A",
+    "CD46"
+   ],
+   "n_degs": [
+    38,
+    37
+   ]
+  },
+  "s3_f1": {
+   "from_all": [
+    "ZMYM4",
+    "AC087235.2",
+    "DUSP5-DT"
+   ],
+   "from_fold": [
+    "ZMYM4",
+    "SERTM1",
+    "DUSP5-DT"
+   ],
+   "n_degs": [
+    34,
+    33
+   ]
+  },
+  "s3_f2": {
+   "from_all": [
+    "CD46",
+    "CDK11A",
+    "CDKN2A"
+   ],
+   "from_fold": [
+    "RNU1-62P",
+    "AL445531.1",
+    "ZMYM4"
+   ],
+   "n_degs": [
+    34,
+    34
+   ]
+  },
+  "s3_f3": {
+   "from_all": [
+    "ZMYM4",
+    "DUSP5-DT",
+    "AC087235.2"
+   ],
+   "from_fold": [
+    "S100A8",
+    "RNU1-62P",
+    "AC087235.2"
+   ],
+   "n_degs": [
+    36,
+    42
+   ]
+  },
+  "s3_f4": {
+   "from_all": [
+    "ZMYM4",
+    "AC087235.2",
+    "CD46"
+   ],
+   "from_fold": [
+    "S100A8",
+    "RNU1-62P",
+    "RPL35AP11"
+   ],
+   "n_degs": [
+    32,
+    20
+   ]
+  },
+  "s3_f5": {
+   "from_all": [
+    "ZMYM4",
+    "AC087235.2",
+    "RNU1-62P"
+   ],
+   "from_fold": [
+    "S100A8",
+    "MTND1P5",
+    "CDKN2A"
+   ],
+   "n_degs": [
+    33,
+    39
+   ]
+  },
+  "s4_f1": {
+   "from_all": [
+    "ZMYM4",
+    "AC087235.2",
+    "RNU1-62P"
+   ],
+   "from_fold": [
+    "RNU1-62P",
+    "DUSP5-DT",
+    "CDKN2A"
+   ],
+   "n_degs": [
+    34,
+    32
+   ]
+  },
+  "s4_f2": {
+   "from_all": [
+    "RNU1-62P",
+    "DUSP5-DT",
+    "ZMYM4"
+   ],
+   "from_fold": [
+    "RNU1-62P",
+    "S100A8",
+    "CDK11A"
+   ],
+   "n_degs": [
+    32,
+    39
+   ]
+  },
+  "s4_f3": {
+   "from_all": [
+    "ZMYM4",
+    "DUSP5-DT",
+    "AC087235.2"
+   ],
+   "from_fold": [
+    "S100A8",
+    "SERTM1",
+    "AL445531.1"
+   ],
+   "n_degs": [
+    38,
+    41
+   ]
+  },
+  "s4_f4": {
+   "from_all": [
+    "SCD5",
+    "ZMYM4",
+    "AC087235.2"
+   ],
+   "from_fold": [
+    "ZMYM4",
+    "SERTM1",
+    "DUSP5-DT"
+   ],
+   "n_degs": [
+    35,
+    32
+   ]
+  },
+  "s4_f5": {
+   "from_all": [
+    "ZMYM4",
+    "AC087235.2",
+    "RNU1-62P"
+   ],
+   "from_fold": [
+    "ZMYM4",
+    "CDKN2A",
+    "AC087235.2"
+   ],
+   "n_degs": [
+    32,
+    22
+   ]
+  }
+ },
+ "best_k_counts": {
+  "A": {
+   "7": 6,
+   "11": 6,
+   "13": 5,
+   "5": 3,
+   "9": 3,
+   "19": 2
+  },
+  "A_sig": {
+   "5": 15,
+   "7": 5,
+   "11": 2,
+   "9": 2,
+   "13": 1
+  },
+  "B": {
+   "5": 13,
+   "7": 6,
+   "19": 1,
+   "11": 1,
+   "13": 1,
+   "17": 1,
+   "9": 1,
+   "21": 1
+  },
+  "C_sva": {
+   "15": 6,
+   "9": 5,
+   "7": 4,
+   "11": 4,
+   "13": 3,
+   "5": 2,
+   "21": 1
+  },
+  "C_genes": {
+   "5": 15,
+   "7": 4,
+   "13": 2,
+   "11": 2,
+   "15": 1,
+   "17": 1
+  },
+  "C_minmax": {
+   "7": 6,
+   "11": 6,
+   "13": 5,
+   "5": 3,
+   "9": 3,
+   "19": 2
+  },
+  "K_sva": {
+   "5": 15,
+   "7": 4,
+   "13": 2,
+   "11": 2,
+   "15": 1,
+   "17": 1
+  },
+  "K_genes": {
+   "15": 6,
+   "9": 5,
+   "7": 4,
+   "11": 4,
+   "13": 3,
+   "5": 2,
+   "21": 1
+  },
+  "K_minmax": {
+   "5": 13,
+   "7": 6,
+   "19": 1,
+   "11": 1,
+   "13": 1,
+   "17": 1,
+   "9": 1,
+   "21": 1
+  }
+ },
+ "prepare_report": {
+  "n_genes": 59197,
+  "n_quality_samples": 602,
+  "class_counts": {
+   "CERVIX_TUMOR": 296,
+   "CORPUS_TUMOR": 285,
+   "HEALTHY": 21
+  },
+  "paper_quality_samples": {
+   "CERVIX_TUMOR": 295,
+   "CORPUS_TUMOR": 284,
+   "HEALTHY": 21
+  },
+  "n_sv": 279,
+  "sva_shift_rms": 1.0642322301864624,
+  "degs_all_samples": [
+   "ZIC2",
+   "CNNM3-DT",
+   "CDK11A",
+   "AL118522.1",
+   "TRAJ23",
+   "RBM24",
+   "USP17L10",
+   "DAXX",
+   "FAM83C",
+   "LENG9",
+   "EMG1",
+   "SCEL",
+   "MAPRE3",
+   "ZMYM4",
+   "CNN2P9",
+   "IQCB1",
+   "RNA5SP472",
+   "RNU1-62P",
+   "GMEB2",
+   "SCD5",
+   "AC087235.2",
+   "RAB43",
+   "SERTM1",
+   "DUSP5-DT",
+   "AL354984.3",
+   "NCAPH",
+   "AC018659.2",
+   "RPS3A",
+   "RERG-AS1",
+   "CD46",
+   "DUS4L-BCAP29",
+   "ZNF700",
+   "PRAMEF31P"
+  ],
+  "mrmr_top3_all_samples": [
+   "ZMYM4",
+   "AC087235.2",
+   "DUSP5-DT"
+  ],
+  "published_signature": [
+   "VWCE",
+   "CLDN15",
+   "ADCYAP1R1"
+  ],
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "k": 5
+ }
+}

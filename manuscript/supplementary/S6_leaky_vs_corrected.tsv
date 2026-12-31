@@ -212,7 +212,8 @@ N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript feat
 N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	spearman	correlation	0.822145	0.774072	0.048073	1	0
 N0089	GSE159104	GAT on 300 gene nodes	accuracy	accuracy	0.494737	0.468421	0.0263159	20	0
 N0089	GSE159104	GAT on 300 gene nodes	auprc	auroc	0.559007	0.489274	0.0697328	20	0
-N0089	GSE159104	GAT on 300 gene nodes	auroc	auroc	0.519993	0.459702	0.0602915	20	1
+N0089	GSE159104	GAT on 300 gene nodes	auroc	auroc	0.519993	0.459702	0.0602915	20	0
+N0089	GSE159104	GAT on 300 gene nodes	auroc_foldmean	auroc	0.610756	0.459117	0.151639	20	1
 N0089	GSE159104	GAT on 300 gene nodes	balanced_accuracy	accuracy	0.492412	0.466736	0.0256756	20	0
 N0089	GSE159104	GAT on 300 gene nodes	brier	error	0.252346	0.25659	0.00424365	20	0
 N0089	GSE159104	GAT on 300 gene nodes	f1	accuracy	0.526526	0.488861	0.037665	20	0
@@ -481,6 +482,7 @@ P1291	E-MEXP-3260	LDA on PC2 loading	precision	accuracy	1.0	1.0	0.0	1	0
 P1291	E-MEXP-3260	LDA on PC2 loading	sensitivity	accuracy	0.888889	0.888889	0.0	1	0
 P1291	E-MEXP-3260	LDA on PC2 loading	specificity	accuracy	1.0	1.0	0.0	1	0
 P1365	PKSmart human PK (human_VDss_L_kg)	RandomForestRegressor, nested 5x5 CV, paper's grid	mae	error	0.328445	0.328021	-0.000423667	3	0
+P1365	PKSmart human PK (human_VDss_L_kg)	RandomForestRegressor, nested 5x5 CV, paper's grid	medae	error	0.246737	0.244294	-0.00244267	3	0
 P1365	PKSmart human PK (human_VDss_L_kg)	RandomForestRegressor, nested 5x5 CV, paper's grid	pearson	correlation	0.731736	0.730981	0.000755333	3	0
 P1365	PKSmart human PK (human_VDss_L_kg)	RandomForestRegressor, nested 5x5 CV, paper's grid	r2	correlation	0.529771	0.528919	0.000851333	3	1
 P1365	PKSmart human PK (human_VDss_L_kg)	RandomForestRegressor, nested 5x5 CV, paper's grid	rmse	error	0.438768	0.439161	0.000393667	3	0

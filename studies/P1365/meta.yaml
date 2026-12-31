@@ -79,6 +79,12 @@ primary:
 reproduction:
   fidelity: F2
   note: "reimplemented from the released notebooks; the predicted-animal-PK block is the authors' own (their released models, scalers and feature lists from Zenodo), so that part is F1"
+  verdict: reproduced
+  verdict_basis: >-
+    condition A0 -- the authors' released selected-column list and released animal predictions, scaled on all
+    rows, run through their own nested scheme and grid -- gives a median over the 15 test folds of R2 0.5317,
+    RMSE 0.4399, GMFE 2.1322 and 57.6% within two-fold, against the published 0.53, 0.43, 2.13 and 58%
+    (Table 2). All four land on the published values, inside the 0.05 band of analysis_plan.md section 8.
   assumptions:
     - "Mordred is the maintained fork mordredcommunity 2.1.0, not the original mordred; 1613 descriptors are computed and 1186 are non-missing for all 1283 compounds"
     - "reproducing the authors' unsupervised selection on this Mordred table gives 502 features (350 Mordred + 152 Morgan) against the 504 (352 + 152) in their released features_mfp_mordred_columns_human.txt, Jaccard 0.965; the differences are interchangeable ring-count descriptors that the correlation pruning breaks ties between (nARing/nRing/nHRing versus n3Ring/n8FRing). Condition A0 uses the authors' own 504-name list so that the published value is not chased with a re-derived one"
@@ -87,6 +93,19 @@ reproduction:
     - "the paper fits the selection on all 1283 human compounds and then drops, per endpoint, the rows with no value for it; condition A fits it on the 1249 rows that carry a VDss value, i.e. on exactly the samples that are evaluated, which is what makes A and B comparable. The 34 rows that this leaves out are why condition A keeps 526 columns where the authors' released list has 513 (504 selected + 9 animal); condition A0 uses their list unchanged"
     - "the three repeats actually run are random_state 42, 43 and 44; the model label written to the metrics file reads 'nested 5x5 CV' after the paper's scheme"
     - "3 of the paper's 5 repeats are used (15 of its 25 test folds), rather than the 20 of analysis_plan.md section 6: one condition at one repeat is 2165 Random Forest fits of the paper's 108-configuration grid, and five conditions at five repeats does not fit the runtime budget on this shared machine"
+conclusion: maintained
+conclusion_basis: >-
+  the two paths that this audit can correct -- the StandardScaler fitted on every row before splitting and
+  the one-off unsupervised feature selection -- are worth +0.0009 R2 (condition A 0.5298 against condition B
+  0.5289, 95% paired-bootstrap interval [-0.0087, +0.0101] over three repeats of fivefold nested CV). That is
+  below the 0.02 "no change" threshold of analysis_plan.md section 9 and below the 0.01 sensitivity
+  threshold, so Maintained. Each per-step condition agrees (C_select - B = +0.0009 [-0.0062, +0.0068],
+  C_scale - B = +0.0021 [-0.0052, +0.0097]). A Random Forest is invariant to per-feature rescaling, and the
+  unsupervised selection keeps 513 columns fitted on all rows against 506-521 fitted in-fold, so neither
+  step can move the result. This verdict covers the L2 paths only; the L3 animal-feature path is bracketed,
+  not corrected (see reason_codes), and the nine animal columns earn +0.047 R2 on the 299 compounds the
+  animal models were trained on against +0.003 on the other 950, so the paper's own claim for that feature
+  block should be read as Inconclusive pending a per-fold refit of the animal models.
 reason_codes:
   - code: COMPUTE
     scope: "the L3 path (the nine animal feature-generating models)"

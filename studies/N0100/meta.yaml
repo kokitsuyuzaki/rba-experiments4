@@ -81,5 +81,36 @@ primary:
     Results. The matching median absolute error is 12 days; the held-out test cohort of 36
     animals gives R = 0.92 and MAE 12 days (fig. S15).
 reproduction:
-  fidelity: ""
-  note: "to be filled in after the pipeline is written"
+  fidelity: F1 for A0, F2 for A/B and the per-step conditions
+  condition_a0: 0.945
+  verdict: reproduced
+  delta_a_minus_b: -0.0183
+  delta_metric: pearson
+  delta_ci: [-0.0272, -0.0100]
+  conclusion: maintained
+  reason_code: COMPUTE
+  note: >-
+    A0 - the authors' own released 45 age factors, their leave-one-fish-out scheme over all 119 animals and
+    RandomForestRegressor at default parameters - gives Pearson R 0.945 against the published 0.94, with a
+    median absolute error of 11.06 days over all fish-days and 13.8 days when medianed within each age first,
+    against the published 12 days across ages: reproduced. Moving both fitted steps inside the fold does not
+    hurt the clock, it helps it slightly: R rises from 0.9273 to 0.9456, a paired difference of -0.0183 (95%
+    bootstrap -0.0272 to -0.0100) and a mean absolute error 1.29 days lower. The magnitude is just inside the
+    plan's 2 pp no-change band, so the conclusion is maintained, but the interval excludes zero and the sign is
+    against the leak. The decomposition carries what little there is (C_tca R 0.9418) and the scaling carries
+    almost none (C_scale 0.9276), because 79 of the 119 animals change no syllable's dataset-wide maximum and
+    the minimum is 0 for every syllable whatever is dropped, so the min-max constants barely move.
+    The reimplemented factors are worse than the authors' own on the same animals (A 0.9273 against A0
+    restricted 0.9512) because non-negative CP identifies components only up to a local optimum: optimal
+    matching of this audit's 45 components to the published 45 gives |corr| >= 0.90 for 25, >= 0.75 for 34 and
+    >= 0.5 for 39, median 0.915. That applies equally to A and B and so does not bias their comparison.
+  compute_limit: >-
+    one rank-45 decomposition of the 17747 x 144 x 100 tensor takes 17-25 minutes and the 19 distinct fits cost
+    6.4 hours of wall time, so the paired conditions use leave-one-fish-out over a random subsample of 10
+    animals (1634 fish-days, seed 20261231) with every fold still training on 118 animals, and 2 random-forest
+    seeds instead of 10; A0 uses all 119 animals because it needs no refitted decomposition
+  released_factor_files: >-
+    df_factor1/df_factor2_tca_45_W_20230812.csv do not reconstruct the released age factors (about 8% of
+    variance explained, 31% after per-component rescaling, against 43% for factors fitted here), so they appear
+    to come from an earlier fit than df_tca_model_45_20240306.csv; the age-factor table that the clock uses is
+    internally consistent and is what A0 is built on

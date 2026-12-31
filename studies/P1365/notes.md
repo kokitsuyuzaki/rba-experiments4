@@ -75,6 +75,10 @@ K conditions are not run separately.
 | C_select | in-fold | all rows | 0.5299 | 0.5315 | 0.4387 |
 | C_scale | all rows | in-fold | 0.5311 | 0.5279 | 0.4382 |
 | B  | in-fold | in-fold | 0.5289 | 0.5284 | 0.4392 |
+| B_noanimal | in-fold | in-fold | 0.5163 | 0.5240 | 0.4450 |
+
+(B_noanimal is the same leak-free pipeline with the nine animal columns removed; it belongs to the next
+section, not to this comparison.)
 
 **A − B = +0.0009 R², 95% paired bootstrap interval [−0.0087, +0.0101]** (sample-level, 1,000 resamples,
 averaged over the three repeats). In RMSE the advantage is +0.0004 [−0.0041, +0.0047] and in Pearson r
@@ -102,13 +106,31 @@ budget, so condition B keeps the authors' released animal predictions exactly as
 observations bracket what that leaves out.
 
 First, splitting condition B's own out-of-fold predictions by whether the compound is one of the 299 that the
-animal models were trained on: **R² = 0.612 on those 299 against 0.505 on the other 950** (RMSE 0.381 against
-0.456). Those compounds are predicted distinctly better than the rest of the dataset.
+animal models were trained on: **R² = 0.6119 on those 299 against 0.5050 on the other 950** (RMSE 0.381
+against 0.456). Those compounds are predicted distinctly better than the rest of the dataset.
 
-Second, dropping the nine animal columns altogether (condition B_noanimal, same leak-free pipeline, same folds
-and grid) separates the two explanations, because only one of them survives the columns' removal.
+Second, dropping the nine animal columns altogether (condition **B_noanimal**, the same leak-free pipeline on
+Mordred and Morgan alone, same folds, seeds and grid) separates the two explanations, because being
+well-studied compounds survives the removal and carrying your own animal measurement does not:
 
-<!-- B_noanimal -->
+| pooled out-of-fold R² | the 299 in the animal training set | the other 950 |
+|---|---|---|
+| B — with the nine animal columns | 0.6119 | 0.5050 |
+| B_noanimal — without them | 0.5647 | 0.5021 |
+| what the animal columns add | **+0.0472** | **+0.0029** |
+
+The nine columns are worth sixteen times more on the compounds the animal models were trained on than on the
+rest of the dataset. Over the whole 1,249 they are worth B − B_noanimal = **+0.0126 R², [+0.0031, +0.0218]**
+(paired bootstrap), and 24% of the data times the +0.047 they gain accounts for almost all of it. Part of the
+residual +0.0029 on the other 950 is what an honest animal model would deliver; the rest of the +0.0126 is a
+compound being told its own measurement by way of a model that memorised it.
+
+Two caveats keep this a bracket rather than a correction. The 299 are better predicted anyway — 0.565 against
+0.502 without any animal feature at all — because they are the well-characterised drugs; the figures above
+measure the *gain*, which is the part that can be attributed to the columns. And B_noanimal is not the
+comparison the paper makes: the paper contrasts all three feature blocks against Morgan fingerprints alone,
+whereas B_noanimal keeps Mordred and Morgan, so it isolates the animal columns rather than reproducing
+Table 2's feature-block comparison.
 
 ## Verdict
 A0 reproduces the published median R² of 0.53 to within 0.002, and the leakage the paper's own text
@@ -120,9 +142,16 @@ through centring, scaling and unsupervised filtering is not what inflates perfor
 
 The paper's distinctive claim — that adding predicted animal PK is what lifts the human models — rests on the
 third path, which is classified L3 here and bracketed rather than corrected, for the compute reason recorded
-in `meta.yaml`. Nothing in this audit contradicts the external-test figures the abstract reports (R² 0.39 for
-VDss, 0.46 for CL); those come from 315 held-out compounds and are not affected by how the internal folds were
-cut, though they are affected by the animal features for any of those 315 compounds that the animal models saw.
+in `meta.yaml`. The bracket is informative on its own: the nine animal columns earn +0.047 R² on the 299
+compounds the animal models were trained on and +0.003 on the other 950, so what the feature block mostly
+does, on this dataset, is hand a quarter of the compounds their own measurement back. A reader should treat
+the claim as **Inconclusive** until the animal models are refitted per fold, which is the experiment this
+audit could not afford.
+
+Nothing in this audit contradicts the external-test figures the abstract reports (R² 0.39 for VDss, 0.46 for
+CL); those come from 315 held-out compounds and are not affected by how the internal folds were cut — though
+the same animal-feature question applies to any of those 315 that the animal models saw, which is not checked
+here.
 
 ## Files
 - data: `/data/rba4/raw/P1365/` (GitHub CSVs and the Zenodo artefacts, `downloads.tsv`),

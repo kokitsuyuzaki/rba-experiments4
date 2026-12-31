@@ -609,6 +609,10 @@ N0089	GSE159104	GAT on 300 gene nodes	auroc	C_epoch	0.45984	0.0601529	0.00013865
 N0089	GSE159104	GAT on 300 gene nodes	auroc	C_filter	0.519993	0	0.0602915
 N0089	GSE159104	GAT on 300 gene nodes	auroc	K_epoch	0.519993	0	0.0602915
 N0089	GSE159104	GAT on 300 gene nodes	auroc	K_filter	0.45984	0.0601529	0.00013865
+N0089	GSE159104	GAT on 300 gene nodes	auroc_foldmean	C_epoch	0.46014	0.150615	0.0010236
+N0089	GSE159104	GAT on 300 gene nodes	auroc_foldmean	C_filter	0.610756	0	0.151639
+N0089	GSE159104	GAT on 300 gene nodes	auroc_foldmean	K_epoch	0.610756	0	0.151639
+N0089	GSE159104	GAT on 300 gene nodes	auroc_foldmean	K_filter	0.46014	0.150615	0.0010236
 N0089	GSE159104	GAT on 300 gene nodes	balanced_accuracy	C_epoch	0.468694	0.0237179	0.0019577
 N0089	GSE159104	GAT on 300 gene nodes	balanced_accuracy	C_filter	0.492412	0	0.0256756
 N0089	GSE159104	GAT on 300 gene nodes	balanced_accuracy	K_epoch	0.492412	0	0.0256756
@@ -1497,6 +1501,8 @@ P1291	E-MEXP-3260	LDA on PC2 loading	specificity	K_feat	1	0	0
 P1291	E-MEXP-3260	LDA on PC2 loading	specificity	K_select	1	0	0
 P1365	PKSmart human PK (human_VDss_L_kg)	RandomForestRegressor, nested 5x5 CV, paper's grid	mae	C_scale	0.328037	-0.000407667	-1.6e-05
 P1365	PKSmart human PK (human_VDss_L_kg)	RandomForestRegressor, nested 5x5 CV, paper's grid	mae	C_select	0.327886	-0.000559	0.000135333
+P1365	PKSmart human PK (human_VDss_L_kg)	RandomForestRegressor, nested 5x5 CV, paper's grid	medae	C_scale	0.247944	0.001207	-0.00364967
+P1365	PKSmart human PK (human_VDss_L_kg)	RandomForestRegressor, nested 5x5 CV, paper's grid	medae	C_select	0.247088	0.000351667	-0.00279433
 P1365	PKSmart human PK (human_VDss_L_kg)	RandomForestRegressor, nested 5x5 CV, paper's grid	pearson	C_scale	0.732845	-0.00110933	0.00186467
 P1365	PKSmart human PK (human_VDss_L_kg)	RandomForestRegressor, nested 5x5 CV, paper's grid	pearson	C_select	0.731868	-0.000132333	0.000887667
 P1365	PKSmart human PK (human_VDss_L_kg)	RandomForestRegressor, nested 5x5 CV, paper's grid	r2	C_scale	0.531057	-0.00128633	0.00213767

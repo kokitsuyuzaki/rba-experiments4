@@ -166,7 +166,9 @@ by_overlap = {}
 for c in CONDS:
     sub = [r for r in runs if r["condition"] == c]
     for label, m in (("in_animal_set", in_animal), ("not_in_animal_set", ~in_animal)):
-        t = np.concatenate([r["y"][m] for r in sub]); p_ = np.concatenate([r["pred"][m] for r in sub])
+        # r["y"] and r["pred"] come back in out-of-fold order, so the mask has to be read through r["index"]
+        t = np.concatenate([r["y"][m[r["index"]]] for r in sub])
+        p_ = np.concatenate([r["pred"][m[r["index"]]] for r in sub])
         by_overlap.setdefault(c, {})[label] = dict(
             n=int(m.sum()), r2=float(r2_score(t, p_)),
             rmse=float(np.sqrt(mean_squared_error(t, p_))))

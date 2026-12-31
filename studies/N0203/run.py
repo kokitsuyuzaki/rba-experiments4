@@ -103,7 +103,7 @@ def main():
                                  fold=np.concatenate(d["fold"]), params=d["params"],
                                  selected=d["selected"], condition=cond, seed=seed))
 
-    record("N0203", out_runs, "binary", dataset="TCGA CESC/UCEC/SARC uterine samples, 3 classes",
+    record("N0203", out_runs, "multiclass", dataset="TCGA CESC/UCEC/SARC uterine samples, 3 classes",
            model="kNN on the gene signature", ids=np.array(samples))
 
     mean = lambda c, m: float(np.mean([evaluate(r["y"], r["score"], r["pred"])[m]
@@ -127,7 +127,7 @@ def main():
         f1_macro={c: mean(c, "f1_macro") for c in CONDS},
         balanced_accuracy={c: mean(c, "balanced_accuracy") for c in CONDS},
         auroc={c: mean(c, "auroc") for c in CONDS},
-        ci={f"A_vs_{b}": {m: list(map(float, paired_ci(out_runs, m, a="A", b=b)))
+        ci={f"A_vs_{b}": {m: list(map(float, paired_ci(out_runs, m, "multiclass", a="A", b=b)))
                           for m in ("accuracy", "f1_macro", "balanced_accuracy")}
             for b in ("B", "C_sva", "C_genes", "C_minmax")},
         interaction_accuracy=(acc["A"] - acc["B"]) - sum(acc["A"] - acc[f"C_{s}"]

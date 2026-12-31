@@ -78,6 +78,13 @@ reproduction:
     - "the released RandomOverSampler is left unseeded; condition A0 is therefore repeated with random_state 0..9 and the spread reported"
     - "conditions A/B/C/K use StratifiedKFold(5, shuffle=True) over 20 seeds on the 1614 real internal compounds, because A and B must score the same samples; the paper's own folds are unshuffled and include the duplicated rows, which is condition A0"
     - "the paper reports MCC averaged over the five folds; both the pooled out-of-fold MCC (primary, per analysis_plan.md section 6) and the fold-mean MCC are recorded"
+  verdict: reproduced
+  verdict_basis: >-
+    condition A0 -- the released pipeline run verbatim on the authors' own post-filter matrix and their own
+    80/20 split, repeated over ten seeds of the unseeded RandomOverSampler -- gives a cross-validated MCC of
+    0.9649 (0.9622-0.9672) against the published 0.963413, a difference of 0.0015, and reproduces the
+    published training MCC of 0.999271 exactly and the published external-test MCC of 0.744226 as the minimum
+    of the ten seeds. Well inside the 0.05 band of analysis_plan.md section 8.
   text_code_discrepancies:
     - "the Methods section states the Kennard-Stone algorithm was used for the 80/20 split and reports 1380 active / 234 inactive internal and 340/64 external compounds; the released code uses train_test_split(random_state=42) and yields 1372/242 and 348/56, which is what the deposited files and the deposited MCC values correspond to"
     - "the Methods section says 'variables with SD values of less than 0.1 were selected for further analysis', the opposite of what the surrounding text and the code do (variables with SD above 0.1 are kept)"
@@ -85,3 +92,13 @@ reason_codes:
   - code: RAW_MISSING
     scope: "the L2 variance-filter step only, on the primary (deposited) matrix"
     detail: "the fingerprint matrix that goes *into* the variance filter is not deposited, so on the deposited matrix the C/K conditions for that step can only drop columns that pass globally, not recover columns that fail globally and would pass in a fold (measured at about 3.4 such columns per fold on the recomputed matrix, against 4.6 recoverable ones). The recomputed-881-bit run covers the whole step but does not reproduce the deposited fingerprint values."
+conclusion: attenuated
+conclusion_basis: >-
+  with the variance filter and the random over-sampling both fitted inside each training fold, the pooled
+  out-of-fold MCC on the 1614 internal compounds falls from 0.8957 (condition A) to 0.7060 (condition B),
+  a drop of 0.190 with a 95% paired-bootstrap interval of [0.141, 0.243] over 20 seeds -- far beyond the
+  0.05 threshold of analysis_plan.md section 9, so Attenuated rather than Maintained. The whole of the drop
+  is the over-sampling (C_over - B = +0.003 [-0.025, +0.036]); the variance filter contributes 0.0015. The
+  recomputed-fingerprint sensitivity run agrees (A 0.9012, B 0.7274, difference 0.174 [0.124, 0.230]). It is
+  not Reversed: the abstract's claim of an MCC above 0.7 still holds, at 0.706, but the 0.96 the Results
+  section reports for cross-validation does not.

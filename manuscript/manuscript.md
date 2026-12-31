@@ -96,7 +96,7 @@ The study ledger holds 59 papers with their evidence recorded — the eligible p
 together with the seed candidates and the special cases carried from the start of the project — and
 32 of them have been rebuilt and evaluated end to end, across 13 fields. Of
 those, 7 were rebuilt from the authors' own code and data, 10 reimplemented from the
-text on the authors' data, and 13 reimplemented with an assumption about a setting the paper does
+text on the authors' data, and 14 reimplemented with an assumption about a setting the paper does
 not state. The fidelity code records how a paper was rebuilt, not how closely its number was matched; the
 published value beside the reproduced one is in Supplementary Table S5. 2 rebuilt papers are kept
 out of every pooled statistic because their two runs cannot be scored on the same samples, and the reason is
@@ -226,8 +226,8 @@ recording is the mechanism rather than the rate: a method can lose its place in 
 accuracy of every method in it moves very little, because what the correction removes is shared across methods
 unevenly. Every metric of every such paper is in Supplementary Table S8. Figure 5a and 5b show where each method lands and what happens to the margin at the
 top. The verdict on each paper's own stated conclusion is adjudicated separately, by criteria fixed before the
-results were seen and applied in the order the plan sets. 20 of the 30 papers
-with a representative comparison have been adjudicated so far: 9 Maintained, 6 Inconclusive, 4 Reversed, 2 Attenuated, with Figure 5d showing
+results were seen and applied in the order the plan sets. 24 of the 30 papers
+with a representative comparison have been adjudicated so far: 11 Maintained, 6 Inconclusive, 5 Reversed, 3 Attenuated, with Figure 5d showing
 the distribution. Reapplying the rule mechanically to the aggregated tables now contradicts
 0 of those verdicts; when it was first run it contradicted one, where a paper whose
 reproduction had failed had been recorded as Maintained because the difference between its arms was inside the

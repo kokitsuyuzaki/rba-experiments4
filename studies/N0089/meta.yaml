@@ -59,14 +59,24 @@ pipeline:
 primary:
   task: ADHD versus control from whole-blood RNA-seq in GSE159104
   model: graph attention network
-  metric: auroc
+  metric: auroc_foldmean
   metric_as_reported: mean AUC over the 20 repeated cross-validation splits (each split's five fold AUCs averaged)
+  metric_note: >-
+    the paper reports the mean of the per-fold areas under the ROC curve, not the area over the pooled
+    held-out predictions, and for five folds of 76 participants those are different quantities. The
+    comparison is therefore made on the fold mean, which is what the published 0.624 is. Both are in the
+    metrics file: the pooled value gives A 0.520, B 0.460 and a difference of 0.060 with an interval
+    covering zero, because pooling the folds discards exactly the within-fold advantage the epoch rule
+    buys.
   published_value: 0.624
   published_claim: "Across 20 repeated cross-validation splits, GAT achieved a slightly higher mean AUC than a graph convolutional network (mean AUC 0.624 vs. 0.599) and outperformed five classical machine-learning models on a prespecified split."
   claim_type: ranking
 reproduction:
   fidelity: F2
   condition_a0: 0.6108
+  a0_note: >-
+    the authors' split is itself a random twin-aware group-stratified 5-fold repeated 20 times and is
+    reproduced as such, not read from a file, so A0 and A are the same run and both names are recorded
   verdict: reproduced
   delta_a_minus_b: 0.1516
   delta_metric: auroc (mean of the per-fold AUCs, the paper's own statistic)

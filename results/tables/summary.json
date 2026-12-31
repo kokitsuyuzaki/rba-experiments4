@@ -31,7 +31,7 @@
    "q1": -0.0034642874999999997,
    "q3": 0.020323325,
    "ci_lo": -0.00490045,
-   "ci_hi": 0.0356234,
+   "ci_hi": 0.08129715,
    "max_drop": 0.195588,
    "max_gain": -0.0223071
   },
@@ -102,7 +102,7 @@
   ],
   "auroc": [
    -0.00490045,
-   0.0356234
+   0.08129715
   ],
   "cindex": [
    0.0146736,
@@ -195,12 +195,12 @@
   {
    "subset": "excluding F3",
    "note": "papers reimplemented with an assumption about an unstated setting",
-   "n": 17,
+   "n": 16,
    "by_family": [
     {
      "family": "accuracy",
-     "n": 6,
-     "median": 0.023381
+     "n": 5,
+     "median": 0.021762
     },
     {
      "family": "auroc",
@@ -269,7 +269,7 @@
   {
    "subset": "reproduced only",
    "note": "papers whose published value was reproduced",
-   "n": 16,
+   "n": 19,
    "by_family": [
     {
      "family": "accuracy",
@@ -288,8 +288,13 @@
     },
     {
      "family": "correlation",
+     "n": 3,
+     "median": 0.000851333
+    },
+    {
+     "family": "mcc",
      "n": 1,
-     "median": 0.04215
+     "median": 0.189701
     }
    ]
   }
@@ -352,7 +357,7 @@
    "median": 0.0035601,
    "ci": [
     -0.00601875,
-    0.0602915
+    0.109517
    ]
   },
   {
@@ -472,7 +477,7 @@
    "median": 0.0109553,
    "ci": [
     0.006276,
-    0.0602915
+    0.151639
    ]
   },
   {
@@ -530,20 +535,20 @@
   {
    "variable": "log10_n",
    "n": 22,
-   "spearman": 0.06274735496951296,
-   "p": 0.7814692796628308
+   "spearman": 0.05370269119012371,
+   "p": 0.8123809407934242
   },
   {
    "variable": "log10_p",
    "n": 23,
-   "spearman": 0.3722772277227722,
-   "p": 0.08023532256167848
+   "spearman": 0.36336633663366336,
+   "p": 0.08832834843850386
   },
   {
    "variable": "log10_p_over_n",
    "n": 22,
-   "spearman": 0.21311489030185934,
-   "p": 0.34097014945028076
+   "spearman": 0.20746197543974107,
+   "p": 0.35422926901277735
   }
  ],
  "rankings": {
@@ -613,15 +618,15 @@
     "winner_changes": true
    }
   ],
-  "n_recorded": 20
+  "n_recorded": 24
  },
  "reproduction": {
   "n_with_results": 32,
   "by_fidelity": {
-   "F3": 13,
+   "F3": 14,
    "F2": 10,
    "F1": 7,
-   "unrecorded": 2
+   "F1 for A0, F2 for A/B and the per-step conditions": 1
   }
  },
  "fields_rebuilt": 13

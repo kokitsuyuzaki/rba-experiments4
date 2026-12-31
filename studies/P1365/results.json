@@ -16,7 +16,8 @@
   "C_select": 29713.0,
   "C_scale": 29829.8,
   "B": 29714.0,
-  "_wall_total": 10118.1
+  "B_noanimal": 20137.9,
+  "_wall_total": 11.0
  },
  "published": {
   "median_R2_nested_cv": 0.53,
@@ -112,11 +113,29 @@
    "mean_threefold": 75.39502008032129,
    "mean_fivefold": 89.00583668005355,
    "mean_bias": 0.0290780620480673
+  },
+  "B_noanimal": {
+   "n_test_folds": 15,
+   "median_r2": 0.5239660803694357,
+   "median_rmse": 0.4418993199910205,
+   "median_gmfe": 2.1395754525326653,
+   "median_twofold": 56.8,
+   "median_threefold": 74.4,
+   "median_fivefold": 88.8,
+   "median_bias": 0.02912431264932977,
+   "mean_r2": 0.5153991305111555,
+   "mean_rmse": 0.44458988561963514,
+   "mean_gmfe": 2.160016576513422,
+   "mean_twofold": 57.005087014725554,
+   "mean_threefold": 74.40717536813922,
+   "mean_fivefold": 88.76455153949132,
+   "mean_bias": 0.03369126735230522
   }
  },
  "pooled_oof": {
   "A": {
    "mae": 0.3284448495620517,
+   "medae": 0.24673685339787843,
    "pearson": 0.7317360467996009,
    "r2": 0.5297708698180965,
    "rmse": 0.43876780880486005,
@@ -124,6 +143,7 @@
   },
   "A0": {
    "mae": 0.32831593593575065,
+   "medae": 0.2457492008675427,
    "pearson": 0.7310736723489369,
    "r2": 0.5288259472464851,
    "rmse": 0.4392058746812066,
@@ -131,13 +151,23 @@
   },
   "B": {
    "mae": 0.3280213693227424,
+   "medae": 0.24429398243140846,
    "pearson": 0.7309804374445528,
    "r2": 0.5289196512222483,
    "rmse": 0.4391613392911728,
    "spearman": 0.7370499651589713
   },
+  "B_noanimal": {
+   "mae": 0.334211979252417,
+   "medae": 0.25125732182864213,
+   "pearson": 0.7231943781645556,
+   "r2": 0.5163171231250305,
+   "rmse": 0.44499570091482016,
+   "spearman": 0.7289280093226701
+  },
   "C_scale": {
    "mae": 0.32803733990697265,
+   "medae": 0.24794346553727364,
    "pearson": 0.7328455496351176,
    "r2": 0.5310567934698184,
    "rmse": 0.43816643418862933,
@@ -145,6 +175,7 @@
   },
   "C_select": {
    "mae": 0.3278856317286049,
+   "medae": 0.24708812165533275,
    "pearson": 0.7318681490069624,
    "r2": 0.5298550042478262,
    "rmse": 0.43871976523724304,
@@ -176,6 +207,11 @@
    506,
    514,
    521
+  ],
+  "B_noanimal": [
+   497,
+   505,
+   512
   ]
  },
  "hyperparameters": {
@@ -213,6 +249,87 @@
    "{\"est__n_estimators\": 200, \"est__max_features\": \"sqrt\", \"est__min_samples_split\": 2, \"est__max_depth\": 15, \"est__bootstrap\": false}": 2,
    "{\"est__n_estimators\": 200, \"est__max_features\": \"sqrt\", \"est__min_samples_split\": 8, \"est__max_depth\": 15, \"est__bootstrap\": false}": 2,
    "{\"est__n_estimators\": 200, \"est__max_features\": \"sqrt\", \"est__min_samples_split\": 4, \"est__max_depth\": 15, \"est__bootstrap\": false}": 2
+  },
+  "B_noanimal": {
+   "{\"est__n_estimators\": 200, \"est__max_features\": \"sqrt\", \"est__min_samples_split\": 2, \"est__max_depth\": 15, \"est__bootstrap\": false}": 4,
+   "{\"est__n_estimators\": 100, \"est__max_features\": \"sqrt\", \"est__min_samples_split\": 2, \"est__max_depth\": 15, \"est__bootstrap\": false}": 3,
+   "{\"est__n_estimators\": 300, \"est__max_features\": \"sqrt\", \"est__min_samples_split\": 8, \"est__max_depth\": 15, \"est__bootstrap\": false}": 3,
+   "{\"est__n_estimators\": 200, \"est__max_features\": \"sqrt\", \"est__min_samples_split\": 8, \"est__max_depth\": 15, \"est__bootstrap\": false}": 2,
+   "{\"est__n_estimators\": 200, \"est__max_features\": \"sqrt\", \"est__min_samples_split\": 4, \"est__max_depth\": 15, \"est__bootstrap\": false}": 2
+  }
+ },
+ "by_animal_overlap": {
+  "A0": {
+   "in_animal_set": {
+    "n": 299,
+    "r2": 0.6093883844744828,
+    "rmse": 0.38255961805856437
+   },
+   "not_in_animal_set": {
+    "n": 950,
+    "r2": 0.505575272673656,
+    "rmse": 0.4555833270014705
+   }
+  },
+  "A": {
+   "in_animal_set": {
+    "n": 299,
+    "r2": 0.6116665790003382,
+    "rmse": 0.3814423705066593
+   },
+   "not_in_animal_set": {
+    "n": 950,
+    "r2": 0.5061469108835858,
+    "rmse": 0.45531988532717393
+   }
+  },
+  "C_select": {
+   "in_animal_set": {
+    "n": 299,
+    "r2": 0.6115586423360452,
+    "rmse": 0.3814953774774313
+   },
+   "not_in_animal_set": {
+    "n": 950,
+    "r2": 0.5062851104645936,
+    "rmse": 0.4552561726344669
+   }
+  },
+  "C_scale": {
+   "in_animal_set": {
+    "n": 299,
+    "r2": 0.6146916000175711,
+    "rmse": 0.3799537952093803
+   },
+   "not_in_animal_set": {
+    "n": 950,
+    "r2": 0.5069459989757704,
+    "rmse": 0.4549513668289582
+   }
+  },
+  "B": {
+   "in_animal_set": {
+    "n": 299,
+    "r2": 0.6118835815766581,
+    "rmse": 0.381335779701572
+   },
+   "not_in_animal_set": {
+    "n": 950,
+    "r2": 0.5049944995905362,
+    "rmse": 0.4558508226024146
+   }
+  },
+  "B_noanimal": {
+   "in_animal_set": {
+    "n": 299,
+    "r2": 0.5647443105787614,
+    "rmse": 0.4038301838507962
+   },
+   "not_in_animal_set": {
+    "n": 950,
+    "r2": 0.502077060942467,
+    "rmse": 0.45719218447677373
+   }
   }
  },
  "ci_A_vs_B": {
@@ -252,6 +369,11 @@
    0.0021371422475701487,
    -0.005246595473646187,
    0.009739066272235444
+  ],
+  "B_noanimal_vs_B_r2": [
+   -0.0126025280972177,
+   -0.02177644503575175,
+   -0.0030499391613122246
   ]
  },
  "note": "C_select is the same leaky set as K_scale and C_scale the same as K_select, because exactly two stages leak; the K conditions are therefore not run separately."

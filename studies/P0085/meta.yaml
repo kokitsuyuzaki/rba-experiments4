@@ -45,6 +45,14 @@ leakage:
   classes: [L1, L2]
   evidence_level: E1
   quotes:
+    - section: Abstract, Methods
+      text: >-
+        We developed a multi-cohort, ComBat-harmonized pipeline integrating SHAP-driven feature selection
+        and a Bayesian-optimized heterogeneous ensemble of five learners, extended with NSGA-II
+        Pareto-optimal weight optimization under leak-free cross-validation.
+      note: >-
+        the abstract calls the cross-validation leak-free; the body (quoted below) and the released code
+        both state that four fitted steps were not inside the folds. This audit measures what that costs.
     - section: 2.2. Preprocessing and Feature Filtering
       text: >-
         Median imputation and variance-based gene pre-filtering (top 2000 genes) were performed once on the

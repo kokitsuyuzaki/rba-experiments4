@@ -33,7 +33,7 @@ EPOCHS = int(os.environ.get("N0089_EPOCHS", 150))
 SEEDS = range(int(os.environ.get("N0089_SEEDS", 20)))
 N_JOBS = int(os.environ.get("N0089_JOBS", 6))
 KIND = os.environ.get("N0089_KIND", "gat")
-CONDS = {"A": (True, True), "B": (False, False),
+CONDS = {"A0": (True, True), "A": (True, True), "B": (False, False),
          "C_filter": (False, True), "K_epoch": (False, True),
          "C_epoch": (True, False), "K_filter": (True, False)}   # (filter on all rows?, epoch read off the test set?)
 

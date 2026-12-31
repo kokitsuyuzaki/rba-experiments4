@@ -30,12 +30,12 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 
 組み直して評価まで到達した 32 報の忠実度は、著者コードから再現できたもの（F1）が
 7 報、本文のみから再現したもの（F2）が 10 報、部分的再現（F3）が
-13 報。公表値と再現値の対照は補足表 S5。
+14 報。公表値と再現値の対照は補足表 S5。
 
 ## 6. リーケージ除去後まで実験できた論文数
 
 32 報。うち代表比較を定義できたのは 30 報で、分野は 13 に
-わたる。単一工程条件は 1,586 件（43 工程名、
+わたる。単一工程条件は 1,592 件（43 工程名、
 10 族）。
 
 ## 7. 前処理ごとの性能低下量
@@ -55,7 +55,7 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | imputation | accuracy | 2 | -0.10 | -1.88 | +0.00 |
 | imputation | auroc | 2 | -0.12 | -0.65 | +0.00 |
 | model selection | accuracy | 3 | +1.90 | +0.00 | +8.33 |
-| model selection | auroc | 3 | +0.52 | -0.28 | +6.98 |
+| model selection | auroc | 3 | +0.53 | -0.28 | +15.16 |
 | model selection | cindex | 1 | +0.25 | +0.25 | +0.25 |
 | resampling | accuracy | 5 | +1.76 | -0.60 | +30.54 |
 | resampling | auroc | 5 | +1.51 | +0.10 | +6.75 |
@@ -68,7 +68,7 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | supervised selection | cindex | 3 | +1.04 | -0.87 | +12.52 |
 | supervised selection | correlation | 1 | +4.46 | +1.15 | +4.84 |
 | unsupervised filter | accuracy | 7 | +0.00 | -0.10 | +1.76 |
-| unsupervised filter | auroc | 7 | +0.00 | -0.23 | +0.08 |
+| unsupervised filter | auroc | 7 | +0.00 | -0.23 | +0.10 |
 | unsupervised modules | auroc | 1 | +0.55 | +0.10 | +1.13 |
 | unsupervised modules | cindex | 1 | +0.18 | +0.18 | +0.18 |
 
@@ -80,7 +80,7 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | ElasticNet | auroc | 1 | -2.54 |
 | ElasticNet-Cox (6% FDR screen) | cindex | 1 | +5.61 |
 | GAT on 300 gene nodes | accuracy | 1 | +0.23 |
-| GAT on 300 gene nodes | auroc | 1 | +3.02 |
+| GAT on 300 gene nodes | auroc | 1 | +3.07 |
 | Gradient Boosting + SMOTE-ENN (secondary | accuracy | 1 | +0.00 |
 | Gradient Boosting + SMOTE-ENN (secondary | auroc | 1 | +0.65 |
 | Gradient Boosting + SMOTE-ENN | accuracy | 1 | -0.04 |
@@ -158,8 +158,8 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | N0028 | transcriptomics | auroc | 0.8626 | 0.667 | +19.56 |
 | P0798 | cheminformatics / QSAR | mcc | 0.8957 | 0.706 | +18.97 |
 | N0061 | transcriptomics | accuracy | 1 | 0.8417 | +15.83 |
+| N0089 | transcriptomics | auroc_foldmean | 0.6108 | 0.4591 | +15.16 |
 | P0040 | transcriptomics / survival prediction | cindex | 0.7346 | 0.6238 | +11.09 |
-| N0089 | transcriptomics | auroc | 0.52 | 0.4597 | +6.03 |
 
 ## 11. 提案手法と比較手法の順位が逆転した事例
 
