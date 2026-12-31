@@ -1,0 +1,5 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0068	cleveland.csv	https://drive.google.com/uc?export=download&id=1NMiSrzC5jVDJYjLSeDG9BMv80KZPEWUd	10061	eb6ce9ef874fb3bd1f5dfe092c1680e663def3fb6f2aae6d745bc676d13dca35	2026-12-31T00:37:40+00:00	ok
+N0068	combined_statslogExcluded.csv	https://drive.google.com/uc?export=download&id=1gbG1bfuFJFGbozBny9wRXmdfcWBc3EvV	29949	a0adaf112f958b31fc8d4f710407d41d95ae777dd4341b54f02a8b97ba3019fd	2026-12-31T00:37:40+00:00	ok
+N0068	combined_statslogExcluded_SMOTE.csv	https://drive.google.com/uc?export=download&id=1o7nzyqV885q07Zcd09CjNNDde1ofiRGe	34063	943424679e2a0d7a39411ca4361881fa870778bea44a259e2b6e7747a3451e74	2026-12-31T00:37:40+00:00	ok
+N0068	heart_disease_uci.zip	https://archive.ics.uci.edu/static/public/45/heart+disease.zip	128894	b17cd273da9ce1caa4710fce80227ea454d4dbf9fcbc8e6a9121672751563adc	2026-12-31T00:37:40+00:00	ok

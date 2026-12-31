@@ -1,0 +1,7 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0070	GSE25628_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE25nnn/GSE25628/matrix/GSE25628_series_matrix.txt.gz	2795955	3d77aae9769afb1f4bb1d03e2bc73fbab4ccc52ac5cd0f0945e4c0224fcca089	2026-12-31T00:37:40+00:00	ok
+N0070	GSE25628_RAW.tar	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE25nnn/GSE25628/suppl/GSE25628_RAW.tar	43048960	294cdd1c49d3302d698e5777a5f6c068b69596cbdc913b1c0637af38d86106d7	2026-12-31T00:37:40+00:00	ok
+N0070	GSE51981_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE51nnn/GSE51981/matrix/GSE51981_series_matrix.txt.gz	27099296	810e560c2b10dabb2f92dde03f64a2f9af4d72d51360f29c102569942dd84211	2026-12-31T00:37:40+00:00	ok
+N0070	GSE51981_RAW.tar	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE51nnn/GSE51981/suppl/GSE51981_RAW.tar	746424320	67b4ece9dafbf84ed59798245df56e27673c6d1ac153c6f3781762dd793781a2	2026-12-31T00:37:45+00:00	ok
+N0070	GSE7305_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE7nnn/GSE7305/matrix/GSE7305_series_matrix.txt.gz	5152594	7dab7f8918ab0ac09f98ea2cba2f5baa378b0444537e957061a914306768cc90	2026-12-31T00:37:40+00:00	ok
+N0070	GSE7305_RAW.tar	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE7nnn/GSE7305/suppl/GSE7305_RAW.tar	91064320	e37013397b423a57488f02b6e766d37f9d727bd096d16347c35f768a7b446f67	2026-12-31T00:37:41+00:00	ok

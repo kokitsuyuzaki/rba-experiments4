@@ -13,7 +13,7 @@ Conditions (see docs/analysis_plan.md):
 Published anchors (Table 3): canonical subgroup baseline C-index 0.690 / IBS 0.160, baseline + gene signature
 0.800 / 0.115; model without LCA and MYC/MYCN amplification 0.633 / 0.166 and 0.797 / 0.118.
 """
-import json, sys, time
+import json, os, sys, time
 from pathlib import Path
 import numpy as np, pandas as pd
 
@@ -24,7 +24,8 @@ from rba4.core import seeded
 from pipeline import ScreenCox, ZScoreGenes, CoxnetCV, CoxPH, _cindex, bh
 
 D = Path("/data/rba4/processed/P0040")
-SEEDS = range(10)          # 10 instead of 20 repetitions: one repetition of B_fdrchoice exceeds 10 min (plan section 6)
+SEEDS = range(int(os.environ.get("P0040_SEEDS", 10)))   # 10 rather than 20 repetitions: one repetition of
+                           # B_fdrchoice takes more than 10 min, which the plan (section 6) allows to be reduced
 K = 10                     # "Each method is evaluated under a 10 fold cross validation design"
 FDR = 0.06                 # "the 6% FDR Elastic Net model was selected as the final modeling strategy"
 GRID = [0.01, 0.02, 0.03, 0.04, 0.05, 0.06]

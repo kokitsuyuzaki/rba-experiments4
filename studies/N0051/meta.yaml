@@ -1,0 +1,47 @@
+study_id: N0051
+doi: 10.3389/fimmu.2022.836576
+pmid: 35812396
+pmcid: PMC9263208
+title: Prognosis and Tumour Immune Microenvironment of Patients With Hepatocellular Carcinoma by a Novel Pyroptosis-Related lncRNA Signature
+year: 2022
+journal: Frontiers in Immunology
+field: transcriptomics
+data:
+  accession: TCGA-LIHC
+  source: https://portal.gdc.cancer.gov/projects/TCGA-LIHC
+  files: 424 open-access STAR gene-count files (371 primary tumour, 3 recurrent tumour, 50 solid tissue normal) plus the GDC case clinical table with vital status and follow-up days
+  n_samples: 342
+  n_features: ""
+  target: overall survival (time and event) of TCGA-LIHC hepatocellular carcinoma patients; patients with survival time < 30 days or missing expression were excluded (n = 35 of 377)
+code:
+  url: ""
+  note: no code or repository is given; the paper names R 4.1.0, Perl, caret, glmnet, survival, rms, RCircos and GSVA
+leakage:
+  classes: [L1]
+  evidence_level: E1
+  quotes:
+    - section: Development of a Risk Model Based on PR-lncRNAs Along With Validation Among HCC Patients
+      text: "Then, using univariate Cox regression analysis, 71 pyroptosis-associated prognostic lncRNAs were filtered from the entire dataset (Figure 3B, Supplementary Table 3)."
+    - section: Construction and Validation of the Risk Signature
+      text: "The screening process was conducted using the univariate Cox regression (P < 0.05) analysis to further investigate the correlation of PR-lncRNAs to OS among HCC patients. The complete dataset enrolled for training and testing at a ratio of 7:3 was chosen randomly"
+  paths:
+    L1: the univariate Cox screen that reduced 209 differentially expressed PR-lncRNAs to 71 candidates used the survival labels of all 342 patients, including the 102 patients of the testing set on which the reported AUCs were computed; the differential expression step that produced those 209 lncRNAs likewise used the tumour/normal labels of every sample
+  not_leakage:
+    - the principal component analyses in Figure 7 are used only to visualise the separation of the risk groups and do not enter the risk score
+    - the 10-fold cross-validation inside glmnet is used only to pick the LASSO penalty within the training set
+pipeline:
+  preprocessing: Pearson co-expression filter of lncRNAs against 52 pyroptosis-related genes (|R| > 0.4, P < 0.001) and differential expression of the resulting PR-lncRNAs (P < 0.05, |log2FC| >= 1), both on all samples
+  feature_selection: univariate Cox regression (P < 0.05) on the entire dataset, then LASSO Cox in the training set, then multivariate Cox with the lowest AIC
+  dimension_reduction: none for prediction (PCA is visualisation only)
+  model: linear risk score from the multivariate Cox coefficients of five PR-lncRNAs
+  cv: single random 7:3 training/testing split of the 342 TCGA-LIHC patients (cv_type = holdout); results are also reported on the entire dataset
+primary:
+  task: overall survival of TCGA-LIHC hepatocellular carcinoma patients in the testing set
+  model: five-PR-lncRNA Cox risk score
+  metric: time-dependent AUROC at 1 year in the testing dataset
+  published_value: 0.735
+  published_claim: "The AUC values of the OS were found out to be 0.735, 0.763, and 0.714 for the 1, 3, and 5 years of survival in the test dataset, respectively"
+  claim_type: discrimination_level
+reproduction:
+  fidelity: ""
+  note: to be filled in later; triage only. The matrix that goes into the screening step (GDC STAR gene counts for all 424 TCGA-LIHC RNA-seq samples) and the survival labels were downloaded and verified; no pipeline has been written.

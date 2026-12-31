@@ -56,28 +56,28 @@ BEST_PARAMS = {
 SVM_PARAMS = dict(C=None, kernel=None, gamma=None)        # filled from svm_params.json by run.py
 
 
-def build_model(name, n_jobs=1, params=None):
+def build_model(name, n_jobs=1, params=None, random_state=RANDOM_STATE):
     p = dict(params or BEST_PARAMS[name])
     if name == "XGB":
         from xgboost import XGBClassifier
-        p.update(eval_metric="mlogloss", random_state=RANDOM_STATE, tree_method="hist",
+        p.update(eval_metric="mlogloss", random_state=random_state, tree_method="hist",
                  device="cpu", n_jobs=n_jobs)
         return XGBClassifier(**p)
     if name == "LGBM":
         from lightgbm import LGBMClassifier
-        p.update(class_weight="balanced", random_state=RANDOM_STATE, verbose=-1, device="cpu",
+        p.update(class_weight="balanced", random_state=random_state, verbose=-1, device="cpu",
                  n_jobs=n_jobs)
         return LGBMClassifier(**p)
     if name == "RF":
-        p.update(class_weight="balanced", random_state=RANDOM_STATE, n_jobs=n_jobs)
+        p.update(class_weight="balanced", random_state=random_state, n_jobs=n_jobs)
         return RandomForestClassifier(**p)
     if name == "CatBoost":
         from catboost import CatBoostClassifier
-        p.update(auto_class_weights="Balanced", random_seed=RANDOM_STATE, verbose=0,
+        p.update(auto_class_weights="Balanced", random_seed=random_state, verbose=0,
                  task_type="CPU", thread_count=n_jobs)
         return CatBoostClassifier(**p)
     if name == "SVM":
-        return SVC(probability=True, class_weight="balanced", random_state=RANDOM_STATE, **p)
+        return SVC(probability=True, class_weight="balanced", random_state=random_state, **p)
     raise ValueError(name)
 
 
@@ -143,6 +143,25 @@ class DropBatch(BaseEstimator, TransformerMixin):
         return np.asarray(X, float)[:, 1:]
 
 
+class FixedGenes(BaseEstimator, TransformerMixin):
+    """A gene set chosen once elsewhere and reused unchanged, as the paper reuses the SHAP set of outer
+    fold 1's training partition for folds 2-5. Learns nothing, so it is never refitted inside a fold."""
+
+    def __init__(self, idx=(), n_features=None):
+        self.idx, self.n_features = idx, n_features
+
+    def fit(self, X, y=None):
+        return self
+
+    def get_support(self):
+        m = np.zeros(self.n_features, bool)
+        m[np.asarray(self.idx, int)] = True
+        return m
+
+    def transform(self, X):
+        return np.asarray(X, float)[:, np.asarray(self.idx, int)]
+
+
 class ShapSelect(BaseEstimator, TransformerMixin):
     """Section 2.5: a Random Forest (200 trees, depth 10, balanced) fitted on the scaled and SMOTE-balanced
     fitting rows; mean |SHAP| over samples and classes from TreeExplainer on the first 300 scaled fitting
@@ -203,7 +222,7 @@ class HeteroEnsemble(BaseEstimator, ClassifierMixin):
         self.inner_folds, self.n_jobs, self.svm_params = inner_folds, n_jobs, svm_params
 
     def _base(self):
-        return {n: build_model(n, n_jobs=self.n_jobs,
+        return {n: build_model(n, n_jobs=self.n_jobs, random_state=self.random_state,
                                params=self.svm_params if n == "SVM" else None)
                 for n in ["XGB", "LGBM", "RF", "CatBoost", "SVM"]}
 

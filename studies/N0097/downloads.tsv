@@ -1,4 +1,5 @@
 study_id	file	url	bytes	sha256	retrieved_utc	status
-N0097	GSE7123_RAW.tar	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE7nnn/GSE7123/suppl/GSE7123_RAW.tar	920442880	f40f6a89b153c1c8831deb7695781892ce08ee1dc5e03d88405c9a5edcdda48a	2026-12-31T00:31:22+00:00	ok
-N0097	GSE7123_Missing_CEL_README.txt	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE7nnn/GSE7123/suppl/GSE7123_Missing_CEL_README.txt	1765	79ebd1cdae781e5821ff9e6fd266fdc2da930d9ebfb61d12edd93b5ebb2dac5f	2026-12-31T00:29:48+00:00	ok
-N0097	GSE7123_family.soft.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE7nnn/GSE7123/soft/GSE7123_family.soft.gz	67200017	3d9b063c6006c736a5ae9f2f562ab56875abd891931efcf8c314a0b5193e3c90	2026-12-31T00:29:49+00:00	ok
+N0097	GSE7123_RAW.tar	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE7nnn/GSE7123/suppl/GSE7123_RAW.tar	920442880	f40f6a89b153c1c8831deb7695781892ce08ee1dc5e03d88405c9a5edcdda48a	2026-12-31T00:32:45+00:00	ok
+N0097	GSE7123_Missing_CEL_README.txt	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE7nnn/GSE7123/suppl/GSE7123_Missing_CEL_README.txt	1765	79ebd1cdae781e5821ff9e6fd266fdc2da930d9ebfb61d12edd93b5ebb2dac5f	2026-12-31T00:32:31+00:00	ok
+N0097	GSE7123_family.soft.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE7nnn/GSE7123/soft/GSE7123_family.soft.gz	67200017	3d9b063c6006c736a5ae9f2f562ab56875abd891931efcf8c314a0b5193e3c90	2026-12-31T00:32:32+00:00	ok
+N0097	GSE7123_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE7nnn/GSE7123/matrix/GSE7123_series_matrix.txt.gz	20339067	d13c0e058aef044479732429902d3791b6faea93e75bebbfd56329a4952d5a3d	2026-12-31T00:32:32+00:00	ok

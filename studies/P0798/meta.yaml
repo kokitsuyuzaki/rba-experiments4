@@ -1,0 +1,87 @@
+study_id: P0798
+doi: 10.17179/excli2022-5602
+pmid: 36814851
+pmcid: PMC9939779
+title: "PARP1pred: a web server for screening the bioactivity of inhibitors against DNA repair enzyme PARP-1"
+year: 2023
+journal: EXCLI journal
+field: cheminformatics / QSAR
+data:
+  accession: CHEMBL3105 (ChEMBL release 29), curated table deposited with the released code
+  source: https://github.com/tlerksuthirat/data_driven_PARP1
+  files: Biological_activity.zip (PARP1_05_bioactivity_data_2class_pIC50.csv), PARP1_oversampling_lowvarianceremoved_datasplit.zip, Model_evaluation.zip
+  n_samples: 2018 curated compounds (1720 active, 298 inactive); the reported cross-validation uses the 1614-compound internal set (1372 active, 242 inactive in the released split)
+  n_features: 881 PaDEL PubChem (CACTVS) substructure keys; 409 survive the released variance filter
+  target: active (IC50 <= 1 uM) versus inactive (IC50 >= 10 uM); compounds between 1 and 10 uM discarded
+code:
+  url: https://github.com/tlerksuthirat/data_driven_PARP1
+  file: "2022-01-26-PARP1-TL-Deposit on Gitub.ipynb"
+  clone: /data/rba4/src/P0798
+leakage:
+  classes: [L5, L2, L6]
+  evidence_level: E1
+  quotes:
+    - section: "Results and Discussion / QSAR modeling"
+      text: "Prior to data splitting, we reduced the dimensionality of the data by selecting the fingerprint that rendered SD < 0.1."
+    - section: "Materials and Methods / Data filtering"
+      text: "During the feature selection process, low variance variables were not useful for the model's predictive capability. Therefore, constant and near constant variables were omitted from the selection of fingerprint descriptor sets to reduce model complexity and bias. The constants of the fingerprint descriptors were calculated using a standard deviation (SD) of 0.1 as a cut-off value."
+    - section: "Materials and Methods / Data splitting for model construction"
+      text: "The internal dataset was further divided into balanced and imbalanced datasets and used as the training dataset, which was subjected to five-fold cross-validation."
+    - section: "Results and Discussion / QSAR modeling"
+      text: "For the balanced dataset, the models were created based on two methods: 1) undersampling, which randomly selected the majority class equal to the number of the minority classes; 2) oversampling, which amplified the number of minority classes equal to the number of the majority class."
+    - section: "Results and Discussion / QSAR modeling"
+      text: "Following a thorough examination of all MCC values for the interpretable fingerprints- PubChem, Substructure, and Klekota-Roth- the result suggested that a model based on PubChem was a good candidate. This was demonstrated by the MCC values for PubChem in the training, cross-validation, and test sets of 1, 0.96, and 0.74, respectively, whereas the MCC values for Substructure and Klekota-Roth in the test set were 0.66 and 0.68, respectively."
+  code_quotes:
+    - file: "2022-01-26-PARP1-TL-Deposit on Gitub.ipynb, code cell 112, function model_building"
+      text: "X2 = remove_low_variance(X, threshold=0.01)"
+      comment: "VarianceThreshold fitted on all 2018 compounds; the next statement is the 80/20 split"
+    - file: "2022-01-26-PARP1-TL-Deposit on Gitub.ipynb, code cell 112, function model_building"
+      text: "X_train, X_test, y_train, y_test = train_test_split(X2, y, test_size=0.2, random_state=42)"
+      comment: "a plain random split, not the Kennard-Stone split the Methods section describes"
+    - file: "2022-01-26-PARP1-TL-Deposit on Gitub.ipynb, code cell 112, function model_building"
+      text: "ros = RandomOverSampler(sampling_strategy=\"not majority\") ; X_train_ros, y_train_ros = ros.fit_resample(X_train, y_train) ; X_train = X_train_ros ; y_train = y_train_ros"
+    - file: "2022-01-26-PARP1-TL-Deposit on Gitub.ipynb, code cell 112, function model_building"
+      text: "cv = cross_validate(model_cv, X_train, y_train, cv=5, scoring=cv_scoring)"
+      comment: "the five folds are cut out of the already duplicated training matrix, so copies of a validation compound sit in the training part of the same fold, and the duplicated rows are themselves scored"
+  paths:
+    L5: "the 242 inactive internal compounds are duplicated up to 1372 copies *before* the 5-fold split, so for a given validation fold about 80% of the duplicates of its own compounds remain in the training part; the duplicated rows are also scored, which inflates the reported MCC a second time"
+    L2: "the variance filter (VarianceThreshold, variance > 0.01, i.e. SD > 0.1) is fitted on all 2018 compounds, both the internal and the external set, before any split"
+    L6: "the fingerprint x algorithm x sampling combination that is reported (PubChem x RandomForest x oversampling) was chosen after inspecting the heat maps of MCC_cv and MCC_test for all 12 x 12 x 3 combinations"
+  not_leakage:
+    - "the PaDEL PubChem substructure keys are a fixed published definition computed from one molecule at a time; no condition refits them"
+    - "the pIC50 activity threshold is a fixed external cut-off (1 uM / 10 uM), not learned from the data"
+pipeline:
+  features: 881-bit PaDEL PubChem fingerprint (-removesalt -standardizenitro)
+  feature_filter: sklearn VarianceThreshold(threshold=0.01) on all 2018 compounds -> 409 bits
+  split: train_test_split(test_size=0.2, random_state=42) -> 1614 internal / 404 external
+  resampling: imblearn RandomOverSampler(sampling_strategy="not majority") on the internal set
+  model: sklearn RandomForestClassifier(random_state=42), library defaults (100 trees), no hyperparameter search
+  cv: 5-fold (sklearn cross_validate, cv=5, i.e. StratifiedKFold without shuffling) on the oversampled internal set
+primary:
+  task: PARP-1 inhibitor active versus inactive, 1614 internal compounds of the 2018-compound ChEMBL set
+  model: RandomForestClassifier on PubChem fingerprints with random over-sampling
+  metric: MCC
+  published_value: 0.963413
+  published_value_rounded_in_text: 0.96
+  published_value_source: "Model_evaluation.zip results/oversampling_results.csv, row Fingerprint=PubChem, Algorithm=RandomForestClassifier, column MCC_cv; quoted in the text as 0.96"
+  published_claim: "Results indicated that PubChem with an oversampling approach yielded the best performance, with a Matthews correlation coefficient > 0.7 while also affording interpretable molecular features."
+  claim_type: accuracy_level
+  secondary_published_values:
+    MCC_train: 0.999271
+    MCC_external_test: 0.744226
+reproduction:
+  fidelity: F1
+  datasets_used:
+    deposited_409bit: "the authors' own post-variance-filter matrix (oversampling_PubChem_removed_low_variance_0.1.csv); its row order, its 80/20 split and its labels were reproduced exactly from the released code (prepare_check.json: deposited_split_reproduced true)"
+    recomputed_881bit: "the pre-filter matrix, recomputed with PaDEL-Descriptor as shipped in padelpy 0.1.17 under OpenJDK 25; it agrees with the deposited matrix on only 77.7% of cells, so it is reported as a sensitivity run, not as the reproduction"
+  assumptions:
+    - "the released RandomOverSampler is left unseeded; condition A0 is therefore repeated with random_state 0..9 and the spread reported"
+    - "conditions A/B/C/K use StratifiedKFold(5, shuffle=True) over 20 seeds on the 1614 real internal compounds, because A and B must score the same samples; the paper's own folds are unshuffled and include the duplicated rows, which is condition A0"
+    - "the paper reports MCC averaged over the five folds; both the pooled out-of-fold MCC (primary, per analysis_plan.md section 6) and the fold-mean MCC are recorded"
+  text_code_discrepancies:
+    - "the Methods section states the Kennard-Stone algorithm was used for the 80/20 split and reports 1380 active / 234 inactive internal and 340/64 external compounds; the released code uses train_test_split(random_state=42) and yields 1372/242 and 348/56, which is what the deposited files and the deposited MCC values correspond to"
+    - "the Methods section says 'variables with SD values of less than 0.1 were selected for further analysis', the opposite of what the surrounding text and the code do (variables with SD above 0.1 are kept)"
+reason_codes:
+  - code: RAW_MISSING
+    scope: "the L2 variance-filter step only, on the primary (deposited) matrix"
+    detail: "the fingerprint matrix that goes *into* the variance filter is not deposited, so on the deposited matrix the C/K conditions for that step can only drop columns that pass globally, not recover columns that fail globally and would pass in a fold (measured at about 3.4 such columns per fold on the recomputed matrix, against 4.6 recoverable ones). The recomputed-881-bit run covers the whole step but does not reproduce the deposited fingerprint values."

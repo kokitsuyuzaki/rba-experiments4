@@ -140,18 +140,10 @@ out = ROOT / "results/reproduction/P0417_metrics.tsv"; out.parent.mkdir(parents=
 T.to_csv(out, sep="\t", index=False, float_format="%.6g")
 
 for an in ["multiomics", "twoblocks", "twoblocks_mutation"]:
-    s = d[d.analysis == an]
-    runs = [dict(index=np.arange(len(g)), y=g[["time", "status"]].values, score=g.risk.values, pred=g.risk.values,
-                 fold=g.fold.values, condition="A0", seed=0)
-            for _, g in [(k, s[(s.dataset == k[0]) & (s.method == k[1])]) for k in
-                         sorted({(a, b) for a, b in zip(s.dataset, s.method)})] if len(g)]
-    # one file per analysis: dataset and method are carried in the sample label
-    lab = np.concatenate([(s[(s.dataset == k[0]) & (s.method == k[1])].dataset + "|" + s[(s.dataset == k[0]) & (s.method == k[1])].method
-                           + "|rep" + s[(s.dataset == k[0]) & (s.method == k[1])].cvind.astype(str)).values
-                          for k in sorted({(a, b) for a, b in zip(s.dataset, s.method)})])
-    flat = [dict(index=np.arange(len(lab)), y=np.vstack([r["y"] for r in runs]),
-                 score=np.concatenate([r["score"] for r in runs]), pred=np.concatenate([r["pred"] for r in runs]),
-                 fold=np.concatenate([r["fold"] for r in runs]), condition="A0", seed=0)]
+    s = d[d.analysis == an].sort_values(["dataset", "method", "cvind", "fold"]).reset_index(drop=True)
+    lab = (s.dataset + "|" + s.method + "|rep" + s.cvind.astype(str)).values
+    flat = [dict(index=np.arange(len(s)), y=s[["time", "status"]].values, score=s.risk.values,
+                 pred=s.risk.values, fold=s.fold.values, condition="A0", seed=0)]
     save_predictions("P0417", flat, ids=lab, suffix="_" + an)
 
 (Path(__file__).parent / "results.json").write_text(json.dumps(res, indent=1, default=str))

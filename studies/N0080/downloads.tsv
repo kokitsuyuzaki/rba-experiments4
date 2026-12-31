@@ -1,0 +1,5 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0080	HiSeqV2.gz	https://tcga.xenahubs.net/download/TCGA.CESC.sampleMap/HiSeqV2.gz	16571653	3b312d9f7daf4bb5e12efe1920932f7869e995227d18f5c96149bfe752f708de	2026-12-31T00:36:20+00:00	ok
+N0080	CESC_clinicalMatrix	https://tcga.xenahubs.net/download/TCGA.CESC.sampleMap/CESC_clinicalMatrix	381151	140cec9def2027df42cc9cd14eb8fcf2028f6eace7ef0ddb4a8608e716f1df15	2026-12-31T00:36:20+00:00	ok
+N0080	CESC_survival.txt	https://tcga.xenahubs.net/download/survival/CESC_survival.txt	16527	d0b746dd89e8bd33da3bf39b8cfa6bb8a66f5c061c0505f3587590ed7136fd31	2026-12-31T00:36:20+00:00	ok
+N0080	ijms-27-10482-s001.zip	https://res.mdpi.com/d_attachment/ijms/ijms-27-10482/article_deploy/ijms-27-10482-s001.zip	765467	57919eec049556303e2b6809fb8d2393ff3f1e748c4a75e61608be2297666ed1	2026-12-31T00:36:21+00:00	ok

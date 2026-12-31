@@ -1,0 +1,81 @@
+study_id: N0011
+doi: 10.1016/j.heliyon.2024.e40772
+pmid: 39720035
+pmcid: PMC11667615
+title: "Proteomics and machine learning: Leveraging domain knowledge for feature selection in a skeletal muscle tissue meta-analysis"
+year: 2024
+journal: Heliyon
+field: proteomics
+data:
+  accession: Heliyon supplementary Table S1 (mmc1.xlsx); raw source files in PRIDE PXD006182, PXD008722, PXD011919, PXD020192, PXD029307, PXD033025, PXD045145
+  source: https://ars.els-cdn.com/content/image/1-s2.0-S240584402416803X-mmc1.xlsx
+  files: mmc1.xlsx, one sheet "ML and proteomics - Table S1 - ", 2351166 bytes, sha256 c5b9306eb1fc33da958364cbbe91735910ad4e19e9f37644ae1522033e3beabf
+  n_samples: 53
+  n_features: 7145
+  target: experimental condition, 12 classes, read from the sample column names (SkMC,O,Slow; SkMC,O,Fast; SkMC,Y,Slow; SkMC,Y,Fast; Mt; MTJ; T1; SkMuscle; 3D1(nd); 3D1(cd); 2D1(US); 2D1(ST))
+  verification: >-
+    the sheet parses to 7145 rows, matching the paper's "a total of 7145 proteins (features) were compiled
+    across five studies/experiments and 12 conditions (labels)", with 53 intensity columns plus Ensembl_ID,
+    Uniprot_ID and Category; this is the matrix that goes into the StandardScaler and the RandomForest
+    feature selection, i.e. the pre-selection input the audit needs
+code:
+  url: https://github.com/Evolved-Bio/MLProteomicsCellCompoFeatureSelection
+  note: >-
+    four Python scripts (id fetching, cell component analysis, basic ML, testing a pretrained model) and a
+    README; the repository contains no data, so the released code can settle the order of operations but the
+    matrix must come from the supplementary file
+leakage:
+  classes: [L1, L2, L6]
+  evidence_level: E1
+  quotes:
+    - section: Results and discussion
+      text: "Subsequently, feature selection was performed on the combined dataset using SciKit-Learn's feature selection library, specifically employing a RandomForest to rank feature importance based on impurity reduction in decision trees."
+    - section: Results and discussion
+      text: "The model was then trained using the best parameters on 70 % of the data, reserving the remaining 30 % for testing."
+    - section: Machine learning model development
+      text: "Then, the data was transposed and standardized using StandardScaler to ensure all features had equal influence on the model."
+    - section: Machine learning model development
+      text: "Feature selection was performed using another Random Forest classifier with 100 trees as the estimator to rank the importance of features in the combined proteomics dataset."
+  paths:
+    L1: >-
+      the RandomForest importance ranking that reduced 7145 proteins to 1075 was fitted on the combined
+      dataset, using the condition labels of every sample, and the 70:30 split that produced the reported
+      accuracy was taken afterwards, so the 30 % test columns helped choose their own features
+    L2: >-
+      StandardScaler was fitted on the transposed combined matrix before the split, so each protein's
+      centring and scaling used the test samples' intensities
+    L6: >-
+      the grid search over n_estimators, max_depth, min_samples_split and min_samples_leaf used 3-fold
+      cross-validation on the same data, and "The best hyperparameters and the highest accuracy were reported"
+  not_leakage:
+    - >-
+      the PCA and LDA arms are alternative dimensionality reducers for the same classifier, not
+      visualisation-only steps, so they carry the same L3-style path and are treated as comparison
+      conditions rather than as separate findings
+pipeline:
+  preprocessing: drop non-numeric columns (Ensembl_ID, Uniprot_ID, Category), transpose, StandardScaler fitted on all 53 samples
+  feature_selection: RandomForest (100 trees) impurity importance on the combined dataset, mean-importance threshold, 7145 -> 1075 proteins; ablation retaining the top 25/50/75 %
+  dimension_reduction: alternative arms with PCA (components chosen by explained variance) and LDA (SVD solver), both fitted on all samples
+  model: "Random Forest classifier (best grid-search setting: max_depth None, min_samples_leaf 1, min_samples_split 2, n_estimators 100)"
+  cv: 3-fold cross-validation for the grid search, then a 70:30 train/test split for the reported metrics
+primary:
+  task: 12-condition classification of skeletal-muscle proteomics samples in the combined dataset
+  model: Random Forest on the RandomForest-selected features
+  metric: accuracy
+  published_value: 0.56
+  published_claim: "Given the total of 12 conditions, a random selection would yield an 8.3 % probability of accurately choosing a condition, but the model's accuracy saw a modest enhancement of 6 % following the feature selection process (Table 2)."
+  claim_type: accuracy_level
+  note: >-
+    Table 2 gives accuracy 0.50 for the entire dataset, 0.56 for RandomForest feature selection, 0.50 for PCA,
+    0.50 for LDA, and 0.62-0.81 for the five cellular-composition categories, which is the approach the paper
+    advocates; 0.56 is the value tied to the step whose fit range this audit moves
+reproduction:
+  fidelity: ""
+  note: to be filled in later; not yet attempted
+published_feature_list:
+  file: ""
+  source: ""
+  content: >-
+    none published: the paper reports that 1075 of 7145 proteins passed the RandomForest importance
+    threshold but does not list them, and Table S1 carries no importance scores, so the selected set
+    cannot be compared against the original
