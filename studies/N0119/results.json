@@ -1,0 +1,151 @@
+{
+ "n_arrays": 735,
+ "n_train": 367,
+ "n_test": 368,
+ "n_genes": 32830,
+ "n_individuals": 149,
+ "n_batches": 11,
+ "published": {
+  "pearson_r": 0.83,
+  "rmse_weeks": 4.5
+ },
+ "deposited_matrix_agreement": {
+  "note": "the deposited matrix is the organisers' own RMA (oligo) followed by limma removeBatchEffect, so the batch-adjusted row is the like-for-like comparison",
+  "rma_only": {
+   "gene_correlation_median": 0.9193582578979544,
+   "gene_correlation_q10": 0.8723092476889482,
+   "gene_correlation_frac_above_0_9": 0.7110874200426439,
+   "array_correlation_median": 0.9989974033183954,
+   "median_abs_difference": 0.050641536712646484
+  },
+  "rma_plus_batch": {
+   "gene_correlation_median": 0.981418142497321,
+   "gene_correlation_q10": 0.9648465033719189,
+   "gene_correlation_frac_above_0_9": 1.0,
+   "array_correlation_median": 0.9997278654788173,
+   "median_abs_difference": 0.03165413581140197
+  }
+ },
+ "per_condition": {
+  "A": {
+   "rmse": 15.644052630111435,
+   "mae": 13.532858311593209,
+   "medae": 13.115999240531028,
+   "r2": -2.7311027129402885,
+   "pearson": 0.5903817046591211,
+   "spearman": 0.6298485306232392,
+   "seconds": 38.86194729804993,
+   "n_genes_selected": 6000
+  },
+  "B": {
+   "rmse": 5.619926475250439,
+   "mae": 4.445605125147217,
+   "medae": 3.585830059659398,
+   "r2": 0.5184959596174336,
+   "pearson": 0.7711792919488376,
+   "spearman": 0.7751942182997709,
+   "seconds": 33.55836367607117,
+   "n_genes_selected": 6000
+  },
+  "C_rma": {
+   "rmse": 15.640453716538707,
+   "mae": 13.49640108077889,
+   "medae": 12.951547344616898,
+   "r2": -2.7293862303936547,
+   "pearson": 0.5916496968885923,
+   "spearman": 0.634497096954747,
+   "seconds": 47.718435287475586,
+   "n_genes_selected": 6000
+  },
+  "C_batch": {
+   "rmse": 15.644052630111329,
+   "mae": 13.532858311593184,
+   "medae": 13.115999240531895,
+   "r2": -2.731102712940238,
+   "pearson": 0.5903817046591443,
+   "spearman": 0.6298485306232392,
+   "seconds": 32.35330367088318,
+   "n_genes_selected": 6000
+  },
+  "C_zbatch": {
+   "rmse": 5.652166685125849,
+   "mae": 4.425924738599073,
+   "medae": 3.556069013085679,
+   "r2": 0.5129555599076557,
+   "pearson": 0.7685531993056889,
+   "spearman": 0.772386223687545,
+   "seconds": 33.09329342842102,
+   "n_genes_selected": 6000
+  },
+  "K_rma": {
+   "rmse": 5.652166685136019,
+   "mae": 4.425924738603749,
+   "medae": 3.556069012995403,
+   "r2": 0.5129555599059029,
+   "pearson": 0.7685531993053464,
+   "spearman": 0.772386223687545,
+   "seconds": 50.39610505104065,
+   "n_genes_selected": 6000
+  },
+  "K_batch": {
+   "rmse": 5.619926475215434,
+   "mae": 4.445605125112737,
+   "medae": 3.585830059525943,
+   "r2": 0.518495959623432,
+   "pearson": 0.7711792919508657,
+   "spearman": 0.7751942182997709,
+   "seconds": 36.78898072242737,
+   "n_genes_selected": 6000
+  },
+  "K_zbatch": {
+   "rmse": 15.640453716538264,
+   "mae": 13.49640108077836,
+   "medae": 12.951547344616507,
+   "r2": -2.7293862303934433,
+   "pearson": 0.5916496968885868,
+   "spearman": 0.634497096954747,
+   "seconds": 22.355363130569458,
+   "n_genes_selected": 6000
+  },
+  "D": {
+   "rmse": 5.166800821425598,
+   "mae": 4.1124875129119065,
+   "medae": 3.370115666546262,
+   "r2": 0.5930115279216249,
+   "pearson": 0.7714017478011492,
+   "spearman": 0.7795813938284682,
+   "seconds": 0.0
+  }
+ },
+ "gene_set_jaccard_A_vs_B": 0.7283594987757454,
+ "delta_A_minus_B": {
+  "pearson": -0.1807975872897165,
+  "rmse": -10.024126154860996,
+  "r2": -3.249598672557722
+ },
+ "ci_A_vs_B": {
+  "pearson": [
+   -0.1807975872897165,
+   -0.25400336697290155,
+   -0.11846556537606982
+  ],
+  "rmse": [
+   -10.024126154860996,
+   -11.198356301057016,
+   -8.85147550249064
+  ],
+  "r2": [
+   -3.249598672557722,
+   -3.903537690628837,
+   -2.7042225584769746
+  ]
+ },
+ "interaction_pearson": -0.0013581004136543617,
+ "assumptions": [
+  "ridge alpha at the scikit-learn default of 1.0; the paper does not give it",
+  "the gene count is fixed at 6000, the figure the paper reports; the paper says the count was chosen by cross-validation on the training set, which is a training-only choice and so is correct in every condition",
+  "the SVD gene score is the squared length of the gene's projection onto the leading left singular vectors, sum_k (d_k V[g,k])^2, over the components whose squared singular value is above the average",
+  "removeBatchEffect is implemented as recentring each batch on the mean of the fitting rows",
+  "team 1 'filtered out samples considered as outliers'; no list of the excluded arrays is published, so all 735 are kept here. This cannot favour either condition, since the same arrays are used in all of them."
+ ]
+}

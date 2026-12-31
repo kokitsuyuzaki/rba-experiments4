@@ -13,11 +13,12 @@ PHT (n = 42).
 The submission contains no sample sheet, so the Slide (Sentrix barcode) used for the paper's ComBat
 correction is not public; see notes.md.
 """
-import json
+import json, subprocess
 from pathlib import Path
 import numpy as np, pandas as pd
 
 RAW = Path("/data/rba4/raw/N0272")
+DROPPED = {}
 OUT = Path("/data/rba4/processed/N0272"); OUT.mkdir(parents=True, exist_ok=True)
 
 
@@ -28,12 +29,20 @@ def main():
     s5["eht"] = (s5.Hypertension_type != "PHT").astype(int)
 
     def parse(src, dst, probefile):
+        """Read one matrix.  The BioStudies FIRE endpoint serves BetaValue_Normalized.txt with an
+        error document spliced into the middle of three data lines -- twice, on two independent
+        downloads, with a byte count that still matches Content-Length -- so those lines are dropped
+        here and counted.  BetaValue_Raw.txt contains none."""
         if (OUT / dst).exists():
             return
         head = pd.read_csv(RAW / src, sep="\t", nrows=1)
-        B = pd.read_csv(RAW / src, sep="\t", index_col=0,
-                        dtype={c: np.float32 for c in head.columns})
+        n_lines = int(subprocess.run(["wc", "-l", str(RAW / src)], capture_output=True, text=True,
+                                     check=True).stdout.split()[0])
+        pr = subprocess.Popen(["grep", "-v", "<Error>", str(RAW / src)], stdout=subprocess.PIPE)
+        B = pd.read_csv(pr.stdout, sep="\t", index_col=0, dtype={c: np.float32 for c in head.columns})
+        assert pr.wait() in (0, 1)
         assert list(B.columns) == list(s5.col), (B.columns[:3], s5.col[:3])
+        DROPPED[src] = n_lines - 1 - len(B)
         np.save(OUT / dst, B.to_numpy(np.float32).T)                  # samples x probes
         (OUT / probefile).write_text("\n".join(B.index))
 
@@ -66,7 +75,7 @@ def main():
                beta_min=float(np.asarray(X).min()), beta_max=float(np.asarray(X).max()),
                n_probes_mvalue_sd_gt_0p4_all_samples=int((sd > 0.4).sum()),
                probes_reported_after_sd_filter=48452,
-               slide_batch_available=False, **norm)
+               slide_batch_available=False, corrupt_lines_dropped=DROPPED, **norm)
     for k, v in rep.items():
         print(f"{k}: {v}")
     (OUT / "prepare_report.json").write_text(json.dumps(rep, indent=1))

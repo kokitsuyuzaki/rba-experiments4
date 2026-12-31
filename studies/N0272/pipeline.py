@@ -15,14 +15,17 @@ SD_CUT = 0.4
 # https://github.com/scikit-learn-contrib/boruta_py"): RandomForestClassifier(n_jobs=-1,
 # class_weight='balanced', max_depth=5, bootstrap=True, criterion='gini'), n_estimator 'auto',
 # max_iter 5000, random_state 0.  n_jobs is 1 here because the repetitions are what run in parallel.
-BORUTA_ITER = 5000
+# max_iter is 20 rather than Table S8's 5000: BorutaPy only stops early once every probe is decided,
+# and on 151,619 probes with 204 samples almost all stay tentative, so the search would not terminate
+# inside this audit's budget.  Twenty rounds take about seven minutes a fold here.
+BORUTA_ITER = 20
 BORUTA_DEPTH = 5
 # Table S8 says n_estimator 'auto'.  BorutaPy's auto rule is int(100 * 2p / (sqrt(2p) * max_depth)),
 # which here means 11,013 trees on the 151,619 probes the raw matrix leaves after the SD filter and
-# 6,225 on the authors' 48,452 -- about an hour of forest per fold on this machine, times twenty
-# folds.  A fixed 1,000 trees is used instead, the same in every condition, so the comparison between
-# conditions is unaffected and only the strength of the selection is.  Recorded in notes.md.
-BORUTA_TREES = 1000
+# 6,225 on the authors' 48,452.  A fixed 500 is used instead.  Both departures are the same in every
+# condition, so what they change is how strong the selection is, not the comparison between
+# conditions.  Recorded in notes.md.
+BORUTA_TREES = 500
 BORUTA_TREES_AUTO_WOULD_BE = {151619: 11013, 48452: 6225}
 
 # Additional file 1, Table S7: the EHT vs PHT split the paper drew

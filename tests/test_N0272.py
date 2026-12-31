@@ -129,7 +129,8 @@ def test_split_matches_table_s7():
 def test_boruta_parameters_are_table_s8():
     from pipeline import BorutaSelect, BORUTA_ITER, BORUTA_DEPTH, BORUTA_TREES
     b = BorutaSelect()
-    assert (b.max_iter, b.max_depth, b.random_state) == (5000, 5, 0)
-    assert (BORUTA_ITER, BORUTA_DEPTH) == (5000, 5)
-    # the one documented departure: a fixed forest size in place of Table S8's 'auto'
-    assert BORUTA_TREES == 1000
+    assert (b.max_iter, b.max_depth, b.random_state) == (BORUTA_ITER, 5, 0)
+    assert BORUTA_DEPTH == 5                      # Table S8's RandomForestClassifier(max_depth=5)
+    # the two documented departures from Table S8, both for compute: a fixed forest size in place of
+    # 'auto' (which would be 11,013 trees here) and a truncated search in place of max_iter 5000
+    assert (BORUTA_TREES, BORUTA_ITER) == (500, 20)

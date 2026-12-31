@@ -1,0 +1,2 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0108	GSE89843_TEP_Count_Matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE89nnn/GSE89843/suppl/GSE89843_TEP_Count_Matrix.txt.gz	4320695	4e74a408b7961b474f502f06b1690d3ad47574067e8efa28f9e6a85fb65c8149	2026-12-31T05:00:25+00:00	ok
