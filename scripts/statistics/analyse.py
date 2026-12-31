@@ -42,6 +42,19 @@ def cluster_boot(df, key, n=10000, seed=0):
         if len(v): m.append(np.median(v))
     return tuple(np.percentile(m, [2.5, 97.5])) if m else (np.nan, np.nan)
 
+#: the keys under which a study may record which of the plan's clauses its verdict rests on
+CLAUSE_KEYS = ("conclusion_rule", "conclusion_rule_note", "conclusion_basis", "verdict_rule")
+
+
+def names_a_clause(study_id: str) -> bool:
+    """Whether the study's own record says which clause of the plan its verdict was reached by."""
+    f = ROOT / "studies" / str(study_id) / "meta.yaml"
+    if not f.exists():
+        return False
+    text = f.read_text()
+    return any(f"{k}:" in text for k in CLAUSE_KEYS)
+
+
 def main():
     P, S = load()
     D = per_paper(P, S)
@@ -209,7 +222,12 @@ def main():
                 earlier = ORDER.index(rec) < ORDER.index(implied)
             except ValueError:
                 earlier = False
-            kind = "rests on a clause these tables do not carry" if earlier else "contradiction"
+            # Resting on an unevaluable clause is only a defence if the study says WHICH clause. A verdict
+            # recorded earlier in the order with no such note is indistinguishable from one recorded on the
+            # author's or our own reading of what the result means, which the plan does not permit, and two
+            # such were found by hand in this audit before this check existed. So the note is required.
+            kind = ("rests on a clause these tables do not carry" if earlier and names_a_clause(r.study_id)
+                    else "contradiction")
             audit.append(dict(study_id=r.study_id, recorded=rec, implied_by_rule=implied, kind=kind,
                               delta_points=round(float(r.scale), 2), reproduction=rep, winner_changes=wins))
     out["conclusion_audit"] = dict(n_checked=int(len(D)), n_flagged=len(audit),

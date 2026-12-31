@@ -82,6 +82,15 @@ reproduction:
   delta_metric: auroc (mean of the per-fold AUCs, the paper's own statistic)
   delta_ci: [0.1271, 0.1801]
   conclusion: reversed
+  conclusion_rule: >-
+    docs/analysis_plan.md, applied from the top. Not assessable: no, A0 reproduces the published 0.624 at
+    0.6108. Inconclusive: no, the A-minus-B interval is 15.2 points wide, not the plan's 20. Reversed: YES, on
+    the predictability clause - A's fold-averaged AUROC interval is [0.5818, 0.6357], whose lower bound is
+    above the 0.5 chance level, while the corrected arm's is [0.4257, 0.4897]. The clause is written for a
+    corrected interval that *includes* chance; this one lies entirely *below* it, which satisfies the clause's
+    purpose a fortiori, since an interval below 0.5 shows no above-chance discrimination at all. That reading
+    is recorded here rather than relied on silently, and the plan has not been amended to accommodate it. The
+    rule stops here; Attenuated and Maintained are not reached.
   sample_dependence:
     kind: 16 discordant monozygotic twin pairs among the 76 participants
     respected_by_the_folds: true

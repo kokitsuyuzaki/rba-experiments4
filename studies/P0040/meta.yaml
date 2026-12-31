@@ -167,6 +167,13 @@ result:
     from 66 to 816 (144 to 1315) and the mean Jaccard overlap with the all-sample set is 0.47 (0.54), so the
     "stable pool of candidate predictors" is largely a function of which patients are in the data.
   conclusion: Reversed
+  conclusion_rule: >-
+    docs/analysis_plan.md, applied from the top. Not assessable: no, A0 reproduces. Inconclusive: no, the
+    intervals are narrower than the plan's 20 points. Reversed: YES, on the ranking clause - the paper's claim
+    is an improvement over its own clinical baseline, which holds under the published order (A - D = +0.076
+    [0.009, 0.143]) and does not survive the correction (B - D = -0.034 [-0.107, 0.029], nominally negative
+    with an interval covering zero, and the Integrated Brier Score agrees). The comparator that overtakes is
+    the paper's own Model 1A, not a condition of this audit. The rule stops here.
   conclusion_note: >
     The paper's claim is comparative: "Model 1B showed clearly improved predictive performance relative to Model
     1 A, with a higher C-index (0.800 vs. 0.690)". In the paper's own order that improvement reproduces

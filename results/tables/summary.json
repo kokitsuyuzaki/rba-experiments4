@@ -1,5 +1,5 @@
 {
- "n_papers_with_results": 47,
+ "n_papers_with_results": 48,
  "n_papers_in_ledger": 60,
  "n_papers_held_out": 1,
  "papers_held_out": [
@@ -22,11 +22,11 @@
   },
   {
    "family": "auroc",
-   "n": 16,
-   "median": 0.008615649999999999,
-   "q1": -0.0017178624999999999,
-   "q3": 0.0440077,
-   "ci_lo": -0.0014562249999999998,
+   "n": 17,
+   "median": 0.006276,
+   "q1": -0.000657,
+   "q3": 0.0426055,
+   "ci_lo": -0.000657,
    "ci_hi": 0.0426055,
    "max_drop": 0.195588,
    "max_gain": -0.0264705
@@ -88,41 +88,41 @@
   }
  ],
  "share_at_0.01": {
+  "dropped": 0.5208333333333334,
+  "unchanged": 0.3541666666666667,
+  "improved": 0.125,
+  "n": 48
+ },
+ "share_at_0.02": {
+  "dropped": 0.4166666666666667,
+  "unchanged": 0.5,
+  "improved": 0.08333333333333333,
+  "n": 48
+ },
+ "share_at_0.05": {
+  "dropped": 0.20833333333333334,
+  "unchanged": 0.7916666666666666,
+  "improved": 0.0,
+  "n": 48
+ },
+ "n_structural_zero": 1,
+ "share_at_0.01_measured": {
   "dropped": 0.5319148936170213,
   "unchanged": 0.3404255319148936,
   "improved": 0.1276595744680851,
   "n": 47
  },
- "share_at_0.02": {
+ "share_at_0.02_measured": {
   "dropped": 0.425531914893617,
-  "unchanged": 0.46808510638297873,
-  "improved": 0.10638297872340426,
+  "unchanged": 0.48936170212765956,
+  "improved": 0.0851063829787234,
   "n": 47
  },
- "share_at_0.05": {
+ "share_at_0.05_measured": {
   "dropped": 0.2127659574468085,
   "unchanged": 0.7872340425531915,
   "improved": 0.0,
   "n": 47
- },
- "n_structural_zero": 1,
- "share_at_0.01_measured": {
-  "dropped": 0.5434782608695652,
-  "unchanged": 0.32608695652173914,
-  "improved": 0.13043478260869565,
-  "n": 46
- },
- "share_at_0.02_measured": {
-  "dropped": 0.43478260869565216,
-  "unchanged": 0.45652173913043476,
-  "improved": 0.10869565217391304,
-  "n": 46
- },
- "share_at_0.05_measured": {
-  "dropped": 0.21739130434782608,
-  "unchanged": 0.782608695652174,
-  "improved": 0.0,
-  "n": 46
  },
  "cluster_bootstrap_by_family": {
   "accuracy": [
@@ -154,7 +154,7 @@
   {
    "subset": "all",
    "note": "every paper in the summary",
-   "n": 47,
+   "n": 48,
    "by_family": [
     {
      "family": "accuracy",
@@ -163,8 +163,8 @@
     },
     {
      "family": "auroc",
-     "n": 16,
-     "median": 0.008615649999999999
+     "n": 17,
+     "median": 0.006276
     },
     {
      "family": "cindex",
@@ -196,7 +196,7 @@
   {
    "subset": "excluding E3",
    "note": "papers whose order of operations was settled only by released code",
-   "n": 45,
+   "n": 46,
    "by_family": [
     {
      "family": "accuracy",
@@ -205,8 +205,8 @@
     },
     {
      "family": "auroc",
-     "n": 15,
-     "median": 0.0109553
+     "n": 16,
+     "median": 0.008615649999999999
     },
     {
      "family": "cindex",
@@ -242,13 +242,13 @@
    "by_family": [
     {
      "family": "accuracy",
-     "n": 8,
-     "median": 0.010529475
+     "n": 7,
+     "median": 0.0186133
     },
     {
      "family": "auroc",
-     "n": 8,
-     "median": 0.00647165
+     "n": 9,
+     "median": 0.00609485
     },
     {
      "family": "cindex",
@@ -366,11 +366,11 @@
   {
    "leak_class": "L1",
    "family": "auroc",
-   "n": 9,
-   "median": 0.0173328,
+   "n": 10,
+   "median": 0.014144049999999998,
    "ci": [
-    -0.00601875,
-    0.0708618
+    3.8049999999999976e-05,
+    0.05673365
    ]
   },
   {
@@ -416,11 +416,11 @@
   {
    "leak_class": "L2",
    "family": "auroc",
-   "n": 12,
-   "median": 0.0118044,
+   "n": 13,
+   "median": 0.006276,
    "ci": [
-    -0.0054596,
-    0.05673365
+    -0.00490045,
+    0.0426055
    ]
   },
   {
@@ -479,7 +479,7 @@
    "n": 5,
    "median": 0.0054056,
    "ci": [
-    -0.0345665,
+    -0.0193333,
     0.0553844
    ]
   },
@@ -519,7 +519,7 @@
    "n": 4,
    "median": 0.011236,
    "ci": [
-    -0.0345665,
+    -0.0193333,
     0.0553844
    ]
   },
@@ -559,18 +559,18 @@
    "n": 6,
    "median": 0.0243935,
    "ci": [
-    -0.01458045,
+    -0.006963850000000001,
     0.1901165
    ]
   },
   {
    "leak_class": "L6",
    "family": "auroc",
-   "n": 6,
-   "median": 0.0267804,
+   "n": 7,
+   "median": 0.0109553,
    "ci": [
-    0.0028095000000000004,
-    0.1112504
+    0.00609485,
+    0.0708618
    ]
   },
   {
@@ -668,20 +668,20 @@
   {
    "variable": "log10_n",
    "n": 38,
-   "spearman": -0.033603327696920024,
-   "p": 0.8412603939011908
+   "spearman": -0.03743432596855585,
+   "p": 0.8234341903838468
   },
   {
    "variable": "log10_p",
    "n": 37,
-   "spearman": 0.28761193195326457,
-   "p": 0.08432723715173328
+   "spearman": 0.29674435206064653,
+   "p": 0.07450690217170014
   },
   {
    "variable": "log10_p_over_n",
    "n": 36,
-   "spearman": 0.24665294329362492,
-   "p": 0.1470017228037234
+   "spearman": 0.25720907134690113,
+   "p": 0.12992457874679528
   }
  ],
  "rankings": {
@@ -761,7 +761,7 @@
   "all_metrics_note": "results/tables/rankings.tsv holds every metric of every paper"
  },
  "conclusion_audit": {
-  "n_checked": 47,
+  "n_checked": 48,
   "n_flagged": 5,
   "n_contradictions": 0,
   "flagged": [
@@ -811,16 +811,16 @@
     "winner_changes": false
    }
   ],
-  "n_recorded": 46
+  "n_recorded": 47
  },
  "reproduction": {
-  "n_with_results": 48,
+  "n_with_results": 49,
   "by_fidelity": {
-   "F3": 26,
+   "F3": 27,
    "F2": 13,
    "F1": 7,
-   "unrecorded": 1,
-   "F1 for A0, F2 for A/B and the per-step conditions": 1
+   "F1 for A0, F2 for A/B and the per-step conditions": 1,
+   "unrecorded": 1
   }
  },
  "fields_rebuilt": 15

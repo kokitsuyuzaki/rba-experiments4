@@ -73,6 +73,17 @@ reproduction:
   delta_metric: accuracy
   delta_ci: [0.0833, 0.25]
   conclusion: reversed
+  conclusion_rule: >-
+    docs/analysis_plan.md, applied from the top. Not assessable: no, A0 reproduces the published figure
+    exactly. Inconclusive: no, A0 is reproduced and the A-minus-B interval is 15.83 points wide, not the
+    plan's 20. Reversed: YES, on the ranking clause, with condition D as the comparator - D is the plan's own
+    simple baseline (no normalisation, no filter, no batch correction at all), it ties the paper's pipeline
+    under the published order of operations (D 0.9969 [0.9937, 1.0000] against A 1.0000) and it exceeds that
+    pipeline by 15.5 accuracy points once every fitted step is confined to the fold (D 0.9969 against B 0.8417
+    [0.8260, 0.8563], intervals not overlapping). The rule stops here; Attenuated and Maintained are not
+    reached. Recorded so that the ground is visible: the comparator that overtakes is a condition of this
+    audit's own design rather than a method the paper published numbers for, which is a weaker kind of
+    comparator than a named rival, and it is named here rather than left to be inferred.
   note: >-
     A0 reproduces the published 0% prediction error exactly (0 errors in each of the 10 runs); with every
     fitted step inside the fold the error is 15.83% (SD 2.59). The whole effect is the batch correction, and

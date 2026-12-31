@@ -28,14 +28,14 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 
 ## 5. 原著を再現できた論文数
 
-組み直して評価まで到達した 48 報の忠実度は、著者コードから再現できたもの（F1）が
+組み直して評価まで到達した 49 報の忠実度は、著者コードから再現できたもの（F1）が
 7 報、本文のみから再現したもの（F2）が 13 報、部分的再現（F3）が
-26 報。公表値と再現値の対照は補足表 S5。
+27 報。公表値と再現値の対照は補足表 S5。
 
 ## 6. リーケージ除去後まで実験できた論文数
 
-48 報。うち代表比較を定義できたのは 47 報で、分野は 15 に
-わたる。単一工程条件は 2,902 件（61 工程名、
+49 報。うち代表比較を定義できたのは 48 報で、分野は 15 に
+わたる。単一工程条件は 2,933 件（62 工程名、
 10 族）。
 
 ## 7. 前処理ごとの性能低下量
@@ -47,7 +47,7 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 |---|---|---|---|---|---|
 | batch correction | accuracy | 10 | -0.04 | -10.62 | +48.35 |
 | batch correction | auroc | 10 | +0.04 | -2.85 | +32.39 |
-| batch correction | cindex | 1 | -2.89 | -2.89 | -2.89 |
+| batch correction | cindex | 1 | -2.21 | -2.89 | -1.52 |
 | batch correction | correlation | 1 | +0.00 | +0.00 | +0.00 |
 | decomposition | accuracy | 3 | +0.00 | -4.76 | +0.49 |
 | decomposition | auroc | 3 | -0.15 | -0.56 | +0.09 |
@@ -64,7 +64,7 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | scaling | auroc | 14 | -0.02 | -2.94 | +3.10 |
 | scaling | cindex | 2 | +0.03 | -0.04 | +0.03 |
 | scaling | correlation | 3 | +0.39 | -0.73 | +11.36 |
-| supervised selection | accuracy | 14 | +1.14 | -36.84 | +88.89 |
+| supervised selection | accuracy | 14 | +1.00 | -36.84 | +88.89 |
 | supervised selection | auroc | 16 | +1.56 | -1.06 | +38.10 |
 | supervised selection | cindex | 6 | +2.25 | -0.87 | +12.52 |
 | supervised selection | correlation | 1 | +4.46 | +1.15 | +4.84 |
@@ -105,7 +105,7 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | LDA on the first L PC loadings | auroc | 1 | -0.12 |
 | LinearSVC | accuracy | 1 | +0.05 |
 | LinearSVC | auroc | 1 | +0.01 |
-| RSF | cindex | 1 | +0.65 |
+| RSF | cindex | 1 | -1.52 |
 | RandomForest on RF-selected proteins | accuracy | 1 | +2.06 |
 | RandomForest on the 33 non-GSE156063 des | accuracy | 1 | -0.14 |
 | RandomForest on the 33 non-GSE156063 des | auroc | 1 | +1.44 |
@@ -137,8 +137,8 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | elastic net on NAD modification and tran | correlation | 1 | +1.18 |
 | elastic-net SGD logistic regression | accuracy | 1 | -0.08 |
 | elastic-net SGD logistic regression | auroc | 1 | -0.01 |
-| elastic_net_multinomial | accuracy | 1 | -0.09 |
-| elastic_net_multinomial | auroc | 1 | +0.02 |
+| elastic_net_multinomial | accuracy | 1 | +0.29 |
+| elastic_net_multinomial | auroc | 1 | -0.08 |
 | five-PR-lncRNA Cox risk score | auroc | 1 | +0.55 |
 | five-PR-lncRNA Cox risk score | cindex | 1 | +0.18 |
 | kNN on the gene signature | accuracy | 1 | +20.98 |
@@ -166,7 +166,7 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 
 ## 9. 性能がほとんど変化しなかった事例
 
-あらかじめ定めた不変帯は 2 ポイント。該当は 21 報。
+あらかじめ定めた不変帯は 2 ポイント。該当は 23 報。
 
 | 論文 | 分野 | 指標 | A | B | 差（ポイント） |
 |---|---|---|---|---|---|
@@ -175,13 +175,13 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | N0034 | transcriptomics | accuracy | 0.9286 | 0.9286 | +0.00 |
 | N0051 | transcriptomics | auroc_1y | 0.6774 | 0.6834 | -0.60 |
 | N0068 | clinical | accuracy | 0.8549 | 0.8524 | +0.24 |
+| N0073 | transcriptomics | balanced_accuracy | 0.8293 | 0.8486 | -1.93 |
 | N0080 | transcriptomics | cindex | 0.6601 | 0.6454 | +1.47 |
 | N0100 | behavioural phenotyping | pearson | 0.9273 | 0.9456 | -1.83 |
+| N0110 | transcriptomics | auroc | 0.901 | 0.8949 | +0.61 |
 | N0124 | spectroscopy | patient_level_accuracy | 0.9495 | 0.942 | +0.74 |
 | N0150 | clinical | accuracy | 0.9805 | 0.9807 | -0.02 |
 | N0208 | transcriptomics | auroc | 0.9679 | 0.9616 | +0.63 |
-| N0209 | transcriptomics | auroc | 0.9698 | 0.9747 | -0.49 |
-| N0211 | clinical | accuracy | 0.7189 | 0.7135 | +0.54 |
 
 ## 10. 性能が大幅に低下した事例
 

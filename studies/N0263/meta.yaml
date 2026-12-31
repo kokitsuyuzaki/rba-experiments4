@@ -173,6 +173,13 @@ noted_not_audited:
 results:
   reproduction_verdict: no_published_value
   conclusion_verdict: Reversed
+  conclusion_rule: >-
+    docs/analysis_plan.md, applied from the top. Not assessable and Inconclusive do not fire (the A-minus-B
+    interval is 12.1 points wide and excludes zero). Reversed: YES, on the ranking clause - scored without
+    letting the selection see the cohorts it is judged on, the combination the paper's own rule picks ranks
+    127th of 134 and falls below the mean of its comparators (0.646 against 0.693). The predictability clause
+    does not fire; B stays above 0.5. The rule stops here. See conclusion_note for what this is and is not a
+    verdict on: the selection procedure as reconstructed, not the authors' named model, which ranks 46th.
   conclusion_note: >-
     No C-index is printed anywhere in the article, its tables or either supplementary file, so the
     primary metric has no published value to be checked against; what Supplementary Table 2 does give

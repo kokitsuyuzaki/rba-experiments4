@@ -273,9 +273,29 @@ N0070	GSE25628+GSE51981_eutopic	XGBoost	mcc	mcc	0.56056	0.620211	-0.0596517	20	0
 N0070	GSE25628+GSE51981_eutopic	XGBoost	precision	accuracy	0.780054	0.810245	-0.0301913	20	0
 N0070	GSE25628+GSE51981_eutopic	XGBoost	sensitivity	accuracy	0.61875	0.66875	-0.05	20	0
 N0070	GSE25628+GSE51981_eutopic	XGBoost	specificity	accuracy	0.897059	0.911764	-0.0147059	20	0
+N0073	granulosa_all_eigengenes	elastic_net_multinomial	accuracy	accuracy	0.895774	0.902112	-0.00633805	20	0
+N0073	granulosa_all_eigengenes	elastic_net_multinomial	auroc	auroc	0.963859	0.978235	-0.0143753	20	0
+N0073	granulosa_all_eigengenes	elastic_net_multinomial	balanced_accuracy	accuracy	0.82925	0.848583	-0.0193333	20	1
+N0073	granulosa_all_eigengenes	elastic_net_multinomial	f1_macro	accuracy	0.839622	0.855002	-0.01538	20	0
+N0073	granulosa_all_eigengenes	elastic_net_multinomial	mcc	mcc	0.862023	0.870778	-0.0087551	20	0
+N0073	granulosa_de_panel	elastic_net_multinomial	accuracy	accuracy	0.927465	0.829577	0.0978874	20	0
+N0073	granulosa_de_panel	elastic_net_multinomial	auroc	auroc	0.99339	0.942357	0.0510333	20	0
+N0073	granulosa_de_panel	elastic_net_multinomial	balanced_accuracy	accuracy	0.878	0.712917	0.165083	20	0
+N0073	granulosa_de_panel	elastic_net_multinomial	f1_macro	accuracy	0.890671	0.719805	0.170866	20	0
+N0073	granulosa_de_panel	elastic_net_multinomial	mcc	mcc	0.904824	0.774287	0.130536	20	0
+N0073	granulosa_primary_de_panel	elastic_net_multinomial	accuracy	accuracy	0.927465	0.829577	0.0978874	20	0
+N0073	granulosa_primary_de_panel	elastic_net_multinomial	auroc	auroc	0.993378	0.942371	0.0510077	20	0
+N0073	granulosa_primary_de_panel	elastic_net_multinomial	balanced_accuracy	accuracy	0.878	0.712917	0.165083	20	0
+N0073	granulosa_primary_de_panel	elastic_net_multinomial	f1_macro	accuracy	0.890671	0.719805	0.170866	20	0
+N0073	granulosa_primary_de_panel	elastic_net_multinomial	mcc	mcc	0.904824	0.774287	0.130536	20	0
+N0073	granulosa_selected_eigengenes	elastic_net_multinomial	accuracy	accuracy	0.875352	0.854929	0.0204227	20	0
+N0073	granulosa_selected_eigengenes	elastic_net_multinomial	auroc	auroc	0.966844	0.960572	0.0062726	20	0
+N0073	granulosa_selected_eigengenes	elastic_net_multinomial	balanced_accuracy	accuracy	0.790361	0.743694	0.0466667	20	0
+N0073	granulosa_selected_eigengenes	elastic_net_multinomial	f1_macro	accuracy	0.796887	0.750458	0.0464294	20	0
+N0073	granulosa_selected_eigengenes	elastic_net_multinomial	mcc	mcc	0.835672	0.808634	0.027038	20	0
 N0073	oocyte_all_eigengenes	elastic_net_multinomial	accuracy	accuracy	0.892208	0.927922	-0.0357142	20	0
 N0073	oocyte_all_eigengenes	elastic_net_multinomial	auroc	auroc	0.98427	0.991635	-0.00736455	20	0
-N0073	oocyte_all_eigengenes	elastic_net_multinomial	balanced_accuracy	accuracy	0.880056	0.914622	-0.0345665	20	1
+N0073	oocyte_all_eigengenes	elastic_net_multinomial	balanced_accuracy	accuracy	0.880056	0.914622	-0.0345665	20	0
 N0073	oocyte_all_eigengenes	elastic_net_multinomial	f1_macro	accuracy	0.880329	0.918126	-0.0377971	20	0
 N0073	oocyte_all_eigengenes	elastic_net_multinomial	mcc	mcc	0.854707	0.903047	-0.0483398	20	0
 N0073	oocyte_de_panel	elastic_net_multinomial	accuracy	accuracy	0.898052	0.863636	0.0344156	20	0
@@ -286,6 +306,7 @@ N0073	oocyte_de_panel	elastic_net_multinomial	mcc	mcc	0.861895	0.81663	0.0452647
 N0073	oocyte_primary_selected_eigengenes	elastic_net_multinomial	accuracy	accuracy	0.9	0.899351	0.00064935	20	0
 N0073	oocyte_primary_selected_eigengenes	elastic_net_multinomial	auroc	auroc	0.983419	0.986252	-0.00283295	20	0
 N0073	oocyte_primary_selected_eigengenes	elastic_net_multinomial	balanced_accuracy	accuracy	0.882176	0.877684	0.00449155	20	0
+N0073	oocyte_primary_selected_eigengenes	elastic_net_multinomial	balanced_accuracy_foldmean	accuracy	0.882917	0.881708	0.00120825	20	0
 N0073	oocyte_primary_selected_eigengenes	elastic_net_multinomial	f1_macro	accuracy	0.89365	0.887813	0.0058365	20	0
 N0073	oocyte_primary_selected_eigengenes	elastic_net_multinomial	mcc	mcc	0.868391	0.865316	0.00307505	20	0
 N0073	oocyte_selected_eigengenes	elastic_net_multinomial	accuracy	accuracy	0.9	0.899351	0.00064935	20	0
@@ -343,6 +364,18 @@ N0100	zenodo.17238217 (males, ad libitum)	RandomForestRegressor on 45 TCA age fa
 N0100	zenodo.17238217 (males, ad libitum)	RandomForestRegressor on 45 TCA age factors	r2	correlation	0.85729	0.888575	-0.0312855	2	0
 N0100	zenodo.17238217 (males, ad libitum)	RandomForestRegressor on 45 TCA age factors	rmse	error	25.2141	22.2796	-2.9345	2	0
 N0100	zenodo.17238217 (males, ad libitum)	RandomForestRegressor on 45 TCA age factors	spearman	correlation	0.932166	0.951944	-0.019778	2	0
+N0110	external_male_tumour_vs_nontumour	random_forest_top50	accuracy	accuracy	0.699029	0.68932	0.0097087	20	0
+N0110	external_male_tumour_vs_nontumour	random_forest_top50	auprc	auroc	0.964569	0.961734	0.0028353	20	0
+N0110	external_male_tumour_vs_nontumour	random_forest_top50	auroc	auroc	0.900952	0.894857	0.00609485	20	1
+N0110	external_male_tumour_vs_nontumour	random_forest_top50	balanced_accuracy	accuracy	0.782143	0.775476	0.0066667	20	0
+N0110	external_male_tumour_vs_nontumour	random_forest_top50	brier	error	0.195786	0.20245	0.00666415	20	0
+N0110	external_male_tumour_vs_nontumour	random_forest_top50	f1	accuracy	0.743802	0.733236	0.0105657	20	0
+N0110	external_male_tumour_vs_nontumour	random_forest_top50	f1_macro	accuracy	0.689548	0.680618	0.0089299	20	0
+N0110	external_male_tumour_vs_nontumour	random_forest_top50	logloss	error	0.585451	0.600319	0.0148684	20	0
+N0110	external_male_tumour_vs_nontumour	random_forest_top50	mcc	mcc	0.505001	0.494277	0.0107243	20	0
+N0110	external_male_tumour_vs_nontumour	random_forest_top50	precision	accuracy	0.978261	0.977766	0.00049525	20	0
+N0110	external_male_tumour_vs_nontumour	random_forest_top50	sensitivity	accuracy	0.6	0.586667	0.0133333	20	0
+N0110	external_male_tumour_vs_nontumour	random_forest_top50	specificity	accuracy	0.964286	0.964286	0.0	20	0
 N0119	GSE149440 DREAM sub-challenge 1	ridge regression on SVD-ranked genes (M_GA_Team1)	mae	error	3.87147	4.44561	0.57414	1	0
 N0119	GSE149440 DREAM sub-challenge 1	ridge regression on SVD-ranked genes (M_GA_Team1)	medae	error	3.31796	3.58583	0.26787	1	0
 N0119	GSE149440 DREAM sub-challenge 1	ridge regression on SVD-ranked genes (M_GA_Team1)	pearson	correlation	0.813329	0.771179	0.04215	1	1
