@@ -31,7 +31,9 @@ def normalise(text: str) -> str:
     """Typesetting turns a hyphen into a minus sign or a dash, so compare on one spelling of each."""
     for ch in "\u2212\u2010\u2011\u2012\u2013\u2014":
         text = text.replace(ch, "-")
-    return text.replace("\u00a0", " ")
+    # a value can be split over a line break by typesetting, so compare on one run of whitespace
+    import re as _re
+    return _re.sub(r"\s+", " ", text.replace("\u00a0", " "))
 
 
 def recompute() -> dict:
