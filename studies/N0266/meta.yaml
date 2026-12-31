@@ -130,7 +130,10 @@ pipeline:
     scale: "per-column standardisation, e1071::svm's scale = TRUE - leak L2"
     tuning: "the subset size k, chosen as the maximum of the reporting cross-validation - leak L6"
   model: "sklearn SVC(kernel='sigmoid', C=1, gamma='auto', coef0=0), i.e. e1071::svm's named defaults"
-  cv: "stratified 10-fold, 5 repetitions, every condition on the same folds; the paper's own scheme is reported separately as A0"
+  cv: >-
+    stratified 5-fold, 3 repetitions (2 for the labelled-design arm), every condition on the same
+    folds, same model, same grid and the same 3-fold inner search budget; the paper's own scheme is
+    reported separately as A0 at leave-one-out and at 10-fold
   grid: "screen__k in [15, 19, 30, 50]; 19 is the published count, and the overlap it yields brackets the published eight genes"
 primary:
   task: "keratoconus versus control cornea, the 76 merged samples of GSE151631 and GSE77938"
@@ -141,7 +144,18 @@ primary:
     section 3.5, "the number of factors with the highest accuracy is 19, and the accuracy is
     0.9339". This is the RFE subset-size curve's maximum, not a separately reported SVM score; the
     paper gives no accuracy for the eight-gene SVM itself, which is why A0 targets the curve.
-  published_claim: "the accuracy is 0.9339 at the subset size of 19, selected as the highest accuracy in cross-validation"
+  published_claim: >-
+    We select the result with the highest accuracy in cross-validation as the optimal feature
+    diagnosis gene combination under this algorithm. As shown in Figure 7(a), the number of factors
+    with the highest accuracy is 19, and the accuracy is 0.9339.
+  published_claim_verbatim: true
+  published_claim_section: "3. Results > 3.5. Optimization of Immune-Related Marker Screening and Construction of the Diagnostic Model"
+  published_claim_verification: >-
+    the two sentences are consecutive in the paper and each verifies as an exact substring of the
+    JATS text of PMC9484959. A search for the pair as one string needs one allowance: the markup
+    puts the figure citation in an <xref> element, so the rendered text reads "Figure 7(a) ," with a
+    space before the comma. That is a tag boundary, not a difference in the paper's wording.
+  published_claim_paraphrase: "the accuracy is 0.9339 at the subset size of 19, selected as the highest accuracy in cross-validation"
   claim_type: metric_value
 reproduction:
   fidelity: F3
@@ -154,6 +168,26 @@ reproduction:
     - "'cross: 100 fold cross-validation' is not defined at n = 76, where leave-one-out is the finest partition. A0 is therefore reported at leave-one-out and at 10-fold."
     - "e1071::svm's defaults are taken for cost (1), gamma (1/p) and coef0 (0), which the paper does not give."
     - "the ssGSEA -> WGCNA -> DAVID narrowing is replaced by a fixed restriction to the genes of the eleven KEGG pathways listed in the paper's own Table 3."
+    - "the external check on GSE112155 standardises each gene within each cohort, because that series is a third platform whose batch is absent from the merged set, so ComBat cannot map it."
+  verdict: reproduced
+  verdict_basis: >-
+    condition A0 - the published quantity, rebuilt under the authors' order with ComBat and the
+    differential-expression filter on all 76 samples and the genes ranked on all 76 - gives a
+    leave-one-out accuracy of 0.93421 at the published subset size of 19, against the published
+    0.9339: a difference of 0.03 pp, far inside the 5 pp band of analysis_plan.md section 7.
+    Ten-fold gives the same value at k = 19. Nothing was tuned toward it; the subset-size grid,
+    the thresholds and the model defaults were fixed from the text before the curve was computed,
+    and the curve's own maximum over the sizes tried lies elsewhere, at k = 80 (0.9605).
+  reproduced_details:
+    accuracy_at_published_k19_loocv: 0.9342105263157895
+    accuracy_at_published_k19_tenfold: 0.9342105263157895
+    curve_maximum: 0.9605263157894737
+    curve_maximum_at_k: 80
+    n_deg_all_samples: 894
+    n_deg_published: 1246
+    n_pool_after_deg: 204
+    n_pool_published: 146
+    published_eight_genes_all_survive_the_pool: true
   text_internal_discrepancies:
     - "section 2.2 names limma for the differential expression, section 3.1 names edgeR for the same step."
     - "section 3.4 says twelve significantly related KEGG pathways; Table 3 lists eleven."
@@ -174,9 +208,67 @@ reason_codes:
       three steps. All eight published signature genes survive into the pool, so the restriction does
       not exclude the paper's own answer.
   - code: COMPUTE
-    scope: "the number of repetitions"
+    scope: "the number of repetitions, the number of outer folds and the bootstrap draw counts"
     detail: >-
-      5 repetitions of stratified 10-fold rather than the plan's 20. One repetition over the twelve
-      conditions takes about 13 minutes at the two-worker budget this study was given, so 20 would
-      not fit the plan's hour-per-condition guidance on a machine shared with the audit's other
-      studies. Recorded under plan section 6.
+      3 repetitions of stratified 5-fold (2 for the labelled-design arm) rather than the plan's 20
+      repetitions, and 5 outer folds rather than 10. The machine was shared with the other studies
+      of this audit at a load average near 45 on 32 cores and processes longer than a few minutes
+      were repeatedly killed, so the grid was completed as 60 separately checkpointed
+      (condition, repetition) units of 9-42 s each and the paired bootstraps were memoised the same
+      way, under /data/rba4/processed/N0266/ckpt/. Bootstrap draws are 1000 for A versus B and 300
+      for the C and K intervals, recorded in the cache file names. This is the main reason the
+      A - B interval is 18.4 pp wide. Recorded under plan section 6.
+results:
+  reproduction_verdict: reproduced
+  conclusion_verdict: Maintained
+  primary_delta:
+    metric: accuracy
+    A: 0.9298245614035088
+    B: 0.8991228070175439
+    delta_A_minus_B: 0.03070175438596492
+    ci95: [-0.06578947368421052, 0.11842105263157894]
+  step_that_carries_it: >-
+    the subset-size choice on the reported cross-validation (tuning, L6) and the three-algorithm
+    screening (screen, L1), each of which accounts for the whole of A - B on its own:
+    A - C_tuning = +0.0351 [0.0000, +0.0921] and A - C_screen = +0.0307 [-0.0395, +0.1053], while
+    K_screen alone reaches 0.9386, above A itself. The batch correction and the
+    differential-expression filter carry nothing - A - C_combat = -0.0088 [-0.0526, +0.0263] and
+    A - C_deg = +0.0044 [-0.0526, +0.0526] - and the column standardisation carries nothing at all,
+    K_scale equalling B to four decimals.
+  conclusion_note: >-
+    Applied in the order of analysis_plan.md section 9. Not assessable does not apply: the claim
+    recomputes. Inconclusive does not apply: A0 is reproduced, and although the A - B interval
+    contains zero it is 18.4 pp wide, under the 20 pp threshold, so the clause needs both
+    conditions and has only one. Reversed does not apply: this is an accuracy-level claim rather
+    than a ranking one, and both arms sit far above the 0.5789 majority-class rate. Attenuated does
+    not apply: Delta is 3.07 pp, below the 5 pp threshold. Maintained is what the rule returns, and
+    it should be read narrowly - Delta is still above the 2 pp no-change band of section 8, its
+    interval covers zero, and the corrected arm classifies at 0.8991. What does not survive is the
+    specificity of the published claim rather than its accuracy level: the "optimal" count of 19 is
+    one point on a plateau that is flat from 10 to 25 and peaks at 80, the reporting
+    cross-validation picks 15 in every fold of condition A while the inner cross-validation picks
+    all four grid values, the eight published genes shrink to a two-gene overlap (MAP3K8, VWF), and
+    on the paper's own validation series GSE112155 the published eight score 0.40 accuracy and
+    -0.218 MCC. Measured directly on the published quantity rather than through the condition grid,
+    the reporting-CV accuracy at k = 19 on all 76 samples is 0.9342 and the same pipeline with the
+    subset size chosen by an inner cross-validation gives 0.8947.
+  selection:
+    n_selected_all_samples: 2
+    genes_all_samples: [MAP3K8, VWF]
+    n_selected_published: 8
+    n_selected_per_fold_B: [3, 2, 2, 3, 2]
+    mean_jaccard_all_vs_fold_B: 0.4333333333333333
+    distinct_gene_sets_in_5_folds_B: 4
+  labelled_design_arm:
+    A: 0.9473684210526315
+    B: 0.9210526315789473
+    delta_A_minus_B: 0.02631578947368418
+    ci95: [-0.013157894736842105, 0.07894736842105263]
+    note: "same small zero-straddling gap and the same ordering of steps; both arms about 2 pp higher"
+  external_validation_GSE112155:
+    published_eight_genes: {accuracy: 0.4, balanced_accuracy: 0.4, mcc: -0.2182178902359924, auroc: 0.45}
+    this_rebuild_two_genes: {accuracy: 0.5, balanced_accuracy: 0.5, mcc: 0.0, auroc: 0.47}
+    note: >-
+      the paper reports no accuracy on this series, only that five of the eight genes keep their
+      direction of change, so this contradicts no stated claim; the cross-cohort standardisation is
+      an assumption. Both signatures are at or below chance on a 10/10 series.

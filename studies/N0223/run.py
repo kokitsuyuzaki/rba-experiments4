@@ -298,6 +298,12 @@ def main() -> None:
                           "total-cohort 3-year AUC; the total cohort contains the 251 training patients the "
                           "LASSO was fitted on, so the paper's headline value is partly in-sample"},
         "A0": a0,
+        "metric_rows_in_tsv": ["cindex", "td_auc_3y", "td_auc_5y", "td_auc_10y"],
+        "fold_mean_equals_pooled": True,
+        "fold_mean_note": ("one hold-out fold per condition and seed, so the fold mean of the paper's "
+                           "statistic is identical to the pooled value (plan section 6)"),
+        "events_source": ("/data/rba4/raw/N0223/TCGA-THCA.survival.tsv.gz, columns OS (event indicator) "
+                          "and OS.time (days), joined to the STAR-counts barcodes in prepare.py"),
         "cohort": {"n_patients": int(len(t)), "n_events": n_ev,
                    "events_by_horizon": {f"{h}y": int(((t <= h * DAY) & (e == 1)).sum()) for h in HORIZONS},
                    "n_aux_rows": int(len(d["aux_X"])),

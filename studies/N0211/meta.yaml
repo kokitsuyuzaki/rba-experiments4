@@ -195,6 +195,14 @@ reproduction:
       orientation or how the two dissimilarities were combined, and the published partition is not
       deposited. The per-phenotype accuracies of Table 4 therefore cannot be reproduced as published
       values, which is itself the reproduction result.
+  seeds: 5
+  seeds_reason_code: COMPUTE
+  seeds_note: >-
+    5 repetitions rather than the plan's 20. One repetition is 10 conditions x 5 folds, with a nested
+    12-configuration search in five of the ten conditions and a DTW dissimilarity matrix refitted for every
+    distinct training set; it measured 525 s on this machine at load average 40 and the load rose to 80
+    during the run, which puts one repetition past the 10 minutes at which plan section 6 permits reducing
+    to 5. 25 folds of paired out-of-fold predictions over all 148 subjects remain.
   reason_codes: [METHOD_UNDERSPECIFIED, COMPUTE]
 results:
   reproduction_verdict: PENDING

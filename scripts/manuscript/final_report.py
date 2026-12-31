@@ -175,7 +175,7 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で {nums['n_hits']} 件
 - 英文 PDF: `manuscript/manuscript.pdf`（DOCX: `manuscript/manuscript.docx`）
 - 和文 PDF: `manuscript/manuscript_jp.pdf`（DOCX: `manuscript/manuscript_jp.docx`）
 - 補足方法: `manuscript/supplementary_methods.pdf`
-- 補足表 S1–S10: `manuscript/supplementary/`
+- 補足表 S1–S11: `manuscript/supplementary/`
 - 主要図（PDF とベクター）: `manuscript/figures/fig1.pdf` – `fig6.pdf`
 """
     OUT.parent.mkdir(parents=True, exist_ok=True)

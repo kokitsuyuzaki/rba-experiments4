@@ -1,0 +1,58 @@
+{
+ "n_validation": 20,
+ "n_validation_KC": 10,
+ "reporting_cv_accuracy_by_k": {
+  "15": 0.9342105263157895,
+  "19": 0.9342105263157895,
+  "30": 0.8947368421052632,
+  "50": 0.9210526315789473
+ },
+ "k_chosen_on_reporting_cv": 15,
+ "inner_cv_accuracy_by_k": {
+  "15": 0.8947368421052632,
+  "19": 0.8947368421052632,
+  "30": 0.868421052631579,
+  "50": 0.8421052631578947
+ },
+ "k_chosen_by_inner_cv": 15,
+ "external_k_reporting": {
+  "k": 15,
+  "n_genes": 2,
+  "genes": [
+   "MAP3K8",
+   "VWF"
+  ],
+  "accuracy": 0.5,
+  "balanced_accuracy": 0.5,
+  "mcc": 0.0,
+  "auroc": 0.47
+ },
+ "external_k_inner": {
+  "k": 15,
+  "n_genes": 2,
+  "genes": [
+   "MAP3K8",
+   "VWF"
+  ],
+  "accuracy": 0.5,
+  "balanced_accuracy": 0.5,
+  "mcc": 0.0,
+  "auroc": 0.47
+ },
+ "external_published_eight": {
+  "genes": [
+   "AREG",
+   "BBC3",
+   "CDKN1A",
+   "DUSP2",
+   "JUN",
+   "LIF",
+   "MAP3K8",
+   "SMAD7"
+  ],
+  "accuracy": 0.4,
+  "balanced_accuracy": 0.4,
+  "mcc": -0.2182178902359924,
+  "auroc": 0.44999999999999996
+ }
+}

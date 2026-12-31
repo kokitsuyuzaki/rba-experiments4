@@ -36,6 +36,11 @@ def normalise(text: str) -> str:
     return _re.sub(r"\s+", " ", text.replace("\u00a0", " "))
 
 
+def squeeze(text: str) -> str:
+    """The same text with every space removed, for a language that writes none between its characters."""
+    return re.sub(r"\s+", "", text)
+
+
 def recompute() -> dict:
     """Derive the headline values straight from the per-study result files.
 
@@ -100,7 +105,11 @@ def main() -> int:
             v = str(ja[key]) if ("_jp." in name and key in ja) else str(val)
             if key == "reasons" or not v or len(v) < 2:
                 continue                              # free text and single digits are checked by the reader, not here
-            if v not in text:
+            # Japanese sets no spaces between characters, so a line break inside a word survives the collapse
+            # of whitespace runs as a space the source does not have. Comparing again with all whitespace
+            # removed catches that without weakening the check: a value absent from the document is still
+            # absent once the spaces are gone.
+            if v not in text and squeeze(v) not in squeeze(text):
                 bad.append(f"{name}: {key} = {v} does not appear")
     # an independent recomputation of the per-paper differences, as a check on the aggregation code
     try:

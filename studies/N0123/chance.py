@@ -36,7 +36,9 @@ def interval(d: pd.DataFrame, metric: str, n_boot: int = N_BOOT, seed: int = 0):
             i = g.integers(0, len(y), len(y))
             try:
                 per.append(evaluate(y[i], sc[i], pr[i])[metric])
-            except ValueError:
+            except (ValueError, IndexError):
+                # a resample of 65 rows from a 13/52 split can contain no minority sample at all, and the
+                # threshold metrics are then undefined; such a draw is dropped rather than scored as zero
                 continue
     return [float(np.mean(point)), *[float(x) for x in np.nanpercentile(per, [2.5, 97.5])]]
 

@@ -66,6 +66,15 @@
   "n_cohort": 504,
   "n_events": 16
  },
+ "metric_rows_in_tsv": [
+  "cindex",
+  "td_auc_3y",
+  "td_auc_5y",
+  "td_auc_10y"
+ ],
+ "fold_mean_equals_pooled": true,
+ "fold_mean_note": "one hold-out fold per condition and seed, so the fold mean of the paper's statistic is identical to the pooled value (plan section 6)",
+ "events_source": "/data/rba4/raw/N0223/TCGA-THCA.survival.tsv.gz, columns OS (event indicator) and OS.time (days), joined to the STAR-counts barcodes in prepare.py",
  "cohort": {
   "n_patients": 504,
   "n_events": 16,

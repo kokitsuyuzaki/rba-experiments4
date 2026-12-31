@@ -229,3 +229,61 @@ note on the study, because it remains true and is what the comparison measured. 
 numbers changed.
 
 This is what the audit is for, and it is reported in the manuscript rather than quietly fixed.
+
+## 2026-12-31 — the second verifier pass
+
+A second Verifier pass reported 26 findings against the manuscript and its tables. The substantive ones are
+recorded here with what was done.
+
+**Two verdicts were changed because they had been recorded on grounds the plan's clauses do not provide.** The
+plan fixes its criteria before the results are seen and applies its clauses in a stated order, so the remedy
+for a verdict reached on another ground is to apply the rule as written, not to widen the rule after the fact.
+Neither change was made to the plan.
+
+* **N0004** was recorded Inconclusive on the ground that the six methods lie within 0.2 pp of one another
+  under condition B, far inside each method's own interval, so the dataset cannot decide the ranking. That
+  reading is sound and is kept as a note, but the plan's Inconclusive clause fires only on a failed A0 or on a
+  Delta interval wider than 20 pp containing zero; this paper's A0 is `no_published_value` and its interval is
+  [0.00, +0.91] pp. The plan's Reversed clause does fire, because the proposed method is tied first under A
+  and fourth of six under B. Recorded **Reversed**.
+* **P0417** was recorded Reversed on the ground that the paper's headline significance claim does not survive
+  restoring the cohort the authors excluded after seeing its results. The plan's Reversed clause requires a
+  comparator to overtake the proposed method, and none does: BlockForest keeps the best mean and median rank
+  over all 21 cohorts. The Attenuated clause requires 5 pp or an advantage halved; the mean C index difference
+  moves 0.0266 → 0.0188, which is 0.78 pp and a ratio of 0.71. The plan states that its verdict concerns
+  predictive performance and not the paper's finding as a whole. Recorded **Maintained**, with the loss of
+  adjusted significance (Holm p 0.031 → 0.330, interval now covering zero) reported beside it, which is the
+  substantive result for that paper and is what the manuscript states.
+
+**Two steps were reclassified, which moved the central per-step result.** The split the per-step analysis
+turns on is whether a fitted step was allowed to see the labels. Two batch corrections were on the wrong side
+of it: N0203's surrogate variable analysis (design `model.matrix(~labels)` over all 602 samples) and N0061's
+ComBat (`mod = model.matrix(~subtype_group)` over all 378). Both were being counted as "fitted on the inputs
+alone" because the code classified by step family. They are now classified by what their design matrix
+contains, which is recorded in `scripts/visualization/common.py` with the evidence for each. The inputs-only
+maximum falls from 41.5 points to 4.2 and the labels-side maximum rises to 41.5. Both editions were rewritten,
+and the manuscript now states the reclassification and its size explicitly, because a reader applying the
+split to their own code has to make the same judgement.
+
+**The mechanical verdict audit had a dead clause.** `analyse.py` compared a raw difference on a 0–1 scale
+against 5 rather than 0.05, so the Attenuated clause never fired, and it took the absolute value, which would
+have called a five-point gain an attenuation. Fixed. With the clause live, three recorded Reversed verdicts
+are flagged against an implied Attenuated; these are not contradictions, because Reversed is applied before
+Attenuated and its other clauses — a corrected interval reaching chance, or a comparator overtaking — are not
+columns of the aggregated tables. The audit now distinguishes a verdict recorded earlier in the plan's order
+(consistent, resting on a clause checked in the study's own record) from one recorded later (a contradiction).
+
+**Several counts and framings were corrected**: the abstract named the AUROC maximum where the accuracy family
+is larger; the verdict breakdown included the held-out paper against a denominator that excluded it; one
+sentence attributed one paper's value to another; "that single step accounts for 51.6 points of 34.5" was
+arithmetically impossible, and the honest statement is that correcting that step alone overshoots the fully
+corrected arm; the search funnel attributed a retrieval cap to deduplication; the exclusion reasons are now
+grouped by kind of obstacle, which shows access (124) above the residual scope category (92), so the previous
+"access was not the main obstacle" is withdrawn; the self-reported-leak section over-read one genuine stated
+risk plus two plain methods sentences as three self-criticisms; the null-PCA simulation result was stated as
+an absolute where it is a median whose maximum is +0.070; and a cited self-correction's 0.987 was used as
+reassurance its own authors decline to give it.
+
+**Still outstanding** and recorded as such: twelve papers run below the plan's repetition floor and only two
+were recorded; the computed sensitivity analyses are not yet reported in the text; and the Methods promises
+that papers settled only by released code are counted separately throughout, which the text does not yet do.

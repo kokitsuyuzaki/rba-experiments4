@@ -31,6 +31,17 @@ def main():
     prim = read(T / "primary.tsv")
     prim = prim[prim.is_primary == 1] if "is_primary" in prim else prim
 
+    # S10 flattens the pre-specified sensitivity subsets: one row per subset and metric family, so a reader
+    # can see what dropping each class of paper does to every family rather than only to the two the text cites
+    import json
+    sj = json.loads((T / "summary.json").read_text()) if (T / "summary.json").exists() else {}
+    rows = []
+    for row in (sj.get("sensitivity") or []):
+        for f in row.get("by_family", []):
+            rows.append(dict(subset=row.get("subset"), note=row.get("note"), n_papers=row.get("n"),
+                             family=f.get("family"), n_in_family=f.get("n"), median=f.get("median")))
+    sens = pd.DataFrame(rows)
+
     # S5 and S6 are the two halves of the comparison: what the paper said, and what the two runs gave
     s5_cols = [c for c in ["study_id", "doi", "year", "journal", "metric", "published", "fidelity"] if c in st]
     s5 = st[s5_cols].merge(prim[["study_id", "A", "B"]] if len(prim) else pd.DataFrame(columns=["study_id", "A", "B"]),
@@ -54,7 +65,8 @@ def main():
         ) if len(perf) else perf,
         "S9_reasons": (tri[tri.decision != "eligible"][[c for c in ["study_id", "doi", "decision", "reason_code",
                                                                     "notes"] if c in tri]] if len(tri) else tri),
-        "S10_software": read(T / "software.tsv"),
+        "S10_sensitivity": sens,
+        "S11_software": read(T / "software.tsv"),
     }
     index = []
     for name, df in tables.items():

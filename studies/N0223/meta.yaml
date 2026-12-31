@@ -125,7 +125,21 @@ pipeline:
 primary:
   task: "overall survival of thyroid carcinoma patients, TCGA-THCA"
   model: "the 9-eRNA LASSO-Cox risk score"
-  metric: "time-dependent AUC at 3 years (survivalROC, method = KM)"
+  metric: td_auc_3y
+  metric_description: >-
+    cumulative/dynamic time-dependent AUC at 3 years, survivalROC's method = "KM", the estimator the paper
+    names; implemented in studies/N0223/pipeline.py:td_auc and pinned by tests/test_N0223.py to equal
+    roc_auc_score on the binary label (T <= t) when nothing is censored before the horizon
+  metric_in_metrics_tsv: >-
+    `td_auc_3y`, alongside td_auc_5y, td_auc_10y and cindex, in
+    results/reproduction/N0223_metrics.tsv. rba4.metrics.evaluate(task="survival") emits only the C-index,
+    so the time-dependent AUC rows are written by studies/N0223/run.py:append_paper_metric_rows from the
+    stored out-of-fold predictions rather than by changing the shared library.
+  fold_mean_equals_pooled: true
+  fold_mean_note: >-
+    each repetition is a single 1:1 hold-out, so there is exactly one fold per condition and seed and the
+    fold mean of the paper's statistic is identical to the pooled value; plan section 6 asks for both only
+    when they differ
   published_value: 0.813
   published_value_source: >-
     Results > Validation the risk signature in total cohort, "AUC = 0.813 in 3 year"; pre-registered as the
@@ -225,7 +239,8 @@ results:
     A surrogate universe that does not contain the paper's genes cannot rediscover the paper's signature,
     which is exactly why the A-versus-B contrast on it is reported as evidence about the mechanism and not
     as a verdict on the paper.
-  primary_metric: "time-dependent AUC at 3 years (survivalROC method = KM)"
+  primary_metric: td_auc_3y
+  primary_metric_description: "time-dependent AUC at 3 years (survivalROC method = KM)"
   A0_total_cohort_auc_3y: 0.7467
   published_total_cohort_auc_3y: 0.813
   surrogate_A_auc_3y: 0.5457

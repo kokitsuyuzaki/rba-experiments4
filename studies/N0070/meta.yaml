@@ -7,45 +7,239 @@ year: 2024
 journal: Journal of Biological Engineering
 field: transcriptomics
 data:
-  accession: GSE25628, GSE51981, GSE7305 (training); GSE141549, GSE58178 (independent validation)
+  accession: "GSE25628; GSE51981 (eutopic training cohort); GSE7305 (ectopic training cohort); GSE141549, GSE58178 (independent validation)"
   source: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE25628
-  files: GSE25628_RAW.tar (22 CEL), GSE51981_RAW.tar (148 CEL), GSE7305_RAW.tar (20 CEL) plus the three series matrices
+  files: >-
+    GSE25628_RAW.tar (22 CEL), GSE51981_RAW.tar (148 CEL), GSE7305_RAW.tar (20 CEL), the three series
+    matrices, and two supplementary files of the paper itself
+    (13036_2024_437_MOESM1_ESM.doc = Supplement Table 1, 13036_2024_437_MOESM3_ESM.tif = Supplement Figure 1)
   n_samples: 125
-  n_features: 10
-  target: endometriosis eutopic endometrium (85) vs normal control (40); labels from the disease state characteristic of GSE25628 and the endometriosis/no endometriosis plus uterine-pelvic-pathology characteristics of GSE51981
+  n_features: 23
+  target: >-
+    endometriosis eutopic endometrium (85) vs normal control (40). Labels from the "disease state"
+    characteristic of GSE25628 ("Normal (eutopic)" = patient eutopic endometrium, 8; "Normal (control)" = 6)
+    and from the source name of GSE51981 (77 endometriosis; 34 non-endometriosis with no uterine/pelvic
+    pathology, which is the paper's control count).
+  n_features_note: >-
+    23 is the modelling matrix, not the array: the candidate features are the disulfidptosis gene
+    universe summarised to gene level, of which the paper's selection keeps 20 and then 10.
+    The input to the audited steps is the probe-level CEL data, 247,899 PM probes on HG-U133A 2.0 and
+    604,258 on HG-U133 Plus 2.0.
+  download_ok: "yes"
+  download_bytes: 918473447
 code:
   url: ""
-  note: no code or repository is given; the paper names affy, WGCNA, limma, rms, glmnet, kernlab/e1071/caret and xgboost in R
+  note: >-
+    no code or repository is given; the paper names affy, WGCNA, limma, rms, glmnet, kernlab/e1071/caret
+    and xgboost in R
 leakage:
   classes: [L1, L2]
   evidence_level: E2
+  evidence_note: >-
+    E2 rather than E1: no single sentence says "we selected before splitting". The order is fixed by the
+    structure of the Methods -- RMA is applied in "Data collection, pre-processing and normalization",
+    the limma screen in "Identification of DEGs" and the overlap with the disulfidptosis genes in
+    "Screening for disulfidptosis-related DEGs", all over the training cohorts as a whole, and the 80/20
+    split is introduced only in the machine-learning section, after the correlation filter, in the same
+    paragraph as the models -- and by the Results, which report the 20 disulfidptosis-related DEGs and the
+    10 survivors of the correlation filter as cohort-level counts before any split is mentioned.
   quotes:
-    - section: Materials and methods - Construction of disulfidptosis-related diagnosis model based on machine learning
-      text: "In addition, the datasets were divided into a derivation set and a testing set according to the ratio of 80% and 20%. Model training and hyperparameter tuning were conducted on the derivation set (80%)."
-    - section: Materials and methods - Identification of DEGs
-      text: "Specifically, DEGs in EMs patients were screened by the R"
-    - section: Materials and methods - Data collection, pre-processing and normalization
-      text: "background correction, complete log2 transformation, quantile normalization, and median polish algorithm summarization."
+    - section: "Materials and methods > Data collection, pre-processing and normalization"
+      text: >-
+        Subsequently, the 'affy' package in R software (version 4.3.0) was applied to conduct multi-array
+        analysis (RMA) background correction, complete log2 transformation, quantile normalization, and
+        median polish algorithm summarization.
+    - section: "Materials and methods > Identification of DEGs"
+      text: >-
+        Specifically, DEGs in EMs patients were screened by the R "limma" package with a threshold of
+        P-value < 0.05 and |log2 fold change (FC)| >1.
+    - section: "Materials and methods > Screening for disulfidptosis-related DEGs, PPI analysis and correlation analysis"
+      text: >-
+        we overlapped the disulfidptosis-related genes with DEGs in eutopic and ectopic endometrium tissues
+        of EMs, separately (P < 0.05 and |log2FC)|>0.2, which were designated as the disulfidptosis-related DEGs.
+    - section: "Materials and methods > Construction of disulfidptosis-related diagnosis model based on machine learning"
+      text: >-
+        To further conduct the multivariable DEGs selection, we first eliminated the high mean absolute
+        correlation of DEGs by using the correlation matrix method. For each DEGs, the mean absolute
+        correlation based on the pair-wise correlations was calculated. If a pair-wise correlation was > 0.7,
+        the DEGs with greater absolute correlation were removed by using the caret package in R
+    - section: "Materials and methods > Construction of disulfidptosis-related diagnosis model based on machine learning"
+      text: >-
+        In addition, the datasets were divided into a derivation set and a testing set according to the ratio
+        of 80% and 20%. Model training and hyperparameter tuning were conducted on the derivation set (80%).
+    - section: "Materials and methods > Construction of disulfidptosis-related diagnosis model based on machine learning"
+      text: "The optimized models are cross-validated and then evaluated in the testing sets(20%)"
+    - section: "Results > Screening disulfidptosis-related signature genes of EMs by machine learning"
+      text: >-
+        Accordingly, 10 eutopic disulfidptosis-related DEGs and 11 ectopic disulfidptosis-related DEGs were
+        retained (Supplement Fig. 1).
+    - section: "Results > Identification of disulfidptosis-related DEGs"
+      text: >-
+        Totally, there were 20 disulfidptosis-related DEGs in eutopic endometrium tissues of EMs, in which
+        ten genes were up-regulated and ten genes were down-regulated (Fig. 4A-C).
   paths:
-    L1: the disulfidptosis-related differentially expressed genes that become the models' candidate features, and the correlation filter applied to them, are computed on every training-cohort sample and label before the 80/20 split whose test half is reported in Table 2
-    L2: RMA quantile normalisation and median-polish summarisation are fitted across all arrays of the training cohorts at once, so each held-out array contributes to the normalisation applied to it
+    qnorm: >-
+      L2. RMA's quantile normalisation and median-polish summarisation are cross-array steps: the reference
+      distribution is the mean of the sorted intensity vectors of every array in the batch, and the probe
+      affinities of each probeset are fitted over every array. Each held-out array therefore contributes to
+      the normalisation and the summarisation applied to it. The per-array half of RMA -- the convolution
+      background correction and the log2 -- uses nothing from other arrays and is left in place in every
+      condition.
+    degs: >-
+      L1. The limma moderated t and the |log2FC| > 0.2 cut that define the disulfidptosis-related DEGs are
+      computed on all 125 arrays and all 125 labels, and the surviving genes are the model's only candidate
+      features.
+    corfilt: >-
+      L2. caret::findCorrelation at r > 0.7 is computed from the correlation matrix of all 125 arrays. It
+      uses no labels, so it is an unsupervised all-sample step, and it is kept separate from the limma step
+      precisely so the supervised and unsupervised paths can be told apart (analysis plan section 10).
   not_leakage:
-    - the log2 transformation is per-value and is left in place in every condition
-    - WGCNA module detection feeds the enrichment narrative, not the classifier's features
+    - "the RMA convolution background correction is fitted per array"
+    - "the log2 transformation is per value"
+    - >-
+      the disulfidptosis gene universe is an external list taken from prior studies, not fitted on this
+      cohort
+    - >-
+      the hyperparameter search is inside the derivation set by the paper's own description, so it is not
+      one of the audited paths and no "tuning" condition is run
+  noted_not_audited:
+    - >-
+      GSE25628 (HG-U133A 2.0) and GSE51981 (HG-U133 Plus 2.0) are different array designs and the paper
+      applies no batch correction before pooling them into one 125-sample cohort. That is a confound in the
+      published analysis, not a leak, and it is held identical in every condition here.
+    - >-
+      WGCNA module detection and the PPI/CytoHubba hub-gene selection feed the enrichment narrative and the
+      nomogram story, not the Table 2 models, and are not audited.
+    - "the ectopic task and the two independent validation cohorts (GSE141549, GSE58178) are not audited"
 pipeline:
-  preprocessing: affy RMA background correction, log2 transformation, quantile normalisation and median-polish summarisation over all arrays
-  feature_selection: limma differential expression (P < 0.05, |log2FC| > 1) on all training samples, intersected with disulfidptosis-related genes, then a caret correlation filter removing members of pairs with r > 0.7, leaving 10 eutopic candidates
+  preprocessing: >-
+    affy RMA (background correction, log2, quantile normalisation, median-polish summarisation) over all
+    arrays of each training cohort
+  feature_selection: >-
+    limma differential expression intersected with the disulfidptosis gene list at P < 0.05 and
+    |log2FC| > 0.2 (20 eutopic genes), then caret's correlation filter at r > 0.7 (10 genes)
   dimension_reduction: none
-  model: binary logistic regression, LASSO, SVM-RFE and XGBoost, with the intersection of their selections combined into a nomogram
+  model: >-
+    binary logistic regression, LASSO, SVM-RFE and XGBoost; the intersection of their selections becomes a
+    seven-gene signature and a nomogram
   cv: holdout 80/20, with 10-fold cross-validation for tuning inside the derivation set
 primary:
-  task: endometriosis versus normal control in eutopic endometrial tissue (GSE25628 + GSE51981 training cohort)
-  model: LASSO (highest testing-set AUC in Table 2, tied with XGBoost)
-  metric: AUC
+  task: endometriosis versus normal control in eutopic endometrial tissue (GSE25628 + GSE51981)
+  model: LASSO
+  metric: auroc
   published_value: 0.846
-  published_claim: "Model training and hyperparameter tuning were implemented on 80% of the data using a ten-fold cross-validation method, and tested in the testing sets which determined the excellent diagnostic performance of these models by six indicators (Sensitivity, Specificity, Positive Predictive Value, Negative Predictive Value, Accuracy, and Area Under Curve)."
+  published_claim: >-
+    Table 2, "The predictive performance of machine learning models on testing set", in eutopic endometrial
+    tissue: LASSO sensitivity 0.75, specificity 0.765, PPV 0.6, NPV 0.867, accuracy 0.76, AUC 0.846.
   claim_type: discrimination_level
-  note: the abstract gives no number; Table 2 reports four models for eutopic tissue (BLR 0.809, LASSO 0.846, SVM-RFE 0.816, XGBoost 0.846) and the paper singles out none as best, so the highest eutopic AUC is taken as the representative value
+  cv_type: holdout
+  note: >-
+    the abstract gives no number; Table 2 reports four models for eutopic tissue (BLR 0.809, LASSO 0.846,
+    SVM-RFE 0.816, XGBoost 0.846) and singles out none as best, so the highest eutopic AUC is the
+    representative value and LASSO is named as the model for it (XGBoost ties and is reported too).
+  secondary_published_values:
+    accuracy_lasso: 0.76
+    sensitivity_lasso: 0.75
+    specificity_lasso: 0.765
+    n_disulfidptosis_related_degs_eutopic: 20
+    n_after_correlation_filter_eutopic: 10
+    signature_genes: [ACTB, GYS1, IQGAP1, MYH10, NUBPL, SLC7A11, TLN1]
 reproduction:
-  fidelity: ""
-  note: "to be filled in after the pipeline is written"
+  fidelity: F3
+  fidelity_note: >-
+    the authors' data (their CEL files, their cohort, their thresholds, their four algorithms) re-implemented
+    from the text, with the assumptions listed below. No code was released.
+  assumptions:
+    gene_universe: >-
+      The paper never lists the disulfidptosis-related genes, citing only "previous studies [6, 20-23]"
+      ([6] is Liu X et al., Nat Cell Biol 2023;25:404-14). The universe used here is the 24-gene set that
+      paper's programme is conventionally reduced to. It is checkable: Supplement Table 1 of this paper
+      names 22 genes and marks each as eutopic and/or ectopic, those 22 are exactly the assumed 24 minus
+      NDUFA11 and MYL6, and they split 20 eutopic / 16 ectopic, which are the paper's own counts. NDUFA11
+      has no probeset shared by both array designs, so 23 genes enter the matrix.
+    normalisation_scope: >-
+      RMA is run per platform over the 125 cohort arrays. affy cannot normalise two array designs together,
+      and the paper does not say whether its RMA call included GSE25628's eight ectopic arrays; they are
+      excluded here so that the arrays the step is fitted on are exactly the arrays under audit.
+    probeset_collapse: >-
+      probesets of one gene are averaged. The paper does not say. Of the six rules tried (mean, maximum mean
+      expression, maximum IQR, maximum variance, median, first probeset) only the mean returns the paper's
+      own 20 disulfidptosis-related DEGs exactly, so it is the rule used; none of the six returns the
+      paper's ten genes after the correlation filter.
+    out_of_sample_summarisation: >-
+      a held-out array is quantile-normalised against the reference fitted on the training arrays and given
+      the chip effect median_j(y_ij - overall - affinity_j) with the training arrays' probe affinities --
+      frozen-RMA in form. The same rule is used for training and held-out arrays, so A and B differ only in
+      which arrays the reference and the affinities came from.
+    split: >-
+      StratifiedShuffleSplit at 20 per cent, stratified by class only. The paper says only "80% and 20%";
+      its Table 2 arithmetic (8 positives, 17 negatives in a 25-sample test set) is consistent with a
+      class-stratified draw whose positive class is the control group.
+    hyperparameters: >-
+      library defaults where the paper is silent: LogisticRegressionCV(penalty="l1", cv=10, scoring="roc_auc"),
+      plain logistic regression for BLR, RFECV(SVC(kernel="linear"), cv=10) for SVM-RFE, XGBClassifier()
+      defaults. Each tunes on the rows it is fitted on, which is the paper's own description.
+  cohort_check:
+    n: 125
+    classes: {EMs: 85, control: 40}
+    paper_table_1: {EMs: 85, control: 40}
+    datasets: {GSE25628: 14, GSE51981: 111}
+    label_coding: >-
+      Table 2's own arithmetic fixes the coding. Sensitivity 0.75, specificity 0.765, PPV 0.6, NPV 0.867 and
+      accuracy 0.76 are consistent only with TP 6, FN 2, TN 13, FP 4 -- 8 positives and 17 negatives in a
+      25-sample test set. A stratified fifth of 85 EMs and 40 controls is 17 EMs and 8 controls, so the
+      paper's "positive" is the control group, not the disease group. The code here uses 0 = EMs, 1 = control
+      so that sensitivity and specificity are reported on the same class as Table 2.
+  pipeline_check:
+    summarisation_vs_affy_rma: >-
+      the Python quantile normalisation plus median polish, fitted on all 125 arrays, reproduces
+      affy::rma() run on the same arrays in prepare.R to a median absolute difference of 2.3e-4 log2 on
+      HG-U133A 2.0 and 9.5e-5 on HG-U133 Plus 2.0 (maximum 0.019). The quantile normalisation alone matches
+      preprocessCore::normalize.quantiles to a median relative difference of 7e-5.
+    correlation_filter_vs_caret: >-
+      find_correlation() is a transcription of caret:::findCorrelation_exact and returns caret's own answer
+      on all 30 random correlation matrices tested (tests/test_N0070.py re-runs 12 of them against the
+      installed caret).
+    degs_chain: >-
+      REPRODUCED EXACTLY. The all-sample limma screen at P < 0.05 and |log2FC| > 0.2 inside the universe
+      returns 20 genes, and they are gene-for-gene the 20 that Supplement Table 1 marks as eutopic
+      disulfidptosis-related DEGs, with none missing and none extra. The three universe genes that fail
+      (MYL6, RPN1, FLNB) are exactly the three the supplement does not mark eutopic.
+    correlation_filter_chain: >-
+      NOT REPRODUCED. The paper keeps 10 of the 20; rerunning its stated filter here keeps 9, of which 6 are
+      among the paper's 10 (its ACTB, ACTN4, IQGAP1 and LRPPRC are dropped here, and DSTN, MYH9 and NCKAP1
+      are kept instead). The paper's ten cannot be the output of caret::findCorrelation at 0.7 on this
+      matrix, because IQGAP1 and LRPPRC correlate at 0.738 here and the filter would have to drop one of
+      them. Pearson and Spearman, the all-sample, EMs-only and GSE51981-only matrices, caret's exact and
+      fast branches, and all six probeset-collapse rules were tried; the best overlap with the paper's ten
+      is 7. Recorded as METHOD_UNDERSPECIFIED for this link, and handled by running the published ten genes
+      as their own arm (A_pub) rather than by tuning anything.
+  a0: A_pub
+  a0_note: >-
+    A_pub is the paper's order of operations with the paper's own ten genes (Supplement Figure 1A) and
+    all-sample RMA; it is the closest rerun of the published model, because the gene set is the one link
+    that does not reproduce. Condition A is the same order of operations with the nine genes the paper's
+    stated procedure yields here, and is the corner of the A/B comparison.
+  a0_value: 0.9221
+  metric: auroc
+  n_folds: 20
+  seeds: 20
+  repetitions_note: >-
+    20 repetitions of the paper's 80/20 holdout, as the plan requires. The paper reports one draw.
+results:
+  reproduction_verdict: reproduced
+  reproduction_verdict_note: >-
+    A_pub gives AUROC 0.9221 against the published 0.846, a gap of 7.6 pp, which on its own would be
+    "partial". The plan's section 7 also counts a value inside A0's 95 per cent interval as reproduced, and
+    the interval of A_pub across the 20 holdout draws is [0.826, 0.993], which contains 0.846. Condition A,
+    the procedure rerun with its own nine genes, gives 0.8842, 3.8 pp from the published value, which is
+    reproduced on the 5 pp rule as well. Nothing was tuned towards either figure. The gap is explained by
+    the size of a single 80/20 draw: the test set is 25 samples and AUROC across the 20 draws ranges from
+    0.809 to 1.000 with a standard deviation of 0.048, so one draw fixes the second decimal at best.
+  conclusion_verdict: Maintained
+  conclusion_verdict_note: >-
+    Plan section 9 applied from the top. Not assessable: no, the claim is recomputable. Inconclusive: no,
+    A0 reproduced. Reversed: no, the claim is a discrimination claim and both arms sit far above chance.
+    Attenuated: no, Delta is negative. Maintained is therefore the verdict, and it is the strong form of
+    it: confining all three fitted steps to the derivation set does not lower the AUROC of any of the four
+    models, and raises it for three of them.

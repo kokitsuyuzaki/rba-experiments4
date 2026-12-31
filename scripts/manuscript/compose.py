@@ -48,6 +48,8 @@ def collect() -> dict:
         n_search=ints(n_search),
         n_queries=ints(log.query_id.nunique()) if "query_id" in log else "",
         n_hits=ints(log.hits.sum()) if "hits" in log else "",
+        n_fetched=ints(log.fetched.sum()) if "fetched" in log else "",
+        n_not_fetched=ints(log.not_fetched.sum()) if "not_fetched" in log else "",
         n_fulltext=ints(n_fulltext),
         n_screened_flagged=ints(len(cand)),
         n_triaged=ints(len(triage)),
@@ -116,7 +118,10 @@ def collect() -> dict:
         sb = pd.read_csv(stab, sep="\t")
         if len(sb):
             v = sb.jaccard_A_vs_B.sort_values()
-            d.update(stab_n=ints(sb.study_id.str.replace("_state", "", regex=False).nunique()),
+            # a study id may carry a suffix naming which of its measurements a row is (_state, _cox, _de);
+            # the paper count must not double-count a paper that contributed two
+            papers = sb.study_id.str.replace(r"_[a-z]+$", "", regex=True).nunique()
+            d.update(stab_n=ints(papers), stab_rows=ints(len(sb)),
                      stab_lo=f"{v.iloc[0]:.2f}", stab_hi=f"{v.iloc[-1]:.2f}",
                      stab_median=f"{v.median():.2f}")
     # The clearest conclusion reversal: a survival signature's advantage over the clinical baseline, with and
@@ -130,6 +135,12 @@ def collect() -> dict:
                  rev_bd=f"{bd[0]:+.3f}", rev_bd_lo=f"{bd[1]:+.3f}", rev_bd_hi=f"{bd[2]:+.3f}")
     except Exception as e:
         print(f"P0040 reversal facts not read: {type(e).__name__}")
+    # the paper that bounded its own leakage on one fold, so the sentence comparing the two cites its own number
+    b = prim[(prim.study_id == "P0085") & (prim.is_primary == 1)]
+    if len(b):
+        d["selfbound_measured"] = pp(b.iloc[0].delta)
+        d["selfbound_metric"] = b.iloc[0].metric
+
     # papers that name a leak of their own: what the named step was worth, and what the unnamed step was worth
     named = {"N0097": ("quantile", "pcut"), "P0783": ("relief", "tuning"), "N0203": ("minmax", "sva")}
     nm = []
@@ -146,6 +157,9 @@ def collect() -> dict:
         d["named_papers"] = ints(len(nm))
         d["named_said_max"] = pp(max(abs(x[1]) for x in nm))
         d["named_other_max"] = pp(max(x[2] for x in nm))
+        for sid, said, other in nm:                 # each paper's own pair, so no sentence borrows another's
+            d[f"named_{sid}_said"] = pp(abs(said))
+            d[f"named_{sid}_other"] = pp(other)
 
     # the two papers where an all-sample correction was given the outcome as a covariate of its own design
     lab = {"N0203": "sva", "N0061": "combat"}
@@ -181,6 +195,8 @@ def collect() -> dict:
             byk = null.groupby("kind").delta.median()
             if "pca" in byk.index:
                 d["sim_null_pca"] = f"{byk['pca']:+.3f}"
+                d["sim_null_pca_max"] = f"{null[null.kind == 'pca'].delta.max():+.3f}"
+                d["sim_null_pca_cells"] = ints(int((null.kind == "pca").sum()))
         real = sm[sm.n_informative > 0]
         if len(real):
             r = real.groupby("kind").delta.median()
@@ -188,11 +204,49 @@ def collect() -> dict:
                               ("scale", "standardise")):
                 if name in r.index:
                     d[f"sim_real_{key}"] = f"{r[name]:+.3f}"
+    # the largest change in any bounded family, so the abstract does not name the smaller of two maxima
+    fams = {f["family"]: f for f in (s.get("by_family") or [])}
+    bounded = {"accuracy", "auroc", "cindex", "mcc", "correlation"}   # see visualization/common.py
+    bd = [f for n, f in fams.items() if n in bounded and f.get("max_drop") is not None]
+    if bd:
+        big = max(bd, key=lambda f: f["max_drop"])
+        d["both_max_drop"] = pp(big["max_drop"])
+        d["both_max_family"] = big["family"]
+
+    # How many repetitions each paper actually ran, against the plan's floor. A deterministic scheme -- leave
+    # one out, or a fixed published split -- has nothing to repeat and is counted separately from a randomised
+    # scheme run below the floor, which is a deviation and is reported as one.
+    if "n_seeds" in prim:
+        det = prim[prim.n_seeds <= 1]
+        rnd = prim[prim.n_seeds > 1]
+        d["reps_deterministic"] = ints(len(det))
+        d["reps_below_floor"] = ints(int((rnd.n_seeds < 20).sum()))
+        d["reps_below_reduced"] = ints(int((rnd.n_seeds < 5).sum()))
+        d["reps_at_floor"] = ints(int((rnd.n_seeds >= 20).sum()))
+        d["reps_min"] = ints(int(rnd.n_seeds.min())) if len(rnd) else ""
+
+    # The sensitivity analyses the plan requires, so the text can state what each subset does to the result
+    for row in (s.get("sensitivity") or []):
+        tag = {"all": "all", "excluding E3": "noe3", "excluding F3": "nof3",
+               "excluding single splits": "nosplit", "reproduced only": "repro"}.get(row.get("subset"))
+        if not tag:
+            continue
+        d[f"sens_{tag}_n"] = ints(row.get("n", 0))
+        for f in row.get("by_family", []):
+            if f["family"] in ("accuracy", "auroc"):
+                d[f"sens_{tag}_{f['family']}"] = pp(f["median"])
+
     ca = s.get("conclusion_audit") or {}
+    if ca:
+        d["verdict_pending_clause"] = ints(int(ca.get("n_flagged", 0)) - int(ca.get("n_contradictions", 0)))
     if ca.get("n_recorded"):
         d.update(verdict_recorded=ints(ca["n_recorded"]), verdict_checked=ints(ca["n_checked"]),
                  verdict_contradictions=ints(ca["n_contradictions"]))
-        vc = st[st.has_results == True].conclusion_verdict.fillna("") if "conclusion_verdict" in st else None
+        # The sentence that carries this breakdown gives the number of papers with a representative pooled
+        # comparison, so a paper held out of the pooled statistics must not appear in the counts: its verdict
+        # is stated on its own, where the reason it is held out is stated with it.
+        adj = st[(st.has_results == True) & (st.in_summary != False)]
+        vc = adj.conclusion_verdict.fillna("") if "conclusion_verdict" in st else None
         if vc is not None:
             counts = vc[vc != ""].value_counts()
             for k, v in counts.items():
@@ -219,7 +273,7 @@ def collect() -> dict:
         d["n_fields_rebuilt"] = ints(s["fields_rebuilt"])
     if len(abl):
         sys.path.insert(0, str(R / "scripts/visualization"))
-        from common import step_family, MULTI, BOUNDED
+        from common import step_family, sees_labels, MULTI, BOUNDED
         fams = abl.condition.map(step_family)
         d["ablation_families"] = ints(fams[~fams.isin(MULTI | {"other"})].nunique())
 
@@ -227,6 +281,7 @@ def collect() -> dict:
         # Only the K conditions of each paper's own primary dataset and metric are used, so families are not
         # compared across metrics and a paper does not count once per metric.
         k = abl[abl.condition.str.startswith("K_")].copy()
+        k["step"] = k.condition.str.replace("^K_", "", regex=True)
         k["fam"] = k.condition.map(step_family)
         k = k.merge(prim[["study_id", "dataset", "metric", "family"]], on=["study_id", "dataset", "metric"])
         k = k[~k.fam.isin(MULTI | {"other"}) & k.family.isin(BOUNDED)]
@@ -244,10 +299,13 @@ def collect() -> dict:
                 d["step_scaling_median"] = f"{by.loc['scaling', 'median']:.1f}"
                 d["step_scaling_papers"] = ints(by.loc["scaling", "papers"])
 
-            # the split that holds across the most papers: whether the step is allowed to see the labels
-            uses = {"supervised selection", "model selection"}
-            k["sees"] = np.where(k.fam.isin(uses), "labels",
-                                 np.where(k.fam == "resampling", "resampling", "inputs"))
+            # The split that holds across the most papers: whether the step is allowed to see the labels.
+            # A batch correction whose design matrix was given the outcome belongs on the labels side however
+            # the step is named, so sees_labels() is consulted rather than the step family alone; see
+            # visualization/common.py for the two such steps and the record each is read from.
+            k["sees"] = ["labels" if sees_labels(r.study_id, r.step, r.fam)
+                         else ("resampling" if r.fam == "resampling" else "inputs")
+                         for r in k.itertuples()]
             g = k.groupby("sees").pts.agg(["median", "max"]).join(
                 k.groupby("sees").study_id.nunique().rename("papers"))
             for key, row in (("inputs", "inputs"), ("labels", "labels"), ("resampling", "resampling")):
@@ -255,12 +313,39 @@ def collect() -> dict:
                     d[f"sees_{key}_median"] = f"{g.loc[row, 'median']:.2f}"
                     d[f"sees_{key}_max"] = f"{g.loc[row, 'max']:.1f}"
                     d[f"sees_{key}_papers"] = ints(g.loc[row, "papers"])
+                    d[f"sees_{key}_conditions"] = ints(int((k.sees == row).sum()))
+            # Points of one metric are not points of another, so the same split is also reported inside each
+            # metric family that carries enough papers to have a median at all. The pooled figures above are
+            # kept for the text that compares the three groups with each other, where every group is pooled
+            # the same way; a family figure is what a sentence about a size in points should cite.
+            for fam_name, tag in (("accuracy", "acc"), ("auroc", "auc")):
+                kf = k[k.family == fam_name]
+                if kf.study_id.nunique() < 3:
+                    continue
+                gf = kf.groupby("sees").pts.agg(["median", "max"]).join(
+                    kf.groupby("sees").study_id.nunique().rename("papers"))
+                for key in ("inputs", "labels", "resampling"):
+                    if key in gf.index:
+                        d[f"sees_{key}_{tag}_median"] = f"{gf.loc[key, 'median']:.2f}"
+                        d[f"sees_{key}_{tag}_max"] = f"{gf.loc[key, 'max']:.1f}"
+                        d[f"sees_{key}_{tag}_papers"] = ints(gf.loc[key, "papers"])
 
     # the reason codes behind the papers that were read and excluded
     if "reason_code" in triage:
         rc = triage.loc[triage.decision == "excluded", "reason_code"].fillna("").str.strip()
         rc = rc[rc != ""].value_counts()
         d["reasons"] = "; ".join(f"{k} {v}" for k, v in rc.head(8).items())
+        # The codes answer different questions, so the prose compares groups of them rather than setting one
+        # code against another: a paper excluded for access is excluded for access whichever access code it
+        # carries, and OTHER is a residual that holds several unrelated reasons at once.
+        groups = {"access": ("DATA_REQUEST", "DATA_NONPUBLIC", "DATA_LINK_DEAD", "RAW_MISSING",
+                             "LABEL_MISSING"),
+                  "design": ("NO_CV_METRIC", "LEAK_ABSENT", "METHOD_UNDERSPECIFIED", "NO_OOS_EXTENSION"),
+                  "scope": ("OTHER",),
+                  "compute": ("COMPUTE",)}
+        for name, codes in groups.items():
+            d[f"reasons_{name}"] = ints(int(sum(rc.get(c, 0) for c in codes)))
+        d["reasons_total"] = ints(int(rc.sum()))
         for k, v in rc.items():
             d[f"reason_{k.lower()}"] = ints(v)
     return d

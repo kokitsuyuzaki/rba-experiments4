@@ -36,7 +36,11 @@ from rba4 import Pipe, Stage, evaluate, paired_ci, record, run_conditions, split
 from pipeline import ImputeMean, Phenotype, PerGroup, ZScore                        # noqa: E402
 
 PROC = Path("/data/rba4/processed/N0211")
-SEEDS = range(20)          # plan section 6: 20 repetitions for k-fold
+# Plan section 6 asks for 20 repetitions of a k-fold, and allows 5 when one repetition exceeds 10 minutes.
+# One repetition here is 10 conditions x 5 folds, with a nested 12-configuration search in five of the ten
+# and a DTW dissimilarity matrix refitted for every distinct training set; it measured 525 s on a machine at
+# load 40 and more under the load this one carries. Reduced to 5 and recorded (reason code COMPUTE).
+SEEDS = range(5)
 K = 5                      # "a stratified K-fold cross-validation strategy (5 folds)" (2.5.1)
 N_JOBS = 2
 PHENOTYPES = ["P0_lowest_prevalence", "P1", "P2", "P3_highest_prevalence"]

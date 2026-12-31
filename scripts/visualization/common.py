@@ -50,6 +50,22 @@ BOUNDED = {"accuracy", "auroc", "cindex", "mcc", "correlation"}
 #: conditions that move more than one step, and so belong to the interaction analysis, not the per-step one
 MULTI = {"several steps at once"}
 
+#: (study, step) pairs whose batch correction was handed the outcome as a covariate of its own design matrix.
+#: Such a step is fitted on the inputs of every sample AND told every sample's class, so grouping it with
+#: scaling and normalisation -- steps that never see a label -- would put the two largest effects in this audit
+#: on the wrong side of the split the per-step analysis turns on. Each pair is read off the study's own record:
+#:   N0203  KnowSeq batchEffectRemoval(method = "sva") with design model.matrix(~labels) over all 602 samples;
+#:          studies/N0203/notes.md classifies it "L2 with an L1 component" for exactly this reason.
+#:   N0061  sva::ComBat(..., mod = model.matrix(~subtype_group)) over all 378 samples; the study also runs the
+#:          same correction over all samples WITHOUT the labels, which is worse than fitting in-fold, so the
+#:          label in the design and not the scope of the fit is what the effect is.
+LABEL_AWARE = {("N0203", "sva"), ("N0061", "combat")}
+
+
+def sees_labels(study_id: str, step: str, family: str) -> bool:
+    """Whether the fitted step was allowed to see the outcome of the samples it was fitted on."""
+    return family in {"supervised selection", "model selection"} or (study_id, step) in LABEL_AWARE
+
 
 def step_family(condition: str) -> str:
     """Map a C_<stage> or K_<stage> condition name to a preprocessing family.

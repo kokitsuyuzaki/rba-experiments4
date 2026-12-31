@@ -9,40 +9,163 @@ field: transcriptomics
 data:
   accession: "TCGA-GBM;TCGA-LGG;GSE16011;GSE43378;CGGA_693;CGGA_325"
   source: "https://gdc.xenahubs.net/download/TCGA-LGG.star_counts.tsv.gz"
-  files: "TCGA-GBM and TCGA-LGG STAR counts and survival from the UCSC Xena GDC hub, plus GSE16011 and GSE43378 series matrices; the two CGGA cohorts could not be retrieved"
-  n_samples: ""
-  n_features: 60660
-  target: "overall survival of glioma patients"
+  files: >-
+    TCGA-GBM and TCGA-LGG STAR counts (and GBM star_tpm) and survival from the UCSC Xena GDC hub;
+    GSE16011 (GPL8542, Entrez-id probes) and GSE43378 (GPL570) series matrices; the GPL570 platform
+    annotation from GEO acc.cgi; the gencode v36 gene probemap from Xena; MSigDB hallmark gene sets;
+    and the paper's own two supplementary tables from Springer. The two CGGA cohorts could not be
+    retrieved. All provenance is in downloads.tsv.
+  n_samples: >-
+    1003 of the paper's 1973 - TCGA 692, GSE16011 261, GSE43378 50, taken from the authors' own
+    Supplementary Table 1; CGGA_693 (657) and CGGA_325 (313) are listed there but their expression
+    matrices are unavailable
+  n_features: "60660 Ensembl ids in TCGA; 15825 gene symbols common to all three platforms after mapping"
+  target: "overall survival of glioma patients, as given in the authors' Supplementary Table 1"
   download_ok: "partial"
-  download_bytes: 124001303
+  sample_match: >-
+    all 692 of the authors' TCGA barcodes are present in Xena GBM+LGG (167 GBM + 525 LGG), and all
+    261 GSE16011 and all 50 GSE43378 GSM ids resolve, so the cohorts and the survival labels are the
+    authors' own and not a re-derivation
+  text_discrepancy: >-
+    the Results say "672 patients were retrieved from the TCGA database" but Supplementary Table 1
+    lists 692 TCGA samples, and 692 + 657 + 313 + 261 + 50 = 1973 is the total the same sentence
+    gives, so 672 is a typo for 692
 code:
   url: ""
-  note: "no code or repository is given"
+  note: >-
+    no code or repository is given. The 101-combination framework follows Liu et al.'s published
+    design, which the paper cites as reference 10, but the paper does not enumerate the 101.
 leakage:
-  classes: [L6]
+  classes: [L1, L6, L2]
   evidence_level: E1
   quotes:
+    - section: "Materials and Methods > Machine Learning Analysis"
+      text: "Before machine learning, we firstly performed univariate cox regression analysis on the DEGs in all cohorts."
+    - section: "Results > Construction and Validation of IRS"
+      text: "To ensure a high confidence result, we conducted univariate cox regression analysis on the 259 DEGs in all cohorts before running the machine learning analysis pipeline. After filtering, 42 prognostic genes were exploited into the downstream analysis"
     - section: "Results > Construction and Validation of IRS"
       text: "a final IRS with highest C-index value was constructed across the training and independent external validation cohort based on the StepCox[both] + SuperPC combination algorithm"
-    - section: "Immune Infiltration Analysis > Machine Learning Analysis"
+    - section: "Materials and Methods > Machine Learning Analysis"
       text: "The Harrell's concordance index (C-index) value for each cohort in per machine learning combination algorithm was subsequently calculated to determine an optimal IRS with highest C-index value."
+    - section: "Materials and Methods > Consensus Clustering Analysis"
+      text: "Based upon the immune cell infiltration calculated by CIBERSORT, consensus clustering analysis was implemented to characterize immune cell-related molecular subtypes in the TCGA cohort."
+    - section: "Materials and Methods > Datasets Acquisition"
+      text: "Among these cohorts, the TCGA cohort served as the training cohort, while CGGA_693, CGGA_325, GSE16011 and GSE43378 were retained as independent cohorts."
   paths:
-    L6: "the model is chosen from 101 machine-learning combinations by the C-index measured in the external validation cohorts themselves, so the reported external performance is the maximum over the selection"
+    L1: >-
+      the univariate Cox screen that cuts the 259 subtype DEGs down to the 42 prognostic genes is run
+      "in all cohorts", i.e. it uses the survival outcome of the four cohorts that are then reported
+      as independent validation. This path is not in the triage row; it was added here after the two
+      sentences above were checked against the XML. It is the one step in the paper that uses the
+      held-out outcome directly.
+    L6: >-
+      the final model is the combination with the highest C-index "across the training and
+      independent external validation cohort", so the reported external performance is a maximum
+      taken over 101 candidate selections scored on the very cohorts that report it
+    L2: >-
+      the GBM/LGG batch correction (sva ComBat) is fitted over the whole TCGA cohort at once, before
+      anything is split. Held identical in every condition here and not separated; recorded under
+      noted_not_audited.
   not_leakage:
-    - "the Cox coefficients of each candidate combination are fitted on the training cohort"
+    - "the Cox coefficients of each candidate combination are fitted on the training cohort only"
+    - "GSE16011 and GSE43378 are genuinely separate series, not part of the training cohort"
+    - "the hyperparameter searches inside each algorithm (lambda, mtry, boosting steps, components) are 10-fold cross-validated within the fitting rows, which the paper states and which is not a leak"
+  label_provenance: >-
+    the C1/C2/C3 subtypes whose DEGs form the 259-gene pool are produced by consensus clustering of
+    the same TCGA expression data, so the gene pool descends from labels the pipeline invented. The
+    reported outcome is overall survival and not the cluster, so this remains a prediction task and
+    the step is not supervised with respect to the outcome; but the pool is not an external gene set
+    and should not be read as one.
 pipeline:
-  preprocessing: "101 machine-learning combinations evaluated by C-index in every cohort, and the combination with the highest mean C-index across the training and the external validation cohorts selected as the final model"
-  feature_selection: "StepCox[both] variable selection, with the combination chosen by C-index across all cohorts"
-  dimension_reduction: "SuperPC"
-  model: "StepCox[both] + SuperPC immune-related signature (IRS)"
-  cv: "training cohort plus external validation cohorts"
+  preprocessing: "TCGA-GBM + TCGA-LGG TPM merged and batch-corrected with sva ComBat; expression z-scored within each cohort before modelling (an assumption; the paper does not state how the cohorts were put on a common scale)"
+  subtypes: "CIBERSORT 22 immune cell fractions -> ConsensusClusterPlus (1000 repetitions, k chosen by CDF/PAC) -> three subtypes -> limma DEGs between subtypes -> 259 common DEGs"
+  feature_selection: "univariate Cox on the 259 DEGs in all cohorts -> 42 prognostic genes; then the first stage of the chosen combination (StepCox[both]) selects within those"
+  dimension_reduction: "SuperPC, the second stage of the chosen combination"
+  model: "StepCox[both] + SuperPC immune-related signature (IRS), 8 genes"
+  cv: "fit on TCGA, reported on four external cohorts; 10-fold cross-validation inside each algorithm for its own hyperparameters"
 primary:
-  task: "overall survival of glioma patients"
-  model: "StepCox[both] + SuperPC immune-related signature (IRS)"
-  metric: "C-index"
+  task: "overall survival of glioma patients; the model is fitted on TCGA and reported on the external cohorts"
+  model: "the combination chosen by the framework (the paper's own choice was StepCox[both] + SuperPC)"
+  metric: "cindex"
   published_value: ""
-  published_claim: "the immune-related signature with the highest C-index across cohorts"
+  published_value_note: >-
+    the article text contains no C-index figure at all; the per-cohort C-indices of the 101
+    combinations appear only in the Fig. 3A heatmap, which cannot be read off numerically.
+    Supplementary Table 2 does give the eight genes with their Cox coefficients and SuperPC
+    importance scores, and those are used as the A0 reproduction check instead.
+  published_claim: "a final IRS with highest C-index value was constructed across the training and independent external validation cohort based on the StepCox[both] + SuperPC combination algorithm"
   claim_type: selection_claim
+  published_signature:
+    genes: [MYO1B, C1QB, MEOX2, HEATR3, IGFBP2, RPN1, SLC5A6, GLB1]
+    source: "Supplementary Table 2, 12575_2025_308_MOESM2_ESM.xlsx"
 reproduction:
-  fidelity: ""
-  note: "not yet reproduced; triage only"
+  fidelity: F3
+  assumptions:
+    - >-
+      TCGA expression is log2(CPM) recomputed from Xena's star_counts, not the star_tpm the paper
+      used: gdc.xenahubs.net served TCGA-GBM.star_tpm but answered every request for
+      TCGA-LGG.star_tpm with HTTP 429 over about an hour of backed-off retries, and mixing TPM for
+      one project with counts for the other would be worse than using one unit for both. The two are
+      close but not the same: measured on TCGA-GBM, where both files could be fetched, the per-gene
+      z-scores of log2(CPM) and log2(TPM) agree at a median correlation of 0.986 (mean absolute z
+      difference 0.115). The substitution applies identically to every condition, so it moves the
+      absolute C-indices and not the A-versus-B contrast.
+    - "Breslow handling of tied event times (verified to match statsmodels PHReg ties='breslow' exactly); R's coxph and lifelines default to Efron, which differs when ties are heavy"
+    - "the cohorts are put on a common scale by z-scoring each cohort's genes; the paper does not say how it did this"
+    - "the subtype DEG threshold is FDR<0.05 with |log2FC|>0.8, chosen as the cut whose common-DEG count is closest to the 259 the paper reports; the paper states no threshold, only the count"
+    - "the univariate Cox screen is read as an intersection - a gene must reach p<0.05 in every cohort in view - because a single pooled regression over 1003 samples keeps 88-100% of any pool and so cannot produce the paper's 42 from 259. Both readings are recorded in results.json."
+    - "the screen carries the paper's 42 genes forward in both arms, ranked by the worst p-value across the cohorts in view, so the arms differ in which genes they pick and not in how many; the uncapped counts are reported separately as n_passing_p05_uncapped"
+    - "134 combinations are built from the paper's ten algorithms rather than its 101, because the paper does not enumerate the 101; both arms get the identical 134"
+    - "SuperPC and plsRcox are reimplemented (the R packages are absent); SuperPC is the second stage of the paper's own winning combination, so its details matter most and it is implemented in full, choosing threshold and component count by 10-fold cross-validation as superpc.cv does"
+  surrogate_steps:
+    immune_deconvolution: >-
+      CIBERSORT's LM22 signature matrix is licence-gated behind registration, which this audit does
+      not do, and ConsensusClusterPlus is not installed. The subtype step is therefore a documented
+      surrogate: ssGSEA scores over the eight immune hallmark gene sets, then consensus clustering
+      by 200 subsampled k-means runs with k=3 (PAC 0.050; subtype sizes 166/259/267). These are not
+      the paper's C1/C2/C3 and are not presented as such. The pool they generate is held identical
+      in every condition, so it shifts the absolute C-indices but not the A-versus-B contrast.
+  verdict: no_published_value
+  verdict_basis: >-
+    no C-index is printed anywhere in the article, so there is no published value to reproduce
+    against by plan section 7. What can be checked is Supplementary Table 2, and condition A0 does
+    check it: the authors' own eight genes, their own winning combination, fitted on TCGA.
+reason_codes:
+  - code: DATA_LINK_DEAD
+    scope: "the CGGA_693 and CGGA_325 cohorts (970 of the paper's 1973 patients)"
+    detail: >-
+      www.cgga.org.cn returned HTTP 503 for the site root and for the download endpoint on
+      2026-12-31, on repeated attempts with and without a browser user agent. Their survival labels
+      are recoverable from the paper's Supplementary Table 1 but their expression matrices are not,
+      so the audit runs on three of five cohorts. The consequence is recorded rather than worked
+      around: the paper's screen had to clear p<0.05 in five cohorts and the one here in three, so
+      the A arm admits more genes than the authors' did and the measured leak is, if anything, an
+      underestimate of theirs.
+  - code: METHOD_UNDERSPECIFIED
+    scope: "the enumeration of the 101 combinations, the subtype DEG threshold, the cross-cohort scaling, and the reading of 'in all cohorts'"
+    detail: >-
+      none of these four is stated. Each is resolved explicitly, recorded as an assumption above,
+      and where two readings were possible both are computed and reported in results.json.
+  - code: COMPUTE
+    scope: "repetitions"
+    detail: >-
+      5 repetitions rather than the plan's 20. One repetition is about 47 minutes of CPU across the
+      four distinct conditions (134 combinations x 5 inner folds for the two conditions that tune
+      honestly), which is over the plan's 10-minute clause in section 6, so the reduction to 5 is
+      taken and recorded. The split itself is fixed by cohort membership, so the repetitions vary
+      only the model seed.
+  - code: DATA_LINK_DEAD
+    scope: "TCGA-LGG.star_tpm.tsv.gz"
+    detail: >-
+      rate-limited rather than missing: gdc.xenahubs.net returned HTTP 429 to every GET for this one
+      file on 2026-12-31 across roughly an hour of backed-off retries, while serving the GBM TPM file
+      and the smaller survival files normally. log2(CPM) recomputed from star_counts is used for both
+      TCGA projects instead, with the measured divergence recorded under reproduction.assumptions.
+  - code: OTHER
+    scope: "CIBERSORT / ConsensusClusterPlus"
+    detail: "see reproduction.surrogate_steps.immune_deconvolution; the licence gate was not crossed and no registration was attempted."
+noted_not_audited:
+  - "the sva ComBat correction of GBM against LGG, fitted over all 692 TCGA samples"
+  - "the per-cohort z-scoring that puts the three platforms on a common scale"
+  - "the consensus clustering and the subtype DEG comparison, which here are a surrogate (see above) and are held identical across all conditions"
+  - "the drug-sensitivity, molecular-docking and U87 cell-line experiments, which are not prediction claims"

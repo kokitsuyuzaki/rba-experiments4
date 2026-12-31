@@ -1,0 +1,32 @@
+subset	note	n_papers	family	n_in_family	median
+all	every paper in the summary	41	accuracy	18	0.016822900000000002
+all	every paper in the summary	41	auroc	13	0.006276
+all	every paper in the summary	41	cindex	3	0.0311478
+all	every paper in the summary	41	correlation	3	0.000851333
+all	every paper in the summary	41	error	2	0.0083023793638008
+all	every paper in the summary	41	mcc	1	0.189701
+all	every paper in the summary	41	other	1	-0.0291545
+excluding E3	papers whose order of operations was settled only by released code	39	accuracy	17	0.0150325
+excluding E3	papers whose order of operations was settled only by released code	39	auroc	12	0.008615649999999999
+excluding E3	papers whose order of operations was settled only by released code	39	cindex	3	0.0311478
+excluding E3	papers whose order of operations was settled only by released code	39	correlation	3	0.000851333
+excluding E3	papers whose order of operations was settled only by released code	39	error	2	0.0083023793638008
+excluding E3	papers whose order of operations was settled only by released code	39	mcc	1	0.189701
+excluding E3	papers whose order of operations was settled only by released code	39	other	1	-0.0291545
+excluding F3	papers reimplemented with an assumption about an unstated setting	22	accuracy	10	0.012306649999999999
+excluding F3	papers reimplemented with an assumption about an unstated setting	22	auroc	7	0.001988
+excluding F3	papers reimplemented with an assumption about an unstated setting	22	cindex	1	0.0146736
+excluding F3	papers reimplemented with an assumption about an unstated setting	22	correlation	2	-0.0087035835
+excluding F3	papers reimplemented with an assumption about an unstated setting	22	error	1	0.007399896028807628
+excluding F3	papers reimplemented with an assumption about an unstated setting	22	mcc	1	0.189701
+excluding single splits	papers evaluated on one train/test split rather than cross-validation	19	accuracy	9	0.022472
+excluding single splits	papers evaluated on one train/test split rather than cross-validation	19	auroc	4	0.004132
+excluding single splits	papers evaluated on one train/test split rather than cross-validation	19	cindex	2	0.0627678
+excluding single splits	papers evaluated on one train/test split rather than cross-validation	19	correlation	2	-0.0087035835
+excluding single splits	papers evaluated on one train/test split rather than cross-validation	19	error	1	0.007399896028807628
+excluding single splits	papers evaluated on one train/test split rather than cross-validation	19	mcc	1	0.189701
+reproduced only	papers whose published value was reproduced	25	accuracy	8	0.02054265
+reproduced only	papers whose published value was reproduced	25	auroc	10	0.0118044
+reproduced only	papers whose published value was reproduced	25	cindex	3	0.0311478
+reproduced only	papers whose published value was reproduced	25	correlation	3	0.000851333
+reproduced only	papers whose published value was reproduced	25	mcc	1	0.189701

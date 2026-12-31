@@ -1,5 +1,5 @@
 {
- "n_papers_with_results": 37,
+ "n_papers_with_results": 41,
  "n_papers_in_ledger": 59,
  "n_papers_held_out": 1,
  "papers_held_out": [
@@ -11,12 +11,12 @@
  "by_family": [
   {
    "family": "accuracy",
-   "n": 14,
+   "n": 18,
    "median": 0.016822900000000002,
-   "q1": 0.0,
-   "q3": 0.0291079,
-   "ci_lo": 0.0,
-   "ci_hi": 0.0303575,
+   "q1": 0.0006114125,
+   "q3": 0.0306458,
+   "ci_lo": 0.001222825,
+   "ci_hi": 0.0305896,
    "max_drop": 0.344518,
    "max_gain": -0.0422223
   },
@@ -33,14 +33,14 @@
   },
   {
    "family": "cindex",
-   "n": 4,
-   "median": 0.0229107,
-   "q1": 0.0061464,
-   "q3": 0.05107635,
-   "ci_lo": -0.0194352,
+   "n": 3,
+   "median": 0.0311478,
+   "q1": 0.0229107,
+   "q3": 0.07100490000000001,
+   "ci_lo": 0.0146736,
    "ci_hi": 0.110862,
    "max_drop": 0.110862,
-   "max_gain": -0.0194352
+   "max_gain": 0.0146736
   },
   {
    "family": "correlation",
@@ -74,26 +74,37 @@
    "ci_hi": NaN,
    "max_drop": 0.189701,
    "max_gain": 0.189701
+  },
+  {
+   "family": "other",
+   "n": 1,
+   "median": -0.0291545,
+   "q1": -0.0291545,
+   "q3": -0.0291545,
+   "ci_lo": NaN,
+   "ci_hi": NaN,
+   "max_drop": -0.0291545,
+   "max_gain": -0.0291545
   }
  ],
  "share_at_0.01": {
-  "dropped": 0.5135135135135135,
-  "unchanged": 0.3783783783783784,
-  "improved": 0.10810810810810811
+  "dropped": 0.5121951219512195,
+  "unchanged": 0.3902439024390244,
+  "improved": 0.0975609756097561
  },
  "share_at_0.02": {
-  "dropped": 0.3783783783783784,
-  "unchanged": 0.5675675675675675,
-  "improved": 0.05405405405405406
+  "dropped": 0.3902439024390244,
+  "unchanged": 0.5365853658536586,
+  "improved": 0.07317073170731707
  },
  "share_at_0.05": {
-  "dropped": 0.16216216216216217,
-  "unchanged": 0.8378378378378378,
+  "dropped": 0.17073170731707318,
+  "unchanged": 0.8292682926829268,
   "improved": 0.0
  },
  "cluster_bootstrap_by_family": {
   "accuracy": [
-   0.0,
+   0.001222825,
    0.0304772
   ],
   "auroc": [
@@ -101,7 +112,7 @@
    0.023446
   ],
   "cindex": [
-   -0.0194352,
+   0.0146736,
    0.110862
   ],
   "correlation": [
@@ -117,11 +128,11 @@
   {
    "subset": "all",
    "note": "every paper in the summary",
-   "n": 37,
+   "n": 41,
    "by_family": [
     {
      "family": "accuracy",
-     "n": 14,
+     "n": 18,
      "median": 0.016822900000000002
     },
     {
@@ -131,8 +142,8 @@
     },
     {
      "family": "cindex",
-     "n": 4,
-     "median": 0.0229107
+     "n": 3,
+     "median": 0.0311478
     },
     {
      "family": "correlation",
@@ -148,17 +159,22 @@
      "family": "mcc",
      "n": 1,
      "median": 0.189701
+    },
+    {
+     "family": "other",
+     "n": 1,
+     "median": -0.0291545
     }
    ]
   },
   {
    "subset": "excluding E3",
    "note": "papers whose order of operations was settled only by released code",
-   "n": 35,
+   "n": 39,
    "by_family": [
     {
      "family": "accuracy",
-     "n": 13,
+     "n": 17,
      "median": 0.0150325
     },
     {
@@ -168,8 +184,8 @@
     },
     {
      "family": "cindex",
-     "n": 4,
-     "median": 0.0229107
+     "n": 3,
+     "median": 0.0311478
     },
     {
      "family": "correlation",
@@ -185,18 +201,23 @@
      "family": "mcc",
      "n": 1,
      "median": 0.189701
+    },
+    {
+     "family": "other",
+     "n": 1,
+     "median": -0.0291545
     }
    ]
   },
   {
    "subset": "excluding F3",
    "note": "papers reimplemented with an assumption about an unstated setting",
-   "n": 19,
+   "n": 22,
    "by_family": [
     {
      "family": "accuracy",
-     "n": 7,
-     "median": 0.0186133
+     "n": 10,
+     "median": 0.012306649999999999
     },
     {
      "family": "auroc",
@@ -228,12 +249,12 @@
   {
    "subset": "excluding single splits",
    "note": "papers evaluated on one train/test split rather than cross-validation",
-   "n": 16,
+   "n": 19,
    "by_family": [
     {
      "family": "accuracy",
-     "n": 6,
-     "median": 0.02054265
+     "n": 9,
+     "median": 0.022472
     },
     {
      "family": "auroc",
@@ -299,7 +320,7 @@
   {
    "leak_class": "L1",
    "family": "accuracy",
-   "n": 7,
+   "n": 9,
    "median": 0.0186133,
    "ci": [
     0.0,
@@ -319,10 +340,10 @@
   {
    "leak_class": "L1",
    "family": "cindex",
-   "n": 4,
-   "median": 0.0229107,
+   "n": 3,
+   "median": 0.0311478,
    "ci": [
-    -0.0194352,
+    0.0146736,
     0.110862
    ]
   },
@@ -337,13 +358,23 @@
    ]
   },
   {
+   "leak_class": "L1",
+   "family": "other",
+   "n": 1,
+   "median": -0.0291545,
+   "ci": [
+    NaN,
+    NaN
+   ]
+  },
+  {
    "leak_class": "L2",
    "family": "accuracy",
-   "n": 10,
+   "n": 14,
    "median": 0.02180665,
    "ci": [
-    0.0,
-    0.0944051
+    0.00561435,
+    0.035715
    ]
   },
   {
@@ -359,10 +390,10 @@
   {
    "leak_class": "L2",
    "family": "cindex",
-   "n": 4,
-   "median": 0.0229107,
+   "n": 3,
+   "median": 0.0311478,
    "ci": [
-    -0.0194352,
+    0.0146736,
     0.110862
    ]
   },
@@ -397,13 +428,23 @@
    ]
   },
   {
+   "leak_class": "L2",
+   "family": "other",
+   "n": 1,
+   "median": -0.0291545,
+   "ci": [
+    NaN,
+    NaN
+   ]
+  },
+  {
    "leak_class": "L3",
    "family": "accuracy",
-   "n": 2,
-   "median": 0.011236,
+   "n": 4,
+   "median": 0.014043175,
    "ci": [
     0.0,
-    0.022472
+    0.0553844
    ]
   },
   {
@@ -429,11 +470,11 @@
   {
    "leak_class": "L4",
    "family": "accuracy",
-   "n": 2,
-   "median": 0.011236,
+   "n": 3,
+   "median": 0.022472,
    "ci": [
     0.0,
-    0.022472
+    0.0553844
    ]
   },
   {
@@ -469,8 +510,8 @@
   {
    "leak_class": "L6",
    "family": "accuracy",
-   "n": 3,
-   "median": 0.035715,
+   "n": 4,
+   "median": 0.0332085,
    "ci": [
     0.022472,
     0.344518
@@ -570,31 +611,31 @@
  "associations": [
   {
    "variable": "log10_n",
-   "n": 29,
-   "spearman": -0.04238541668058338,
-   "p": 0.8271875064534091
+   "n": 33,
+   "spearman": -0.1016467473238672,
+   "p": 0.5735285375521262
   },
   {
    "variable": "log10_p",
-   "n": 29,
-   "spearman": 0.251263717850952,
-   "p": 0.18858122578505745
+   "n": 33,
+   "spearman": 0.3070490854450685,
+   "p": 0.08219025540007681
   },
   {
    "variable": "log10_p_over_n",
-   "n": 28,
-   "spearman": 0.1966046297014171,
-   "p": 0.31598954909934673
+   "n": 32,
+   "spearman": 0.27832785149683814,
+   "p": 0.12295730529954384
   }
  ],
  "rankings": {
-  "n_papers": 7,
-  "n_comparisons_all_metrics": 59,
-  "n_pairs": 20,
+  "n_papers": 8,
+  "n_comparisons_all_metrics": 71,
+  "n_pairs": 22,
   "n_pairs_reversed": 7,
-  "share_pairs_reversed": 0.35,
+  "share_pairs_reversed": 0.3181818181818182,
   "n_papers_winner_changes": 1,
-  "share_papers_winner_changes": 0.14285714285714285,
+  "share_papers_winner_changes": 0.125,
   "per_paper": [
    {
     "study_id": "N0004",
@@ -629,6 +670,14 @@
     "winner_changes": false
    },
    {
+    "study_id": "N0070",
+    "metric": "accuracy",
+    "n_models": 3,
+    "n_pairs": 2,
+    "n_reversed": 0,
+    "winner_changes": false
+   },
+   {
     "study_id": "N0150",
     "metric": "accuracy",
     "n_models": 2,
@@ -656,30 +705,49 @@
   "all_metrics_note": "results/tables/rankings.tsv holds every metric of every paper"
  },
  "conclusion_audit": {
-  "n_checked": 37,
-  "n_flagged": 1,
+  "n_checked": 41,
+  "n_flagged": 3,
   "n_contradictions": 0,
   "flagged": [
    {
-    "study_id": "N0004",
-    "recorded": "Inconclusive",
-    "implied_by_rule": "Reversed",
-    "kind": "needs the interval clause",
-    "delta_points": 0.0,
-    "reproduction": "no_published_value",
-    "winner_changes": true
+    "study_id": "N0061",
+    "recorded": "Reversed",
+    "implied_by_rule": "Attenuated",
+    "kind": "rests on a clause these tables do not carry",
+    "delta_points": 0.16,
+    "reproduction": "reproduced",
+    "winner_changes": false
+   },
+   {
+    "study_id": "N0089",
+    "recorded": "Reversed",
+    "implied_by_rule": "Attenuated",
+    "kind": "rests on a clause these tables do not carry",
+    "delta_points": 0.15,
+    "reproduction": "reproduced",
+    "winner_changes": false
+   },
+   {
+    "study_id": "P0040",
+    "recorded": "Reversed",
+    "implied_by_rule": "Attenuated",
+    "kind": "rests on a clause these tables do not carry",
+    "delta_points": 0.11,
+    "reproduction": "reproduced",
+    "winner_changes": false
    }
   ],
   "n_recorded": 37
  },
  "reproduction": {
-  "n_with_results": 38,
+  "n_with_results": 42,
   "by_fidelity": {
-   "F3": 18,
+   "F3": 19,
    "F2": 12,
    "F1": 7,
+   "unrecorded": 3,
    "F1 for A0, F2 for A/B and the per-step conditions": 1
   }
  },
- "fields_rebuilt": 14
+ "fields_rebuilt": 15
 }

@@ -169,7 +169,16 @@ result:
     mean_cindex_difference_BlockForest_minus_RSF: {A: 0.0266, B: 0.0188}
     paired_bootstrap_over_datasets_95ci: {A: [0.0266, 0.0093, 0.0457], B: [0.0188, -0.0050, 0.0415]}
     delta_A_minus_B: 0.0078
-    conclusion: Reversed
+    conclusion: Maintained
+    conclusion_rule_note: >
+      Recorded as Maintained because that is what the plan's rule gives on this paper's own numbers. The
+      Reversed clause requires a comparator to overtake the proposed method, and it does not: BlockForest keeps
+      the best mean and median rank with all 21 cohorts. The Attenuated clause requires a Delta of 5 pp or an
+      advantage cut to half or less; the mean C index difference goes from 0.0266 to 0.0188, a Delta of 0.78 pp
+      and a ratio of 0.71. The plan states that its verdict is on predictive performance and not on the
+      paper's finding as a whole, so the loss of statistical support recorded below is reported beside this
+      verdict rather than folded into it. That loss is the substantive result for this paper and is stated in
+      the manuscript as such.
     conclusion_note: >
       the metric itself barely moves (0.8 pp, below the 2 pp "no change" threshold of the plan), but the paper's
       headline claim is a significance claim, and it does not survive: with PRAD restored the Bonferroni-Holm

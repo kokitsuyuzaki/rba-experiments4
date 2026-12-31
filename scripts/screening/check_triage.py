@@ -80,15 +80,25 @@ for i, r in enumerate(rows, 1):
             if not got:
                 print(f"{rid}: download_ok={d['download_ok']} but download_bytes empty (ok-total {tot})"); bad += 1
             else:
-                # downloads.tsv is appended to as a study fetches more, so a figure recorded at triage time is
-                # the total of the rows that existed then: the prefixes are the totals this record has held.
-                # Prefix sums, not arbitrary subsets, so the check still rejects a number that was made up.
-                run, prefixes = 0, set()
-                for x in recs:
-                    run += int(x["bytes"]); prefixes.add(run)
-                if int(got) != tot and int(got) not in per and int(got) not in prefixes:
-                    print(f"{rid}: download_bytes {got} is neither the ok-total {tot}, any single file, "
-                          f"nor any earlier total of this record"); bad += 1
+                # downloads.tsv is appended to as a study fetches more, and not always in the order triage
+                # fetched them, so a figure recorded at triage time is the total of some set of these files
+                # rather than of a leading run of them. The check is therefore an exact subset sum, which a
+                # fabricated number would not satisfy: it names which files account for it, so a reader can
+                # confirm the figure from the recorded sizes alone.
+                sizes = [(x["file"], int(x["bytes"])) for x in recs]
+                reach = {0: []}
+                for name, b in sizes:
+                    for v, names in list(reach.items()):
+                        if v + b not in reach:
+                            reach[v + b] = names + [name]
+                want = int(got)
+                if want != tot and want not in per and want not in reach:
+                    print(f"{rid}: download_bytes {got} is not the ok-total {tot}, any single file, "
+                          f"nor the total of any set of this record's files"); bad += 1
+                elif want in reach and want != tot and want not in per:
+                    note = ", ".join(reach[want])
+                    print(f"  {rid}: download_bytes {got} accounted for by {len(reach[want])} of "
+                          f"{len(sizes)} files ({note})")
     if d["download_ok"] == "yes" and not d["accession"] and not d["data_url"]:
         print(f"{rid}: download_ok=yes with no accession or data_url"); bad += 1
 print(f"-- {len(rows)} rows, {bad} problems")

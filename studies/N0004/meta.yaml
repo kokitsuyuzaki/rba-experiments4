@@ -102,7 +102,17 @@ reproduction:
     eleven methods on GSE10072 appear only as figure panels, so no printed number can be quoted and no numeric
     reproduction verdict is possible. The structural quantities that can be checked do reproduce: 107 samples,
     58 tumour and 49 normal as in Table 1, and 40 resampled sub-datasets.
-  conclusion: inconclusive
+  conclusion: Reversed
+  conclusion_rule_note: >-
+    Recorded as Reversed because that is what the plan's rule gives, applied in the plan's order on this
+    paper's own record, and not as Inconclusive. The Inconclusive clause fires on a failed A0 or on a Delta
+    interval wider than 20 pp that contains zero; A0 here is no_published_value rather than not_reproduced and
+    the Delta interval is [0.00, +0.91] pp, so neither condition holds. The Reversed clause fires because the
+    proposed method is tied first under the published order and fourth of six under the corrected one. The
+    judgement set out below - that the six methods are separated by 0.2 pp under B, far inside each method's
+    own interval, so this dataset cannot decide the ranking at all - is a fair reading and is why the verdict
+    should not be read as evidence that a competitor is better. It is not one of the plan's clauses, and the
+    plan was not amended after the fact to admit it.
   conclusion_basis: >-
     The leak is real and its signature is unmistakable - MSPJ, Wilcoxon and SNR classify all 107 samples correctly
     in all twenty repetitions under condition A and none of them does under condition B - but every method lies

@@ -1,0 +1,306 @@
+{
+ "cohort": {
+  "n": 148,
+  "n_fallers": 79,
+  "n_nonfallers": 69,
+  "paper_n": 146,
+  "paper_implied_fallers": 73,
+  "published_order_phenotype_sizes": [
+   32,
+   23,
+   61,
+   32
+  ],
+  "published_order_prevalence": [
+   0.1562,
+   0.4348,
+   0.6393,
+   0.7812
+  ],
+  "paper_phenotype_sizes": [
+   39,
+   34,
+   40,
+   33
+  ],
+  "paper_phenotype_prevalence": [
+   0.56,
+   0.68,
+   0.48,
+   0.27
+  ],
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "k": 5
+ },
+ "stratum_map": {
+  "reported_index_rule": "strata are indexed by ascending fall prevalence of the all-sample partition",
+  "cautious_analogue_stratum": 3,
+  "robust_analogue_stratum": 0,
+  "by_prevalence_picks": 1,
+  "by_profile_picks": 1,
+  "cautious_agrees": true,
+  "robust_agrees": true,
+  "frailty_scores": [
+   -3.378,
+   4.915,
+   2.851,
+   -4.388
+  ],
+  "prevalence": [
+   0.4348,
+   0.7812,
+   0.6393,
+   0.1562
+  ],
+  "when_fixed": "before any model was fitted: the ordering is computed in studies/N0211/run.py from the partition and Table 3's markers alone, and no per-phenotype accuracy was consulted in making it",
+  "profile_markers": [
+   "Step Speed",
+   "Stride Length",
+   "SPPB Assessment",
+   "TUG time"
+  ]
+ },
+ "n_selected_all_samples": 25,
+ "n_selected_note": "the analysis has no feature-selection step: all 25 features of Table 1 enter every model in every condition, so the selection count is the full feature count and is identical in A and B",
+ "accuracy_foldmean": {
+  "A": 0.7193103448275862,
+  "B": 0.7137931034482758,
+  "C_impute": 0.7193103448275862,
+  "K_impute": 0.7137931034482758,
+  "C_scale": 0.7193103448275862,
+  "K_scale": 0.7165057471264368,
+  "C_phenotype": 0.7340689655172414,
+  "K_phenotype": 0.7071264367816092,
+  "C_tuning": 0.7097931034482758,
+  "K_tuning": 0.7353563218390805
+ },
+ "accuracy": {
+  "A": 0.7189189189189189,
+  "B": 0.7135135135135136,
+  "C_impute": 0.7189189189189189,
+  "K_impute": 0.7135135135135136,
+  "C_scale": 0.7189189189189189,
+  "K_scale": 0.7162162162162163,
+  "C_phenotype": 0.7337837837837837,
+  "K_phenotype": 0.7067567567567566,
+  "C_tuning": 0.7094594594594594,
+  "K_tuning": 0.7351351351351352
+ },
+ "f1_foldmean": {
+  "A": 0.7438882549934374,
+  "B": 0.7312718357856092,
+  "C_impute": 0.7438882549934374,
+  "K_impute": 0.7302628069946004,
+  "C_scale": 0.741474565939429,
+  "K_scale": 0.7343752840614715,
+  "C_phenotype": 0.7474517008687982,
+  "K_phenotype": 0.7284342637449356,
+  "C_tuning": 0.7319611454653658,
+  "K_tuning": 0.7494922678287201
+ },
+ "f1": {
+  "A": 0.7436809330753934,
+  "B": 0.7321897235536786,
+  "C_impute": 0.7436809330753934,
+  "K_impute": 0.7316100045874103,
+  "C_scale": 0.7424230931306124,
+  "K_scale": 0.7354067608319178,
+  "C_phenotype": 0.749522585301419,
+  "K_phenotype": 0.7296152901452431,
+  "C_tuning": 0.7327404122203242,
+  "K_tuning": 0.7517892496199522
+ },
+ "auroc": {
+  "A": 0.7890478811227298,
+  "B": 0.7842230783342505,
+  "C_impute": 0.7885525591634563,
+  "K_impute": 0.784736745551275,
+  "C_scale": 0.7884791781324528,
+  "K_scale": 0.7840029352412402,
+  "C_phenotype": 0.785323793799303,
+  "K_phenotype": 0.7829389102916895,
+  "C_tuning": 0.7829939460649422,
+  "K_tuning": 0.7861493303980921
+ },
+ "balanced_accuracy": {
+  "A": 0.7156118143459915,
+  "B": 0.7120161438268207,
+  "C_impute": 0.7156118143459915,
+  "K_impute": 0.7121995964043295,
+  "C_scale": 0.715978719501009,
+  "K_scale": 0.714547789396441,
+  "C_phenotype": 0.7328380113740598,
+  "K_phenotype": 0.7042194092827004,
+  "C_tuning": 0.7067510548523207,
+  "K_tuning": 0.7339203815813613
+ },
+ "mcc": {
+  "A": 0.4341213441546615,
+  "B": 0.4244404236133956,
+  "C_impute": 0.4341213441546615,
+  "K_impute": 0.4246674511108046,
+  "C_scale": 0.4343609989587226,
+  "K_scale": 0.42967376785968703,
+  "C_phenotype": 0.46591043144943767,
+  "K_phenotype": 0.40993191314827016,
+  "C_tuning": 0.4152422800963781,
+  "K_tuning": 0.4682283247065412
+ },
+ "per_phenotype_accuracy_foldmean": {
+  "phenotype_0": {
+   "A": 0.7915555555555556,
+   "B": 0.7932857142857143,
+   "C_impute": 0.7915555555555556,
+   "K_impute": 0.7932857142857143,
+   "C_scale": 0.7958412698412699,
+   "K_scale": 0.7982857142857143,
+   "C_phenotype": 0.8300000000000001,
+   "K_phenotype": 0.8105079365079366,
+   "C_tuning": 0.8105079365079366,
+   "K_tuning": 0.825
+  },
+  "phenotype_1": {
+   "A": 0.658952380952381,
+   "B": 0.7160952380952381,
+   "C_impute": 0.658952380952381,
+   "K_impute": 0.6960952380952381,
+   "C_scale": 0.6656190476190476,
+   "K_scale": 0.7210952380952381,
+   "C_phenotype": 0.6990952380952381,
+   "K_phenotype": 0.6622857142857143,
+   "C_tuning": 0.6622857142857143,
+   "K_tuning": 0.6960952380952381
+  },
+  "phenotype_2": {
+   "A": 0.7196253811547928,
+   "B": 0.6835640372699197,
+   "C_impute": 0.7196253811547928,
+   "K_impute": 0.6867093364152188,
+   "C_scale": 0.7121968097262215,
+   "K_scale": 0.6842307039365862,
+   "C_phenotype": 0.7061989579048402,
+   "K_phenotype": 0.6875428362487186,
+   "C_tuning": 0.6937650584709407,
+   "K_tuning": 0.7127217684276508
+  },
+  "phenotype_3": {
+   "A": 0.6801111111111111,
+   "B": 0.6633968253968254,
+   "C_impute": 0.6801111111111111,
+   "K_impute": 0.6633968253968254,
+   "C_scale": 0.6901111111111111,
+   "K_scale": 0.6633968253968254,
+   "C_phenotype": 0.681063492063492,
+   "K_phenotype": 0.6658253968253969,
+   "C_tuning": 0.6658253968253969,
+   "K_tuning": 0.6867777777777778
+  }
+ },
+ "per_phenotype_n": {
+  "phenotype_0": 32,
+  "phenotype_1": 23,
+  "phenotype_2": 61,
+  "phenotype_3": 32
+ },
+ "ci": {
+  "A_vs_B_accuracy": [
+   0.005405405405405439,
+   -0.04729729729729737,
+   0.060810810810810856
+  ],
+  "A_vs_B_f1": [
+   0.011491209521714696,
+   -0.04084244661393237,
+   0.06767096038619218
+  ],
+  "A_vs_B_auroc": [
+   0.0048248027884792545,
+   -0.05852604261935249,
+   0.05259018642268044
+  ],
+  "A_vs_B_balanced_accuracy": [
+   0.0035956705191707793,
+   -0.05320763596863567,
+   0.05939895027423636
+  ],
+  "A_vs_C_impute_accuracy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "A_vs_C_scale_accuracy": [
+   0.0,
+   -0.027027027027026976,
+   0.027027027027026973
+  ],
+  "A_vs_C_phenotype_accuracy": [
+   -0.01486486486486487,
+   -0.06756756756756754,
+   0.04054054054054057
+  ],
+  "A_vs_C_tuning_accuracy": [
+   0.009459459459459474,
+   -0.027027027027026973,
+   0.04729729729729737
+  ]
+ },
+ "interaction_accuracy": 0.010810810810810834,
+ "arm_ci_accuracy": {
+  "A": [
+   0.7189189189189189,
+   0.6418918918918919,
+   0.7905405405405406
+  ],
+  "B": [
+   0.7135135135135136,
+   0.6351351351351351,
+   0.7905405405405406
+  ]
+ },
+ "arm_ci_accuracy_cautious_analogue": {
+  "A": [
+   0.6875,
+   0.53125,
+   0.84375
+  ],
+  "B": [
+   0.675,
+   0.5,
+   0.84375
+  ]
+ },
+ "chance": {
+  "cohort_majority_class_accuracy": 0.5337837837837838,
+  "cohort_note": "the majority class is 'faller' at 79/148",
+  "per_stratum_majority_class_accuracy": {
+   "phenotype_0": 0.84375,
+   "phenotype_1": 0.5652173913043479,
+   "phenotype_2": 0.639344262295082,
+   "phenotype_3": 0.78125
+  },
+  "per_stratum_prevalence": {
+   "phenotype_0": 0.15625,
+   "phenotype_1": 0.43478260869565216,
+   "phenotype_2": 0.639344262295082,
+   "phenotype_3": 0.78125
+  },
+  "cautious_analogue_stratum": 3,
+  "paper_cautious_majority_class_accuracy": 0.68,
+  "note": "the chance level the plan's section 9 Reversed test needs, stratum by stratum. In a stratum where most subjects are fallers, calling every subject a faller already scores the prevalence; the published 0.89 stands about 11 pp above the 0.68 majority-class rate of the paper's own Cautious group."
+ },
+ "phenotype_stability": {
+  "mean_jaccard_over_matched_clusters": 0.8377946635108939,
+  "mean_jaccard_min": 0.4396285256940995,
+  "mean_jaccard_max": 1.0,
+  "held_out_label_agreement_mean": 0.8933793103448276,
+  "overall_label_agreement_mean": 0.8916216216216216,
+  "n_folds": 25,
+  "note": "clusters of the all-sample partition and of each in-fold partition are matched one-to-one by maximum overlap before being compared; Jaccard is averaged over the four matched pairs, and the agreement figures are the share of subjects (held-out, then all) whose in-fold phenotype is the matched counterpart of their all-sample phenotype, over the first 5 repetitions"
+ }
+}

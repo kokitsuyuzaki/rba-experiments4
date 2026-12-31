@@ -1,0 +1,233 @@
+{
+ "cap15": {
+  "A_vs_B": {
+   "patient_level": [
+    0.007446808510638303,
+    -0.021276595744680882,
+    0.05319148936170215
+   ],
+   "single_cell": [
+    0.006914893617021273,
+    -0.012765957446808422,
+    0.029787234042553234
+   ]
+  },
+  "C_pca_vs_B": {
+   "patient_level": [
+    0.0015957446808510633,
+    -0.010638297872340385,
+    0.021276595744680882
+   ],
+   "single_cell": [
+    0.0005319148936170137,
+    -0.010638297872340385,
+    0.012765957446808529
+   ]
+  },
+  "C_scale_vs_B": {
+   "patient_level": [
+    0.007446808510638309,
+    -0.021276595744680882,
+    0.04281914893616882
+   ],
+   "single_cell": [
+    0.006063829787234037,
+    -0.012765957446808418,
+    0.02765957446808509
+   ]
+  },
+  "arm_A": {
+   "patient_level": [
+    0.9494680851063831,
+    0.8829787234042553,
+    1.0
+   ],
+   "single_cell": [
+    0.8794680851063829,
+    0.8319148936170213,
+    0.9212765957446809
+   ]
+  },
+  "arm_B": {
+   "patient_level": [
+    0.9420212765957447,
+    0.8723404255319149,
+    0.9893617021276596
+   ],
+   "single_cell": [
+    0.8725531914893617,
+    0.8212765957446808,
+    0.9170212765957447
+   ]
+  },
+  "per_condition": {
+   "A": {
+    "frac_needing_more_than_5": 0.019680851063829788,
+    "frac_unresolved_at_cap": 0.0,
+    "mean_spectra_used": 5.098404255319149,
+    "n_decisions": 1880,
+    "patient_level_accuracy": 0.949468085106383,
+    "single_cell_accuracy_94x5": 0.879468085106383
+   },
+   "B": {
+    "frac_needing_more_than_5": 0.015957446808510637,
+    "frac_unresolved_at_cap": 0.0,
+    "mean_spectra_used": 5.079787234042553,
+    "n_decisions": 1880,
+    "patient_level_accuracy": 0.9420212765957446,
+    "single_cell_accuracy_94x5": 0.8725531914893617
+   },
+   "C_pca": {
+    "frac_needing_more_than_5": 0.017553191489361703,
+    "frac_unresolved_at_cap": 0.0,
+    "mean_spectra_used": 5.087765957446808,
+    "n_decisions": 1880,
+    "patient_level_accuracy": 0.9436170212765957,
+    "single_cell_accuracy_94x5": 0.8730851063829788
+   },
+   "C_scale": {
+    "frac_needing_more_than_5": 0.018085106382978722,
+    "frac_unresolved_at_cap": 0.0,
+    "mean_spectra_used": 5.090425531914893,
+    "n_decisions": 1880,
+    "patient_level_accuracy": 0.949468085106383,
+    "single_cell_accuracy_94x5": 0.8786170212765958
+   },
+   "K_pca": {
+    "frac_needing_more_than_5": 0.018085106382978722,
+    "frac_unresolved_at_cap": 0.0,
+    "mean_spectra_used": 5.090425531914893,
+    "n_decisions": 1880,
+    "patient_level_accuracy": 0.949468085106383,
+    "single_cell_accuracy_94x5": 0.8786170212765958
+   },
+   "K_scale": {
+    "frac_needing_more_than_5": 0.017553191489361703,
+    "frac_unresolved_at_cap": 0.0,
+    "mean_spectra_used": 5.087765957446808,
+    "n_decisions": 1880,
+    "patient_level_accuracy": 0.9436170212765957,
+    "single_cell_accuracy_94x5": 0.8730851063829788
+   }
+  }
+ },
+ "cap50": {
+  "A_vs_B": {
+   "patient_level": [
+    0.007446808510638303,
+    -0.021276595744680882,
+    0.05319148936170215
+   ],
+   "single_cell": [
+    0.006914893617021273,
+    -0.012765957446808422,
+    0.029787234042553234
+   ]
+  },
+  "C_pca_vs_B": {
+   "patient_level": [
+    0.0015957446808510633,
+    -0.010638297872340385,
+    0.021276595744680882
+   ],
+   "single_cell": [
+    0.0005319148936170137,
+    -0.010638297872340385,
+    0.012765957446808529
+   ]
+  },
+  "C_scale_vs_B": {
+   "patient_level": [
+    0.007446808510638309,
+    -0.021276595744680882,
+    0.04281914893616882
+   ],
+   "single_cell": [
+    0.006063829787234037,
+    -0.012765957446808418,
+    0.02765957446808509
+   ]
+  },
+  "arm_A": {
+   "patient_level": [
+    0.9494680851063831,
+    0.8829787234042553,
+    1.0
+   ],
+   "single_cell": [
+    0.8794680851063829,
+    0.8319148936170213,
+    0.9212765957446809
+   ]
+  },
+  "arm_B": {
+   "patient_level": [
+    0.9420212765957447,
+    0.8723404255319149,
+    0.9893617021276596
+   ],
+   "single_cell": [
+    0.8725531914893617,
+    0.8212765957446808,
+    0.9170212765957447
+   ]
+  },
+  "per_condition": {
+   "A": {
+    "frac_needing_more_than_5": 0.019680851063829788,
+    "frac_unresolved_at_cap": 0.0,
+    "mean_spectra_used": 5.098404255319149,
+    "n_decisions": 1880,
+    "patient_level_accuracy": 0.949468085106383,
+    "single_cell_accuracy_94x5": 0.879468085106383
+   },
+   "B": {
+    "frac_needing_more_than_5": 0.015957446808510637,
+    "frac_unresolved_at_cap": 0.0,
+    "mean_spectra_used": 5.079787234042553,
+    "n_decisions": 1880,
+    "patient_level_accuracy": 0.9420212765957446,
+    "single_cell_accuracy_94x5": 0.8725531914893617
+   },
+   "C_pca": {
+    "frac_needing_more_than_5": 0.017553191489361703,
+    "frac_unresolved_at_cap": 0.0,
+    "mean_spectra_used": 5.087765957446808,
+    "n_decisions": 1880,
+    "patient_level_accuracy": 0.9436170212765957,
+    "single_cell_accuracy_94x5": 0.8730851063829788
+   },
+   "C_scale": {
+    "frac_needing_more_than_5": 0.018085106382978722,
+    "frac_unresolved_at_cap": 0.0,
+    "mean_spectra_used": 5.090425531914893,
+    "n_decisions": 1880,
+    "patient_level_accuracy": 0.949468085106383,
+    "single_cell_accuracy_94x5": 0.8786170212765958
+   },
+   "K_pca": {
+    "frac_needing_more_than_5": 0.018085106382978722,
+    "frac_unresolved_at_cap": 0.0,
+    "mean_spectra_used": 5.090425531914893,
+    "n_decisions": 1880,
+    "patient_level_accuracy": 0.949468085106383,
+    "single_cell_accuracy_94x5": 0.8786170212765958
+   },
+   "K_scale": {
+    "frac_needing_more_than_5": 0.017553191489361703,
+    "frac_unresolved_at_cap": 0.0,
+    "mean_spectra_used": 5.087765957446808,
+    "n_decisions": 1880,
+    "patient_level_accuracy": 0.9436170212765957,
+    "single_cell_accuracy_94x5": 0.8730851063829788
+   }
+  }
+ },
+ "chance": {
+  "majority_class_patient_level": 0.14893617021276595,
+  "majority_class_single_cell": 0.14861590042474093,
+  "note": "94 isolates, largest species 14 of 94; 115,129 spectra, largest species 17,110",
+  "uniform_7_class": 0.14285714285714285
+ },
+ "definition": "Supplementary Note 1: 94 patients, 5 predictions each"
+}

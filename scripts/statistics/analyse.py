@@ -168,7 +168,9 @@ def main():
     # checked here, so a paper this audit leaves unflagged is not thereby confirmed.
     audit = []
     for _, r in D.iterrows():
-        rec = str(r.get("conclusion_verdict") or "")
+        rec = str(r.get("conclusion_verdict") or "").strip()
+        if rec.lower() in ("", "nan", "none"):     # not adjudicated yet: nothing to agree or disagree with
+            rec = ""
         rep = str(r.get("reproduction_verdict") or "").lower()
         wins = bool(RK[(RK.study_id == r.study_id)].winner_changes.any()) if len(RK) else False
         implied = None
@@ -176,15 +178,26 @@ def main():
             implied = "Inconclusive"
         elif wins and str(r.get("claim_type", "")).lower() == "ranking":
             implied = "Reversed"
-        elif abs(float(r.scale)) >= 5:
+        # The plan's Attenuated clause is Delta >= 5 percentage points. `scale` is a raw difference on the
+        # metric's own 0-1 scale, so the comparison is against 0.05, not 5; and a five-point gain is not an
+        # attenuation, so the sign is kept rather than taken in absolute value.
+        elif float(r.scale) >= 0.05:
             implied = "Attenuated"
         if implied and rec and rec != implied:
-            # Inconclusive outranks Reversed in the plan's order of application, and its second clause turns on
-            # the width of the paired interval, which these tables do not carry. A recorded Inconclusive against
-            # an implied Reversed is therefore consistent with the rule, and is marked as needing that clause
-            # rather than as a contradiction.
-            kind = ("needs the interval clause" if (rec == "Inconclusive" and implied == "Reversed")
-                    else "contradiction")
+            # The plan applies its clauses in a fixed order, and the clauses this audit can evaluate from the
+            # aggregated tables are only some of them: Inconclusive also fires on the width of the paired
+            # interval, and Reversed also fires when the published arm's lower bound is above chance while the
+            # corrected arm's interval includes it, or when a comparator overtakes the proposed method. Neither
+            # condition is in these tables. A verdict recorded EARLIER in the plan's order than the one this
+            # audit can imply is therefore consistent with the rule, resting on a clause that is checked in the
+            # study's own record rather than here; only a verdict recorded LATER in the order is a
+            # contradiction, because every clause above it has been evaluated.
+            ORDER = ["Not assessable", "Inconclusive", "Reversed", "Attenuated", "Maintained"]
+            try:
+                earlier = ORDER.index(rec) < ORDER.index(implied)
+            except ValueError:
+                earlier = False
+            kind = "rests on a clause these tables do not carry" if earlier else "contradiction"
             audit.append(dict(study_id=r.study_id, recorded=rec, implied_by_rule=implied, kind=kind,
                               delta_points=round(float(r.scale), 2), reproduction=rep, winner_changes=wins))
     out["conclusion_audit"] = dict(n_checked=int(len(D)), n_flagged=len(audit),

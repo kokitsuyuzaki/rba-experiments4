@@ -42,6 +42,7 @@ from rba4 import Pipe, Stage, oof, run_conditions, record, paired_ci, splits, RO
 from rba4.steps import Select, limma_p
 from pipeline import Qnorm, CorFilter, D
 
+PRIMARY_MODEL = "LASSO"
 SEEDS = range(20)
 K = 0            # holdout: one split per seed
 TEST_SIZE = 0.2
@@ -73,7 +74,9 @@ def models():
         "BLR": make_pipeline(StandardScaler(), LogisticRegression(penalty=None, max_iter=5000)),
         "SVM-RFE": make_pipeline(StandardScaler(),
                                  RFECV(SVC(kernel="linear"), cv=10, scoring="accuracy", min_features_to_select=1)),
-        "XGBoost": XGBClassifier(eval_metric="logloss", random_state=0),
+        # n_jobs=1: xgboost otherwise opens one thread per core inside each joblib worker, which on a
+        # shared machine costs far more in contention than it saves on a 100 x 9 matrix
+        "XGBoost": XGBClassifier(eval_metric="logloss", random_state=0, n_jobs=1, nthread=1),
     }
 
 
@@ -116,6 +119,17 @@ def selection_report(X, y, all_genes):
     return out
 
 
+def runs_from_predictions(model):
+    """Rebuild the per-condition run dicts paired_ci needs from the saved out-of-fold predictions."""
+    f = RROOT / "results/predictions" / ("N0070.tsv.gz" if model == PRIMARY_MODEL else f"N0070_{model}.tsv.gz")
+    d = pd.read_csv(f, sep="\t")
+    out = []
+    for (cond, seed), g in d.groupby(["condition", "seed"]):
+        out.append(dict(index=g["index"].values, y=g.y.values, score=g.score.values,
+                        pred=g.pred.values, fold=g.fold.values, condition=cond, seed=int(seed)))
+    return out
+
+
 def main():
     meta = pd.read_csv(D / "samples.tsv", sep="\t")
     rows = np.concatenate([np.arange((meta.platform == c).sum()) for c in (0, 1)])
@@ -129,9 +143,31 @@ def main():
     all_genes = sorted(pd.read_csv(D / "probeset_symbol.tsv", sep="\t").symbol.unique())
     pub10 = json.load(open(D / "prepare_report.json"))["checkpoints"]["supp_fig1A_after_correlation_filter"]
 
-    sel = selection_report(X, y, all_genes)
-    print("all-sample DEGs", len(sel["all"]["degs"]), "| after filter", len(sel["all"]["after_corfilter"]))
+    here = Path(__file__).resolve().parent
+    want = sys.argv[1:] or list(models())
 
+    if "--assemble" not in want:
+        sel = selection_report(X, y, all_genes)
+        print("all-sample DEGs", len(sel["all"]["degs"]), "| after filter", len(sel["all"]["after_corfilter"]))
+        (here / "_frag_selection.json").write_text(json.dumps(sel))
+
+        for name, est in models().items():
+            if name not in want:
+                continue
+            runs = run_conditions(build(est), X, y, "holdout", k=K, seeds=SEEDS,
+                                  test_size=TEST_SIZE, n_jobs=2)
+            pub = build(est, pub10, all_genes)
+            for seed in SEEDS:
+                f = splits(y, "holdout", seed=seed, test_size=TEST_SIZE)
+                r = oof(pub, X, y, f, leaky={"qnorm"}, seed=seed)
+                runs.append({**r, "condition": "A_pub", "seed": seed})
+            # the primary model's predictions are the ones the repository's checks read
+            t = record("N0070", runs, task="binary", dataset="GSE25628+GSE51981_eutopic", model=name,
+                       ids=ids, suffix="" if name == PRIMARY_MODEL else f"_{name}", append=True)
+            g = t.groupby(["condition", "metric"]).value.mean().unstack()
+            print(name, {c: round(float(v), 4) for c, v in g["auroc"].items()}, flush=True)
+
+    sel = json.loads((here / "_frag_selection.json").read_text())
     res = {"cohort": {"n": int(len(y)), "EMs": int((y == 0).sum()), "control": int((y == 1).sum()),
                       "datasets": meta.dataset.value_counts().to_dict()},
            "selection": sel,
@@ -142,33 +178,31 @@ def main():
            "jaccard_all_vs_fold_degs": float(np.mean(sel["jaccard_degs"])),
            "jaccard_all_vs_fold_selected": float(np.mean(sel["jaccard_after_corfilter"])),
            "published_ten_genes": pub10,
+           "primary": {"model": PRIMARY_MODEL, "metric": "auroc", "published_value": 0.846},
            "conditions": {}, "ci": {}}
-
-    first = True
-    for name, est in models().items():
-        runs = run_conditions(build(est), X, y, "holdout", k=K, seeds=SEEDS,
-                              test_size=TEST_SIZE, n_jobs=2)
-        pub = build(est, pub10, all_genes)
-        for seed in SEEDS:
-            f = splits(y, "holdout", seed=seed, test_size=TEST_SIZE)
-            r = oof(pub, X, y, f, leaky={"qnorm"}, seed=seed)
-            runs.append({**r, "condition": "A_pub", "seed": seed})
-        t = record("N0070", runs, task="binary", dataset="GSE25628+GSE51981_eutopic",
-                   model=name, ids=ids, suffix="" if first else f"_{name}", append=not first)
-        g = t.groupby(["condition", "metric"]).value.mean().unstack()
+    # The per-condition means come from the metrics file and the paired intervals are recomputed from
+    # the saved out-of-fold predictions, so the summary can be rebuilt without rerunning any model.
+    tsv = pd.read_csv(RROOT / "results/reproduction/N0070_metrics.tsv", sep="\t")
+    for name in models():
+        sub = tsv[tsv.model == name]
+        if not len(sub):
+            continue
+        g = sub.groupby(["condition", "metric"]).value.mean().unstack()
         res["conditions"][name] = {c: {m: float(v) for m, v in row.items() if not np.isnan(v)}
                                    for c, row in g.iterrows()}
-        res["ci"][name] = {}
-        for other in [c for c in g.index if c != "A"]:
-            res["ci"][name][f"A_vs_{other}"] = {
-                m: [float(x) for x in paired_ci(runs, m, a="A", b=other)]
-                for m in ("auroc", "accuracy")}
-        print(name, {c: round(res["conditions"][name][c]["auroc"], 4) for c in sorted(res["conditions"][name])})
-        first = False
-
-    # the predictions file must carry the primary model's A and B; rewrite it from the LASSO runs
-    res["primary"] = {"model": "LASSO", "metric": "auroc", "published_value": 0.846}
-    (Path(__file__).resolve().parent / "results.json").write_text(json.dumps(res, indent=1))
+        runs = runs_from_predictions(name)
+        res["ci"][name] = {f"A_vs_{o}": {m: [float(x) for x in paired_ci(runs, m, a="A", b=o)]
+                                         for m in ("auroc", "accuracy")}
+                           for o in sorted(res["conditions"][name]) if o != "A"}
+    A = res["conditions"][PRIMARY_MODEL]
+    res["delta_primary"] = {"A_minus_B_auroc": A["A"]["auroc"] - A["B"]["auroc"],
+                            "A_minus_C_qnorm_auroc": A["A"]["auroc"] - A["C_qnorm"]["auroc"],
+                            "A_minus_C_degs_auroc": A["A"]["auroc"] - A["C_degs"]["auroc"],
+                            "A_minus_C_corfilt_auroc": A["A"]["auroc"] - A["C_corfilt"]["auroc"]}
+    res["delta_primary"]["interaction_auroc"] = (
+        res["delta_primary"]["A_minus_B_auroc"]
+        - sum(res["delta_primary"][f"A_minus_C_{s}_auroc"] for s in ("qnorm", "degs", "corfilt")))
+    (here / "results.json").write_text(json.dumps(res, indent=1))
     print("written")
 
 

@@ -20,7 +20,7 @@ only thing that differs between them is which samples each fitted step saw, and 
 feature count, a rank or a model on the folds it reported — where that choice was made. A paper whose two runs
 cannot be scored on the same samples is reported on its own and kept out of every pooled statistic. Single-step conditions separate the contribution of each step. Across the papers rebuilt so far the correction moves the headline accuracy-type result by a median
 of {{accuracy_median}} points (interquartile range {{accuracy_q1}} to {{accuracy_q3}}) and the area under the ROC
-curve by a median of {{auroc_median}} points ({{auroc_q1}} to {{auroc_q3}}), with the largest change in either family {{auroc_max_drop}} points. Papers whose own metric has a different scale are not covered by either median: the largest such difference is a published {{big_metric}} of {{big_a}} for a {{big_field}} classifier falling to {{big_b}}, which is close to the value that paper's own external test set had already reported. Of the {{n_in_summary}} papers whose two
+curve by a median of {{auroc_median}} points ({{auroc_q1}} to {{auroc_q3}}), with the largest change in any bounded family {{both_max_drop}} points, in the {{both_max_family}} family. Papers whose own metric has a different scale are not covered by either median: the largest such difference is a published {{big_metric}} of {{big_a}} for a {{big_field}} classifier falling to {{big_b}}, which is close to the value that paper's own external test set had already reported. Of the {{n_in_summary}} papers whose two
 runs are scored on the same samples,
 {{share_unchanged_002}}% move by less than two points, {{share_dropped_002}}% fall by more and
 {{share_improved_002}}% improve by more. Only {{rank_papers}} papers so far put several methods on one
@@ -68,8 +68,10 @@ Neither rebuilt the original analyses from the original deposited data to ask wh
 A third kind of precedent exists and should be named: authors who correct their own earlier analysis. One
 rectal-cancer transcriptomic study states that its prior version contained exactly this leakage and presents
 itself as a corrective reanalysis, though it does not report the uncorrected arm beside the corrected one
-[@mirghayed2026]. Its corrected pooled out-of-fold area under the ROC curve is 0.987, which is a reminder that
-removing leakage does not always lower a number much. That is what we do here, across papers rather than within
+[@mirghayed2026]. Its corrected pooled out-of-fold area under the ROC curve is 0.987, a figure those authors
+themselves decline to read as a generalisation estimate, calling it "biologically implausible" in a 46-patient
+cohort; with no uncorrected arm reported beside it, that paper establishes neither that the correction was
+costly nor that it was cheap, which is exactly the gap a reproduce-then-correct design exists to close. That is what we do here, across papers rather than within
 one. The contribution is the design — reproduce first, then correct one step at a time, on
 each paper's own data with its own metric — rather than the number of papers, and nothing in this report should
 be read as the first demonstration that the mechanism exists.
@@ -78,17 +80,22 @@ be read as the first demonstration that the mechanism exists.
 
 ### What the search found and what could be rebuilt
 
-Twelve full-text queries over six publication periods returned {{n_hits}} records, {{n_search}} after merging on
+Twelve full-text queries over six publication periods reported {{n_hits}} matching records, of which {{n_fetched}} were retrieved: {{n_not_fetched}} were left unretrieved by the per-query cap described in the Methods, which is a limit of this search and not a selection on content. {{n_search}} remain after merging on
 identifier and normalised title and removing reviews, editorials, letters, comments, errata and retractions. Full
 text was retrieved for {{n_fulltext}} of them. A sentence-level screen for a fitted step placed before, or applied
 across, the evaluation split flagged {{n_screened_flagged}} papers for reading. Of the {{n_triaged}} read in full
-so far, {{n_eligible}} were eligible, {{n_excluded}} were excluded and {{n_uncertain}} could not be decided. Access was not the main obstacle. The
-largest single group, {{reason_other}} papers, were method, tool or benchmark papers rather than applied
-analyses; {{reason_no_cv_metric}} reported no out-of-sample estimate at all, because every performance figure
-was computed on the same samples used to select the features, leaving nothing to correct;
-{{reason_leak_absent}} turned out to handle the step correctly. Access accounted for {{reason_data_request}}
-papers whose data require an application we did not make and {{reason_data_nonpublic}} with no public data at
-all. The full breakdown is in Supplementary Table S9.
+so far, {{n_eligible}} were eligible, {{n_excluded}} were excluded and {{n_uncertain}} could not be decided.
+Grouping the {{reasons_total}} recorded reasons by the kind of obstacle they describe, rather than setting one
+code against another, access accounts for {{reasons_access}} of them — data behind an application we did not
+make, data that is not public at all, a dead link, a matrix deposited only after the step we would have had to
+refit, or labels that cannot be matched to samples. The design and reporting of the analysis account for
+{{reasons_design}}: {{reason_no_cv_metric}} papers carry no out-of-sample estimate that a correction could
+change, {{reason_leak_absent}} turned out to handle the step correctly, and the rest do not specify the
+procedure closely enough to rebuild. A further {{reasons_scope}} are outside the scope of an audit of applied
+life-science prediction — method, tool and benchmark papers, reviews and tutorials, and studies in other
+fields that the full-text queries returned — and this is a residual category holding several unrelated
+reasons, so it should not be read as a count of method papers. Compute ruled out {{reasons_compute}}. The
+full breakdown by individual code is in Supplementary Table S9.
 
 <!-- FIGURE 1 -->
 
@@ -98,9 +105,9 @@ together with the seed candidates and the special cases carried from the start o
 those, {{fidelity_f1}} were rebuilt from the authors' own code and data, {{fidelity_f2}} reimplemented from the
 text on the authors' data, and {{fidelity_f3}} reimplemented with an assumption about a setting the paper does
 not state. The fidelity code records how a paper was rebuilt, not how closely its number was matched; the
-published value beside the reproduced one is in Supplementary Table S5. {{n_held_out}} rebuilt papers are kept
-out of every pooled statistic because their two runs cannot be scored on the same samples, and the reason is
-recorded for each in Supplementary Table S4. Availability decided which papers reached this stage, and the
+published value beside the reproduced one is in Supplementary Table S5. Of the rebuilt papers, {{n_held_out}} is kept out of every
+pooled statistic, because its two runs cannot be scored on the same samples; the reason is recorded in
+Supplementary Table S4 and the paper is reported on its own below. Availability decided which papers reached this stage, and the
 set is therefore purposive: it supports statements about how much the numbers move in the analyses we could
 rebuild, and not an estimate of how common leakage is in the literature.
 
@@ -131,21 +138,59 @@ distribution is strongly right-skewed: most corrections change little, and a min
 
 {{ablation_instances}} single-step conditions, covering {{ablation_steps}} named steps that fall into
 {{ablation_families}} families, separate the contribution of each fitted step from their joint effect
-(Figure 3). Steps are grouped by what they are allowed to see. Taking each paper at its own primary dataset and
-metric, the largest single-step effect comes from {{step_top_family}} ({{step_top_max}} points, over
-{{step_top_papers}} papers), followed by {{step_second_family}} ({{step_second_max}} points). The split that holds over the most papers is whether the
-step is allowed to see the labels. Steps fitted on the inputs alone — scaling, normalisation, filtering,
-harmonisation, imputation, decomposition — have a median effect of {{sees_inputs_median}} points over
-{{sees_inputs_papers}} papers: in the typical analysis they cost nothing at all. Steps that use the labels —
-feature selection, and the choice of a threshold, a feature count or a model on the reported folds — have a
-median of {{sees_labels_median}} over {{sees_labels_papers}} papers, and synthetic resampling a median of
-{{sees_resampling_median}} over {{sees_resampling_papers}}. The medians are not the whole story and should not
-be read as a licence either: the largest single inputs-only effect we have measured is
-{{sees_inputs_max}} points, from harmonisation in a cohort where the batches themselves carried the outcome.
-The rule a median supports is about the typical case, not about the case in hand. The comparison between families still rests on a handful of papers
-each, as Figure 3d shows, and should be read as a description of what has been measured rather than as an
-estimate. Where several paths coexist their effects are not additive, so the single-step conditions are
-reported alongside the joint difference and never summed.
+(Figure 3). Taking each paper at its own primary dataset and metric, the division that holds over the most
+papers is not between named techniques but between what a step is allowed to see while it is being fitted.
+
+A step fitted on the inputs alone — scaling, normalisation, filtering, imputation, a decomposition, a batch
+correction told only which batch each sample came from — never learns anything about the outcome. Over
+{{sees_inputs_conditions}} such conditions in {{sees_inputs_papers}} papers the median effect is
+{{sees_inputs_median}} points and **the largest is {{sees_inputs_max}}**. A step that is allowed to see the
+labels — feature selection, the choice of a threshold, a feature count, an epoch or a model on the reported
+folds, and a batch correction whose design matrix was handed the outcome — has a median of
+{{sees_labels_median}} over {{sees_labels_conditions}} conditions in {{sees_labels_papers}} papers and
+**a largest of {{sees_labels_max}}**. Synthetic resampling, which manufactures rows from the labelled
+training set, sits between them at a median of {{sees_resampling_median}} with a largest of
+{{sees_resampling_max}}. Points of one metric are not points of another, so the same split within the
+accuracy family alone gives {{sees_inputs_acc_median}} against {{sees_labels_acc_median}} at the median and
+{{sees_inputs_acc_max}} against {{sees_labels_acc_max}} at the maximum, and within the AUROC family
+{{sees_inputs_auc_median}} against {{sees_labels_auc_median}} and {{sees_inputs_auc_max}} against
+{{sees_labels_auc_max}}; the pooled figures are given only where all three groups are pooled the same way.
+
+Two cautions belong with that result rather than after it. The first is that a median is a statement about the
+typical case and not about the case in hand: the inputs-only maximum is small but it is not zero, and the
+largest effect in this whole audit is a batch correction, a step most readers would file under harmless
+preparation, in a design that had been given the class labels. The second is that the grouping is only as good
+as the audit's reading of each pipeline. Two batch corrections here were classified by what their design
+matrix contained rather than by the name of the function, which moved them from one side of the split to the
+other and changed the inputs-only maximum by a factor of ten. A reader applying this division to their own
+analysis has to make the same judgement about their own code, and the step that makes it unnecessary is to fit
+everything inside the fold. The comparison between individual families rests on a handful of papers each, as
+Figure 3d shows, and is a description of what has been measured rather than an estimate. Where several paths
+coexist their effects are not additive — in one paper correcting a single step moves the result past the fully
+corrected arm — so the single-step conditions are reported alongside the joint difference and never summed.
+
+### How the result holds up under the pre-specified sensitivity analyses
+
+The plan names five subsets to recompute the primary comparison over, fixed before the results were seen. All
+{{sens_all_n}} papers give medians of {{sens_all_accuracy}} points in the accuracy family and
+{{sens_all_auroc}} in AUROC. Excluding the papers whose order of operations was settled only by released code
+rather than by the text leaves {{sens_noe3_n}} and gives {{sens_noe3_accuracy}} and {{sens_noe3_auroc}};
+excluding those reimplemented from the text with assumptions about settings the paper does not state leaves
+{{sens_nof3_n}} and gives {{sens_nof3_accuracy}} and {{sens_nof3_auroc}}; excluding those evaluated on a single
+split rather than a cross-validation leaves {{sens_nosplit_n}} and gives {{sens_nosplit_accuracy}} and
+{{sens_nosplit_auroc}}; and restricting to papers whose published number we reproduced leaves
+{{sens_repro_n}} and gives {{sens_repro_accuracy}} and {{sens_repro_auroc}}. No subset moves the conclusion
+that the median correction is small and the tail is long, and the subsets that cut the set roughly in half do
+not move the accuracy median by more than a point. Supplementary Table S10 gives every family in every subset.
+
+Repetition counts are a genuine departure to record. The plan asks for 20 repetitions of a randomised scheme,
+reducible to 5 with a recorded reason. {{reps_deterministic}} of the papers use a deterministic scheme — leave
+one out, or a split the paper itself publishes — where there is nothing to repeat. Of the rest,
+{{reps_at_floor}} meet the floor and {{reps_below_floor}} do not, {{reps_below_reduced}} of them falling below
+even the reduced floor, with a minimum of {{reps_min}}. In every case the reason is the cost of a single run
+on a shared machine, and in every case the same folds and seeds are shared between the conditions being
+compared, so the deficit widens the intervals rather than biasing the difference. The per-paper counts are in
+Supplementary Table S6 and the deviations are listed in the amendments file.
 
 ### What else was wrong with the headline
 
@@ -159,8 +204,8 @@ abstract's figure is computed on the whole cohort rather than on the paper's own
 reproduction that choice alone costs 3.1 points — nearly twice what the leakage costs.
 
 The same batch supplies the clearest instance of a defect that no fold boundary can reach. One paper's 5,434
-rows contain **453 distinct predictor patterns and 466 distinct records**: with eighteen non-constant binary
-symptoms the table cannot hold more, and each row appears about twelve times. A held-out row is therefore
+rows contain **453 distinct predictor patterns and 466 distinct records**: of the 262,144 patterns its
+eighteen non-constant binary symptoms could take, only 453 occur, so each row appears about twelve times. A held-out row is therefore
 almost always an exact copy of a training row, and the reported 98 per cent is what a model scores for having
 memorised 453 patterns. The three leaking steps in that paper are, correspondingly, worth nothing at all. We
 verified the counts ourselves from the prepared matrix rather than taking them from the text.
@@ -172,28 +217,35 @@ design was built to measure.
 
 ### What the authors said about their own leaks
 
-A number of these papers name a leakage path themselves, in a limitations paragraph or a methods sentence, and
-the audit can ask whether the step they named is the step that mattered. In {{named_papers}} papers where a
-named step and an unnamed step were both measured separately, **the named step was worth at most
-{{named_said_max}} points and the unnamed step as much as {{named_other_max}}**. One paper's limitations
-apologise for computing a feature ranking on every row; correcting it alone changes nothing, and the whole of
-the effect is a feature-count sweep reported on the same folds, which the paper does not mention. Another
-worries about quantile-normalising all its arrays together; that is worth exactly zero, and the effect is the
-p-value cutoff chosen on the full cohort. A third states verbatim that it min-max normalised the training and
-test sets jointly; that path is worth {{named_said_max}} points, while the surrogate variable analysis it does
-not flag is worth {{design_big_step}}.
+Several of these papers describe a leakage path of their own, either as a stated limitation or as a plain
+methods sentence, and the audit can ask whether the step they describe is the step that mattered. In
+{{named_papers}} papers where a described step and an undescribed step were both measured separately, **the
+described step was worth at most {{named_said_max}} points and the undescribed step as much as
+{{named_other_max}}**. Only one of the three frames its own step as a risk: its limitations say that the
+feature ranking was computed on the entire dataset before cross-validation and that this "introduces a risk of
+data leakage and potential overfitting". Correcting that step alone changes nothing, and the whole of the
+effect is a feature-count sweep reported on the same folds, which the paper does not mention. The other two
+state what they did without calling it a problem — one normalises all 348 arrays together in a methods
+sentence, where the effect is zero and the whole difference is the p-value cutoff chosen on the full cohort;
+the other says verbatim that it min-max normalised the training and test sets jointly, a path worth
+{{named_N0203_said}} points, while the surrogate variable analysis it does not mention is worth
+{{named_N0203_other}}. We do not claim these authors overlooked a risk they had weighed: in two of the three
+the transparency is in the methods, not in a caveat, which is itself the useful observation, since a reader
+scanning limitations paragraphs for leakage would have found only one of the three steps and it is the inert
+one.
 
 The opposite case also occurs, and it is instructive. One paper's abstract advertises leak-free
 cross-validation while its body lists four fitted steps outside the folds, calls them "an acknowledged,
 partially unquantified source of optimistic bias", and bounds them on a single fold at 1.9 points of
-F1. Repeating that over five folds and three seeds gives {{design_small_bound}} points: the authors' own bound
-was accurate. What distinguishes this case from the three above is not candour — all four are candid — but
+F1. Repeating that over five folds and three seeds gives {{selfbound_measured}} points of the same metric: the
+authors' own bound was accurate. What distinguishes this case from the three above is not candour — all four are candid — but
 that these authors measured rather than reasoned.
 
-The practical consequence runs the other way from reassurance. If the step an expert author identifies as the
-worry is routinely not the step that carries the effect, then no reader, referee or author can rank leakage
-paths by inspection, and the ranking in this paper's own per-step analysis is an average over papers, not a
-rule for the next one. The procedure that does work is the one that does not require the ranking to be known:
+The practical consequence runs the other way from reassurance. In every case here where a paper's own text
+singles out one step, that step was not the one carrying the effect; three papers are too few to call this a
+rate, but they are enough to show that expert attention and measured magnitude can come apart, and none of the
+three could have been told apart by inspection. The ranking in this paper's own per-step analysis is likewise
+an average over papers, not a rule for the next one. The procedure that does work is the one that does not require the ranking to be known:
 fit every step inside the fold.
 
 ### A correction that is told the answer
@@ -204,9 +256,11 @@ outcome as a covariate of its own design matrix, so the correction was told, for
 held-out ones, which class it belonged to. In the first, surrogate variable analysis was run over all samples
 with a design of the class labels; the published accuracy is 1.00, the faithful reproduction
 {{design_big_a}}, and confining the fitted steps to the training folds gives {{design_big_b}}, a difference
-of {{design_big_delta}} points. That single step accounts for {{design_big_step}} points of it, and leaving it
-leaking while correcting everything else still returns {{design_big_k}}: the published result is this one path
-almost alone. In the second, the batch correction was given the subtypes; the published error is zero, the
+of {{design_big_delta}} points. Correcting that one step and nothing else costs {{design_big_step}} points,
+which is more than correcting everything: the result lands below the fully corrected arm, because the surrogate
+variables removed from the training folds alone also remove signal the model needs. Leaving that step leaking
+while correcting everything else still returns {{design_big_k}}. The published result is this one path almost
+alone, and the two figures are reported side by side rather than summed. In the second, the batch correction was given the subtypes; the published error is zero, the
 reproduction reproduces it, and correcting that step alone gives {{design_small_step}} points of error out of
 the {{design_small_delta}} total.
 
@@ -229,19 +283,28 @@ with the selection inside each fold returns {{sim_null_b}}. Across every null se
 between {{sim_null_lo}} and {{sim_null_hi}}: it reports chance, which is the correct answer, and this is the
 negative control the design requires.
 
-Two things in that grid match what the rebuilt papers show. Fitting a principal-component decomposition on all
-samples manufactures nothing when there is nothing to find ({{sim_null_pca}} on the null settings), which is
-the simulated counterpart of inputs-only steps costing close to zero in the real analyses. And where a real
-signal is present the ordering of the steps is the same as in the papers: supervised selection
-{{sim_real_sel}}, synthetic over-sampling {{sim_real_smote}}, decomposition {{sim_real_pca}}, standardisation
-{{sim_real_scale}}. Supplementary Figure S1 gives the full grid. The simulation is a check on the machinery and
-on the direction of each mechanism; the size of the effect in any real dataset is not read off it.
+The grid also shows what an unsupervised step can and cannot do. Fitting a principal-component decomposition
+on all samples has a median effect of {{sim_null_pca}} over the {{sim_null_pca_cells}} null settings, which is
+the simulated counterpart of inputs-only steps costing close to zero in the real analyses — but its largest
+effect over those same null settings is **{{sim_null_pca_max}}**, which is several points of area under the
+curve manufactured from pure noise by a step that never sees a label. An unsupervised decomposition fitted on
+all samples is therefore not incapable of inflating a result; it is merely much less reliable at it than a
+supervised selection, which reaches {{sim_null_a}} in the same conditions.
+
+Where a real signal is present the medians order the steps as supervised selection {{sim_real_sel}},
+synthetic over-sampling {{sim_real_smote}}, decomposition {{sim_real_pca}} and standardisation
+{{sim_real_scale}}. That is the same broad separation the rebuilt papers show between steps that see the
+labels and steps that do not, but it is not the same ordering step by step: in the papers over-sampling sits
+above selection at the median, and the simulation has no batch-correction arm at all, which is where the
+largest real effect in this audit was found. Supplementary Figure S1 gives the full grid. The simulation is a
+check on the machinery and on the direction of each mechanism; the size of the effect in any real dataset is
+not read off it.
 
 ### Whether the same features are chosen
 
 A paper's number can survive the correction while the features it names do not. Where the rebuilt analysis has
 a selection step and we could measure both, the set chosen inside a fold overlaps the set chosen on all samples
-at a Jaccard index between {{stab_lo}} and {{stab_hi}} (median {{stab_median}} over {{stab_n}} papers); every
+at a Jaccard index between {{stab_lo}} and {{stab_hi}} (median {{stab_median}} over {{stab_rows}} measurements in {{stab_n}} papers); every
 value and the sentence of the study record it came from are in `results/tables/selection_stability.tsv`. The
 two ends of that range are instructive. At the stable end a filter whose ranking barely depends on which rows
 it sees reproduces almost the same list in every fold, and the correction costs nothing. At the unstable end a
@@ -310,8 +373,11 @@ assumed that every correction lowers a number would have drawn the wrong conclus
 Rankings appear to move more than the headline numbers do, on a base too small to measure. Only
 {{rank_papers}} of the rebuilt papers compare several methods on one dataset and metric. Taking each of them at
 its own primary metric, {{rank_pairs_reversed}} of {{rank_pairs}} method pairs swap order when the leakage is
-corrected and the best method changes for {{rank_winner_changes}} of the {{rank_papers}}; {{rank_dominant_pairs}} of those
-pairs come from {{rank_dominant}} alone, which is also the paper whose winner changes. The observation worth
+corrected and the best method changes for {{rank_winner_changes}} of the {{rank_papers}}; {{rank_dominant_pairs}} of the
+{{rank_pairs}} pairs come from {{rank_dominant}} alone, and **every reversal and the only change of winner is
+that one paper's**: the eight pairs contributed by the other six papers do not reverse at all. That paper also
+has no published per-method numbers to compare against — its figures exist only as panels — and its published
+arm is saturated at an AUROC of 1.000. The observation worth
 recording is the mechanism rather than the rate: a method can lose its place in a benchmark while the published
 accuracy of every method in it moves very little, because what the correction removes is shared across methods
 unevenly. Every metric of every such paper is in Supplementary Table S8. Figure 5a and 5b show where each method lands and what happens to the margin at the
@@ -322,9 +388,15 @@ the distribution. Reapplying the rule mechanically to the aggregated tables now 
 {{verdict_contradictions}} of those verdicts; when it was first run it contradicted one, where a paper whose
 reproduction had failed had been recorded as Maintained because the difference between its arms was inside the
 no-change band. The plan applies the clause on an unreproduced baseline first, so that verdict is now
-Inconclusive and the band finding is kept as a note. One further verdict is flagged rather than contradicted,
-because it rests on the clause about the width of the paired interval, which the aggregated tables do not carry
-and which the rule applies before the clause on reversal; that paper's own record gives the interval. The remaining papers are not yet adjudicated, and a Maintained verdict
+Inconclusive and the band finding is kept as a note. A further {{verdict_pending_clause}} verdicts are flagged
+rather than contradicted, because each rests on a clause the aggregated tables cannot evaluate and the plan
+applies before the clause this check reaches: the Reversed clause fires when the published arm's lower bound
+is above chance while the corrected arm's interval includes it, or when a comparator overtakes the proposed
+method, and neither condition is a column of these tables. Each is checked in that paper's own record instead.
+Two verdicts were changed during this audit because they had been recorded on grounds the plan's clauses do
+not provide, in both cases the authors' and our own reading of what the result meant rather than the rule: one
+moved to Reversed and one to Maintained, and each carries a note giving the plan's clause, the ground it had
+been recorded on, and the fact that the plan was not amended to admit that ground. The remaining papers are not yet adjudicated, and a Maintained verdict
 concerns predictive performance alone, not the whole of a paper's biological finding. Figure 6 shows the full ladder of conditions for representative papers, one per kind of leaking step
 together with the largest and the smallest change observed.
 
@@ -335,8 +407,10 @@ reaches a concordance index of {{rev_a}} against the baseline's {{rev_d}}, an ad
 ({{rev_ad_lo}} to {{rev_ad_hi}}); with the screen confined to each training fold it reaches {{rev_b}}, which is
 {{rev_bd}} ({{rev_bd_lo}} to {{rev_bd_hi}}) against the same baseline — nominally worse, with an interval
 covering zero, and the integrated Brier score agrees. The whole of the claimed advantage over routine clinical
-variables is the screen. In a multi-omics benchmarking study the failure is of a different kind: the authors
-exclude one cohort after seeing its results, saying so themselves and calling it a delicate thing to do.
+variables is the screen. In a multi-omics benchmarking study the failure is of a different kind, and this is
+the paper held out of every pooled statistic above, because its two arms are not scored on the same cohorts:
+the authors exclude one cohort after seeing its results, saying so themselves and calling it a delicate thing
+to do. Its suspected pre-filter leak turned out not to exist; what was testable was the exclusion.
 Restoring it leaves the method ordering intact — their method still ranks first — but the adjusted p-value
 supporting its advantage moves from 0.031 to 0.330 and the interval of the mean difference comes to include
 zero. The ranking survives; the evidence for it does not.
@@ -359,11 +433,14 @@ measured in it. An audit of fit scope alone would have passed over it.
 
 Three consequences follow for practice. First, the order of operations belongs in the Methods section as
 explicitly as the model and the metric: a large part of the ambiguity we met was not disagreement about what is
-correct but silence about what was done. Second, supervised selection does carry the largest single-step effect we have measured, which is what the
-methodological literature would predict — but it is not alone: synthetic over-sampling and batch correction
-each reach a comparable size in some paper, while scaling and normalisation cost almost nothing anywhere. The
-comparison between families rests on a handful of papers each and is not established, but it is already enough
-to say that confining only the selection step cannot be assumed sufficient. Third, a performance drop is a statement about an estimate, not
+correct but silence about what was done. Second, the single-step effects divide on whether the step was
+allowed to see the labels rather than on which technique it was: supervised selection, a count or threshold
+chosen on the reported folds, and a batch correction given the outcome in its design matrix all reach a
+substantial size in some paper, while the same techniques fitted without the labels cost almost nothing
+anywhere. The largest single-step effect we measured is not a feature selection at all; it is a batch
+correction, which is the family a reader is least likely to suspect. The comparison between individual
+techniques rests on a handful of papers each and is not established, but it is already enough to say that
+confining only the step named "feature selection" cannot be assumed sufficient. Third, a performance drop is a statement about an estimate, not
 a verdict on a paper's biology: a signature whose cross-validated accuracy falls may still be a real signature,
 and we classify each paper's conclusion separately from its number.
 

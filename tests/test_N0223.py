@@ -165,6 +165,22 @@ def test_td_auc_extremes():
     assert np.isnan(td_auc(t, e, np.ones(10), 5.0)), "a constant marker has no ROC curve"
 
 
+def test_metrics_tsv_carries_the_papers_own_statistic():
+    """plan section 10 aggregates out of the metrics TSV, so the paper's metric has to be in it."""
+    pd = pytest.importorskip("pandas")
+    f = ROOT / "results/reproduction/N0223_metrics.tsv"
+    if not f.exists():
+        pytest.skip("run studies/N0223/run.py first")
+    t = pd.read_csv(f, sep="\t")
+    assert {"cindex", "td_auc_3y"}.issubset(set(t.metric)), \
+        "the C-index alone is not the statistic this paper reported"
+    for m in ("cindex", "td_auc_3y"):
+        for c in ("A", "B"):
+            n = len(t[(t.metric == m) & (t.condition == c)])
+            assert n == 20, f"{m}/{c}: {n} rows, expected one per repetition"
+    assert t[t.metric == "td_auc_3y"].value.between(0, 1).all()
+
+
 def test_predictions_file_covers_the_same_samples_in_A_and_B():
     """A and B must score identical samples in every split, or the paired interval is meaningless."""
     pd = pytest.importorskip("pandas")

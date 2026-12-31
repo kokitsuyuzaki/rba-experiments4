@@ -12,7 +12,7 @@ N0060	10.1016/j.isci.2026.116295	2026	iScience	auroc	0.77	not_attempted
 N0061	10.1002/1878-0261.70046	2025	Molecular Oncology	accuracy	1.0	F2	1.0	0.841667
 N0063	10.1371/journal.pone.0346063	2026	PLOS One	AUC	0.69			
 N0068	10.1038/s41598-026-35451-3	2026	Scientific Reports	accuracy	0.89	F1	0.854891	0.852446
-N0070	10.1186/s13036-024-00437-0	2024	Journal of Biological Engineering	AUC	0.846			
+N0070	10.1186/s13036-024-00437-0	2024	Journal of Biological Engineering	AUC	0.846		0.834	0.828
 N0073	10.1016/j.jgeb.2026.100715	2026	Journal of Genetic Engineering & Biotechnology	balanced accuracy	0.914			
 N0080	10.3390/ijms272210482	2026	International Journal of Molecular Sciences	cindex	0.752	F1	0.660056	0.645383
 N0084	10.1016/j.isci.2023.108558	2023	iScience	medae	4.2	F3	5.18313	5.23084
@@ -21,8 +21,8 @@ N0097	10.1186/1479-5876-6-44	2008	Journal of Translational Medicine	accuracy	0.8
 N0100	10.1126/science.aea9795	2026	Science	pearson	0.94	F1 for A0, F2 for A/B and the per-step conditions	0.927304	0.945563
 N0110	10.3389/fbinf.2026.1794098	2026	Frontiers in Bioinformatics	AUROC	0.932			
 N0119	10.1016/j.xcrm.2021.100323	2021	Cell Reports Medicine	pearson	0.83	F3	0.813329	0.771179
-N0123	10.1136/jitc-2020-002226	2021	Journal for ImmunoTherapy of Cancer	accuracy	0.895			
-N0124	10.3389/fmicb.2023.1125676	2023	Frontiers in Microbiology	accuracy at patient level, by majority vote over 5 spectra with the feedback loop	1.0			
+N0123	10.1136/jitc-2020-002226	2021	Journal for ImmunoTherapy of Cancer	accuracy	0.895		0.929231	0.873846
+N0124	10.3389/fmicb.2023.1125676	2023	Frontiers in Microbiology	accuracy at patient level, by majority vote over 5 spectra with the feedback loop	1.0		0.883771	0.878157
 N0150	10.3390/diagnostics12040821	2022	Diagnostics	accuracy	0.9884	F2	0.980472	0.980687
 N0163	10.1016/j.tranon.2024.101889	2024	Translational Oncology	AUROC				
 N0187	10.3390/cimb48101039	2026	Current Issues in Molecular Biology	auroc	0.98	F3	0.995536	0.947321
@@ -33,16 +33,16 @@ N0209	10.1016/j.isci.2023.108042	2023	iScience	auroc	0.979	F3	0.969829	0.974729
 N0211	10.3390/s25247503	2025	Sensors (Basel, Switzerland)	accuracy	0.89	F3		
 N0212	10.1016/j.crmeth.2025.101140	2025	Cell reports methods	accuracy	0.97			
 N0218	10.1038/s41591-022-01789-0	2022	Nature medicine	AUC	0.74			
-N0223	10.1186/s12935-022-02722-8	2022	Cancer cell international	time-dependent AUC at 3 years (survivalROC, method = KM)	0.813	F3	0.59618	0.615615
+N0223	10.1186/s12935-022-02722-8	2022	Cancer cell international	td_auc_3y	0.813	F3	0.545695	0.57485
 N0229	10.1016/j.celrep.2018.03.046	2018	Cell reports	auroc	0.8433	F1	0.860147	0.859303
 N0234	10.3389/fgene.2022.994208	2022	Frontiers in Genetics	auroc_5y	0.731	F3	0.660202	0.64287
 N0239	10.1038/s41598-020-73942-z	2020	Scientific reports	auroc	0.99	F2		
 N0252	10.1016/j.xcrm.2021.100369	2021	Cell reports. Medicine	auroc	0.72	F1	0.718398	0.740705
-N0263	10.1186/s12575-025-00308-y	2025	Biological procedures online	C-index				
+N0263	10.1186/s12575-025-00308-y	2025	Biological procedures online	cindex		F3		
 N0265	10.3390/cells9081820	2020	Cells	accuracy	0.98			
-N0266	10.1155/2022/5878460	2022	Genetics research	accuracy	0.9339	F3		
+N0266	10.1155/2022/5878460	2022	Genetics research	accuracy	0.9339	F3	0.929825	0.899123
 N0272	10.1186/s13148-022-01347-y	2022	Clinical epigenetics	balanced_accuracy	0.74	F2	0.650443	0.619966
-N0280	10.1097/js9.0000000000005038	2026	International journal of surgery (London, England)	AUC	0.976			
+N0280	10.1097/js9.0000000000005038	2026	International journal of surgery (London, England)	auc_1y	0.976	F3		
 P0040	10.1186/s12920-026-02418-2	2026	BMC Medical Genomics	cindex	0.8	F3	0.734614	0.623752
 P0085	10.3390/diagnostics16203413	2026	Diagnostics	f1_macro	0.7364	F2	0.729437	0.710824
 P0172	10.3390/brainsci16020181	2026	Brain Sciences	accuracy	0.8323	not_attempted		

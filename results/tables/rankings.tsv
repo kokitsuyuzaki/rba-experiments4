@@ -31,6 +31,18 @@ N0034	GSE13015 region R5 (n=14)	auprc	auroc	2	1	0	False
 N0034	GSE13015 region R5 (n=14)	auroc	auroc	2	1	0	False
 N0034	GSE13015 region R5 (n=14)	brier	error	2	1	0	False
 N0034	GSE13015 region R5 (n=14)	logloss	error	2	1	0	False
+N0070	GSE25628+GSE51981_eutopic	accuracy	accuracy	3	2	0	False
+N0070	GSE25628+GSE51981_eutopic	auprc	auroc	3	3	1	False
+N0070	GSE25628+GSE51981_eutopic	auroc	auroc	3	3	2	True
+N0070	GSE25628+GSE51981_eutopic	balanced_accuracy	accuracy	3	2	1	True
+N0070	GSE25628+GSE51981_eutopic	brier	error	2	1	1	True
+N0070	GSE25628+GSE51981_eutopic	f1	accuracy	3	3	1	True
+N0070	GSE25628+GSE51981_eutopic	f1_macro	accuracy	3	3	1	True
+N0070	GSE25628+GSE51981_eutopic	logloss	error	2	1	1	True
+N0070	GSE25628+GSE51981_eutopic	mcc	mcc	3	3	0	False
+N0070	GSE25628+GSE51981_eutopic	precision	accuracy	3	3	0	False
+N0070	GSE25628+GSE51981_eutopic	sensitivity	accuracy	3	2	0	True
+N0070	GSE25628+GSE51981_eutopic	specificity	accuracy	3	2	0	False
 N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	accuracy	accuracy	2	1	0	False
 N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	auprc	auroc	2	1	0	False
 N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	auroc	auroc	2	1	0	False

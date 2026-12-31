@@ -203,6 +203,40 @@ N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble 
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	precision	accuracy	0.859021	0.858423	0.0005981	20	0
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	sensitivity	accuracy	0.884314	0.880392	0.0039216	20	0
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	specificity	accuracy	0.818293	0.817683	0.0006097	20	0
+N0070	GSE25628+GSE51981_eutopic	BLR	accuracy	accuracy	0.834	0.828	0.006	20	1
+N0070	GSE25628+GSE51981_eutopic	BLR	auprc	auroc	0.86358	0.867009	-0.00342845	20	0
+N0070	GSE25628+GSE51981_eutopic	BLR	auroc	auroc	0.898162	0.905882	-0.00772055	20	0
+N0070	GSE25628+GSE51981_eutopic	BLR	balanced_accuracy	accuracy	0.806801	0.804044	0.0027574	20	0
+N0070	GSE25628+GSE51981_eutopic	BLR	brier	error	0.122377	0.123186	0.000808725	20	0
+N0070	GSE25628+GSE51981_eutopic	BLR	f1	accuracy	0.73615	0.732451	0.00369985	20	0
+N0070	GSE25628+GSE51981_eutopic	BLR	f1_macro	accuracy	0.807116	0.801988	0.00512725	20	0
+N0070	GSE25628+GSE51981_eutopic	BLR	logloss	error	0.41477	0.411958	-0.0028125	20	0
+N0070	GSE25628+GSE51981_eutopic	BLR	mcc	mcc	0.62456	0.62046	0.00409975	20	0
+N0070	GSE25628+GSE51981_eutopic	BLR	precision	accuracy	0.761284	0.756169	0.0051151	20	0
+N0070	GSE25628+GSE51981_eutopic	BLR	sensitivity	accuracy	0.73125	0.7375	-0.00625	20	0
+N0070	GSE25628+GSE51981_eutopic	BLR	specificity	accuracy	0.882353	0.870588	0.0117646	20	0
+N0070	GSE25628+GSE51981_eutopic	LASSO	accuracy	accuracy	0.834	0.838	-0.004	20	0
+N0070	GSE25628+GSE51981_eutopic	LASSO	auprc	auroc	0.834938	0.865484	-0.0305464	20	0
+N0070	GSE25628+GSE51981_eutopic	LASSO	auroc	auroc	0.884191	0.910662	-0.0264705	20	0
+N0070	GSE25628+GSE51981_eutopic	LASSO	balanced_accuracy	accuracy	0.806801	0.814706	-0.0079044	20	0
+N0070	GSE25628+GSE51981_eutopic	LASSO	brier	error	0.127187	0.113816	-0.0133704	20	0
+N0070	GSE25628+GSE51981_eutopic	LASSO	f1	accuracy	0.738392	0.745992	-0.00759985	20	0
+N0070	GSE25628+GSE51981_eutopic	LASSO	f1_macro	accuracy	0.807186	0.813033	-0.00584765	20	0
+N0070	GSE25628+GSE51981_eutopic	LASSO	logloss	error	0.419191	0.368764	-0.050427	20	0
+N0070	GSE25628+GSE51981_eutopic	LASSO	mcc	mcc	0.630983	0.638464	-0.0074807	20	0
+N0070	GSE25628+GSE51981_eutopic	LASSO	precision	accuracy	0.773968	0.764358	0.00961035	20	0
+N0070	GSE25628+GSE51981_eutopic	LASSO	sensitivity	accuracy	0.73125	0.75	-0.01875	20	0
+N0070	GSE25628+GSE51981_eutopic	LASSO	specificity	accuracy	0.882353	0.879412	0.00294105	20	0
+N0070	GSE25628+GSE51981_eutopic	SVM-RFE	accuracy	accuracy	0.846	0.844	0.002	20	0
+N0070	GSE25628+GSE51981_eutopic	SVM-RFE	auprc	auroc	0.851951	0.855747	-0.00379665	20	0
+N0070	GSE25628+GSE51981_eutopic	SVM-RFE	auroc	auroc	0.894118	0.902206	-0.0080883	20	0
+N0070	GSE25628+GSE51981_eutopic	SVM-RFE	balanced_accuracy	accuracy	0.807353	0.805882	0.0014706	20	0
+N0070	GSE25628+GSE51981_eutopic	SVM-RFE	f1	accuracy	0.742734	0.735471	0.00726225	20	0
+N0070	GSE25628+GSE51981_eutopic	SVM-RFE	f1_macro	accuracy	0.81589	0.811705	0.0041852	20	0
+N0070	GSE25628+GSE51981_eutopic	SVM-RFE	mcc	mcc	0.6479	0.641943	0.00595695	20	0
+N0070	GSE25628+GSE51981_eutopic	SVM-RFE	precision	accuracy	0.819841	0.811905	0.00793645	20	0
+N0070	GSE25628+GSE51981_eutopic	SVM-RFE	sensitivity	accuracy	0.7	0.7	0	20	0
+N0070	GSE25628+GSE51981_eutopic	SVM-RFE	specificity	accuracy	0.914706	0.911764	0.00294115	20	0
 N0080	TCGA-CESC	seven-gene VM LASSO-Cox score	cindex	cindex	0.660056	0.645383	0.0146736	6	1
 N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	mae	error	7.09937	7.19884	0.09947	1	0
 N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	medae	error	5.18313	5.23084	0.04771	1	1
@@ -259,6 +293,35 @@ N0119	GSE149440 DREAM sub-challenge 1	ridge regression on SVD-ranked genes (M_GA
 N0119	GSE149440 DREAM sub-challenge 1	ridge regression on SVD-ranked genes (M_GA_Team1)	r2	correlation	0.633652	0.518496	0.115156	1	0
 N0119	GSE149440 DREAM sub-challenge 1	ridge regression on SVD-ranked genes (M_GA_Team1)	rmse	error	4.90205	5.61993	0.71788	1	0
 N0119	GSE149440 DREAM sub-challenge 1	ridge regression on SVD-ranked genes (M_GA_Team1)	spearman	correlation	0.818271	0.775194	0.043077	1	0
+N0123	ICI_LMC_cluster	lasso_logistic	accuracy	accuracy	0.929231	0.873846	0.0553844	5	1
+N0123	ICI_LMC_cluster	lasso_logistic	auprc	auroc	0.997538	0.971148	0.0263902	5	0
+N0123	ICI_LMC_cluster	lasso_logistic	auroc	auroc	0.989645	0.928325	0.0613206	5	0
+N0123	ICI_LMC_cluster	lasso_logistic	balanced_accuracy	accuracy	0.840385	0.801136	0.0392488	5	0
+N0123	ICI_LMC_cluster	lasso_logistic	brier	error	0.0418756	0.0918453	0.0499697	5	0
+N0123	ICI_LMC_cluster	lasso_logistic	f1	accuracy	0.957245	0.917071	0.0401738	5	0
+N0123	ICI_LMC_cluster	lasso_logistic	f1_macro	accuracy	0.875434	0.824521	0.0509134	5	0
+N0123	ICI_LMC_cluster	lasso_logistic	logloss	error	0.127572	0.295296	0.167724	5	0
+N0123	ICI_LMC_cluster	lasso_logistic	mcc	mcc	0.768022	0.666451	0.101571	5	0
+N0123	ICI_LMC_cluster	lasso_logistic	precision	accuracy	0.928199	0.87669	0.0515092	5	0
+N0123	ICI_LMC_cluster	lasso_logistic	sensitivity	accuracy	0.988461	0.962096	0.0263654	5	0
+N0123	ICI_LMC_cluster	lasso_logistic	specificity	accuracy	0.692308	0.640176	0.0521324	5	0
+N0123	ICI_iRECIST_DCvsPD	lasso_logistic	accuracy	accuracy	0.619672	0.609836	0.009836	5	0
+N0123	ICI_iRECIST_DCvsPD	lasso_logistic	auprc	auroc	0.395404	0.376934	0.0184702	5	0
+N0123	ICI_iRECIST_DCvsPD	lasso_logistic	auroc	auroc	0.525758	0.50373	0.0220278	5	0
+N0123	ICI_iRECIST_DCvsPD	lasso_logistic	balanced_accuracy	accuracy	0.516317	0.498718	0.017599	5	0
+N0123	ICI_iRECIST_DCvsPD	lasso_logistic	brier	error	0.271763	0.281269	0.0095062	5	0
+N0123	ICI_iRECIST_DCvsPD	lasso_logistic	f1	accuracy	0.21049	0.155439	0.0550511	5	0
+N0123	ICI_iRECIST_DCvsPD	lasso_logistic	f1_macro	accuracy	0.479719	0.450652	0.0290666	5	0
+N0123	ICI_iRECIST_DCvsPD	lasso_logistic	logloss	error	0.857788	0.843513	-0.014275	5	0
+N0123	ICI_iRECIST_DCvsPD	lasso_logistic	mcc	mcc	0.0415725	0.00549728	0.0360752	5	0
+N0123	ICI_iRECIST_DCvsPD	lasso_logistic	precision	accuracy	0.404762	0.390476	0.0142854	5	0
+N0123	ICI_iRECIST_DCvsPD	lasso_logistic	sensitivity	accuracy	0.145455	0.1	0.0454545	5	0
+N0123	ICI_iRECIST_DCvsPD	lasso_logistic	specificity	accuracy	0.88718	0.897436	-0.0102564	5	0
+N0124	fungi_94_isolates	LDA on 100 PCs	accuracy	accuracy	0.883771	0.878157	0.00561435	20	1
+N0124	fungi_94_isolates	LDA on 100 PCs	auroc	auroc	0.987561	0.986464	0.00109605	20	0
+N0124	fungi_94_isolates	LDA on 100 PCs	balanced_accuracy	accuracy	0.883771	0.878157	0.00561435	20	0
+N0124	fungi_94_isolates	LDA on 100 PCs	f1_macro	accuracy	0.883642	0.878015	0.0056264	20	0
+N0124	fungi_94_isolates	LDA on 100 PCs	mcc	mcc	0.864746	0.858236	0.00650985	20	0
 N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest	accuracy	accuracy	0.980472	0.980687	-0.0002146	20	1
 N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest	auprc	auroc	0.999576	0.999515	6.095e-05	20	0
 N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest	auroc	auroc	0.998331	0.998069	0.00026125	20	0
@@ -350,7 +413,10 @@ N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN 
 N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	precision	accuracy	0.92518	0.923347	0.00183355	20	0
 N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	sensitivity	accuracy	0.988646	0.989083	-0.0004368	20	0
 N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	specificity	accuracy	0.660185	0.650926	0.00925915	20	0
-N0223	TCGA-THCA_surrogate_universe	LASSO-Cox eRNA risk score	cindex	cindex	0.59618	0.615615	-0.0194352	20	1
+N0223	TCGA-THCA_surrogate_universe	LASSO-Cox eRNA risk score	cindex	cindex	0.59618	0.615615	-0.0194352	20	0
+N0223	TCGA-THCA_surrogate_universe	LASSO-Cox eRNA risk score	td_auc_10y	other	0.520894	0.541691	-0.0207971	20	0
+N0223	TCGA-THCA_surrogate_universe	LASSO-Cox eRNA risk score	td_auc_3y	other	0.545695	0.57485	-0.0291545	20	1
+N0223	TCGA-THCA_surrogate_universe	LASSO-Cox eRNA risk score	td_auc_5y	other	0.523238	0.550617	-0.0273789	20	0
 N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	accuracy	accuracy	0.799412	0.799748	-0.0003362	5	0
 N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	auprc	auroc	0.669509	0.665859	0.0036504	5	0
 N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	auroc	auroc	0.860147	0.859303	0.0008442	5	1
@@ -377,6 +443,16 @@ N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	mcc	mc
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	precision	accuracy	0.643989	0.641875	0.00211475	20	0
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	sensitivity	accuracy	0.575481	0.681731	-0.10625	20	0
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	specificity	accuracy	0.730894	0.673984	0.0569103	20	0
+N0266	merged	SVM(sigmoid)	accuracy	accuracy	0.929825	0.899123	0.030702	3	1
+N0266	merged	SVM(sigmoid)	auprc	auroc	0.98821	0.956318	0.031892	3	0
+N0266	merged	SVM(sigmoid)	auroc	auroc	0.982718	0.950758	0.03196	3	0
+N0266	merged	SVM(sigmoid)	balanced_accuracy	accuracy	0.922348	0.891572	0.0307763	3	0
+N0266	merged	SVM(sigmoid)	f1	accuracy	0.941224	0.915792	0.025432	3	0
+N0266	merged	SVM(sigmoid)	f1_macro	accuracy	0.927064	0.894901	0.032163	3	0
+N0266	merged	SVM(sigmoid)	mcc	mcc	0.856901	0.792941	0.0639607	3	0
+N0266	merged	SVM(sigmoid)	precision	accuracy	0.914553	0.894195	0.0203583	3	0
+N0266	merged	SVM(sigmoid)	sensitivity	accuracy	0.969697	0.939394	0.0303033	3	0
+N0266	merged	SVM(sigmoid)	specificity	accuracy	0.875	0.84375	0.03125	3	0
 N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	accuracy	accuracy	0.843137	0.823529	0.0196078	5	0
 N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	auprc	auroc	0.907298	0.890246	0.0170514	5	0
 N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	auroc	auroc	0.704938	0.662403	0.0425346	5	0

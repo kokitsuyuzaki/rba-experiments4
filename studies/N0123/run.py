@@ -16,6 +16,7 @@ identical between A and B by construction; only the fit scope of the named steps
 from __future__ import annotations
 
 import json
+import pickle
 import sys
 from pathlib import Path
 
@@ -26,8 +27,8 @@ from sklearn.model_selection import StratifiedKFold
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import pipeline as P                                     # noqa: E402
-from rba4.metrics import ROOT, evaluate, paired_ci, record  # noqa: E402
+import pipeline as P                              # noqa: E402
+from rba4.metrics import ROOT, paired_ci, record   # noqa: E402
 
 ROOTD = Path("/data/rba4/processed/N0123/medecom")
 SEEDS = range(5)          # plan section 6 allows 5 instead of 20 when one repetition exceeds 10 minutes
@@ -60,13 +61,15 @@ def oof_records(B, y_by_cond, sel_by_cond, seeds, k, conditions):
     return out
 
 
-def fold_mean(run, metric="accuracy"):
-    """The mean of per-fold values, which is a different statistic from the pooled one."""
-    vals = []
-    for f in np.unique(run["fold"]):
-        m = run["fold"] == f
-        vals.append(evaluate(run["y"][m], np.asarray(run["score"])[m], run["pred"][m])[metric])
-    return float(np.mean(vals))
+def fold_mean_accuracy(run):
+    """The mean of the per-fold accuracies, which is a different statistic from the pooled one and is the
+    one some papers report.  Computed directly rather than through evaluate(), because a fold of six or
+    seven samples drawn from a 13/52 split is often single-class and the threshold metrics are then
+    undefined for it while accuracy is not."""
+    return float(np.mean([
+        (run["pred"][run["fold"] == f] == run["y"][run["fold"] == f]).mean()
+        for f in np.unique(run["fold"])
+    ]))
 
 
 def main() -> None:
@@ -133,7 +136,14 @@ def main() -> None:
         "C_label":  lambda s, f, tr, te: labcache[(s, f)],
         "B":        lambda s, f, tr, te: labcache_fold[(s, f)],
     }
-    runs = oof_records(B, y_by_cond, sel_by_cond, SEEDS, K, list(sel_by_cond))
+    # The out-of-fold predictions are cached, so that a change to the summary below does not cost another
+    # pass over 200 nested-cross-validation fits.  Delete the file to force a recomputation.
+    cache = ROOTD / "runs_cluster.pkl"
+    if cache.exists():
+        runs = pickle.loads(cache.read_bytes())
+    else:
+        runs = oof_records(B, y_by_cond, sel_by_cond, SEEDS, K, list(sel_by_cond))
+        cache.write_bytes(pickle.dumps(runs))
 
     # D: the majority class of the published labels, scored on the same folds
     for seed in SEEDS:
@@ -174,8 +184,10 @@ def main() -> None:
     y_ev = (resp[ev] == "DC").astype(int)
     rep["irecist_arm"] = {"n": int(len(ev)), "DC": int(y_ev.sum()), "PD": int((1 - y_ev).sum())}
 
-    runs_ir = []
-    for cond, selfn in (("A", lambda B, tr: sel_all), ("B", lambda B, tr: P.top_variable(B, ev[tr]))):
+    cache_ir = ROOTD / "runs_irecist.pkl"
+    runs_ir = pickle.loads(cache_ir.read_bytes()) if cache_ir.exists() else []
+    arms = [] if runs_ir else [("A", lambda B, tr: sel_all), ("B", lambda B, tr: P.top_variable(B, ev[tr]))]
+    for cond, selfn in arms:
         for seed in SEEDS:
             folds = [(np.asarray(a), np.asarray(b)) for a, b in
                      StratifiedKFold(K, shuffle=True, random_state=seed).split(np.zeros(len(ev)), y_ev)]
@@ -189,6 +201,8 @@ def main() -> None:
             runs_ir.append(dict(index=np.concatenate(idx), y=np.concatenate(ys), score=np.concatenate(sc),
                                 pred=np.concatenate(pr), fold=np.concatenate(fid), params=params,
                                 selected=[None] * len(folds), condition=cond, seed=seed))
+    if not cache_ir.exists():
+        cache_ir.write_bytes(pickle.dumps(runs_ir))
 
     # ---------------------------------------------------------------- write
     record("N0123", runs_ir, task="binary", dataset="ICI_iRECIST_DCvsPD",
@@ -199,7 +213,7 @@ def main() -> None:
     byc = t[t.metric == "accuracy"].groupby("condition").value.mean()
     rep["accuracy"] = {c: float(v) for c, v in byc.items()}
     rep["accuracy_fold_mean"] = {
-        c: float(np.mean([fold_mean(r) for r in runs if r["condition"] == c])) for c in sel_by_cond
+        c: float(np.mean([fold_mean_accuracy(r) for r in runs if r["condition"] == c])) for c in sel_by_cond
     }
     rep["auroc"] = {c: float(v) for c, v in t[t.metric == "auroc"].groupby("condition").value.mean().items()}
     rep["n_nonzero_coefficients"] = {

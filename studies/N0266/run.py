@@ -67,6 +67,20 @@ def design(X, batch, y, labelled):
     return np.c_[batch, y, X] if labelled else np.c_[batch, X]
 
 
+def ci_cached(runs, metric, dataset, a, b, n):
+    """paired_ci, memoised on disk: the bootstrap is the slowest part of the assembly and this
+    machine does not reliably let a long process finish, so intervals accumulate across runs."""
+    f = CKPT / f"ci_{dataset}_{a}_vs_{b}_{metric}_{n}.json"
+    if f.exists():
+        return json.loads(f.read_text())
+    try:
+        v = [float(x) for x in paired_ci(runs, metric, "binary", a=a, b=b, n=n)]
+    except Exception as e:                                   # noqa: BLE001
+        v = str(e)
+    f.write_text(json.dumps(v))
+    return v
+
+
 def conditions(pipe):
     """The same condition grid rba4.run_conditions builds, named so it can be checkpointed."""
     names = [s.name for s in pipe.stages if s.leak] + (["tuning"] if pipe.grid else [])
@@ -221,14 +235,20 @@ def main():
                     fm.append(accuracy_score(r["y"][m], r["pred"][m]))
             block["fold_mean_accuracy"][c] = float(np.mean(fm))
             block["chosen_k"][c] = sorted({p.get("screen__k") for r in rs for p in r["params"]})
+        # A versus B carries the headline, so it gets every metric; the C and K conditions only
+        # need the paper's own metric to say which step the effect sits in.
+        ds = "labelled_design" if labelled else "merged"
         for c in conds:
-            if c != "B":
-                for m in ("accuracy", "balanced_accuracy", "auroc", "mcc"):
-                    try:
-                        block["ci_vs_B"][f"{c}_vs_B_{m}"] = [
-                            float(v) for v in paired_ci(runs, m, "binary", a=c, b="B", n=1000)]
-                    except Exception as e:                       # noqa: BLE001
-                        block["ci_vs_B"][f"{c}_vs_B_{m}"] = str(e)
+            if c == "B":
+                continue
+            ms = ("accuracy", "balanced_accuracy", "auroc", "mcc") if c == "A" else ("accuracy",)
+            for m in ms:
+                block["ci_vs_B"][f"{c}_vs_B_{m}"] = ci_cached(
+                    runs, m, ds, c, "B", 1000 if c == "A" else 300)
+        for c in conds:                       # and each step's own effect, measured against A
+            if c.startswith("C_"):
+                block["ci_vs_B"][f"A_vs_{c}_accuracy"] = ci_cached(
+                    runs, "accuracy", ds, "A", c, 300)
         res["labelled_design" if labelled else "merged"] = block
         print(tag or "merged", {c: round(block["pooled"][c]["accuracy"], 4) for c in conds})
 
@@ -253,6 +273,13 @@ def main():
             set(["AREG", "BBC3", "DUSP2", "MAP3K8", "SMAD7", "CDKN1A", "JUN", "LIF"])
             & set(genes[DegPool(pool=pool).fit(Z, y).get_support()].tolist())),
     }
+
+    # Top-level copies of the two numbers the aggregation reads by key name: how many features the
+    # selection keeps under the authors' order, and how much that set overlaps the per-fold ones.
+    res["n_selected_all_samples"] = res["selection"]["n_selected_all_samples"]
+    res["n_selected_per_fold"] = res["selection"]["n_selected_per_fold_B"]
+    res["jaccard_all_vs_per_fold"] = res["selection"]["jaccard_all_vs_fold_B"]
+    res["mean_jaccard_all_vs_per_fold"] = res["selection"]["mean_jaccard_all_vs_fold_B"]
 
     (HERE / "results.json").write_text(json.dumps(res, indent=1, default=float))
     print("wrote", HERE / "results.json")
