@@ -54,7 +54,10 @@ def main() -> None:
         w = csv.writer(fh, delimiter="\t")
         w.writerow(["study_id", "jaccard_A_vs_B", "compared", "source_sentence"])
         for r in sorted(ROWS):
-            w.writerow(r)
+            # The quoted sentences are written across several lines in this file for legibility. A newline
+            # inside a field makes the deposited table unreadable by anything that splits on lines, so each
+            # field's whitespace is collapsed to single spaces on the way out.
+            w.writerow([" ".join(str(f).split()) if isinstance(f, str) else f for f in r])
     vals = sorted(r[1] for r in ROWS)
     print(f"{len(ROWS)} rows -> {out}")
     print(f"range {vals[0]:.3f}-{vals[-1]:.3f}, median {vals[len(vals) // 2]:.3f}")

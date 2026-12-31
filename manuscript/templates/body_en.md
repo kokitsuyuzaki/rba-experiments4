@@ -673,9 +673,11 @@ does not turn on.
 The features change even when the number does not, and this is the part that recurs most. Where the selection
 step could be measured, the set chosen inside a fold overlapped the set chosen on all samples at a Jaccard
 index as low as 0.12, and in one paper after another a small or unresolvable difference in accuracy sat beside
-a selection that did not survive at all — 0.39, 0.57 and 0.144 in three papers whose deltas were 19.6, 0.2 and
-2.5 points. The sharpest case reproduces its published numbers to the digit under the authors' own code, and
-its 1,075-protein signature is barely more reproducible than drawing 1,075 proteins at random. **A signature
+a selection that did not survive at all — Jaccard 0.39, 0.69 and 0.12 in three papers whose differences in
+accuracy were 19.6, 0.2 and 2.5 points. The sharpest case reproduces its published numbers to the digit under
+the authors' own code, and refitting its selector on the same samples with only a different random seed
+returns its 1,075-protein signature at a Jaccard of 0.144, against about 0.075 for 1,075 proteins drawn at
+random. **A signature
 chosen with the test labels in hand is not a finding about biology even when the accuracy it supports barely
 moves.** For a paper whose product is a gene list rather than a classifier, that is the whole of the matter,
 and the delta is the least informative thing the audit can report about it.
