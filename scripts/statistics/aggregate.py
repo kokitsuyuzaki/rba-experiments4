@@ -5,7 +5,8 @@ import numpy as np, pandas as pd, yaml
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from rba4.metrics import HIGHER, delta, ROOT
 FAMILY = {"auroc": "auroc", "auprc": "auroc", "accuracy": "accuracy", "balanced_accuracy": "accuracy", "f1": "accuracy",
-          "f1_macro": "accuracy", "mcc": "accuracy", "sensitivity": "accuracy", "specificity": "accuracy",
+          "f1_macro": "accuracy", "sensitivity": "accuracy", "specificity": "accuracy",
+          "mcc": "mcc",
           "precision": "accuracy", "recall": "accuracy", "ppv": "accuracy", "npv": "accuracy",
           "kappa": "accuracy", "youden": "accuracy", "dice": "accuracy", "iou": "accuracy",
           "cindex": "cindex", "mean_cindex": "cindex", "concordance": "cindex", "c_index": "cindex", "r2": "correlation", "pearson": "correlation", "spearman": "correlation",
@@ -19,7 +20,7 @@ def flat(v):
 
 #: values a study may record that are statistics about a comparison rather than a performance metric;
 #: they are kept in the per-study file but never enter the performance tables or the primary choice
-NOT_PERFORMANCE = ("holm_p", "p_value", "pval", "_p_vs_", "nominal_p", "q_value")
+NOT_PERFORMANCE = ("holm_p", "p_value", "pval", "_p_vs_", "nominal_p", "q_value", "mean_rank")
 
 
 def is_performance(metric: str) -> bool:
@@ -33,6 +34,37 @@ def family_of(metric: str) -> str:
     for key, fam in FAMILY.items():          # auroc_1y, accuracy_fold3 and the like
         if m.startswith(key): return fam
     return "other"
+
+
+def summary_gate(sid: str, classes, has_results: bool) -> dict:
+    """Whether a paper may enter the pooled summary, and why not when it may not.
+
+    The plan requires A and B to be scored on the same evaluation targets, so the condition is checked
+    against the saved predictions rather than assumed: a paper whose two arms do not cover the same
+    samples is reported on its own and kept out of every pooled statistic.
+    """
+    if not has_results:
+        return dict(in_summary=0, out_of_summary_reason="no results yet")
+    if not classes:
+        return dict(in_summary=0, out_of_summary_reason="no leakage path recorded")
+    import glob
+    files = sorted(glob.glob(str(ROOT / f"results/predictions/{sid}.tsv.gz"))) or \
+            sorted(glob.glob(str(ROOT / f"results/predictions/{sid}_*.tsv.gz")))
+    if not files:
+        return dict(in_summary=0, out_of_summary_reason="no per-sample predictions saved")
+    for f in files:
+        try:
+            d = pd.read_csv(f, sep="\t", usecols=["sample", "condition"])
+        except Exception as e:
+            return dict(in_summary=0, out_of_summary_reason=f"predictions unreadable ({type(e).__name__})")
+        a = set(d.loc[d.condition == "A", "sample"]); b = set(d.loc[d.condition == "B", "sample"])
+        if not a or not b:
+            continue
+        if a != b:
+            return dict(in_summary=0,
+                        out_of_summary_reason="A and B do not evaluate the same samples")
+        return dict(in_summary=1, out_of_summary_reason="")
+    return dict(in_summary=0, out_of_summary_reason="no A and B predictions to compare")
 
 
 def studies():
@@ -58,6 +90,7 @@ def main():
                               model=pr.get("model", ""), metric=pr.get("metric", ""), published=pr.get("published_value", ""),
                               claim_type=pr.get("claim_type", ""), fidelity=rp.get("fidelity", ""),
                               leak_count=len(classes),
+                              **summary_gate(sid, classes, p.exists()),
                               preprocessing=pl.get("preprocessing", ""),
                               feature_selection=pl.get("feature_selection", ""),
                               dimension_reduction=pl.get("dimension_reduction", ""),

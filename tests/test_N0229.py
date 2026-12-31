@@ -102,3 +102,42 @@ def test_cohort_sizes_match_the_paper():
     assert abs(r["n_model_positive"] * 0.9 - 909) < 5   # "909 tumors with non-silent somatic Ras variants"
     assert len(r["diseases_used"]) == 16
     assert r["diseases_used"] == r["diseases_auto_filter"]
+
+
+DECISIONS = Path("/data/rba4/src/N0229/x/pancancer-master/classifiers/RAS/classifier_decisions.tsv")
+
+
+@pytest.mark.skipif(not (DECISIONS.exists() and (PROC / "model.pkl").exists()),
+                    reason="run studies/N0229/prepare.py, and clone the authors' repository")
+def test_the_modelling_set_and_labels_are_the_authors_own():
+    """classifiers/RAS/classifier_decisions.tsv records, per sample, the authors' own include flag,
+    hypermutator flag and Ras status.  The rebuilt freeze has to agree with all three exactly, or the
+    audit would be measuring a different cohort."""
+    import pandas as pd
+    d = pd.read_csv(DECISIONS, sep="\t", index_col=0)
+    m = pd.read_pickle(PROC / "model.pkl")
+    assert len(d) == 9074 and int(d.include.sum()) == 4759 and int(d.hypermutated.sum()) == 377
+    assert set(d.index[d.include == 1]) == set(m.index)
+    assert np.array_equal(d.total_status.reindex(m.index).to_numpy(int), m.y.to_numpy(int))
+    assert int(m.y.sum()) == 1011
+
+
+@pytest.mark.skipif(not (DECISIONS.exists() and (PROC / "model.pkl").exists()),
+                    reason="run studies/N0229/prepare.py, and clone the authors' repository")
+def test_the_holdout_split_is_the_authors_own():
+    """Scoring the authors' own stored decision values on the split rebuilt here must return their
+    reported AUROCs.  This is what separates 'the pipeline differs' from 'the estimator differs':
+    the inputs and the split are theirs, so only the fitted SGD can account for the rest."""
+    import pandas as pd
+    from sklearn.model_selection import train_test_split
+    from sklearn.metrics import roc_auc_score
+    d = pd.read_csv(DECISIONS, sep="\t", index_col=0)
+    m = pd.read_pickle(PROC / "model.pkl")
+    y = m.y.to_numpy(int)
+    strat = (m.disease.astype(str) + "_" + m.y.astype(str)).to_numpy()
+    tr, te = train_test_split(np.arange(len(y)), test_size=0.1, random_state=0, stratify=strat)
+    w = d.weight.reindex(m.index).to_numpy()
+    assert len(te) == 476 and len(tr) == 4283
+    assert int(y[tr].sum()) == 909 and int((y[tr] == 0).sum()) == 3374
+    assert abs(roc_auc_score(y[tr], w[tr]) - 0.8993839514360447) < 0.005   # their Training AUROC
+    assert abs(roc_auc_score(y[te], w[te]) - 0.8411712278494285) < 0.005   # their Testing AUROC

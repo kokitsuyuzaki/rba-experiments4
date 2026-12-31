@@ -1,39 +1,50 @@
 {
  "n_papers_with_results": 17,
- "n_papers_in_ledger": 58,
+ "n_papers_in_ledger": 59,
+ "n_papers_held_out": 2,
+ "papers_held_out": [
+  {
+   "study_id": "P0417",
+   "reason": "no A and B predictions to compare"
+  },
+  {
+   "study_id": "P1221",
+   "reason": "no per-sample predictions saved"
+  }
+ ],
  "by_family": [
   {
    "family": "accuracy",
-   "n": 9,
+   "n": 7,
    "median": 0.0,
    "q1": 0.0,
-   "q3": 0.0150325,
-   "ci_lo": -0.0035335,
-   "ci_hi": 0.020409,
-   "max_drop": 0.189701,
+   "q3": 0.008739075,
+   "ci_lo": 0.0,
+   "ci_hi": 0.0150325,
+   "max_drop": 0.020409,
    "max_gain": -0.0422223
   },
   {
    "family": "auroc",
-   "n": 6,
-   "median": 0.003893835,
-   "q1": -0.0040170625,
-   "q3": 0.0190344175,
-   "ci_lo": -0.014162925,
-   "ci_hi": 0.109517,
+   "n": 7,
+   "median": 0.001988,
+   "q1": -0.004646875,
+   "q3": 0.014622835,
+   "ci_lo": -0.00601875,
+   "ci_hi": 0.023446,
    "max_drop": 0.195588,
    "max_gain": -0.0223071
   },
   {
    "family": "cindex",
    "n": 1,
-   "median": 0.0049,
-   "q1": 0.0049,
-   "q3": 0.0049,
+   "median": 0.110862,
+   "q1": 0.110862,
+   "q3": 0.110862,
    "ci_lo": NaN,
    "ci_hi": NaN,
-   "max_drop": 0.0049,
-   "max_gain": 0.0049
+   "max_drop": 0.110862,
+   "max_gain": 0.110862
   },
   {
    "family": "error",
@@ -45,48 +56,263 @@
    "ci_hi": NaN,
    "max_drop": 0.0067376799481541315,
    "max_gain": 0.0067376799481541315
+  },
+  {
+   "family": "mcc",
+   "n": 1,
+   "median": 0.189701,
+   "q1": 0.189701,
+   "q3": 0.189701,
+   "ci_lo": NaN,
+   "ci_hi": NaN,
+   "max_drop": 0.189701,
+   "max_gain": 0.189701
   }
  ],
  "share_at_0.01": {
+  "dropped": 0.35294117647058826,
+  "unchanged": 0.5294117647058824,
+  "improved": 0.11764705882352941
+ },
+ "share_at_0.02": {
   "dropped": 0.29411764705882354,
   "unchanged": 0.5882352941176471,
   "improved": 0.11764705882352941
  },
- "share_at_0.02": {
-  "dropped": 0.23529411764705882,
-  "unchanged": 0.6470588235294118,
-  "improved": 0.11764705882352941
- },
  "share_at_0.05": {
-  "dropped": 0.11764705882352941,
-  "unchanged": 0.8823529411764706,
+  "dropped": 0.17647058823529413,
+  "unchanged": 0.8235294117647058,
   "improved": 0.0
  },
- "cluster_bootstrap_median_all": [
-  0.0,
-  0.0150325
+ "cluster_bootstrap_by_family": {
+  "accuracy": [
+   0.0,
+   0.0150325
+  ],
+  "auroc": [
+   -0.00601875,
+   0.023446
+  ]
+ },
+ "sensitivity": [
+  {
+   "subset": "all",
+   "note": "every paper in the summary",
+   "n": 17,
+   "by_family": [
+    {
+     "family": "accuracy",
+     "n": 7,
+     "median": 0.0
+    },
+    {
+     "family": "auroc",
+     "n": 7,
+     "median": 0.001988
+    },
+    {
+     "family": "cindex",
+     "n": 1,
+     "median": 0.110862
+    },
+    {
+     "family": "error",
+     "n": 1,
+     "median": 0.0067376799481541315
+    },
+    {
+     "family": "mcc",
+     "n": 1,
+     "median": 0.189701
+    }
+   ]
+  },
+  {
+   "subset": "excluding E3",
+   "note": "papers whose order of operations was settled only by released code",
+   "n": 16,
+   "by_family": [
+    {
+     "family": "accuracy",
+     "n": 7,
+     "median": 0.0
+    },
+    {
+     "family": "auroc",
+     "n": 6,
+     "median": 0.0012623349999999998
+    },
+    {
+     "family": "cindex",
+     "n": 1,
+     "median": 0.110862
+    },
+    {
+     "family": "error",
+     "n": 1,
+     "median": 0.0067376799481541315
+    },
+    {
+     "family": "mcc",
+     "n": 1,
+     "median": 0.189701
+    }
+   ]
+  },
+  {
+   "subset": "excluding F3",
+   "note": "papers reimplemented with an assumption about an unstated setting",
+   "n": 9,
+   "by_family": [
+    {
+     "family": "accuracy",
+     "n": 2,
+     "median": 0.001222825
+    },
+    {
+     "family": "auroc",
+     "n": 5,
+     "median": 0.001988
+    },
+    {
+     "family": "error",
+     "n": 1,
+     "median": 0.0067376799481541315
+    },
+    {
+     "family": "mcc",
+     "n": 1,
+     "median": 0.189701
+    }
+   ]
+  },
+  {
+   "subset": "excluding single splits",
+   "note": "papers evaluated on one train/test split rather than cross-validation",
+   "n": 8,
+   "by_family": [
+    {
+     "family": "accuracy",
+     "n": 3,
+     "median": 0.0
+    },
+    {
+     "family": "auroc",
+     "n": 2,
+     "median": 0.003893835
+    },
+    {
+     "family": "cindex",
+     "n": 1,
+     "median": 0.110862
+    },
+    {
+     "family": "error",
+     "n": 1,
+     "median": 0.0067376799481541315
+    },
+    {
+     "family": "mcc",
+     "n": 1,
+     "median": 0.189701
+    }
+   ]
+  }
  ],
  "by_leak_class": [
   {
    "leak_class": "L1",
-   "n": 7,
-   "median": 0.00244565,
+   "family": "accuracy",
+   "n": 2,
+   "median": 0.001222825,
    "ci": [
     0.0,
-    0.0067376799481541315
+    0.00244565
+   ]
+  },
+  {
+   "leak_class": "L1",
+   "family": "auroc",
+   "n": 4,
+   "median": 0.003893835,
+   "ci": [
+    -0.00601875,
+    0.195588
+   ]
+  },
+  {
+   "leak_class": "L1",
+   "family": "cindex",
+   "n": 1,
+   "median": 0.110862,
+   "ci": [
+    NaN,
+    NaN
+   ]
+  },
+  {
+   "leak_class": "L1",
+   "family": "error",
+   "n": 1,
+   "median": 0.0067376799481541315,
+   "ci": [
+    NaN,
+    NaN
    ]
   },
   {
    "leak_class": "L2",
-   "n": 11,
-   "median": 0.0049,
+   "family": "accuracy",
+   "n": 3,
+   "median": 0.0,
    "ci": [
-    -0.00601875,
-    0.023446
+    -0.0422223,
+    0.0150325
+   ]
+  },
+  {
+   "leak_class": "L2",
+   "family": "auroc",
+   "n": 5,
+   "median": -0.003275,
+   "ci": [
+    -0.0223071,
+    0.195588
+   ]
+  },
+  {
+   "leak_class": "L2",
+   "family": "cindex",
+   "n": 1,
+   "median": 0.110862,
+   "ci": [
+    NaN,
+    NaN
+   ]
+  },
+  {
+   "leak_class": "L2",
+   "family": "error",
+   "n": 1,
+   "median": 0.0067376799481541315,
+   "ci": [
+    NaN,
+    NaN
+   ]
+  },
+  {
+   "leak_class": "L2",
+   "family": "mcc",
+   "n": 1,
+   "median": 0.189701,
+   "ci": [
+    NaN,
+    NaN
    ]
   },
   {
    "leak_class": "L3",
+   "family": "accuracy",
    "n": 2,
    "median": 0.0102045,
    "ci": [
@@ -96,6 +322,7 @@
   },
   {
    "leak_class": "L4",
+   "family": "accuracy",
    "n": 2,
    "median": 0.0102045,
    "ci": [
@@ -105,24 +332,87 @@
   },
   {
    "leak_class": "L5",
-   "n": 5,
-   "median": 0.0150325,
+   "family": "accuracy",
+   "n": 3,
+   "median": 0.00244565,
    "ci": [
     0.0,
-    0.189701
+    0.0150325
+   ]
+  },
+  {
+   "leak_class": "L5",
+   "family": "auroc",
+   "n": 1,
+   "median": 0.023446,
+   "ci": [
+    NaN,
+    NaN
+   ]
+  },
+  {
+   "leak_class": "L5",
+   "family": "mcc",
+   "n": 1,
+   "median": 0.189701,
+   "ci": [
+    NaN,
+    NaN
    ]
   },
   {
    "leak_class": "L6",
-   "n": 5,
+   "family": "accuracy",
+   "n": 1,
+   "median": 0.020409,
+   "ci": [
+    NaN,
+    NaN
+   ]
+  },
+  {
+   "leak_class": "L6",
+   "family": "auroc",
+   "n": 1,
+   "median": 0.00579967,
+   "ci": [
+    NaN,
+    NaN
+   ]
+  },
+  {
+   "leak_class": "L6",
+   "family": "cindex",
+   "n": 1,
+   "median": 0.110862,
+   "ci": [
+    NaN,
+    NaN
+   ]
+  },
+  {
+   "leak_class": "L6",
+   "family": "error",
+   "n": 1,
    "median": 0.0067376799481541315,
    "ci": [
-    0.0049,
-    0.189701
+    NaN,
+    NaN
+   ]
+  },
+  {
+   "leak_class": "L6",
+   "family": "mcc",
+   "n": 1,
+   "median": 0.189701,
+   "ci": [
+    NaN,
+    NaN
    ]
   },
   {
    "leak_class": "L7",
+   "family": "error",
    "n": 1,
    "median": 0.0067376799481541315,
    "ci": [
@@ -134,39 +424,45 @@
  "associations": [
   {
    "variable": "log10_n",
-   "n": 11,
-   "spearman": -0.0917469804271967,
-   "p": 0.7884783134215824
+   "n": 12,
+   "spearman": 0.04929699706427991,
+   "p": 0.8790754104005533
   },
   {
    "variable": "log10_p",
-   "n": 11,
-   "spearman": 0.1379343147670613,
-   "p": 0.6858872950189032
+   "n": 12,
+   "spearman": 0.19047885669759831,
+   "p": 0.5531923470029101
   },
   {
    "variable": "log10_p_over_n",
-   "n": 11,
-   "spearman": 0.03669879217087869,
-   "p": 0.9146916426486271
+   "n": 12,
+   "spearman": 0.10563642228059983,
+   "p": 0.7438646724028309
   }
  ],
  "rankings": {
-  "n_comparisons": 42,
-  "n_papers": 4,
-  "n_pairs": 474,
-  "n_pairs_reversed": 147,
-  "share_pairs_reversed": 0.310126582278481,
-  "n_winner_changes": 12,
-  "share_winner_changes": 0.2857142857142857
+  "n_papers": 3,
+  "n_comparisons": 28,
+  "n_pairs": 162,
+  "n_pairs_reversed": 89,
+  "share_pairs_reversed": 0.5493827160493827,
+  "n_papers_winner_changes": 1,
+  "share_papers_winner_changes": 0.3333333333333333,
+  "by_family": {
+   "accuracy": 14,
+   "auroc": 6,
+   "error": 6,
+   "mcc": 2
+  }
  },
  "reproduction": {
   "n_with_results": 19,
   "by_fidelity": {
-   "F3": 7,
+   "F3": 8,
    "F2": 5,
    "F1": 4,
-   "unrecorded": 3
+   "unrecorded": 2
   }
  },
  "fields_rebuilt": 10

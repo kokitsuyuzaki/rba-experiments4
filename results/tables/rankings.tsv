@@ -1,0 +1,29 @@
+study_id	dataset	metric	family	n_models	n_pairs	n_reversed	winner_changes
+N0004	GSE10072	accuracy	accuracy	6	12	8	True
+N0004	GSE10072	auprc	auroc	6	12	7	True
+N0004	GSE10072	auroc	auroc	6	12	7	True
+N0004	GSE10072	balanced_accuracy	accuracy	6	12	8	True
+N0004	GSE10072	brier	error	6	15	7	False
+N0004	GSE10072	f1	accuracy	6	12	8	True
+N0004	GSE10072	f1_macro	accuracy	6	12	8	True
+N0004	GSE10072	logloss	error	6	15	7	False
+N0004	GSE10072	mcc	mcc	6	12	8	True
+N0004	GSE10072	precision	accuracy	6	12	7	True
+N0004	GSE10072	sensitivity	accuracy	6	11	10	True
+N0004	GSE10072	specificity	accuracy	6	9	4	True
+N0006	GSE156063	accuracy	accuracy	2	1	0	False
+N0006	GSE156063	auprc	auroc	2	1	0	False
+N0006	GSE156063	auroc	auroc	2	1	0	False
+N0006	GSE156063	balanced_accuracy	accuracy	2	1	0	False
+N0006	GSE156063	brier	error	2	1	0	False
+N0006	GSE156063	f1	accuracy	2	1	0	False
+N0006	GSE156063	f1_macro	accuracy	2	1	0	False
+N0006	GSE156063	logloss	error	2	1	0	False
+N0006	GSE156063	mcc	mcc	2	1	0	False
+N0006	GSE156063	precision	accuracy	2	1	0	False
+N0006	GSE156063	sensitivity	accuracy	2	1	0	False
+N0006	GSE156063	specificity	accuracy	2	1	0	False
+N0034	GSE13015 region R5 (n=14)	auprc	auroc	2	1	0	False
+N0034	GSE13015 region R5 (n=14)	auroc	auroc	2	1	0	False
+N0034	GSE13015 region R5 (n=14)	brier	error	2	1	0	False
+N0034	GSE13015 region R5 (n=14)	logloss	error	2	1	0	False

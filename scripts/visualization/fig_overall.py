@@ -5,7 +5,7 @@ import numpy as np, pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import matplotlib.pyplot as plt
 from style import setup, save, PALETTE
-from common import primary, FIG, pp, annotate_n
+from common import primary, FIG, annotate_n
 
 BAND = 0.02  # the plan's "practically unchanged" band, on the accuracy scale
 
@@ -31,13 +31,13 @@ def main():
     # (b) the distribution of the difference, in each metric family separately
     fams = list(d.family.unique())
     for i, fam in enumerate(fams):
-        v = [pp(x, fam) for x in d.loc[d.family == fam, "delta"]]
+        v = [100 * x for x in d.loc[d.family == fam, "delta"]]   # every family here is on a 0-1 scale
         ax["hist"].scatter(v, np.full(len(v), i) + np.random.default_rng(0).normal(0, 0.06, len(v)),
                            s=16, color=PALETTE["drop"], alpha=0.8)
         ax["hist"].plot([np.median(v)], [i], marker="|", ms=18, color="#111111")
     ax["hist"].axvline(0, color="#444444", lw=0.8)
     ax["hist"].set(yticks=range(len(fams)), yticklabels=fams, title="b  A − B by metric family",
-                   xlabel="difference (positive = correction lowers the estimate)")
+                   xlabel="points of the metric (positive = correction lowers the estimate)")
 
     # (c) the same papers as paired segments, so the direction of each is visible
     y = np.arange(len(d))

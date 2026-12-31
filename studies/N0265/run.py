@@ -49,10 +49,15 @@ def main():
                            "cfDNA_NCF_pool_A/B (n=2) are GSE110185 and the eight pooled cf_Moss arrays are "
                            "GSE122126; read that way every per-series count in Table 1 is reproduced exactly"),
         note=("no A, B, C or K condition was run; see notes.md"))
-    f = ROOT / "results/reproduction/N0265_metrics.tsv"; f.parent.mkdir(parents=True, exist_ok=True)
+    # No condition was run, so no <ID>_metrics.tsv is written: the audit's A/B contract would be a fiction
+    # here.  A marker file records why, next to the other studies' results.
+    f = ROOT / "results/reproduction/N0265_not_run.tsv"; f.parent.mkdir(parents=True, exist_ok=True)
     pd.DataFrame([dict(study_id="N0265", dataset="eight GEO methylation series", model="Random Forest",
-                       condition="none", seed=-1, metric="not_run", value=float("nan"),
-                       task="binary", reason_code="RAW_MISSING")]).to_csv(f, sep="\t", index=False)
+                       condition="none", metric="accuracy", value=float("nan"), task="binary",
+                       reason_code="RAW_MISSING", secondary_reason_code="ENV_FAIL",
+                       detail="GSE77269 deposits no processed values (20 of 35 HCC solid tumours); "
+                              "no 450k/EPIC IDAT pipeline is installed")]).to_csv(f, sep="\t", index=False)
+    (ROOT / "results/reproduction/N0265_metrics.tsv").unlink(missing_ok=True)
     (ROOT / "studies/N0265/results.json").write_text(json.dumps(out, indent=1))
     print(json.dumps({k: v for k, v in out.items() if k != "per_series"}, indent=1))
     print(A.to_string(index=False))

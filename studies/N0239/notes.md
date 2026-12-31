@@ -85,6 +85,11 @@ delta cannot be computed without a second, invented design.
 |0.9906 − 0.99| = 0.1 pp ⇒ **reproduced** by plan §7. Fidelity **F2** (the authors' data, reimplemented from
 the text and the released notebook; the preprocessing is deterministic, only the forest is seeded).
 
+No `results/reproduction/N0239_metrics.tsv` is written: the audit's metrics contract requires conditions A and
+B to be present with the same seeds, and asserting them here would be a fiction. The ten A0 forests go to
+`results/reproduction/N0239_a0.tsv` with `reason_code = NO_CV_METRIC`, and the per-mouse out-of-bag predictions
+to `results/predictions/N0239.tsv.gz`.
+
 ## Other tasks in the paper
 
 Recorded in `meta.yaml` under `other_targets_considered`, not substituted:
@@ -106,7 +111,7 @@ Recorded in `meta.yaml` under `other_targets_considered`, not substituted:
 | run (A0 only) | `/home/ubuntu/rba-experiments4/studies/N0239/run.py` |
 | metadata | `/home/ubuntu/rba-experiments4/studies/N0239/meta.yaml` |
 | results | `/home/ubuntu/rba-experiments4/studies/N0239/results.json` |
-| metrics | `/home/ubuntu/rba-experiments4/results/reproduction/N0239_metrics.tsv` |
+| metrics (A0 only) | `/home/ubuntu/rba-experiments4/results/reproduction/N0239_a0.tsv` |
 | predictions | `/home/ubuntu/rba-experiments4/results/predictions/N0239.tsv.gz` |
 | processed input | `/data/rba4/processed/N0239/{value.pkl,raw.pkl,detp.pkl,pheno.tsv}` |
 | raw | `/data/rba4/raw/N0239/` |

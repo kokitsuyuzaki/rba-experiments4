@@ -98,3 +98,103 @@ are refitted on the sub-tensor that excludes the held-out patient, and that pati
 out-of-sample projection onto the training location vectors. Reason code `LEAK_ABSENT`, evidence level `E5`,
 conclusion `Maintained`. Two sentences of the paper would, read literally, describe a representation-learning
 leak that the released code does not contain; both are recorded under `leakage.text_code_discrepancies`.
+
+## 2026-12-31 — N0208, N0209, N0239, N0265: deviations recorded by the study agent for the four unsupervised-step papers
+
+Results seen at the time of writing: N0239's A0 (0.9906) and N0265's availability probe. The N0208 and
+N0209 conditions had not finished; the deviations below were fixed before their results were known, and
+nothing was tuned towards a published value.
+
+**N0208 (10.1007/s12672-026-04505-3).** Four deviations, all forced by the design the paper uses.
+1. The authors' own split — fit on GSE32863, validate on seven other series — **cannot carry condition B**:
+   ComBat has no out-of-sample extension for a batch that was absent when it was fitted, so holding a whole
+   series out leaves its batch parameters undefined. A, B and the per-step conditions therefore run on a
+   pooled stratified 10-fold cross-validation over the merged 866-sample cohort, in which every series
+   appears on both sides of every fold, and the authors' split is reported separately as A0. The published
+   value is compared against A0, the Delta against the pooled design.
+2. The paper does not list which 113 of the combinations of its 12 named base algorithms were run, nor the
+   number of core genes the selector keeps. The audit uses a documented 3 x 4 = 12-pair reconstruction
+   (selector in {RF, LASSO, Ridge}, classifier in {RF, Naive Bayes, SVM, LDA}, all six among the paper's
+   twelve) and fixes k = 4 core genes from the paper's own reported result. The reconstruction contains the
+   paper's winning pair. The L6 condition therefore measures the effect of selecting among 12 candidates on
+   the reported evaluation, not among 113: it is a lower bound on the paper's own selection effect.
+   METHOD_UNDERSPECIFIED is recorded for that detail.
+3. Five repetitions, not twenty (plan section 6: one repetition of condition B exceeds ten minutes).
+4. The limma differential-expression step is fitted on the fold's GSE32863 training rows in **every**
+   condition, because in the paper's own design GSE32863 is the training set and the paper says so ("Based
+   on the DEGs identified from the training set (GSE32863)"). It is not one of the leaking paths and is held
+   fixed so that the two conditions isolate exactly the harmonisation and the model choice.
+   Cohort note: the reconstruction finds 27 tumour/normal pairs in GSE7670 where Table 1 states 26 and does
+   not say which pair was dropped, giving 866 samples against the paper's 864; and GSE30219's "293 LUAD" in
+   Table 1 is in fact every tumour histology in that series (85 ADC, 61 SQC, 56 LCNE, 39 BAS, 24 CARCI,
+   21 SCC, 4 other, 3 LCC). The paper's grouping is reproduced faithfully rather than corrected, because the
+   audit measures that paper's pipeline; both facts are recorded in `studies/N0208/notes.md`.
+
+**N0209 (10.1016/j.isci.2023.108042).** Four deviations.
+1. The 943-sample cohort is reconstructed from Table S2A and the deposited GEO fields; eight of the nine
+   batches reconcile exactly and GSE72326 comes out two SLE samples short (32 against 34) under the paper's
+   own nephritis-exclusion rule, so the audit runs 941 samples (763 SLE, 178 CTL). The merge yields 12,726
+   shared gene symbols against the paper's 13,111 and 186 of the published 189 feature genes.
+2. The authors' own 70/30 split is not identifiable, so condition A — the paper's order of operations over
+   twenty repeated stratified 70/30 splits — stands in for A0 when the published value is compared.
+3. The classification-threshold search of STAR Methods is not reproduced; the primary metric is AUC, which
+   is threshold free, but the paper's accuracy, sensitivity and specificity are therefore not directly
+   comparable to the audit's.
+4. A second L2 path — the per-dataset quantile normalisation (RMA, neqc) fitted across each series' train and
+   test samples together — is recorded but not tested: the deposited series matrices are already normalised
+   by the original submitters, so the input to that step is not retrievable. Fidelity F3.
+
+**N0239 (10.1038/s41598-020-73942-z).** No A, B, C or K condition was run, by section 5 of the brief. The
+only out-of-sample estimate the paper gives for its primary target is the Random Forest's own out-of-bag
+vote AUC; there is no held-out set and no cross-validation wrapping the pipeline, so the fit scope of the
+all-sample normalisation cannot be varied against held-out samples without inventing a split the authors did
+not use. Reason code NO_CV_METRIC, verdict reproduced on A0 (0.9906 against the published 0.99), fidelity F2.
+No `results/reproduction/N0239_metrics.tsv` is written, because the shared metrics contract requires A and B
+with matching seeds; the A0 forests go to `results/reproduction/N0239_a0.tsv` instead. The paper's human
+GC6-74 task does carry an assessable L2 path and is flagged in `meta.yaml` for a separate commission.
+
+**N0265 (10.3390/cells9081820).** No condition was run. The cohort is fully reconstructed — all 229 samples
+and every per-series count of Table 1, once the interchanged accessions of its two healthy-cfDNA rows are
+read the right way round — but GSE77269 deposits no processed values at all (0 data rows per array; only a
+932 MB tar of 450k IDATs), and those 20 arrays are 20 of the 35 HCC solid tumours. No IDAT pipeline (minfi,
+illuminaio, sesame, RnBeads, wateRmelon, methylprep) is installed in either environment. Reason code
+RAW_MISSING with ENV_FAIL as the proximate cause; no `_metrics.tsv` is written, only
+`results/reproduction/N0265_not_run.tsv`.
+Leak reclassification recorded with it: the established paths are **L1** (Table 2's caption: "The features
+were selected from the complete dataset") and **L6** (the authors attribute their near-1 AUROC to tuning on
+AUROC), both at E1. The L2 path the triage row recorded is **not established**: BMIQ rescales each array's
+type II probes against that same array's type I probes and RnBeads applies it array by array, so the quoted
+sentence describes the combined set object and a label-free shared-site intersection rather than a
+cross-sample estimator. Recorded as the audit's reading, with the quote, under LEAK_UNCERTAIN.
+
+## 2026-12-31 — corrections after the first Verifier pass
+
+The Verifier's review (`docs/review/verifier_01.md`) found defects that are corrected here rather than argued
+with. Recorded so that the change is visible against plan v1.0.
+
+1. **Matthews correlation moved out of the accuracy family.** It runs from −1 to 1 and a difference in it is not
+   a difference in percentage points of accuracy. It now forms its own family, which changes the accuracy-family
+   statistics reported before this date.
+2. **Mean rank is not a performance metric** and joins the p-values in the list of values that are recorded per
+   study but never enter the performance tables or the ranking analysis.
+3. **A paper enters the pooled summary only if its two arms are scored on the same samples.** The condition is
+   now checked against the saved per-sample predictions instead of being assumed, and a paper that fails it is
+   reported on its own with the reason in the study table. This removes P0417, whose corrected arm restores a
+   cohort the authors excluded after seeing its results, so A and B cover different patients.
+4. **The ranking analysis was rebuilt.** It now respects the direction of each metric, so that for an error the
+   smallest value is the best method; it drops ties, which are not reversals; it excludes mean rank; and it
+   counts each paper once rather than once per metric.
+5. **The single-step condition count** quoted in the text was the number of rows in the ablation table. It is now
+   the number of distinct study-and-condition instances.
+6. **Statistics by leakage class and the cluster bootstrap are computed within each metric family.** Pooling them
+   across families was a violation of the plan that had gone unnoticed because it was not printed in the text.
+7. **The sensitivity analyses the plan requires are implemented**: excluding papers settled only by released code,
+   excluding papers reimplemented with an assumption, excluding single-split evaluations, and the 1 and 5 point
+   bands.
+8. **P1221 had no study file** and was therefore invisible to every table. It now has one, and is reported with
+   the reason it is not yet in the pooled summary.
+9. **Two citations corrected.** The first author of the drug-response preprint is given as an initial, as the
+   record has it, and the sentence citing Ambroise and McLachlan now states what that paper shows.
+10. **Repetition counts below the plan's floor.** Three studies were run with fewer repetitions than the plan
+    sets, because of the load on the shared machine. They are left as run and the shortfall is visible in the
+    `n_seeds` column of the performance table rather than hidden.

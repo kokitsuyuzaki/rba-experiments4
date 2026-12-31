@@ -19,13 +19,13 @@ The two runs share samples, folds, seeds, algorithms, hyperparameter grids, sear
 only thing that differs between them is where each fitted step was fitted — with one documented exception, that a
 paper which chose a quantity on its reported folds has that choice made by an inner cross-validation in the
 corrected run. Single-step conditions separate the contribution of each step. Across the papers rebuilt so far the correction moves the headline accuracy-type result by a median
-of 0.0 points (interquartile range 0.0 to 1.5) and the area under the ROC
-curve by a median of 0.4 points (-0.4 to 1.9), with the largest single change
-19.0 points. Of the 17 papers with a representative comparison,
-65% move by less than two points, 24% fall by more and
-12% improve by more. Among the 4 papers that put several methods on one
-dataset and metric, 31% of method pairs (147 of 474) change
-order and the best method changes in 12 of 42 comparisons. The effect is therefore neither universal nor negligible, and its size is a
+of 0.0 points (interquartile range 0.0 to 0.9) and the area under the ROC
+curve by a median of 0.2 points (-0.5 to 1.5), with the largest single change
+2.0 points. Of the 17 papers with a representative comparison,
+59% move by less than two points, 29% fall by more and
+12% improve by more. Among the 3 papers that put several methods on one
+dataset and metric, 55% of method pairs (89 of 162) change
+order and the best method changes in 1 of 28 comparisons. The effect is therefore neither universal nor negligible, and its size is a
 property of the individual analysis rather than of the leakage path alone. This is an interim report: the audit
 continues, and every number here is regenerated from the deposited tables.
 
@@ -84,11 +84,11 @@ all. The full breakdown is in Supplementary Table S9.
 
 <!-- FIGURE 1 -->
 
-The study ledger holds 58 papers with their evidence recorded — the eligible papers from the triage
+The study ledger holds 59 papers with their evidence recorded — the eligible papers from the triage
 together with the seed candidates and the special cases carried from the start of the project — and
 19 of them have been rebuilt and evaluated end to end, across 10 fields. Of
 those, 4 reproduce the published analysis from the authors' own code, 5 from the
-text alone and 7 only in part, which is recorded per paper in Supplementary Table S5. Availability decided which papers reached this stage, and the
+text alone and 8 only in part, which is recorded per paper in Supplementary Table S5. Availability decided which papers reached this stage, and the
 set is therefore purposive: it supports statements about how much the numbers move in the analyses we could
 rebuild, and not an estimate of how common leakage is in the literature.
 
@@ -99,22 +99,22 @@ rebuild, and not an estimate of how common leakage is in the literature.
 Figure 2 shows every rebuilt paper as a pair: the value under the authors' order of operations and the value when
 the same analysis confines each fitted step to the training folds. Differences are reported so that a positive
 value means the corrected run performed worse, and metric families are never pooled. For accuracy-type metrics the
-median difference is 0.0 points over 9 papers (interquartile range 0.0 to
-1.5, largest 19.0); for the area under the ROC curve it is 0.4 points
-over 6 papers (-0.4 to 1.9, largest 19.6).
+median difference is 0.0 points over 7 papers (interquartile range 0.0 to
+0.9, largest 2.0); for the area under the ROC curve it is 0.2 points
+over 7 papers (-0.5 to 1.5, largest 19.6).
 
 Pooling only the direction of the change, over the 17 papers with a representative comparison,
-24% fell by more than two points, 65% stayed within two points and
+29% fell by more than two points, 59% stayed within two points and
 12% improved by more than two points.
-Widening the band to five points leaves 12% dropped and 88% unchanged;
-narrowing it to one point leaves 29% dropped and 59% unchanged. The
+Widening the band to five points leaves 18% dropped and 82% unchanged;
+narrowing it to one point leaves 35% dropped and 53% unchanged. The
 distribution is strongly right-skewed: most corrections change little, and a minority change a great deal.
 
 ### Which step is responsible
 
 <!-- FIGURE 3 -->
 
-936 single-step conditions, covering 21 named steps that fall into
+940 single-step conditions, covering 42 named steps that fall into
 10 families, separate the contribution of each fitted step from their joint effect
 (Figure 3). Steps are grouped by what they are allowed to see. The largest single-step effects we have measured
 come from batch correction and from scaling or normalisation fitted across the whole cohort, rather than from
@@ -167,10 +167,10 @@ assumed that every correction lowers a number would have drawn the wrong conclus
 
 <!-- FIGURE 6 -->
 
-Rankings move more than the headline numbers do. Among the 4 papers that compare several methods
-on one dataset and metric, 147 of 474 method pairs (31%)
-swap order when the leakage is corrected, and the best method changes in 12 of
-42 comparisons (29%). A method can therefore lose its place in a benchmark
+Rankings move more than the headline numbers do. Among the 3 papers that compare several methods
+on one dataset and metric, 89 of 162 method pairs (55%)
+swap order when the leakage is corrected, and the best method changes in 1 of
+28 comparisons (33%). A method can therefore lose its place in a benchmark
 without the published accuracy of any single method changing much, which is the part of this result that bears
 on how benchmarks are read. Figure 5a and 5b show where each method lands and what happens to the margin at the
 top. The verdict on each paper's own stated conclusion is adjudicated separately, by criteria fixed before the

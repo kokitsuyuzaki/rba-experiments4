@@ -45,8 +45,14 @@ def cluster_boot(df, key, n=10000, seed=0):
 def main():
     P, S = load()
     D = per_paper(P, S)
+    # papers whose A and B do not differ in where a step was fitted are reported, but not pooled
+    held = D[D.in_summary != 1] if "in_summary" in D else D.iloc[0:0]
+    D = D[D.in_summary == 1] if "in_summary" in D else D
     D.to_csv(ROOT / "results/tables/primary.tsv", sep="\t", index=False, float_format="%.6g")
-    out = {"n_papers_with_results": int(len(D)), "n_papers_in_ledger": int(len(S))}
+    out = {"n_papers_with_results": int(len(D)), "n_papers_in_ledger": int(len(S)),
+           "n_papers_held_out": int(len(held)),
+           "papers_held_out": [dict(study_id=r.study_id, reason=r.get("out_of_summary_reason", ""))
+                               for _, r in held.iterrows()]}
     fam = []
     for f, g in D.groupby("family"):
         lo, hi = boot(g.scale)
@@ -58,12 +64,41 @@ def main():
     for t in THRESH:
         out[f"share_at_{t}"] = dict(dropped=float((D.scale > t).mean()), unchanged=float((D.scale.abs() <= t).mean()),
                                     improved=float((D.scale < -t).mean()))
-    out["cluster_bootstrap_median_all"] = cluster_boot(D, "dataset")
+    # pooling across metric families is not allowed, so every pooled statistic below is computed per family
+    out["cluster_bootstrap_by_family"] = {
+        str(f): cluster_boot(g, "dataset") for f, g in D.groupby("family") if len(g) >= 2}
+
+    def restrict(df, name, note):
+        if not len(df):
+            return dict(subset=name, note=note, n=0, by_family=[])
+        rows = [dict(family=str(f), n=len(g), median=float(np.median(g.scale)))
+                for f, g in df.groupby("family")]
+        return dict(subset=name, note=note, n=int(len(df)), by_family=rows)
+
+    sens = [restrict(D, "all", "every paper in the summary")]
+    if "evidence" in D:
+        sens.append(restrict(D[D.evidence != "E3"], "excluding E3",
+                             "papers whose order of operations was settled only by released code"))
+    if "fidelity" in D:
+        sens.append(restrict(D[D.fidelity != "F3"], "excluding F3",
+                             "papers reimplemented with an assumption about an unstated setting"))
+    if "cv" in D:
+        hold = D.cv.fillna("").str.contains("holdout|hold-out|train.test|split", case=False, regex=True)
+        sens.append(restrict(D[~hold], "excluding single splits",
+                             "papers evaluated on one train/test split rather than cross-validation"))
+    rep_ok = None
+    if "reproduction_verdict" in D:
+        rep_ok = D.reproduction_verdict.fillna("").str.lower().eq("reproduced")
+    if rep_ok is not None:
+        sens.append(restrict(D[rep_ok], "reproduced only", "papers whose published value was reproduced"))
+    out["sensitivity"] = sens
     # by leakage class, counting a paper once per class it carries
     cls = []
     for c in sorted({c for s in D.leak_classes.fillna("") for c in s.split("+") if c}):
         g = D[D.leak_classes.fillna("").str.contains(c)]
-        if len(g): cls.append(dict(leak_class=c, n=len(g), median=float(np.median(g.scale)), ci=boot(g.scale)))
+        for f, gf in g.groupby("family"):
+            cls.append(dict(leak_class=c, family=str(f), n=len(gf),
+                            median=float(np.median(gf.scale)), ci=boot(gf.scale)))
     out["by_leak_class"] = cls
     # associations, reported as estimates with intervals rather than tests
     A = []
@@ -78,24 +113,45 @@ def main():
     out["associations"] = A
 
     # how often the ordering of methods moves, over the papers that compare two or more on one dataset and metric
-    pairs = reversed_pairs = 0; winners = []
-    for (sid, ds, metric), g in P.groupby(["study_id", "dataset", "metric"]):
+    Pr = P[P.study_id.isin(D.study_id)]
+    rank_rows, pairs, reversed_pairs, winners = [], 0, 0, []
+    for (sid, ds, metric), g in Pr.groupby(["study_id", "dataset", "metric"]):
         if g.model.nunique() < 2:
             continue
-        v = g[["A", "B"]].to_numpy()
-        for i in range(len(v)):
-            for j in range(i + 1, len(v)):
-                pairs += 1
-                if np.sign(v[i, 0] - v[j, 0]) != np.sign(v[i, 1] - v[j, 1]):
-                    reversed_pairs += 1
-        winners.append(g.sort_values("A", ascending=False).model.iloc[0]
-                       != g.sort_values("B", ascending=False).model.iloc[0])
-    out["rankings"] = dict(n_comparisons=len(winners), n_papers=int(P[P.groupby(["study_id", "dataset", "metric"])
-                           .model.transform("nunique") >= 2].study_id.nunique()),
+        sign = 1.0 if HIGHER(metric) else -1.0      # for an error, the smallest value is the best method
+        a, b = sign * g.A.to_numpy(), sign * g.B.to_numpy()
+        n_rev = n_pair = 0
+        for i in range(len(a)):
+            for j in range(i + 1, len(a)):
+                da, db = a[i] - a[j], b[i] - b[j]
+                if da == 0 or db == 0:              # a tie cannot reverse
+                    continue
+                n_pair += 1
+                n_rev += int(np.sign(da) != np.sign(db))
+        if not n_pair:
+            continue
+        changed = g.model.to_numpy()[np.argmax(a)] != g.model.to_numpy()[np.argmax(b)]
+        rank_rows.append(dict(study_id=sid, dataset=ds, metric=metric, family=g.family.iloc[0],
+                              n_models=int(g.model.nunique()), n_pairs=n_pair, n_reversed=n_rev,
+                              winner_changes=bool(changed)))
+        pairs += n_pair; reversed_pairs += n_rev; winners.append(changed)
+    RK = pd.DataFrame(rank_rows)
+    RK.to_csv(ROOT / "results/tables/rankings.tsv", sep="\t", index=False)
+    # a paper that reports several metrics on one dataset contributes once, by its primary metric where it has one
+    per_paper_rk = []
+    if len(RK):
+        for sid, g in RK.groupby("study_id"):
+            pm = D.loc[D.study_id == sid, "metric"]
+            h = g[g.metric == pm.iloc[0]] if len(pm) and (g.metric == pm.iloc[0]).any() else g
+            per_paper_rk.append(bool(h.winner_changes.iloc[0]))
+    out["rankings"] = dict(n_papers=int(RK.study_id.nunique()) if len(RK) else 0,
+                           n_comparisons=len(RK),
                            n_pairs=pairs, n_pairs_reversed=reversed_pairs,
                            share_pairs_reversed=(reversed_pairs / pairs if pairs else None),
-                           n_winner_changes=int(sum(winners)),
-                           share_winner_changes=(float(np.mean(winners)) if winners else None))
+                           n_papers_winner_changes=int(sum(per_paper_rk)),
+                           share_papers_winner_changes=(float(np.mean(per_paper_rk)) if per_paper_rk else None),
+                           by_family={str(k): int(v) for k, v in (RK.family.value_counts().items()
+                                                                  if len(RK) else [])})
 
     # how closely the reproduction of the published analysis came to the printed value
     rep = S[S.has_results] if "has_results" in S else S

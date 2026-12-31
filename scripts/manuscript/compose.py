@@ -73,19 +73,24 @@ def collect() -> dict:
             for key in ("dropped", "unchanged", "improved"):
                 d[f"share_{key}_{b.replace('.', '')}"] = f"{100 * sh.get(key, 0):.0f}"
     if len(abl):
-        a = abl[abl.condition.str.startswith("C_")]
+        a = abl[abl.condition.str.startswith(("C_", "K_"))]
         if len(a):
             d["ablation_steps"] = ints(a.condition.nunique())
+            d["ablation_instances"] = ints(a.groupby(["study_id", "condition"]).ngroups)
     rk = s.get("rankings", {}) or {}
     if rk.get("n_pairs"):
         d.update(rank_papers=ints(rk["n_papers"]), rank_comparisons=ints(rk["n_comparisons"]),
                  rank_pairs=ints(rk["n_pairs"]), rank_pairs_reversed=ints(rk["n_pairs_reversed"]),
                  rank_share_reversed=f"{100 * rk['share_pairs_reversed']:.0f}",
-                 rank_winner_changes=ints(rk["n_winner_changes"]),
-                 rank_share_winner=f"{100 * rk['share_winner_changes']:.0f}")
+                 rank_winner_changes=ints(rk["n_papers_winner_changes"]),
+                 rank_share_winner=f"{100 * rk['share_papers_winner_changes']:.0f}")
     rp = s.get("reproduction", {}) or {}
     for k, v in (rp.get("by_fidelity") or {}).items():
         d[f"fidelity_{k.lower()}"] = ints(v)
+    if s.get("n_papers_held_out") is not None:
+        d["n_held_out"] = ints(s["n_papers_held_out"])
+    if s.get("n_papers_with_results") is not None:
+        d["n_in_summary"] = ints(s["n_papers_with_results"])
     if s.get("fields_rebuilt"):
         d["n_fields_rebuilt"] = ints(s["fields_rebuilt"])
     if len(abl):

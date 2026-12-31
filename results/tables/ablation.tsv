@@ -519,6 +519,10 @@ N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	sensit
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	sensitivity	K_combat	0.575481	0	-0.10625
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	specificity	C_combat	0.673984	0.0569103	0
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	specificity	K_combat	0.730894	0	0.0569103
+P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	cindex	C_scale	0.735525	-0.0009114	0.111773
+P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	cindex	C_screen	0.624094	0.11052	0.0003418
+P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	cindex	K_scale	0.624094	0.11052	0.0003418
+P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	cindex	K_screen	0.735525	-0.0009114	0.111773
 P0783	class1	random forest (class 1 features)	accuracy	C_relief	0.898021	0	0.003074
 P0783	class1	random forest (class 1 features)	accuracy	C_tuning	0.894354	0.003667	-0.000593
 P0783	class1	random forest (class 1 features)	auprc	C_relief	0.242958	0	0.00576467

@@ -21,7 +21,8 @@ import json, sys
 from pathlib import Path
 import numpy as np, pandas as pd
 ROOT = Path(__file__).resolve().parents[2]; sys.path[:0] = [str(ROOT / "scripts")]
-from rba4 import evaluate, record
+from rba4 import evaluate
+from rba4.metrics import summarise, save_predictions
 from sklearn.ensemble import RandomForestClassifier
 
 D = Path("/data/rba4/processed/N0239")
@@ -71,8 +72,17 @@ def main():
         runs.append(r); aucs.append(evaluate(y, p, pred)["auroc"])
     print("OOB AUC over %d forests: mean %.4f  min %.4f  max %.4f" % (len(aucs), np.mean(aucs), min(aucs), max(aucs)))
 
-    record("N0239", runs, "binary", dataset="GSE124688 (mouse blood)",
-           model="Random Forest, out-of-bag votes", ids=np.array(inf))
+    # Only condition A0 exists for this target, so the A/B metrics file that the rest of the audit writes
+    # would be misleading: the numbers go to results/reproduction/N0239_a0.tsv instead, and the per-sample
+    # out-of-bag predictions to results/predictions/N0239.tsv.gz as usual.
+    t = summarise(runs, "binary")
+    t.insert(0, "study_id", "N0239"); t.insert(1, "dataset", "GSE124688 (mouse blood)")
+    t.insert(2, "model", "Random Forest, out-of-bag votes")
+    t["task"] = "binary"; t["reason_code"] = "NO_CV_METRIC"
+    f = ROOT / "results/reproduction/N0239_a0.tsv"; f.parent.mkdir(parents=True, exist_ok=True)
+    t.to_csv(f, sep="\t", index=False, float_format="%.6g")
+    save_predictions("N0239", runs, np.array(inf))
+    (ROOT / "results/reproduction/N0239_metrics.tsv").unlink(missing_ok=True)
     out = dict(n_arrays=len(allc), n_probes_after_filters=int(Z.shape[0]), n_infected=len(inf),
                n_early=int(y.sum()), n_late=int((1 - y).sum()),
                published_auc=0.99, published_ci=[0.96, 1.00],

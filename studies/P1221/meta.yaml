@@ -1,0 +1,68 @@
+study_id: P1221
+doi: 10.1016/j.acax.2019.100005
+pmid: 33117972
+pmcid: PMC7587030
+title: Automated supervised learning pipeline for non-targeted GC-MS data analysis
+year: 2019
+journal: "Analytica Chimica Acta: X"
+field: metabolomics
+data:
+  accession: not deposited (the wine chromatograms were supplied by the authors' institute; MTBLS71 and MTBLS288 are the other two datasets of the paper)
+  source: https://github.com/kkpsiren/vesi
+  files: 39 netCDF chromatograms of wines fermented with three commercial yeast products
+  n_samples: 39
+  n_features: 312 unit masses by the scans of each segment, 78 segments in all
+  target: "commercial yeast product: Clos (20), Rbs (12), Vrb (7), as stated in section 3.1"
+code:
+  url: https://github.com/kkpsiren/vesi
+  note: >-
+    the released notebook wine_dataset.ipynb and libs/gcms_data_import.py were followed for the import and the
+    segmentation; two lines of the vendored peakdetect.py were updated for current SciPy and NumPy and the diff is
+    recorded in patches/P1221/peakdetect_import.diff
+leakage:
+  classes: [L3, L6]
+  evidence_level: E1
+  quotes:
+    - section: 2. Theory
+      text: "For each segment, the SSCP matrices of all samples are stacked together into tensors of order three. Each of these tensors is then individually decomposed using tucker decomposition [36]."
+    - section: 2. Theory
+      text: "The tensor decomposition core sizes are optimized to retain 99% variation by selecting enough ranks."
+    - section: 2.3
+      text: "In addition, for model validation, leave-one-out cross-validation was chosen due to the relative low amount of samples in one of the dataset (Table 1)."
+  paths:
+    L3: >-
+      the Tucker decomposition of each segment is computed once on the tensor holding every sample, and the sample
+      loadings it produces are the features the leave-one-out cross-validation is then wrapped around, so each
+      held-out chromatogram has already shaped the coordinates in which it is classified
+    L6: >-
+      the segments reported as discriminating are chosen by the same cross-validated scores that are reported for
+      them, with no separate selection set
+  not_leakage:
+    - unit-mass binning of each chromatogram, which uses only the sample being binned
+    - the segmentation of the summed reference chromatogram, which uses no labels and is held fixed across conditions
+    - the sum-of-squares-and-cross-products transform, a per-sample fixed function of that sample's own matrix
+pipeline:
+  preprocessing: unit-mass binning, no baseline correction and no alignment, segmentation of the summed total ion current with the released peak detector at lookahead 15
+  feature_selection: segments ranked by their own cross-validated scores and kept above 0.9 in both metrics
+  dimension_reduction: Tucker decomposition by higher-order orthogonal iteration per segment, ranks set to retain 99 per cent of the variation
+  model: XGBoost with the paper's stated parameters, learning rate 0.1, maximum depth 3, minimum child weight 1
+  cv: leave-one-out
+primary:
+  task: three-class yeast-product discrimination in the wine dataset, the first dataset of the Results
+  dataset: wine
+  model: XGBoost on Tucker loadings (top segment)
+  metric: auroc_micro
+  published_value: null
+  published_value_note: >-
+    the paper gives no single numeric value for the wine dataset; it reports that the segmentation produced 78
+    segments, ranks all of them by micro-averaged area under the ROC curve and the maximum-class precision-recall
+    area, and shows the separation of the three products in a t-SNE of the ten highest-scoring segments. The
+    checkable published quantities are therefore the segment count, the per-class sample counts and the identity of
+    the highly ranked segments.
+  published_claim: "Tucker decomposed sample loadings of the ten highest scored segments are projected with two component t-SNE visualization. The three commercial wine yeast products are clearly separated from each other."
+  claim_type: ranking
+reproduction:
+  fidelity: F2
+  note: >-
+    rebuilt from the released notebook and the paper; the wine chromatograms are the authors' own files rather than
+    a public deposit, so the input is theirs but the deposit cannot be checked against an accession.

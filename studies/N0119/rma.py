@@ -1,0 +1,128 @@
+"""N0119: everything in RMA after the per-array background correction (which is rma.R).
+
+  target              the quantile reference of each fitting set: the mean sorted background-corrected
+                      intensity over the arrays of that set. Two sets: all 735 arrays (the order the
+                      organisers used) and the 367 training arrays (the corrected order).
+  qn <all|train>      every array mapped onto that set's reference by its average ranks, then log2.
+                      Held-out arrays are mapped against the stored reference, which is the frozen-RMA
+                      out-of-sample extension of the normalisation step.
+  t <all|train>       array-major -> probe-major, so one probe set's rows are contiguous
+  mp <all|train>      Tukey median polish per probe set over the arrays of the fitting set, giving the
+                      chip effects; then the probe affinities are held fixed and one polish step places
+                      every held-out array in the same summarisation. Writes expr_<nm>.npy, genes x 735.
+
+Why not preprocessCore: every C routine of the installed preprocessCore 1.72.0 aborts with
+"return code from pthread_create() is 22" in this environment, so normalize.quantiles.use.target and
+subColSummarizeMedianpolish are unavailable and are implemented here instead. The median polish follows
+R's `medpolish`: alternate row and column medians, ten iterations, the row and column effects recentred
+on their own medians into the overall term.
+"""
+import sys
+from pathlib import Path
+import numpy as np, pandas as pd
+from scipy.stats import rankdata
+
+OUT = Path("/data/rba4/processed/N0119")
+NP = 3579193
+ITERS = 10
+S = pd.read_csv(OUT / "samples.csv")
+NAR = len(S)
+SETS = {"all": np.arange(NAR), "train": np.flatnonzero(S.train.values == 1)}
+
+
+def _bg():
+    return np.memmap(OUT / "pm_bg.f32", np.float32, "r", shape=(NAR, NP))
+
+
+def targets():
+    B = _bg()
+    acc = {k: np.zeros(NP) for k in SETS}
+    member = {k: np.zeros(NAR, bool) for k in SETS}
+    for k, j in SETS.items():
+        member[k][j] = True
+    for i in range(NAR):
+        v = np.sort(np.asarray(B[i], np.float64))
+        for k in SETS:
+            if member[k][i]:
+                acc[k] += v
+        if i % 50 == 0:
+            print(f"  target {i}/{NAR}", flush=True)
+    for k, j in SETS.items():
+        (acc[k] / len(j)).astype(np.float32).tofile(OUT / f"target_{k}.f32")
+        print(f"target_{k}.f32 written")
+
+
+def qn(nm):
+    ref = np.fromfile(OUT / f"target_{nm}.f32", np.float32).astype(np.float64)
+    assert len(ref) == NP
+    B = _bg()
+    dst = np.memmap(OUT / f"pm_qn_{nm}.f32", np.float32, "w+", shape=(NAR, NP))
+    pos = np.arange(1, NP + 1, dtype=np.float64)
+    for i in range(NAR):
+        # average ranks over ties, as normalize.quantiles does, then interpolate into the reference
+        r = rankdata(np.asarray(B[i], np.float64), method="average")
+        dst[i] = np.log2(np.maximum(np.interp(r, pos, ref), 1e-6)).astype(np.float32)
+        if i % 50 == 0:
+            print(f"  qn {nm} {i}/{NAR}", flush=True)
+    dst.flush()
+    print(f"pm_qn_{nm}.f32 written")
+
+
+def transpose(nm, block=120_000):
+    src = np.memmap(OUT / f"pm_qn_{nm}.f32", np.float32, "r", shape=(NAR, NP))
+    dst = np.memmap(OUT / f"pm_qn_{nm}_probe.f32", np.float32, "w+", shape=(NP, NAR))
+    for s in range(0, NP, block):
+        e = min(s + block, NP)
+        dst[s:e] = np.ascontiguousarray(src[:, s:e].T)
+        print(f"  transpose {nm} {e}/{NP}", flush=True)
+    dst.flush()
+
+
+def medpolish(X, iters=ITERS):
+    """R's medpolish. Returns (overall + column effects), the RMA chip effects on the log2 scale."""
+    z = X.astype(np.float64, copy=True)
+    r = np.zeros(z.shape[0]); c = np.zeros(z.shape[1]); t = 0.0
+    for _ in range(iters):
+        d = np.median(z, axis=1); z -= d[:, None]; r += d
+        m = np.median(c); c -= m; t += m
+        d = np.median(z, axis=0); z -= d[None, :]; c += d
+        m = np.median(r); r -= m; t += m
+    return t + c, r
+
+
+def mp(nm, step=200):
+    g = np.load(OUT / "pm_group.npy")
+    ng = int(g.max()) + 1
+    fitj = SETS[nm]
+    rest = np.setdiff1d(np.arange(NAR), fitj)
+    bounds = np.searchsorted(g, np.arange(ng + 1))
+    Y = np.memmap(OUT / f"pm_qn_{nm}_probe.f32", np.float32, "r", shape=(NP, NAR))
+    res = np.empty((ng, NAR), np.float32)
+    for g0 in range(0, ng, step):
+        g1 = min(g0 + step, ng)
+        blk = np.asarray(Y[bounds[g0]:bounds[g1]], np.float64)
+        off = bounds[g0]
+        for k in range(g1 - g0):
+            p = blk[bounds[g0 + k] - off: bounds[g0 + k + 1] - off]
+            chip, aff = medpolish(p[:, fitj])
+            res[g0 + k, fitj] = chip
+            if len(rest):
+                res[g0 + k, rest] = np.median(p[:, rest] - aff[:, None], axis=0)
+        if g0 % (step * 20) == 0:
+            print(f"  mp {nm} {g1}/{ng}", flush=True)
+    np.save(OUT / f"expr_{nm}.npy", res)
+    print(f"expr_{nm}.npy written {res.shape}")
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1]
+    if cmd == "target":
+        targets()
+    elif cmd == "qn":
+        qn(sys.argv[2])
+    elif cmd == "t":
+        transpose(sys.argv[2])
+    elif cmd == "mp":
+        mp(sys.argv[2])
+    else:
+        raise SystemExit(__doc__)

@@ -1,0 +1,2 @@
+study_id	dataset	model	condition	metric	value	task	reason_code	secondary_reason_code	detail
+N0265	eight GEO methylation series	Random Forest	none	accuracy		binary	RAW_MISSING	ENV_FAIL	GSE77269 deposits no processed values (20 of 35 HCC solid tumours); no 450k/EPIC IDAT pipeline is installed

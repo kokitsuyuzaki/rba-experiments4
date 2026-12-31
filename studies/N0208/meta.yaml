@@ -53,7 +53,7 @@ pipeline:
 primary:
   task: "lung adenocarcinoma vs normal lung tissue"
   model: "Random Forest + Naive Bayes ensemble (best of 113 algorithm combinations)"
-  metric: "AUC"
+  metric: auroc
   published_value: 1.00
   published_claim: "The RF + NaiveBayes model demonstrated superior performance, achieving a mean AUC of 100% [15] (Fig. 7a)"
   claim_type: metric_value

@@ -1,23 +1,23 @@
-# N0119: RMA on the 3,579,193 PM cells of the brainarray ENTREZG definition, fitted two ways.
+# N0119: the RMA convolution background correction of every array, on the 3,579,193 PM cells of the
+# brainarray ENTREZG definition. This is a per-array step: it carries no leak and is identical in every
+# condition. Everything after it (the quantile reference, the median-polish summarisation and the
+# out-of-sample extension) is in rma.py.
 #
-#   stage bg        RMA convolution background correction of every array (a per-array step, no leak),
-#                   and, in the same pass, the sum of the sorted intensities over the arrays of each
-#                   fitting set, which gives the two quantile references
-#   stage qn        every array mapped to each reference and log2 transformed, written once per reference
-#   stage mp        median-polish summarisation per probe set, over the arrays of the fitting set only.
-#                   For the set fitted on the training arrays, extend.py then recovers the probe
-#                   affinities from those arrays and summarises every held-out array against them,
-#                   which is the out-of-sample extension of RMA (the construction frozen RMA uses).
+# affy::bg.adjust rather than preprocessCore::rma.background.correct: every C routine of the installed
+# preprocessCore 1.72.0 aborts with "return code from pthread_create() is 22" in this environment,
+# whatever R_THREADS is set to, which is the known broken-threading build of that package. affy 1.88.0
+# carries its own single-threaded implementation of the same convolution model and runs.
 #
-# usage: Rscript rma.R <stage> [chunk args]
-suppressMessages(library(preprocessCore))
+# usage: Rscript rma.R bg <worker> <n_workers>
+# The arrays are cut into chunks of 15 and the chunks dealt round robin, so several workers can run at
+# once: each writes only its own arrays' slots of pm_bg.f32 and keeps its own list of finished arrays, so
+# an interrupted run resumes where it stopped.
+suppressMessages(library(affy))
 OUT <- "/data/rba4/processed/N0119"
 NP <- 3579193L
 S <- read.csv(file.path(OUT, "samples.csv"))
 NA_ <- nrow(S)
-TRAIN <- which(S$train == 1L)
-stopifnot(NA_ == 735L, length(TRAIN) == 367L)
-SETS <- list(all = seq_len(NA_), train = TRAIN)
+stopifnot(NA_ == 735L, sum(S$train == 1L) == 367L)
 
 read_arrays <- function(path, j) {          # j: array indices (1-based) -> NP x length(j) matrix
   con <- file(path, "rb")
@@ -48,70 +48,20 @@ alloc <- function(path, n) {
 }
 
 args <- commandArgs(TRUE)
-stage <- args[1]
+stopifnot(args[1] == "bg")
+W <- as.integer(args[2]); NW <- as.integer(args[3])
 CH <- 15L
-
-if (stage == "bg") {
-  alloc(file.path(OUT, "pm_bg.f32"), NA_)
-  tsum <- list(all = numeric(NP), train = numeric(NP))
-  for (s in seq(1, NA_, by = CH)) {
-    j <- s:min(s + CH - 1L, NA_)
-    m <- read_arrays(file.path(OUT, "pm_array.f32"), j)
-    m <- rma.background.correct(m, copy = FALSE)
-    write_arrays(file.path(OUT, "pm_bg.f32"), j, m)
-    for (k in seq_along(j)) {
-      v <- sort(m[, k])
-      tsum$all <- tsum$all + v
-      if (j[k] %in% TRAIN) tsum$train <- tsum$train + v
-    }
-    cat(sprintf("bg %d/%d\n", max(j), NA_)); flush.console()
-  }
-  for (nm in names(SETS)) {
-    con <- file(file.path(OUT, sprintf("target_%s.f32", nm)), "wb")
-    writeBin(tsum[[nm]] / length(SETS[[nm]]), con, size = 4); close(con)
-  }
-  cat("targets written\n")
+DONE <- file.path(OUT, sprintf("bg_done_%d.txt", W))
+done <- if (file.exists(DONE)) as.integer(readLines(DONE)) else integer(0)
+alloc(file.path(OUT, "pm_bg.f32"), NA_)
+starts <- seq(1, NA_, by = CH)
+for (s in starts[seq(W, length(starts), by = NW)]) {
+  j <- s:min(s + CH - 1L, NA_)
+  if (all(j %in% done)) next
+  m <- read_arrays(file.path(OUT, "pm_array.f32"), j)
+  for (k in seq_along(j)) m[, k] <- bg.adjust(m[, k])
+  write_arrays(file.path(OUT, "pm_bg.f32"), j, m)
+  done <- c(done, j); writeLines(as.character(done), DONE)
+  cat(sprintf("bg %d/%d\n", max(j), NA_)); flush.console()
 }
-
-if (stage == "qn") {
-  tg <- lapply(names(SETS), function(nm)
-    readBin(file.path(OUT, sprintf("target_%s.f32", nm)), "numeric", n = NP, size = 4))
-  names(tg) <- names(SETS)
-  for (nm in names(SETS)) alloc(file.path(OUT, sprintf("pm_qn_%s.f32", nm)), NA_)
-  for (s in seq(1, NA_, by = CH)) {
-    j <- s:min(s + CH - 1L, NA_)
-    m <- read_arrays(file.path(OUT, "pm_bg.f32"), j)
-    for (nm in names(SETS)) {
-      q <- normalize.quantiles.use.target(m, tg[[nm]], copy = TRUE)
-      write_arrays(file.path(OUT, sprintf("pm_qn_%s.f32", nm)), j, log2(pmax(q, 1e-6)))
-    }
-    cat(sprintf("qn %d/%d\n", max(j), NA_)); flush.console()
-  }
-  cat("quantile normalisation done\n")
-}
-
-if (stage == "mp") {
-  nm <- args[2]                                   # "all" or "train": the arrays the model is fitted on
-  grp <- readBin(file.path(OUT, "group_r.bin"), "integer", n = NP, size = 4)   # 1-based, probe-sorted
-  ng <- max(grp)
-  start <- c(1L, 1L + which(diff(grp) != 0L))
-  stop <- c(start[-1] - 1L, NP)
-  fitj <- SETS[[nm]]
-  res <- matrix(NA_real_, ng, length(fitj))
-  pf <- file.path(OUT, sprintf("pm_qn_%s_probe.f32", nm))
-  con <- file(pf, "rb"); on.exit(close(con))
-  CHG <- 400L
-  for (g0 in seq(1, ng, by = CHG)) {
-    g1 <- min(g0 + CHG - 1L, ng)
-    a <- start[g0]; b <- stop[g1]; n <- b - a + 1L
-    seek(con, where = 4 * NA_ * (a - 1L), origin = "start")
-    blk <- matrix(readBin(con, "numeric", n = n * NA_, size = 4), nrow = NA_)   # arrays x probes
-    blk <- t(blk)                                                              # probes x arrays
-    sub <- grp[a:b] - grp[a] + 1L
-    res[g0:g1, ] <- subColSummarizeMedianpolish(blk[, fitj, drop = FALSE], sub)
-    cat(sprintf("mp %s %d/%d\n", nm, g1, ng)); flush.console()
-  }
-  con2 <- file(file.path(OUT, sprintf("fit_%s.f32", nm)), "wb")
-  writeBin(as.numeric(res), con2, size = 4); close(con2)   # column-major: genes x length(fitj)
-  cat(sprintf("fit_%s.f32 written: %d genes x %d arrays\n", nm, ng, length(fitj)))
-}
+cat(sprintf("worker %d: background correction done\n", W))
