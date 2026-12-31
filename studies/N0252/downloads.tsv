@@ -1,0 +1,4 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0252	ST001849_mwtab.txt	https://www.metabolomicsworkbench.org/rest/study/study_id/ST001849/mwtab/txt	9905077	a46b209aa91483230852110548d7719a62779999bd763c03e5efd1fc1b6da367	2026-12-31T00:57:50+00:00	ok
+N0252	ST001853_mwtab.txt	https://www.metabolomicsworkbench.org/rest/study/study_id/ST001853/mwtab/txt	114944	83b499c71e0e96e89df1e7d1c48f5355dec76b46911cee3f1ae70f35006e06e6	2026-12-31T00:57:48+00:00	ok
+N0252	covid_19_analysis_main.zip	https://github.com/e-stan/covid_19_analysis/archive/refs/heads/main.zip	0		2026-12-31T00:57:56+00:00	FAILED

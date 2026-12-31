@@ -27,7 +27,7 @@ leakage:
   evidence_level: E2
   quotes:
     - section: STAR Methods / Quantification and statistical analysis - Age prediction model
-      text: "To build a robust aging clock, we pre-selected features using the age-correlated NAD-RNAs (p < 0.05 and | R s | ≥ 0.3) and transcripts (p < 0.05 and | R s | ≥ 0.5) as a starting point."
+      text: "To build a robust aging clock, we pre-selected features using the age-correlated NAD-RNAs (p < 0.05 and | Rs | ≥ 0.3) and transcripts (p < 0.05 and | Rs | ≥ 0.5) as a starting point."
     - section: STAR Methods / Quantification and statistical analysis - Age prediction model
       text: "Aging cohort was randomly split into the discovery cohort (N = 35) for model training, and the validation cohort (N = 26) for independent evaluation."
     - section: STAR Methods / Quantification and statistical analysis - Age prediction model

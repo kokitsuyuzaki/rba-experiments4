@@ -3,6 +3,8 @@
 usage: PYTHONPATH=scripts python studies/P0849/run.py [dataset ...]   (default: pima diab2019 dpd)
 """
 import json, os, sys, time
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")          # one thread per worker: the host is shared
 from pathlib import Path
 import numpy as np, pandas as pd
 
@@ -19,6 +21,7 @@ MODEL = "Gradient Boosting + SMOTE-ENN"
 PUB = {"pima": dict(accuracy=0.9725, precision=0.9661, sensitivity=0.9828, f1=0.9744, auroc=0.9986),
        "diab2019": dict(accuracy=0.9881, precision=0.9909, sensitivity=0.9820, f1=0.9864, auroc=0.9998),
        "dpd": dict(accuracy=0.9903, precision=0.9990, sensitivity=0.9815, f1=0.9902, auroc=0.9990)}
+JOBS = int(os.environ.get("RBA4_JOBS", 4))
 SEEDS = {"pima": 20, "diab2019": 20, "dpd": 5}     # holdout: 20 repetitions; 5 for the 100,000-row table (runtime)
 if os.environ.get("RBA4_SEEDS"):                   # smoke tests only
     SEEDS = {k: int(os.environ["RBA4_SEEDS"]) for k in SEEDS}
@@ -53,7 +56,7 @@ def one(name, append):
     z = np.load(D / f"{name}.npz", allow_pickle=True)
     X, y, imp = z["X"].astype(float), z["y"].astype(int), z["impute_cols"]
     t0 = time.time()
-    runs = run_conditions(build(imp), X, y, "holdout", seeds=range(SEEDS[name]), test_size=0.2, n_jobs=10)
+    runs = run_conditions(build(imp), X, y, "holdout", seeds=range(SEEDS[name]), test_size=0.2, n_jobs=JOBS)
     secs = time.time() - t0
 
     # Condition A0: the authors' own order and evaluation set, synthetic test samples included.

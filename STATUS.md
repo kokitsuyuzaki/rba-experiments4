@@ -21,4 +21,4 @@ per query and period and must be reported as a limit of the search, not hidden.
 ## Next
 1. Finish the agent-run studies, aggregate, and extend the reanalysis towards the targets of the plan.
 2. Simulation experiments (`simulation/`).
-3. Prior-work comparison from `literature/prior_work_candidates.tsv`.
+3. Prior-work comparison: done (`docs/prior_work.md`, `results/tables/prior_work.tsv`); the novelty claim is the design, not the scale (see `docs/amendments.md`).

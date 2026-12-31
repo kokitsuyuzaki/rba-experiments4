@@ -1,4 +1,41 @@
 study_id	dataset	model	metric	family	A	B	delta	n_seeds	is_primary
+P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	cindex	cindex	0.745779	0.640076	0.105703	1	0
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	accuracy	accuracy	0.970043	0.928872	0.0411709	20	0
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	auprc	auroc	0.999248	0.983744	0.0155044	20	0
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	auroc	auroc	0.99667	0.936229	0.0604411	20	0
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	balanced_accuracy	accuracy	0.979912	0.830026	0.149886	20	0
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	brier	error	0.028089	0.0557685	0.0276794	20	0
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	f1	accuracy	0.982081	0.958701	0.0233803	20	0
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	f1_macro	accuracy	0.9454	0.851283	0.0941171	20	0
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	logloss	error	0.124552	0.225958	0.101406	20	0
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	mcc	accuracy	0.895704	0.706003	0.189701	20	0
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	precision	other	0.998908	0.946517	0.052391	20	0
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	sensitivity	accuracy	0.965816	0.97121	-0.00539365	20	0
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	specificity	accuracy	0.994008	0.688843	0.305166	20	0
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	accuracy	accuracy	0.971685	0.93355	0.0381349	20	0
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	auprc	auroc	0.999462	0.988778	0.0106842	20	0
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	auroc	auroc	0.997483	0.953176	0.0443071	20	0
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	balanced_accuracy	accuracy	0.981984	0.843669	0.138316	20	0
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	brier	error	0.0243069	0.0495453	0.0252384	20	0
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	f1	accuracy	0.983072	0.961345	0.0217274	20	0
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	f1_macro	accuracy	0.94828	0.862383	0.0858969	20	0
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	logloss	error	0.109375	0.197375	0.0879992	20	0
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	mcc	accuracy	0.901206	0.727362	0.173844	20	0
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	precision	other	0.999398	0.950887	0.0485115	20	0
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	sensitivity	accuracy	0.967274	0.972048	-0.0047741	20	0
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	specificity	accuracy	0.996694	0.715289	0.281405	20	0
+P1287	GSE45114	LDA on the first L PC loadings	accuracy	accuracy	0.938776	0.918367	0.020409	1	0
+P1287	GSE45114	LDA on the first L PC loadings	auprc	auroc	0.972361	0.971703	0.000658	1	0
+P1287	GSE45114	LDA on the first L PC loadings	auroc	auroc	0.953333	0.951667	0.001666	1	0
+P1287	GSE45114	LDA on the first L PC loadings	balanced_accuracy	accuracy	0.9375	0.916667	0.020833	1	0
+P1287	GSE45114	LDA on the first L PC loadings	brier	error	0.0539916	0.0647343	0.0107427	1	0
+P1287	GSE45114	LDA on the first L PC loadings	f1	accuracy	0.933333	0.909091	0.024242	1	0
+P1287	GSE45114	LDA on the first L PC loadings	f1_macro	accuracy	0.938365	0.917508	0.020857	1	0
+P1287	GSE45114	LDA on the first L PC loadings	logloss	error	0.297759	0.360507	0.062748	1	0
+P1287	GSE45114	LDA on the first L PC loadings	mcc	accuracy	0.883883	0.847579	0.036304	1	0
+P1287	GSE45114	LDA on the first L PC loadings	precision	other	1	1	0	1	0
+P1287	GSE45114	LDA on the first L PC loadings	sensitivity	accuracy	0.875	0.833333	0.041667	1	0
+P1287	GSE45114	LDA on the first L PC loadings	specificity	accuracy	1	1	0	1	0
 P1291	E-MEXP-3260	LDA on PC2 loading	accuracy	accuracy	0.947368	0.947368	0	1	1
 P1291	E-MEXP-3260	LDA on PC2 loading	auprc	auroc	1	1	0	1	0
 P1291	E-MEXP-3260	LDA on PC2 loading	auroc	auroc	1	1	0	1	0

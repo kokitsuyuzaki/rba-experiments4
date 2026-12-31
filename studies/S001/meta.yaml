@@ -1,0 +1,134 @@
+study_id: S001
+doi: 10.3390/genes11121493
+pmid: 33322492
+pmcid: PMC7763286
+title: "Tensor-Decomposition-Based Unsupervised Feature Extraction Applied to Prostate Cancer Multiomics Data"
+year: 2020
+journal: Genes
+field: multi-omics / epigenomics (ChIP-seq, ATAC-seq)
+data:
+  accession: GSE130408
+  source: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE130408
+  files: >-
+    GSE130408_RAW.tar, 49 GB (filelist.txt retrieved 2026-12-31: 52,613,652,480 bytes), plus 250 per-sample
+    bigWig files of about 200 MB each; the paper uses 144 of them.
+  n_samples: 144 (24 multiomics measurement groups x 2 tissues x 3 biological replicates; Table 2)
+  n_features: 123817 genomic intervals of 25,000 bp
+  target: >-
+    16 classes, every pair of one of eight omics measurement types (AR, FOXA1, HOXB13, H3K27AC, H3K27me3,
+    H3K4me3, K4me2, ATAC) and one of two tissues (tumour, normal prostate)
+  downloaded: false
+  not_downloaded_reason: >-
+    No corrected analysis is definable (see leakage.verdict), so downloading 29 GB of bigWig signal would buy a
+    reproduction of condition A0 and nothing that could be compared with it. The finding of this study rests on
+    the paper's own published Tables 2, 7 and 8 and on the algebra of the decomposition, both checked in
+    structure_check.py. Reason code recorded under stopping.
+code:
+  url: ""
+  note: >-
+    The article names no repository and the PMC copy carries no data- or code-availability statement. The only
+    software named is R: lm (categorical regression), randomForest, PenalizedLDA.cv, and the nmf function of
+    the NMF package. The HOSVD implementation and the leave-one-out discriminant analysis of Table 8 are not
+    released. Reason code CODE_MISSING.
+leakage:
+  classes: [L3, L4]
+  evidence_level: E1
+  verdict: >-
+    NO_OOS_EXTENSION. Every stage of the validated pipeline is fitted on all 144 samples, and - decisively - the
+    discriminant feature of a sample is a deterministic function of that sample's own class label, so no
+    held-out sample can be placed in a training-only feature space without being told the thing to be predicted.
+  quotes:
+    - section: "2.6. TD-Based Unsupervised FE"
+      text: "For real data, xijkm in R^(N x 24 x 2 x 3) represents the averaged value of the ith interval of the jth omics measurement group of the kth tissue (k=1: tumor, k=2: normal prostate) of the mth biological replicates (1<=m<=3)."
+      path: "the tensor's modes ARE the outcome: mode j is the measurement type and mode k is the tissue, and the 16 classes are exactly the pairs (measurement type, tissue)"
+    - section: "3.2. Real Data"
+      text: "In contrast, u2k represents the distinction between a tumor (k=1) and normal prostate (k=2), while u1m represents the independence of biological replicates (Figure 5)."
+      path: "L4 - the singular value vectors carrying the analysis are chosen by checking them against the known tissue and replicate structure of all 144 samples"
+    - section: "3.2. Real Data"
+      text: "It is obvious that G(1,2,1,8) has the largest absolute value. Hence, u8i is employed to assign p-values to the ith genomic regions using (7) with l4=8. The Pi values are corrected using the BH criterion, and 1447 genomic regions associated with adjusted Pi less than 0.01 are selected from the total 123,817 genomic regions."
+      path: "L3 - the feature set comes from a decomposition of the tensor of all 144 samples"
+    - section: "4.2. Real Data"
+      text: "To validate the discrimination performances of the 1447 genomic regions selected by TD-based unsupervised FE, we carried out the following. u1j,u2k,u3k were recomputed by HOSVD using only the 1447 genomic regions selected by TD-based unsupervised FE. The 144 samples were then discriminated using linear discriminant analysis, employing the product u1ju2ku3k as input vectors (Table 8 with leave-one-out cross-validation). The error rate was as small as 37.5%, similar to that of RF (0.35)."
+      path: >-
+        L3 and the scope of the cross-validation - the region selection and both decompositions use all 144
+        samples; only the discriminant analysis is cross-validated. ("u1j,u2k,u3k" and "u1ju2ku3k" are
+        typographic slips for the replicate index m; Table 8's own caption reads "LDA using u1ju2ku3m".)
+    - section: "4.2. Real Data"
+      text: "First, RF was applied to the real dataset, which is classified into 16 categorical classes composed of any pairs of eight mulitiomics measurement groups and two tissues (tumor and normal prostate)."
+      path: "fixes what the 16 classes are, i.e. that the tissue mode k of the tensor is half of the label"
+  paths:
+    L3: >-
+      The 1447 genomic regions and the singular value vectors used to build the discriminant feature are both
+      obtained by HOSVD of a tensor that contains every one of the 144 samples.
+    L4: >-
+      The component indices l1=1, l2=2, l3=1 were chosen by looking at which singular value vectors line up with
+      the tissue and replicate structure, and l4=8 was then chosen as the largest |G(1,2,1,l4)|. The first three
+      choices use the labels of all 144 samples.
+  decisive_structure: >-
+    The LDA input for sample (j,k,m) is the product u(l1=1,j) u(l2=2,k) u(l3=1,m). Mode k has exactly two levels,
+    tumour and normal, so the mode-k factor of the HOSVD is a 2x2 orthogonal matrix and its second column - the
+    paper's u2k - has one positive and one negative entry. The values x are non-negative read averages, so the
+    leading factors u(1,j) and u(1,m) of the other two modes are of a single sign. The feature's SIGN is
+    therefore the tissue label, for any data whatever; its magnitude is indexed by the measurement group, the
+    other half of the label.
+  evidence_from_the_papers_own_tables: >-
+    Table 8 (LDA on that feature, leave-one-out) puts 90 of 144 samples in the right class, error rate exactly
+    0.375 as the caption states, and makes ZERO tumour/normal errors: all 54 errors are measurement-group
+    errors. Table 7 (random forest on the same samples and the same 16 classes, out-of-bag) puts 93 of 144 in
+    the right class, error rate 0.354 against the caption's 0.35, and makes 37 tumour/normal errors (25.7%). A
+    classifier that has to learn the tumour/normal split from the data gets a quarter of it wrong; the TD
+    feature never does. Recomputed in structure_check.py / structure_check.json.
+  quantity_that_would_be_needed: >-
+    u(l2=2,k*) for the held-out sample's own tissue k*, and u(l1=1,j*) for its own measurement group j*. Both are
+    entries of a mode factor indexed by the sample's class, so selecting the right entry requires the class. The
+    sample is a cell (j,k,m) of an index grid, not a row of a sample mode: there is no mode along which a single
+    sample can be removed and then projected back. Removing a whole mode-k slice removes all 72 samples of one
+    tissue and deletes u(.,k*) outright; removing a mode-j slice removes 6 samples and deletes u(.,j*); removing
+    a mode-m slice removes 48 samples and deletes u(.,m*); removing one cell leaves a tensor that is not
+    rectangular, so HOSVD is not defined on it at all.
+  not_leakage:
+    - averaging reads over fixed 25,000 bp windows is a per-sample transform with a fixed external grid
+    - the chi-square(1) reference distribution for the scaled singular vector entries is a fixed external reference
+pipeline:
+  preprocessing: per-file read averages over 123,817 fixed 25,000 bp genomic intervals
+  feature_selection: >-
+    HOSVD of x(i,j,k,m); choose l1=1, l2=2, l3=1 by inspection against the subclass structure, then l4 maximising
+    |G(1,2,1,l4)| (l4=8); chi-square(1) on the scaled entries of u(8,i), BH-adjusted p < 0.01 -> 1447 regions
+  dimension_reduction: HOSVD recomputed on the 1447 x 24 x 2 x 3 sub-tensor of all 144 samples
+  model: linear discriminant analysis on the product u(1,j) u(2,k) u(1,m)
+  cv: leave-one-out, applied to the discriminant analysis only
+primary:
+  task: >-
+    16-class discrimination of the 144 real prostate samples (Table 8). The abstract reports no numeric
+    performance value, and the first values in the Results are on synthetic data, which docs/subagent_brief.md
+    excludes from evaluation; this is the first real-data cross-validated quantity, as docs/analysis_plan.md
+    section 5 directs.
+  model: TD-based unsupervised FE (HOSVD) + LDA on u(1,j) u(2,k) u(1,m)
+  metric: accuracy
+  published_value: 0.625
+  published_value_note: "the paper reports an error rate of 37.5%; Table 8 gives 90 of 144 correct, i.e. 0.625"
+  published_claim: >-
+    "Considering the fact that TD-based unsupervised FE employed only one-eighth of the number of genomic
+    regions selected by RF, we concluded that TD-based unsupervised FE can outperform RF."
+  claim_type: ranking
+  claim_note: >-
+    On the real data the classification numbers do not themselves favour the proposed method: 0.375 error
+    against the random forest's 0.354. The paper's own comparison rests on the number of regions selected and on
+    the Metascape enrichment of the selected regions, not on the cross-validated accuracy.
+reproduction:
+  fidelity: not_attempted
+  note: >-
+    No condition A or B exists, so there is nothing for a reproduction verdict to compare. The published Table 8
+    is checked for internal consistency instead: its entries sum to 144, its row sums match the sample counts
+    implied by Table 2, and its error rate is exactly the 37.5% of its caption.
+conclusion: Not_assessable
+conclusion_reason: >-
+    docs/analysis_plan.md section 9, first rule: the claim cannot be recomputed. The paper's cross-validated
+    quantity has no inductive counterpart, because the feature it classifies is a function of the label.
+stopping:
+  reason_codes: [NO_OOS_EXTENSION, CODE_MISSING]
+  explanation: >-
+    NO_OOS_EXTENSION for the structure above - this is the finding, not a failure to run something. CODE_MISSING
+    because no implementation of the HOSVD or of the Table 8 leave-one-out is released, so the exact ordering
+    inside that loop cannot be confirmed beyond the quoted text. Data were deliberately not downloaded; see
+    data.not_downloaded_reason.

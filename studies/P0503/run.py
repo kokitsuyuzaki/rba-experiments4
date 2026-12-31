@@ -31,7 +31,7 @@ SEEDS_TUNE = range(5)
 SEEDS_SPATIAL = range(5)
 N_CAND = 12          # reduced search budget, identical in A_tune and C_tuning (see notes.md)
 INNER_K = 3
-NJOBS = 8            # the workstation is shared; each XGBoost fit uses one thread
+NJOBS = 20           # the workstation is shared; each XGBoost fit uses one thread
 
 
 def load():
@@ -157,7 +157,7 @@ def step_spatial():
 # ------------------------------------------------------------------------------------------- common
 def save(runs, tag, model, d, t0, feats, X, y, a="A", b="B"):
     record("P0503", runs, task="regression", dataset="EQI 2006-2010 + Dhana 2023 county AD prevalence",
-           model=model, ids=d.Counties.to_numpy(), suffix="_" + tag, append=True)
+           model=model, ids=d.Counties.to_numpy(), suffix="" if tag == "main" else "_" + tag, append=True)
     conds = sorted({r["condition"] for r in runs})
     out = {"seconds": round(time.time() - t0, 1), "n": len(y), "p": X.shape[1], "conditions": conds,
            "seeds": sorted({int(r["seed"]) for r in runs}),

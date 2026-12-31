@@ -31,7 +31,7 @@ leakage:
     E1 for the harmonisation path, which the paper states in plain words. E3 for the supervised ComBat design,
     the global PCA/LDA and the maximisation over repetitions, which only the released code shows; the paper's
     text asserts the opposite for the PCA. Both are recorded, as docs/analysis_plan.md section 13 requires.
-  quotes_text:
+  quotes:
     - section: "2.5. Harmonization of fMRI Datasets"
       text: "The whole dataset (n = 996) was subjected to ComBat harmonization following ICA feature extraction but before cross-validation."
       path: L2
@@ -136,7 +136,10 @@ reproduction:
     no login), and preprocessed derivatives exist for ABIDE I, but no public derivative is the input to ComBat,
     and no other cohort may be substituted. Conditions A, A0, B, C and K were therefore not run.
   released_code_caveat: >-
-    doCombat.m harmonises 26 site blocks whose sizes (55, 37, 40, 38, 172, 74, 24, 88, 26, 49, 26, 52, 36, 31,
-    43, 30, 84, 29, 17, 16, 16, 16, 104, 14, 78, 22) do not match the 11 sites and 996 subjects of the paper,
-    so the released script is a different configuration from the published analysis. Both are recorded; which
-    version produced Table 3 cannot be established from the public material.
+    The released doCombat.m harmonises 26 site blocks, not the paper's 11. It loads BNI, CAL, IU, MAX, NYU,
+    NYU1, OHS, OHSU, OLI, PIT, SBL, SDSU, SU, TCD, TRI, UCD, UCL, UCLA, UCLAL, UM (three components), UOM,
+    UPSM, USM and USM1, while the lines loading GU, KKI and LEU - three of the paper's eleven sites - are
+    commented out. Several block sizes do match the paper's Table S1 counts exactly (BNI 55, NYU 172, NYU1 74,
+    OHSU 88, SDSU 52, UCL 84, UOM 104, USM 78), so the script is the same code on a wider site set rather than
+    unrelated work; but it is not the configuration that produced Table 3, and the paper gives no script for
+    the 11-site run. Both pieces of evidence are recorded, as docs/analysis_plan.md section 13 requires.

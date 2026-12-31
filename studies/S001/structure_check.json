@@ -1,0 +1,67 @@
+{
+ "published_confusion_matrices": [
+  {
+   "table": "Table 8 (TD-based unsupervised FE + LDA, leave-one-out)",
+   "n_samples": 144,
+   "correct": 90,
+   "error_rate": 0.375,
+   "caption_error_rate": 0.375,
+   "error_rate_matches_caption": true,
+   "tissue_errors": 0,
+   "tissue_error_rate": 0.0,
+   "measurement_group_errors": 54,
+   "row_sums_match_table_2": true
+  },
+  {
+   "table": "Table 7 (random forest, out-of-bag)",
+   "n_samples": 144,
+   "correct": 93,
+   "error_rate": 0.3542,
+   "caption_error_rate": 0.35,
+   "error_rate_matches_caption": true,
+   "tissue_errors": 37,
+   "tissue_error_rate": 0.2569,
+   "measurement_group_errors": 17,
+   "row_sums_match_table_2": true
+  }
+ ],
+ "tissue_mode_sign_check": [
+  {
+   "tissue_vector": [
+    -0.416705,
+    0.909042
+   ],
+   "tissue_entries_have_opposite_sign": true,
+   "group_vector_single_signed": true,
+   "replicate_vector_single_signed": true,
+   "feature_sign_separates_tissue": true
+  },
+  {
+   "tissue_vector": [
+    -0.381727,
+    0.924275
+   ],
+   "tissue_entries_have_opposite_sign": true,
+   "group_vector_single_signed": true,
+   "replicate_vector_single_signed": true,
+   "feature_sign_separates_tissue": true
+  },
+  {
+   "tissue_vector": [
+    -0.812669,
+    0.582726
+   ],
+   "tissue_entries_have_opposite_sign": true,
+   "group_vector_single_signed": true,
+   "replicate_vector_single_signed": true,
+   "feature_sign_separates_tissue": true
+  }
+ ],
+ "tissue_mode_sign_check_summary": {
+  "tissue_entries_have_opposite_sign": 20,
+  "group_vector_single_signed": 20,
+  "replicate_vector_single_signed": 20,
+  "feature_sign_separates_tissue": 20
+ },
+ "tissue_mode_sign_check_trials": 20
+}

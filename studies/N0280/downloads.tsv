@@ -1,0 +1,2 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0280	GSE57495_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE57nnn/GSE57495/matrix/GSE57495_series_matrix.txt.gz	13487043	995dbeff288a14c1cc1a52489e456b7677ede5da8e287069b8298d649b532efc	2026-12-31T00:56:04+00:00	ok

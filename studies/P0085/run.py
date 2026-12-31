@@ -4,13 +4,20 @@ Conditions (stratified 5-fold, the paper's scheme; seed 42 is the paper's own sp
   A0  the published pipeline exactly: median imputation, ComBat, the top-2000-variance filter and the
       second ComBat on all 774 samples, and the 500 SHAP genes taken once from outer fold 1's training
       partition and reused for folds 2-5
-  A   the same, except that the SHAP selection is fitted on all 774 samples and their labels
-  B   all five steps fitted on the outer training rows of each fold
+  A   the same, except that the SHAP selection is also fitted on all 774 samples and their labels
+  B   all of those steps fitted on the outer training rows of each fold
   C_x only step x moved inside the fold; K_x only step x left on all samples
-Scaling, SMOTE and the ensemble weights were already fitted inside each fold in the released code and are
-fitted on the training rows in every condition here.
+The two ComBat calls of the released code (once over the 16,156 genes before the variance filter, once over
+the 2,000 genes after it) are one methodological step applied twice and are moved together, as the group
+"combat"; the C and K conditions are therefore over four groups, not five stages.
+Scaling, SMOTE and the ParetoVoting weights were already fitted inside each fold in the released code and
+are fitted on the training rows in every condition here.
 
-usage: run.py [seeds] [conditions]   e.g. run.py 42 A0,B      (defaults: all seeds, all conditions)
+Each (model, condition, seed) result is cached under /data/rba4/processed/P0085/runs/, so the run is
+resumable and the summary can be rebuilt without recomputation.
+
+usage: run.py [seeds] [conditions] [mode]
+  e.g. run.py 42 A0,A,B pareto      run.py 42,0,1 - soft      run.py - - soft
 """
 import json, os, sys, time
 from pathlib import Path
@@ -24,15 +31,22 @@ sys.path[:0] = [str(ROOT / "scripts"), str(Path(__file__).parent)]
 from rba4 import Pipe, Stage, oof, splits, evaluate, record, paired_ci, summarise   # noqa: E402
 from rba4.steps import Oversample                                                   # noqa: E402
 from pipeline import (RANDOM_STATE, SMOTE_K, Impute, ComBatKeep, VarTop, DropBatch, ShapSelect,
-                      FixedGenes, HeteroEnsemble, f1_macro_scorer)                  # noqa: E402
+                      FixedGenes, HeteroEnsemble)                                   # noqa: E402
 
 D = Path("/data/rba4/processed/P0085")
+CACHE = D / "runs"
 DATASET = "GSE31210+GSE13213+GSE72094"
-SEEDS = [42, 0, 1, 2, 3]          # 5 repetitions: one repetition over all conditions takes far over
-                                  # 10 min, so the plan's reduced count is used and recorded
-LEAKY = ["impute", "combat1", "vartop", "combat2", "shap"]
+SEEDS = [42, 0, 1]
+GROUPS = {"impute": ["impute"], "combat": ["combat1", "combat2"], "vartop": ["vartop"], "shap": ["shap"]}
+LEAKY = [s for g in GROUPS.values() for s in g]
 FOLD_JOBS, MODEL_JOBS = 5, 6
 CLASSES = ["EGFR", "KRAS", "TN"]
+MODEL_NAME = {"pareto": "ParetoVoting", "soft": "SoftVoting"}
+PUBLISHED = dict(f1_macro_ParetoVoting=0.7364, f1_macro_SoftVoting=0.7350, accuracy_ParetoVoting=0.7365,
+                 mcc_ParetoVoting=0.5826, auroc_ParetoVoting=0.8772, accuracy_SoftVoting=0.7352,
+                 mcc_SoftVoting=0.5805, auroc_SoftVoting=0.8773,
+                 leak_free_single_fold_check="F1-macro 0.707 vs 0.726 on fold 2/5, dF1 = -0.019 "
+                                             "(Section 2.4); -0.051 without the ComBat part (Section 4)")
 
 
 def pipe(mode="pareto", shap_stage=None, svm_params=None, n_jobs=MODEL_JOBS):
@@ -50,95 +64,130 @@ def pipe(mode="pareto", shap_stage=None, svm_params=None, n_jobs=MODEL_JOBS):
 
 def conditions():
     c = {"A": set(LEAKY), "B": set()}
-    for s in LEAKY:
-        c[f"C_{s}"] = set(LEAKY) - {s}
-        c[f"K_{s}"] = {s}
+    for g, members in GROUPS.items():
+        c[f"C_{g}"] = set(LEAKY) - set(members)
+        c[f"K_{g}"] = set(members)
     return c
 
 
-def fold_mean_f1(r):
-    return float(np.mean([f1_score(r["y"][r["fold"] == f], r["pred"][r["fold"] == f],
-                                   average="macro", zero_division=0) for f in np.unique(r["fold"])]))
+LABELS = {"A0": "published: all four steps on 774 samples, the 500 genes from fold 1's training rows",
+          "A": "all four steps, the SHAP selection included, on all 774 samples",
+          "B": "all four steps inside the fold",
+          "C_impute": "only the median imputation inside the fold",
+          "C_combat": "only the two ComBat corrections inside the fold",
+          "C_vartop": "only the top-2000-variance filter inside the fold",
+          "C_shap": "only the SHAP selection inside the fold",
+          "K_impute": "only the median imputation on all samples",
+          "K_combat": "only the two ComBat corrections on all samples",
+          "K_vartop": "only the top-2000-variance filter on all samples",
+          "K_shap": "only the SHAP selection on all samples"}
 
 
-def published_shap_genes(X, meta, y, svm_params, n_jobs=16):
-    """The 500 genes of the published pipeline: SHAP on outer fold 1's training partition of the
-    all-sample-preprocessed matrix, i.e. exactly what the released script selects once and reuses."""
-    M = np.column_stack([pd.Categorical(meta.batch.values).codes.astype(float), X.values])
-    M = Impute().fit(M).transform(M)
-    M = ComBatKeep().fit(M).transform(M)
-    M = VarTop(2000).fit(M).transform(M)
-    M = ComBatKeep().fit(M).transform(M)[:, 1:]
-    cache = D / "published_shap_idx.npy"
-    if cache.exists():
-        return np.load(cache), M
-    tr0 = splits(y, "stratified", 5, RANDOM_STATE)[0][0]
-    sel = ShapSelect(500, random_state=RANDOM_STATE, n_jobs=n_jobs).fit(M[tr0], y[tr0])
-    np.save(cache, sel.idx_)
-    return sel.idx_, M
+def fold_mean(r, metric="f1_macro"):
+    out = []
+    for f in np.unique(r["fold"]):
+        i = r["fold"] == f
+        out.append(evaluate(r["y"][i], np.asarray(r["score"])[i], r["pred"][i], "multiclass")[metric])
+    return float(np.mean(out))
 
 
-def main(seeds=SEEDS, names=None, mode="pareto", append=False):
+def load_data():
     X = pd.read_pickle(D / "expr_raw.pkl")
     meta = pd.read_csv(D / "meta.tsv", sep="\t", index_col=0)
     classes, y = np.unique(meta.label.values, return_inverse=True)
     assert list(classes) == CLASSES, classes
     M = np.column_stack([pd.Categorical(meta.batch.values).codes.astype(float), X.values])
-    ids = np.array(meta.index)
+    return X, meta, M, y, classes
+
+
+def published_genes(M, y, n_jobs=16):
+    """The 500 genes of the published pipeline: SHAP on outer fold 1's training partition of the
+    all-sample-preprocessed matrix, i.e. exactly what the released script selects once and reuses."""
+    cache = D / "published_shap_idx.npy"
+    if cache.exists():
+        return np.load(cache)
+    Z = Impute().fit(M).transform(M)
+    Z = ComBatKeep().fit(Z).transform(Z)
+    Z = VarTop(2000).fit(Z).transform(Z)
+    Z = ComBatKeep().fit(Z).transform(Z)[:, 1:]
+    tr0 = splits(y, "stratified", 5, RANDOM_STATE)[0][0]
+    idx = ShapSelect(500, random_state=RANDOM_STATE, n_jobs=n_jobs).fit(Z[tr0], y[tr0]).idx_
+    np.save(cache, idx)
+    return idx
+
+
+def compute(seeds, names, mode):
+    X, meta, M, y, _ = load_data()
     svm = json.loads((ROOT / "studies/P0085/svm_params.json").read_text())["params"]
-
-    idx0, _ = published_shap_genes(X, meta, y, svm)
-    a0 = pipe(mode, Stage("shap0", FixedGenes(idx0, 2000)), svm)
-
-    conds = {"A0": (a0, {"impute", "combat1", "vartop", "combat2"}), **{
-        k: (pipe(mode, svm_params=svm), v) for k, v in conditions().items()}}
-    if names:
-        conds = {k: v for k, v in conds.items() if k in names}
-
-    runs, timing = [], {}
+    idx0 = published_genes(M, y)
+    conds = {"A0": (pipe(mode, Stage("shap0", FixedGenes(idx0, 2000)), svm),
+                    {"impute", "combat1", "vartop", "combat2"}),
+             **{k: (pipe(mode, svm_params=svm), v) for k, v in conditions().items()}}
+    CACHE.mkdir(parents=True, exist_ok=True)
     for seed in seeds:
         folds = splits(y, "stratified", 5, seed)
-        for name, (p, leaky) in conds.items():
+        for name in (names or conds):
             if name == "A0" and seed != RANDOM_STATE:
-                continue                                  # A0 is the paper's own split only
+                continue
+            f = CACHE / f"{mode}_{name}_{seed}.pkl"
+            if f.exists():
+                continue
+            p, leaky = conds[name]
             t = time.time()
             r = oof(p, M, y, folds, leaky, seed=seed, nested=False, n_jobs=FOLD_JOBS)
-            r.update(condition=name, seed=seed)
-            runs.append(r)
-            timing[f"{name}|{seed}"] = round(time.time() - t, 1)
-            print(f"seed {seed} {name:10s} f1_macro pooled={evaluate(r['y'], r['score'], r['pred'])['f1_macro']:.4f} "
-                  f"fold-mean={fold_mean_f1(r):.4f} acc={evaluate(r['y'], r['score'], r['pred'])['accuracy']:.4f} "
-                  f"[{timing[f'{name}|{seed}']}s]", flush=True)
+            r.update(condition=name, seed=seed, mode=mode, seconds=round(time.time() - t, 1))
+            pd.to_pickle(r, f)
+            e = evaluate(r["y"], r["score"], r["pred"], "multiclass")
+            print(f"{mode} seed {seed} {name:10s} f1_macro pooled={e['f1_macro']:.4f} "
+                  f"fold-mean={fold_mean(r):.4f} acc={e['accuracy']:.4f} auroc={e['auroc']:.4f} "
+                  f"[{r['seconds']}s]", flush=True)
 
-    model = {"pareto": "ParetoVoting", "soft": "SoftVoting"}[mode]
-    record("P0085", runs, "multiclass", dataset=DATASET, model=model, ids=ids,
-           suffix="" if mode == "pareto" else f"_{mode}", append=append)
 
+def summarise_mode(mode):
+    runs = [pd.read_pickle(f) for f in sorted(CACHE.glob(f"{mode}_*.pkl"))]
+    if not runs:
+        return
+    _, meta, _, y, classes = load_data()
+    record("P0085", runs, "multiclass", dataset=DATASET, model=MODEL_NAME[mode],
+           ids=np.array(meta.index), suffix="" if mode == "pareto" else f"_{mode}",
+           append=(mode != "pareto"))
     t = summarise(runs, "multiclass")
+    have = {r["condition"] for r in runs}
     out = dict(
-        dataset=DATASET, model=model, n_samples=len(y), n_genes_in=X.shape[1],
+        dataset=DATASET, model=MODEL_NAME[mode], n_samples=len(y), n_genes_in=16156,
         classes={c: int((y == i).sum()) for i, c in enumerate(classes)},
-        seeds=list(seeds), leaky_stages=LEAKY, svm_params=svm, runtime_seconds=timing,
-        published=dict(f1_macro_ParetoVoting=0.7364, f1_macro_SoftVoting=0.7350,
-                       accuracy_ParetoVoting=0.7365, mcc_ParetoVoting=0.5826,
-                       auroc_ParetoVoting=0.8772,
-                       leak_free_single_fold_check="F1-macro 0.707 vs 0.726 on fold 2/5, dF1 = -0.019"),
-        pooled={c: {m: float(g.value.mean()) for m, g in t[t.condition == c].groupby("metric")}
-                for c in t.condition.unique()},
-        fold_mean_f1_macro={c: float(np.mean([fold_mean_f1(r) for r in runs if r["condition"] == c]))
-                            for c in {r["condition"] for r in runs}},
-        fold_mean_f1_macro_per_seed={f"{r['condition']}|{r['seed']}": fold_mean_f1(r) for r in runs},
-        ci_A_vs_B={m: list(map(float, paired_ci(runs, m, "multiclass")))
-                   for m in ("f1_macro", "accuracy", "mcc", "auroc")
-                   if {"A", "B"} <= {r["condition"] for r in runs}},
+        seeds=sorted({r["seed"] for r in runs}), groups=GROUPS, condition_labels=LABELS,
+        svm_params=json.loads((ROOT / "studies/P0085/svm_params.json").read_text()),
+        published=PUBLISHED,
+        runtime_seconds={f"{r['condition']}|{r['seed']}": r["seconds"] for r in runs},
+        pooled={c: {m: round(float(g.value.mean()), 4) for m, g in t[t.condition == c].groupby("metric")}
+                for c in sorted(have)},
+        fold_mean_f1_macro={c: round(float(np.mean([fold_mean(r) for r in runs if r["condition"] == c])), 4)
+                            for c in sorted(have)},
+        fold_mean_f1_macro_per_seed={f"{r['condition']}|{r['seed']}": round(fold_mean(r), 4) for r in runs},
+        n_seeds_per_condition={c: len([r for r in runs if r["condition"] == c]) for c in sorted(have)},
     )
+    if {"A", "B"} <= have:
+        out["ci_A_vs_B"] = {m: [round(v, 5) for v in paired_ci(runs, m, "multiclass")]
+                            for m in ("f1_macro", "accuracy", "mcc", "auroc")}
+        out["delta_A_minus_B_pp"] = {m: round(100 * (out["pooled"]["A"][m] - out["pooled"]["B"][m]), 2)
+                                     for m in out["pooled"]["A"]}
+        out["delta_A_minus_C_pp_f1_macro"] = {
+            g: round(100 * (out["pooled"]["A"]["f1_macro"] - out["pooled"][f"C_{g}"]["f1_macro"]), 2)
+            for g in GROUPS if f"C_{g}" in have}
+        if len(out["delta_A_minus_C_pp_f1_macro"]) == len(GROUPS):
+            out["interaction_pp_f1_macro"] = round(
+                out["delta_A_minus_B_pp"]["f1_macro"] - sum(out["delta_A_minus_C_pp_f1_macro"].values()), 2)
     f = ROOT / f"studies/P0085/results{'' if mode == 'pareto' else '_' + mode}.json"
     f.write_text(json.dumps(out, indent=1))
-    print(json.dumps({k: v for k, v in out.items() if k != "fold_mean_f1_macro_per_seed"}, indent=1))
+    print(json.dumps({k: v for k, v in out.items()
+                      if k not in ("fold_mean_f1_macro_per_seed", "runtime_seconds")}, indent=1))
 
 
 if __name__ == "__main__":
     sd = [int(s) for s in sys.argv[1].split(",")] if len(sys.argv) > 1 and sys.argv[1] != "-" else SEEDS
     nm = sys.argv[2].split(",") if len(sys.argv) > 2 and sys.argv[2] != "-" else None
     md = sys.argv[3] if len(sys.argv) > 3 else "pareto"
-    main(sd, nm, md, append=os.environ.get("APPEND") == "1")
+    if os.environ.get("SUMMARY_ONLY") != "1":
+        compute(sd, nm, md)
+    summarise_mode(md)

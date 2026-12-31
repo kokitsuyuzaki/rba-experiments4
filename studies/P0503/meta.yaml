@@ -1,0 +1,123 @@
+study_id: P0503
+doi: 10.1177/25424823261449503
+pmid: 42876924
+pmcid: PMC13662355
+title: Identifying influential environmental drivers of Alzheimer's disease at the county level using machine learning and explainable artificial intelligence
+year: 2026
+journal: Journal of Alzheimer's Disease Reports
+field: environmental epidemiology
+data:
+  accession: EPA Environmental Quality Index 2006-2010; Dhana/Rajan et al. 2023 county AD prevalence
+  source:
+    - https://edg.epa.gov/EPADataCommons/public/ORD/CPHEA/EQI_2006_2010/PCA_Input_Variables.csv
+    - https://alz-journals.onlinelibrary.wiley.com/doi/10.1002/alz.13081 (Supporting Information, alz13081-sup-0004-table2.csv)
+  access_note: >-
+    Both files are public and need no application and no login. The publisher's own host refused automated
+    requests from this machine (HTTP 403 for every URL on alz-journals.onlinelibrary.wiley.com), so the
+    Supporting Information table was taken from the Internet Archive snapshot of that exact URL; the file name,
+    the row count (3142 counties) and the reported descriptive statistics all match the article. The exact URL
+    used and the SHA256 are in downloads.tsv.
+  files: PCA_Input_Variables.csv (3143 counties x 140 EQI variables); alz13081-sup-0004-table2.csv (3142 counties)
+  n_samples: 3141
+  n_features: 138
+  target: county-level Alzheimer's disease dementia prevalence in adults 65+, percent (continuous)
+  cohort_note: >-
+    The paper reports 3142 counties after excluding "One county present in the EQI dataset ... due to unmatched
+    FIPS codes". Matching the two public files by county and state name leaves 3141: the EPA file carries both
+    Bedford city, Virginia (dissolved into Bedford County in 2013) and the District of Columbia, and the AD
+    table covers the 50 states only, so two EPA rows have no prevalence estimate rather than one. Valdez-Cordova
+    Census Area, Alaska, which the AD table reports as the two successor areas Chugach and Copper River, was
+    given their population-weighted mean. The paper does not state its crosswalk, so the one-county difference
+    cannot be resolved; the outcome mean (11.149 against 11.14) and range (5.6 to 18.4) match the paper exactly.
+code:
+  url: https://github.com/martinsria7/Alzheimers-Environment-Analysis
+  release: v1.0 (the data availability statement cites v1.1; only v1.0 is tagged)
+  clone: /data/rba4/src/P0503/repo
+  file: AD_XAI_02152026.ipynb
+  note: >-
+    The notebook is complete and unambiguous and fixes the order of operations. Its input file
+    `Alzheimer_merged1.csv` is not released; it was rebuilt here from the two public sources.
+leakage:
+  classes: [L1, L2, L6, L7]
+  evidence_level: E1
+  evidence_level_note: >-
+    E1: the paper states in its own words that the feature selection used the full dataset and that the
+    cross-validated figures may therefore be optimistic. The released notebook confirms it line by line.
+  quotes:
+    - section: "Methods - Feature selection with RFE-XGBoost"
+      text: "RFE was then applied using the tuned XGBoost model on the full analytic dataset to retain the top 15 predictors."
+      path: L1
+    - section: "Methods - Feature selection with RFE-XGBoost"
+      text: "Because feature selection was performed on the full dataset rather than nested within each cross-validation training fold, the subsequent five-fold cross-validation evaluated model performance conditional on a preselected feature set and may therefore yield optimistic performance estimates."
+      path: L1
+    - section: "Discussion"
+      text: "An additional methodological limitation is that recursive feature elimination was performed on the full analytic dataset rather than being nested within each cross-validation training fold. Because the same dataset contributed both to feature selection and to subsequent cross-validated performance assessment, the reported RMSE and R2 may be somewhat optimistic and the ranking of selected predictors may be sensitive to sample-specific patterns."
+      path: L1
+    - section: "Methods - Feature selection with RFE-XGBoost"
+      text: "Hyperparameters for the XGBoost regression model were optimized using randomized search with five-fold cross-validation (RandomizedSearchCV; n_iter = 40)."
+      path: L6
+    - section: "Methods - Model cross-validation"
+      text: "Five-fold cross-validation with shuffling (random_state = 42) was used throughout model tuning and evaluation to ensure reproducibility and minimize sampling bias."
+      path: L6
+    - section: "Methods - Model cross-validation"
+      text: "No independent hold-out test set was used; performance estimates therefore reflect internal cross-validation within the full dataset."
+      path: L6
+    - section: "Methods - Data sources and preprocessing"
+      text: "Predictor variables were coerced to numeric values; non-finite values (+/-inf) were treated as missing and replaced using median imputation to ensure finite inputs for XGBoost."
+      path: L2
+    - section: "Results - Feature importance ranking and SHAP interpretation"
+      text: "The tuned XGBoost model demonstrated stable predictive performance under five-fold cross-validation, achieving a mean RMSE of 0.89 +/- 0.04 and mean R2 of 0.62 +/- 0.03."
+      path: "the reported value"
+  quotes_code:
+    - file: AD_XAI_02152026.ipynb
+      cell: 6
+      text: "selected_15 = rfe_xgb(best_model, X, y, target_n=15, drop_frac=0.10)"
+      path: "L1: `X` and `y` are all 3142 counties and all their outcomes"
+    - file: AD_XAI_02152026.ipynb
+      cell: 7
+      text: "rmse_scores = -cross_val_score(best_model, X[selected_15], y, scoring=\"neg_root_mean_squared_error\", cv=cv5, n_jobs=-1)"
+      path: "L1: the reported figure is a cross-validation over folds that all contain the 15 features chosen from them"
+    - file: AD_XAI_02152026.ipynb
+      cell: 5
+      text: "cv5 = KFold(n_splits=5, shuffle=True, random_state=42) ... search = RandomizedSearchCV(..., n_iter=40, scoring=\"neg_root_mean_squared_error\", cv=cv5, random_state=42, ...)\nsearch.fit(X, y)"
+      path: "L6: the hyperparameters are chosen on the same KFold object, over the same rows, that later reports the performance"
+    - file: AD_XAI_02152026.ipynb
+      cell: 5
+      text: "X = X.replace([np.inf, -np.inf], np.nan)\nX = X.fillna(X.median(numeric_only=True))"
+      path: "L2: the medians come from all rows; on the public EPA input this step is a no-op (see notes.md)"
+  paths:
+    L1: recursive feature elimination from 138 to 15 predictors, fitted on all counties and all outcomes
+    L2: median imputation fitted on all counties
+    L6: a 40-point randomized hyperparameter search scored by the cross-validation that reports the performance
+    L7: three paths coexist
+  not_leakage:
+    - the EPA log transformations are fixed per-value transforms applied by the data provider
+    - the SHAP analysis is interpretation of the final model and is not part of the reported performance
+  spatial_dependence_note: >-
+    Counties are spatially dependent and several of the retained predictors (wet deposition of chloride,
+    calcium, nitrate and sulfate) are strongly regionally patterned, so a county's neighbours in a random
+    5-fold split carry much of its information. The paper does not address this; its only related limitation is
+    the ecological one ("the use of aggregated county-level data ... obscures individual heterogeneity"). This
+    is recorded and measured separately from the preprocessing leak, in the A_state/B_state conditions.
+pipeline:
+  preprocessing: median imputation of non-finite cells (no-op on the public input)
+  feature_selection: RFE by XGBoost gain importance, dropping 10 percent per round until 15 remain
+  model: XGBoost regression, reg:squarederror, hist
+  hyperparameters: "learning_rate 0.03, max_depth 5, n_estimators 700, subsample 0.7, colsample_bytree 0.9, min_child_weight 3, gamma 0, reg_alpha 0.1, reg_lambda 3"
+  cv: 5-fold, shuffled, random_state 42
+primary:
+  task: county-level AD prevalence regression (the first performance value of the abstract)
+  model: XGBoost (published hyperparameters)
+  metric: rmse
+  published_value: 0.89
+  published_claim: "The final model demonstrated stable performance (RMSE: 0.89 +/- 0.04; R2: 0.62 +/- 0.03)."
+  claim_type: accuracy_level
+  secondary_claim: "Among 15 selected factors, chloride precipitation and median household value emerged as the most influential predictors."
+reproduction:
+  fidelity: F2
+  note: >-
+    Reimplemented from the released notebook on data rebuilt from the two public sources; the notebook's own
+    input file is not released, so this is F2 rather than F1. Assumptions recorded in notes.md: the predictor
+    set is the 140 non-identifier EPA columns minus cat_RUCC and DEMO2008 (which gives exactly the 138 the
+    paper reports), the outcome is the point estimate of the AD table's "Prevalence, % (95%CI)" column, and the
+    county crosswalk is the one described under data.cohort_note.

@@ -1,4 +1,176 @@
 study_id	dataset	model	metric	condition	value	delta_from_A	delta_to_B
+P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	cindex	C_scale	0.745825	-4.6e-05	0.105749
+P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	cindex	C_screen	0.641648	0.104131	0.001572
+P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	cindex	K_scale	0.641648	0.104131	0.001572
+P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	cindex	K_screen	0.745825	-4.6e-05	0.105749
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	accuracy	C_over	0.929492	0.0405514	0.00061945
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	accuracy	C_var	0.969548	0.00049555	0.0406753
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	accuracy	K_over	0.969548	0.00049555	0.0406753
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	accuracy	K_var	0.929492	0.0405514	0.00061945
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	auprc	C_over	0.983879	0.0153693	0.00013515
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	auprc	C_var	0.999188	5.99e-05	0.0154445
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	auprc	K_over	0.999188	5.99e-05	0.0154445
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	auprc	K_var	0.983879	0.0153693	0.00013515
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	auroc	C_over	0.937043	0.0596269	0.00081425
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	auroc	C_var	0.996539	0.00013075	0.0603104
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	auroc	K_over	0.996539	0.00013075	0.0603104
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	auroc	K_var	0.937043	0.0596269	0.00081425
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	balanced_accuracy	C_over	0.832092	0.14782	0.0020661
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	balanced_accuracy	C_var	0.979706	0.00020645	0.149679
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	balanced_accuracy	K_over	0.979706	0.00020645	0.149679
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	balanced_accuracy	K_var	0.832092	0.14782	0.0020661
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	brier	C_over	0.055368	0.0272789	0.000400505
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	brier	C_var	0.0280916	2.57e-06	0.0276769
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	brier	K_over	0.0280916	2.57e-06	0.0276769
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	brier	K_var	0.055368	0.0272789	0.000400505
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	f1	C_over	0.959047	0.0230346	0.00034565
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	f1	C_var	0.981779	0.00030255	0.0230777
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	f1	K_over	0.981779	0.00030255	0.0230777
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	f1	K_var	0.959047	0.0230346	0.00034565
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	f1_macro	C_over	0.852849	0.0925517	0.0015654
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	f1_macro	C_var	0.944573	0.0008271	0.09329
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	f1_macro	K_over	0.944573	0.0008271	0.09329
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	f1_macro	K_var	0.852849	0.0925517	0.0015654
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	logloss	C_over	0.225279	0.100727	0.00067865
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	logloss	C_var	0.126339	0.00178705	0.0996187
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	logloss	K_over	0.126339	0.00178705	0.0996187
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	logloss	K_var	0.225279	0.100727	0.00067865
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	mcc	C_over	0.708906	0.186798	0.00290335
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	mcc	C_var	0.894223	0.00148035	0.188221
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	mcc	K_over	0.894223	0.00148035	0.188221
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	mcc	K_var	0.708906	0.186798	0.00290335
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	precision	C_over	0.947188	0.0517195	0.0006715
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	precision	C_var	0.998944	-3.675e-05	0.0524277
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	precision	K_over	0.998944	-3.675e-05	0.0524277
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	precision	K_var	0.947188	0.0517195	0.0006715
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	sensitivity	C_over	0.97121	-0.0053936	-5e-08
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	sensitivity	C_var	0.965197	0.00061945	-0.0060131
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	sensitivity	K_over	0.965197	0.00061945	-0.0060131
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	sensitivity	K_var	0.97121	-0.0053936	-5e-08
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	specificity	C_over	0.692975	0.301033	0.0041323
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	specificity	C_var	0.994215	-0.0002066	0.305372
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	specificity	K_over	0.994215	-0.0002066	0.305372
+P0798	deposited_409bit	RandomForestClassifier(random_state=42)	specificity	K_var	0.692975	0.301033	0.0041323
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	accuracy	C_over	0.933705	0.03798	0.00015485
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	accuracy	C_var	0.971468	0.0002168	0.0379181
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	accuracy	K_over	0.971468	0.0002168	0.0379181
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	accuracy	K_var	0.933705	0.03798	0.00015485
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	auprc	C_over	0.988376	0.0110858	-0.00040155
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	auprc	C_var	0.999455	7.2e-06	0.010677
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	auprc	K_over	0.999455	7.2e-06	0.010677
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	auprc	K_var	0.988376	0.0110858	-0.00040155
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	auroc	C_over	0.952372	0.0451111	-0.00080395
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	auroc	C_var	0.997584	-0.0001011	0.0444083
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	auroc	K_over	0.997584	-0.0001011	0.0444083
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	auroc	K_var	0.952372	0.0451111	-0.00080395
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	balanced_accuracy	C_over	0.844866	0.137118	0.0011972
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	balanced_accuracy	C_var	0.982027	-4.25e-05	0.138358
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	balanced_accuracy	K_over	0.982027	-4.25e-05	0.138358
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	balanced_accuracy	K_var	0.844866	0.137118	0.0011972
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	brier	C_over	0.0495167	0.0252098	2.8625e-05
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	brier	C_var	0.024374	6.708e-05	0.0251713
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	brier	K_over	0.024374	6.708e-05	0.0251713
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	brier	K_var	0.0495167	0.0252098	2.8625e-05
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	f1	C_over	0.961421	0.0216519	7.55e-05
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	f1	C_var	0.982938	0.0001346	0.0215928
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	f1	K_over	0.982938	0.0001346	0.0215928
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	f1	K_var	0.961421	0.0216519	7.55e-05
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	f1_macro	C_over	0.86298	0.0853004	0.00059655
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	f1_macro	C_var	0.947943	0.00033715	0.0855598
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	f1_macro	K_over	0.947943	0.00033715	0.0855598
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	f1_macro	K_var	0.86298	0.0853004	0.00059655
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	logloss	C_over	0.199829	0.0904539	-0.00245475
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	logloss	C_var	0.107248	-0.00212764	0.0901268
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	logloss	K_over	0.107248	-0.00212764	0.0901268
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	logloss	K_var	0.199829	0.0904539	-0.00245475
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	mcc	C_over	0.72832	0.172886	0.000958
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	mcc	C_var	0.900653	0.00055295	0.173291
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	mcc	K_over	0.900653	0.00055295	0.173291
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	mcc	K_var	0.72832	0.172886	0.000958
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	precision	C_over	0.951309	0.0480888	0.00042265
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	precision	C_var	0.999473	-7.505e-05	0.0485865
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	precision	K_over	0.999473	-7.505e-05	0.0485865
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	precision	K_var	0.951309	0.0480888	0.00042265
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	sensitivity	C_over	0.971757	-0.00448255	-0.00029155
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	sensitivity	C_var	0.966946	0.0003279	-0.005102
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	sensitivity	K_over	0.966946	0.0003279	-0.005102
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	sensitivity	K_var	0.971757	-0.00448255	-0.00029155
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	specificity	C_over	0.717975	0.278719	0.0026858
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	specificity	C_var	0.997108	-0.0004132	0.281818
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	specificity	K_over	0.997108	-0.0004132	0.281818
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42)	specificity	K_var	0.717975	0.278719	0.0026858
+P1287	GSE45114	LDA on the first L PC loadings	accuracy	C_feat	0.959184	-0.020408	0.040817
+P1287	GSE45114	LDA on the first L PC loadings	accuracy	C_select	0.959184	-0.020408	0.040817
+P1287	GSE45114	LDA on the first L PC loadings	accuracy	C_tuning	0.918367	0.020409	0
+P1287	GSE45114	LDA on the first L PC loadings	accuracy	K_feat	0.897959	0.040817	-0.020408
+P1287	GSE45114	LDA on the first L PC loadings	accuracy	K_select	0.938776	0	0.020409
+P1287	GSE45114	LDA on the first L PC loadings	accuracy	K_tuning	0.959184	-0.020408	0.040817
+P1287	GSE45114	LDA on the first L PC loadings	auprc	C_feat	0.977005	-0.004644	0.005302
+P1287	GSE45114	LDA on the first L PC loadings	auprc	C_select	0.977005	-0.004644	0.005302
+P1287	GSE45114	LDA on the first L PC loadings	auprc	C_tuning	0.964407	0.007954	-0.007296
+P1287	GSE45114	LDA on the first L PC loadings	auprc	K_feat	0.968313	0.004048	-0.00339
+P1287	GSE45114	LDA on the first L PC loadings	auprc	K_select	0.973597	-0.001236	0.001894
+P1287	GSE45114	LDA on the first L PC loadings	auprc	K_tuning	0.977005	-0.004644	0.005302
+P1287	GSE45114	LDA on the first L PC loadings	auroc	C_feat	0.956667	-0.003334	0.005
+P1287	GSE45114	LDA on the first L PC loadings	auroc	C_select	0.956667	-0.003334	0.005
+P1287	GSE45114	LDA on the first L PC loadings	auroc	C_tuning	0.943333	0.01	-0.008334
+P1287	GSE45114	LDA on the first L PC loadings	auroc	K_feat	0.948333	0.005	-0.003334
+P1287	GSE45114	LDA on the first L PC loadings	auroc	K_select	0.953333	0	0.001666
+P1287	GSE45114	LDA on the first L PC loadings	auroc	K_tuning	0.956667	-0.003334	0.005
+P1287	GSE45114	LDA on the first L PC loadings	balanced_accuracy	C_feat	0.958333	-0.020833	0.041666
+P1287	GSE45114	LDA on the first L PC loadings	balanced_accuracy	C_select	0.958333	-0.020833	0.041666
+P1287	GSE45114	LDA on the first L PC loadings	balanced_accuracy	C_tuning	0.916667	0.020833	0
+P1287	GSE45114	LDA on the first L PC loadings	balanced_accuracy	K_feat	0.896667	0.040833	-0.02
+P1287	GSE45114	LDA on the first L PC loadings	balanced_accuracy	K_select	0.9375	0	0.020833
+P1287	GSE45114	LDA on the first L PC loadings	balanced_accuracy	K_tuning	0.958333	-0.020833	0.041666
+P1287	GSE45114	LDA on the first L PC loadings	brier	C_feat	0.0428018	-0.0111898	0.0219325
+P1287	GSE45114	LDA on the first L PC loadings	brier	C_select	0.0417197	-0.0122719	0.0230146
+P1287	GSE45114	LDA on the first L PC loadings	brier	C_tuning	0.0716625	0.0176709	-0.0069282
+P1287	GSE45114	LDA on the first L PC loadings	brier	K_feat	0.080023	0.0260314	-0.0152887
+P1287	GSE45114	LDA on the first L PC loadings	brier	K_select	0.0545613	0.0005697	0.010173
+P1287	GSE45114	LDA on the first L PC loadings	brier	K_tuning	0.0435953	-0.0103963	0.021139
+P1287	GSE45114	LDA on the first L PC loadings	f1	C_feat	0.956522	-0.023189	0.047431
+P1287	GSE45114	LDA on the first L PC loadings	f1	C_select	0.956522	-0.023189	0.047431
+P1287	GSE45114	LDA on the first L PC loadings	f1	C_tuning	0.909091	0.024242	0
+P1287	GSE45114	LDA on the first L PC loadings	f1	K_feat	0.888889	0.044444	-0.020202
+P1287	GSE45114	LDA on the first L PC loadings	f1	K_select	0.933333	0	0.024242
+P1287	GSE45114	LDA on the first L PC loadings	f1	K_tuning	0.956522	-0.023189	0.047431
+P1287	GSE45114	LDA on the first L PC loadings	f1_macro	C_feat	0.95903	-0.020665	0.041522
+P1287	GSE45114	LDA on the first L PC loadings	f1_macro	C_select	0.95903	-0.020665	0.041522
+P1287	GSE45114	LDA on the first L PC loadings	f1_macro	C_tuning	0.917508	0.020857	0
+P1287	GSE45114	LDA on the first L PC loadings	f1_macro	K_feat	0.897275	0.04109	-0.020233
+P1287	GSE45114	LDA on the first L PC loadings	f1_macro	K_select	0.938365	0	0.020857
+P1287	GSE45114	LDA on the first L PC loadings	f1_macro	K_tuning	0.95903	-0.020665	0.041522
+P1287	GSE45114	LDA on the first L PC loadings	logloss	C_feat	0.314869	0.01711	0.045638
+P1287	GSE45114	LDA on the first L PC loadings	logloss	C_select	0.309606	0.011847	0.050901
+P1287	GSE45114	LDA on the first L PC loadings	logloss	C_tuning	0.403875	0.106116	-0.043368
+P1287	GSE45114	LDA on the first L PC loadings	logloss	K_feat	0.447258	0.149499	-0.086751
+P1287	GSE45114	LDA on the first L PC loadings	logloss	K_select	0.343166	0.045407	0.017341
+P1287	GSE45114	LDA on the first L PC loadings	logloss	K_tuning	0.309876	0.012117	0.050631
+P1287	GSE45114	LDA on the first L PC loadings	mcc	C_feat	0.921285	-0.037402	0.073706
+P1287	GSE45114	LDA on the first L PC loadings	mcc	C_select	0.921285	-0.037402	0.073706
+P1287	GSE45114	LDA on the first L PC loadings	mcc	C_tuning	0.847579	0.036304	0
+P1287	GSE45114	LDA on the first L PC loadings	mcc	K_feat	0.801388	0.082495	-0.046191
+P1287	GSE45114	LDA on the first L PC loadings	mcc	K_select	0.883883	0	0.036304
+P1287	GSE45114	LDA on the first L PC loadings	mcc	K_tuning	0.921285	-0.037402	0.073706
+P1287	GSE45114	LDA on the first L PC loadings	precision	C_feat	1	0	0
+P1287	GSE45114	LDA on the first L PC loadings	precision	C_select	1	0	0
+P1287	GSE45114	LDA on the first L PC loadings	precision	C_tuning	1	0	0
+P1287	GSE45114	LDA on the first L PC loadings	precision	K_feat	0.952381	0.047619	-0.047619
+P1287	GSE45114	LDA on the first L PC loadings	precision	K_select	1	0	0
+P1287	GSE45114	LDA on the first L PC loadings	precision	K_tuning	1	0	0
+P1287	GSE45114	LDA on the first L PC loadings	sensitivity	C_feat	0.916667	-0.041667	0.083334
+P1287	GSE45114	LDA on the first L PC loadings	sensitivity	C_select	0.916667	-0.041667	0.083334
+P1287	GSE45114	LDA on the first L PC loadings	sensitivity	C_tuning	0.833333	0.041667	0
+P1287	GSE45114	LDA on the first L PC loadings	sensitivity	K_feat	0.833333	0.041667	0
+P1287	GSE45114	LDA on the first L PC loadings	sensitivity	K_select	0.875	0	0.041667
+P1287	GSE45114	LDA on the first L PC loadings	sensitivity	K_tuning	0.916667	-0.041667	0.083334
+P1287	GSE45114	LDA on the first L PC loadings	specificity	C_feat	1	0	0
+P1287	GSE45114	LDA on the first L PC loadings	specificity	C_select	1	0	0
+P1287	GSE45114	LDA on the first L PC loadings	specificity	C_tuning	1	0	0
+P1287	GSE45114	LDA on the first L PC loadings	specificity	K_feat	0.96	0.04	-0.04
+P1287	GSE45114	LDA on the first L PC loadings	specificity	K_select	1	0	0
+P1287	GSE45114	LDA on the first L PC loadings	specificity	K_tuning	1	0	0
 P1291	E-MEXP-3260	LDA on PC2 loading	accuracy	C_choice	0.947368	0	0
 P1291	E-MEXP-3260	LDA on PC2 loading	accuracy	C_select2	0.947368	0	0
 P1291	E-MEXP-3260	LDA on PC2 loading	accuracy	K_feat	0.947368	0	0

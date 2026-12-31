@@ -1,0 +1,84 @@
+study_id: N0100
+doi: 10.1126/science.aea9795
+pmid: ""
+pmcid: PMC13165398
+title: Lifelong behavioral screen reveals an architecture of vertebrate aging
+year: 2026
+journal: Science
+field: behavioural phenotyping
+data:
+  accession: 10.5281/zenodo.17238217
+  source: https://zenodo.org/records/17238217
+  files: >-
+    data/a1_20230726/26441580/df_reformat_10_20240306.csv (the pre-TCA input: time spent in
+    each of the 100 HMM behavioural syllables per 10-min bin for every animal and day, with
+    age_days, lifespan, prognosis, status, cohort and fish identifiers);
+    df_tca_model_45_20240306.csv (the published 45 TCA age factors per fish-day);
+    df_factor1/df_factor2 (published time-of-day and syllable factors);
+    df_tca_45_lifestage.csv; README_data.md.
+    Extracted from the 11.8 GB data.zip by HTTP range requests on the ZIP64 central directory,
+    so only the needed members were transferred.
+  n_samples: 119 male ad libitum fish, 2696069 ten-minute bins (about 18700 fish-days)
+  n_features: 100 behavioural syllables x 144 ten-minute bins per day; 45 TCA age factors
+  target: >-
+    age of the animal in days (age_days) for the behavioural clock; short-lived (<200 days)
+    versus long-lived from the lifespan column for the forecasting classifiers
+code:
+  url: https://github.com/cnbedbrook/lifelong_behavior
+  note: >-
+    also archived at Zenodo; the custom stochastic-EM HMM is at
+    https://github.com/lindermanlab/scalable-gaussian-hmm and TCA uses
+    https://github.com/neurostatslab/tensortools/
+leakage:
+  classes: [L2, L3]
+  evidence_level: E1
+  quotes:
+    - section: Material and methods / TCA
+      text: "Non-negative TCA models were trained using the 100 behavioral syllables binned at 10 min resolution for all animals and all days of recording."
+    - section: Material and methods / TCA
+      text: "Usage traces for each behavioral syllable were normalized to range between zero and one across the whole dataset to avoid bias due to highly used behavioral syllables."
+    - section: Material and methods / Regression models to estimate age
+      text: "We performed leave-one-fish-out cross-validation where one fish in the training set was held out, the model was trained on all days for remaining fish using input features and age label, and then age estimates were made on the held-out fish based on input features (Fig. 4, B and C)."
+  paths:
+    L3: >-
+      the 45 TCA age factors that are the only input features of the random forest age
+      regressor and of the lifespan classifiers were produced by a non-negative tensor
+      decomposition fitted to every animal and every day, so the held-out fish's own
+      recordings shaped the time-of-day and syllable factors it is then scored against
+    L2: >-
+      each syllable's usage trace was min-max scaled to 0-1 using the whole dataset's range
+      before the decomposition, so the held-out fish contributes to the scaling constants
+  not_leakage:
+    - >-
+      the component count (45) was chosen by holding out 50% of TIME BINS, not animals, so it
+      is not an animal-level selection; it is recorded as an assumption for condition B
+    - >-
+      the z-scoring of classifier input features is stated to subtract the training set mean
+      and divide by the training set standard deviation, so it is already inside the fold
+    - >-
+      the upstream Gaussian HMM that defines the 100 syllables was fitted to a 200-day subset
+      and then applied to the whole dataset; refitting it is out of scope (30 billion frames
+      are not released), so it is held fixed in every condition and recorded as a limitation
+pipeline:
+  preprocessing: >-
+    pose features standardised and reduced to 15 incremental-PCA components, Gaussian HMM to
+    100 behavioural syllables (upstream, held fixed); syllable usage binned at 10 min and
+    min-max scaled to 0-1 across the whole dataset
+  feature_selection: none
+  dimension_reduction: non-negative tensor component analysis (CP) on the 100 x 144 x fish-days tensor, 45 components
+  model: sklearn.ensemble.RandomForestRegressor with default parameters
+  cv: leave-one-fish-out
+primary:
+  task: estimating the age in days of a killifish from one day's 45 TCA age factors
+  model: random forest regressor (the behavioural clock)
+  metric: Pearson correlation between estimated and true age
+  published_value: 0.94
+  published_claim: "The age estimated by this model was found to correlate strongly with true age [Pearson correlation coefficient (R) = 0.94; Fig. 4B], with a median absolute error (MAE) of only 12 days across ages."
+  claim_type: accuracy_level
+  note: >-
+    the structured abstract carries no number, so this is the first performance value in the
+    Results. The matching median absolute error is 12 days; the held-out test cohort of 36
+    animals gives R = 0.92 and MAE 12 days (fig. S15).
+reproduction:
+  fidelity: ""
+  note: "to be filled in after the pipeline is written"

@@ -1,0 +1,6 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0129	GSE95437_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE95nnn/GSE95437/matrix/GSE95437_series_matrix.txt.gz	7654	b07f80d88370fe4b3f62aad5d0f2701b5bf52b8d1ca4639c79a63b079cf7f973	2026-12-31T00:57:43+00:00	ok
+N0129	GSE95437_suppl_filelist.txt	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE95nnn/GSE95437/suppl/filelist.txt	7965	0c86e6bb08e49d484b052157c4c0e2afe70e939e63dd8479baba3cb9dd90cb9d	2026-12-31T00:57:43+00:00	ok
+N0129	GSE95437_RAW.tar	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE95nnn/GSE95437/suppl/GSE95437_RAW.tar	1537003520	9f40e3e5bc18cb406c41b09c79a4ced11de5538987850ec3483cc62dd3838b33	2026-12-31T00:58:22+00:00	ok
+N0129	41467_2018_3766_MOESM19_ESM.xlsx	https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-018-03766-z/MediaObjects/41467_2018_3766_MOESM19_ESM.xlsx	127976	d0b388b6e445e6e9bf667a6a09b2f852760f21c5f8af83512e46f07e6afb1435	2026-12-31T00:57:43+00:00	ok
+N0129	41467_2018_3766_MOESM20_ESM.xlsx	https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-018-03766-z/MediaObjects/41467_2018_3766_MOESM20_ESM.xlsx	87486	9370c7c4db599cc9033d6b06141c5c5b2f9c2f88df290766e076b7ed27130ead	2026-12-31T00:57:43+00:00	ok

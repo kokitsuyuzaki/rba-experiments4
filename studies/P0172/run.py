@@ -18,7 +18,7 @@ from rba4 import ComBat
 OUT = Path(__file__).parent
 
 
-def released_order_demo(seeds=range(20), n=996, p=28, n_sites=11):
+def released_order_demo(seeds=range(5), n=996, p=28, n_sites=11):
     """What the released order of operations yields on data that carries no class signal whatsoever.
 
     This is NOT a reproduction of the paper, and it is none of the conditions of the plan: no real sample is
@@ -37,7 +37,8 @@ def released_order_demo(seeds=range(20), n=996, p=28, n_sites=11):
     from sklearn.model_selection import LeaveOneOut, cross_val_score
 
     def loo_acc(F, y):
-        return float(cross_val_score(SVC(C=1, class_weight="balanced"), F, y, cv=LeaveOneOut()).mean())
+        return float(cross_val_score(SVC(C=1, class_weight="balanced"), F, y, cv=LeaveOneOut(),
+                                     n_jobs=8).mean())
 
     res = {k: [] for k in ("combat_no_label", "combat_with_label", "released_lda_pca_loo", "honest_loo")}
     for s in seeds:

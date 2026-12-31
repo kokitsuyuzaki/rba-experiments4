@@ -1,0 +1,90 @@
+study_id: P1365
+doi: 10.1186/s13321-025-01066-5
+pmid: 41013647
+pmcid: PMC12466039
+title: "PKSmart: an open-source computational model to predict intravenous pharmacokinetics of small molecules"
+year: 2025
+journal: Journal of Cheminformatics
+field: cheminformatics / QSAR pharmacokinetics
+data:
+  accession: "Lombardo et al. intravenous human and animal PK datasets, redistributed with the released code"
+  source:
+    - https://github.com/srijitseal/PKSmart (data/Human_PK_data.csv, data/Animal_PK_data.csv, data/External_test_315.csv)
+    - https://doi.org/10.5281/zenodo.10611606 (redirects to record 14212662, PKSmart_local_implementation.zip)
+  n_samples: "1283 unique human compounds (1249 with VDss, 1281 CL, 1265 t1/2, 879 fu, 1243 MRT); 371 animal compounds; 315 external compounds"
+  n_features: "1186 Mordred descriptors that compute for every compound, 2048-bit Morgan radius 2, plus 9 predicted animal PK columns"
+  target: "log10 steady-state volume of distribution in humans, human_VDss_L_kg (L/kg)"
+code:
+  url: https://github.com/srijitseal/PKSmart
+  files:
+    - "01_Predict_human_data_Morgan_Mordred.ipynb (the unsupervised feature selection)"
+    - "03_Predict_human_data_with_artificial_animal_data_mfp_mrd.ipynb (the released final model: Morgan + Mordred + predicted animal PK)"
+    - "02_Predict_rat_data.ipynb / 02_Predict_dog_data.ipynb / 02_Predict_monkey_data.ipynb (the nine animal models)"
+  clone: /data/rba4/src/P1365
+leakage:
+  classes: [L2, L3, L6]
+  evidence_level: E1
+  quotes:
+    - section: "Methods / Model training / Training models on human PK data"
+      text: "All features were standardized by removing the mean and scaling to unit variance before splitting the data. We used a 5-time repeated, fivefold nested cross-validation resulting in 25 test folds and corresponding 25 models from which we obtain the best-performing model with the lowest GMFE."
+    - section: "Methods / Feature selection"
+      text: "Feature selection was performed for the human, monkey, dog, and rat datasets separately. For the Mordred descriptors, first, we used the scikit-learn [46] v1.1.1 variance threshold module to remove features having a low variance below a 0.05 threshold. Second, for all features, we calculated all pairwise correlations and removed one of each pair of features with pairwise correlations greater than 0.95. Hence, we obtained 352 Mordred descriptors for the human dataset"
+    - section: "Methods / Feature selection"
+      text: "we used variance threshold to remove features having a low variance below a 0.05 threshold, resulting in fingerprints of length 152 bits for the human dataset"
+    - section: "Methods / Model training / Predicted animal PK data for 1,283 human PK dataset compounds"
+      text: "We used the 9 individual models trained to predict animal pharmacokinetic parameters of volume of distribution at steady-state (VDss), clearance (CL) and fraction unbound in plasma (fu) for all 1,283 compounds in the Human PK dataset using the models trained in Fig. 1 Step 1. These predicted animal data were used as features for modelling the human PK parameters as described below."
+    - section: "Methods / Linear regression analysis between observed animal and human PK parameters"
+      text: "We found 300 unique compounds common between the 1283 human dataset and 371 compounds in the animal dataset."
+    - section: "Methods / Model training / Training models on animal PK data"
+      text: "We used the lowest geometric mean fold error (GMFE) from these 25 test folds to obtain the best-performing model. The parameters of the best-performing model were used to retrain the model on the entire training data which was used as the final model."
+  code_quotes:
+    - file: "03_Predict_human_data_with_artificial_animal_data_mfp_mrd.ipynb, code cell 22"
+      text: "X = df[features]\nY = df[endpoint]\n\n# Scale the features\nscaler = StandardScaler()\nX = scaler.fit_transform(X)\nX = pd.DataFrame(X, columns=features)\n\n#Nested Cross Validation    \nfor i in range(42, 47):\n    \n    outercv = KFold(n_splits=5, random_state=i, shuffle=True)"
+      comment: "StandardScaler is fitted on every row of the endpoint's dataset before the first outer split"
+    - file: "01_Predict_human_data_Morgan_Mordred.ipynb, code cell 11"
+      text: "Mordred_table = Mordred_table.dropna(axis='columns')\nselected_Features = fs_variance(Mordred_table .iloc[:,:-1], threshold=0.05)\nnew_Mordred_table = Mordred_table [selected_Features]\n# Get correlation matrix and lower triangle of pairwise correlations in long format\ndata_cor_df, pairwise_df = get_pairwise_correlation(population_df=new_Mordred_table)\nvariable_cor_sum = data_cor_df.abs().sum().sort_values().index\npairwise_df = pairwise_df.query(\"correlation > 0.95\")\nexcluded = pairwise_df.apply(lambda x: determine_high_cor_pair(x, variable_cor_sum), axis=\"columns\")\nexcluded_features = list(set(excluded.tolist()))\nnew_Mordred_table = new_Mordred_table.drop(excluded_features, axis=1)"
+      comment: "the whole selection runs once on all 1283 compounds and its output is written to features_mfp_mordred_columns_human.txt, which every later notebook reads"
+    - file: "03_Predict_human_data_with_artificial_animal_data_mfp_mrd.ipynb, code cell 12, function predict_animal"
+      text: "loaded_rf = pickle.load(open(f\"log_{endpoint}_model_FINAL.sav\", 'rb'))\nX = data[features]\nimp=SimpleImputer(missing_values=np.nan, strategy='median')\nX_new=pd.DataFrame(imp.fit_transform(X))\n...\nwith open(f'scaler_{animal}.pkl', 'rb') as file:\n    scaler = pickle.load(file)\nX_new = scaler.transform(X_new)\ny_pred =  loaded_rf.predict(X_new)"
+      comment: "the nine feature-generating models, their feature lists and their scalers were all fitted on the whole 371-compound animal dataset, and the median imputer here is fitted on all 1283 human rows"
+  paths:
+    L2: "the variance threshold plus pairwise-correlation pruning that reduces 1186 Mordred descriptors to 352 and 2048 Morgan bits to 152, and the StandardScaler, are both fitted on every compound of the human dataset before the outer 5-fold splits; the held-out compounds contribute their descriptor variances, their pairwise correlations and their means and standard deviations"
+    L3: "the nine predicted-animal-PK features come from Random Forest models fitted on all 371 animal compounds, of which 300 are also in the 1283-compound human dataset; for those 300 the 'predicted' animal value is close to the measured one (measured against predicted, on the compounds that were in the animal training set: R2 = 0.91 rat VDss, 0.87 rat CL, 1.00 rat fu, 0.87 dog VDss, 0.93 monkey VDss -- studies/P1365/prepare_check.json), and the paper itself reports human-versus-monkey VDss R2 = 0.74 on those compounds, so a quarter of the human dataset carries what is effectively its own measured animal PK as a feature"
+    L6: "the hyperparameters of the released final model are those of whichever of the 25 outer test folds had the lowest GMFE; this affects the released model and the external-test numbers, not the median-over-25-folds cross-validation value that is the primary target here"
+  not_leakage:
+    - "Mordred descriptors and Morgan fingerprints are computed from one molecule at a time and are refitted by nothing"
+    - "the log10 transform of the endpoints and the 1.5-standard-deviation molecular-weight filter of the data curation are applied before this analysis begins and are identical in every condition"
+    - "dropping the Mordred columns that fail to compute for some compound (Mordred_table.dropna(axis='columns'), 1613 -> 1186 columns) is a column-wise filter that does use all compounds, but it removes only descriptors with no value at all; it is left in place in every condition and is recorded as an assumption rather than treated as the leak"
+pipeline:
+  features: "Mordred (ignore_3D) + 2048-bit Morgan radius 2 + 9 predicted animal PK values"
+  feature_selection: "VarianceThreshold(0.05) on Mordred, pairwise Pearson correlation > 0.95 pruning on the survivors, VarianceThreshold(0.05) on Morgan; the 9 animal columns are appended afterwards and are not selected"
+  preprocessing: "sklearn StandardScaler on the 504 selected columns plus the 9 animal columns"
+  model: "sklearn RandomForestRegressor, grid search over n_estimators {100,200,300} x max_features {sqrt,log2} x min_samples_split {2,4,8} x max_depth {5,10,15} x bootstrap {True,False} = 108 configurations"
+  cv: "5-times-repeated fivefold nested cross-validation: outer KFold(5, shuffle=True, random_state=42..46), inner KFold(4, shuffle=True, random_state=i); 25 test folds"
+primary:
+  task: "human steady-state volume of distribution (VDss) for the 1249 annotated compounds of the 1283-compound human dataset"
+  model: "Random Forest on Morgan fingerprints + Mordred descriptors + predicted animal PK (the released PKSmart model)"
+  metric: R2
+  published_value: 0.53
+  published_value_source: "Table 2, row 'Volume of distribution (VDss)', method 'Median from Repeated Nested-Cross-validation', column R2; also quoted in Results as 'R2 = 0.53 for VDss' and in Table 3 as 0.53 for 1249 compounds"
+  published_claim: "We found that models using all three of Morgan fingerprints, Mordred descriptors and predicted animal PK properties achieved a higher median R2 (R2 = 0.53 for VDss, ...) compared to models using only Morgan fingerprints"
+  claim_type: accuracy_level
+  secondary_published_values:
+    median_RMSE_nested_cv: 0.43
+    median_GMFE_nested_cv: 2.13
+    median_twofold_error_pct: 58.0
+    external_test_R2: 0.39
+  note_on_abstract: "the first performance figure in the abstract is the external-test R2 of 0.39 for VDss; the external test is a single held-out set, not a cross-validation, so the auditable cross-validated value for the same task and metric -- the median R2 over the 25 nested-CV test folds, 0.53 -- is taken as P, and 0.39 is recorded beside it"
+reproduction:
+  fidelity: F2
+  note: "reimplemented from the released notebooks; the predicted-animal-PK block is the authors' own (their released models, scalers and feature lists from Zenodo), so that part is F1"
+  assumptions:
+    - "Mordred is the maintained fork mordredcommunity 2.1.0, not the original mordred; 1613 descriptors are computed and 1186 are non-missing for all 1283 compounds"
+    - "reproducing the authors' unsupervised selection on this Mordred table gives 502 features (350 Mordred + 152 Morgan) against the 504 (352 + 152) in their released features_mfp_mordred_columns_human.txt, Jaccard 0.965; the differences are interchangeable ring-count descriptors that the correlation pruning breaks ties between (nARing/nRing/nHRing versus n3Ring/n8FRing). Condition A0 uses the authors' own 504-name list so that the published value is not chased with a re-derived one"
+    - "rba4's inner-loop selection scores the pooled inner-fold predictions, whereas GridSearchCV averages the per-fold R2; the search budget, the grid and the inner folds are identical"
+    - "the grid entry 'n_jobs': [30] of the released param_grid is a parallelism setting, not a hyperparameter, and is dropped; the estimator runs with n_jobs=1 inside the parallel folds"
+    - "5 repeats (random_state 42-46) are used rather than the 20 of analysis_plan.md section 6, because they are the paper's own repeats and one condition already costs about 20 minutes with the 108-configuration nested search"
+reason_codes:
+  - code: COMPUTE
+    scope: "the L3 path (the nine animal feature-generating models)"
+    detail: "an honest version would refit the nine animal models -- and their own feature selection and scaler -- inside every outer fold, after removing the animal compounds that are in that fold's human test set. The hyperparameters of the released animal models come from the best of their own 25 test folds and are not recoverable per fold, so this would need a second nested search inside each of the 125 outer folds. It is not run; the path is classified and quantified instead (see leakage.paths.L3), and the nine columns are identical in every condition reported here."

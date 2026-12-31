@@ -26,7 +26,7 @@ from pipeline import ScreenCox, ZScoreGenes, CoxnetCV, CoxPH, _cindex, bh
 D = Path("/data/rba4/processed/P0040")
 SEEDS = range(int(os.environ.get("P0040_SEEDS", 10)))   # 10 rather than 20 repetitions: one repetition of
                            # B_fdrchoice takes more than 10 min, which the plan (section 6) allows to be reduced
-K = 10                     # "Each method is evaluated under a 10 fold cross validation design"
+K = int(os.environ.get("P0040_K", 10))                     # "Each method is evaluated under a 10 fold cross validation design"
 FDR = 0.06                 # "the 6% FDR Elastic Net model was selected as the final modeling strategy"
 GRID = [0.01, 0.02, 0.03, 0.04, 0.05, 0.06]
 NJOBS = 16

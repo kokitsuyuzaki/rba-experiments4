@@ -1,0 +1,179 @@
+study_id: S003
+doi: 10.1016/j.celrep.2021.108927
+pmid: 33789109
+pmcid: PMC8111960
+title: "Epigenomic tensor predicts disease subtypes and reveals constrained tumor evolution"
+year: 2021
+journal: Cell Reports
+field: epigenomics (histone modification ChIP-seq)
+data:
+  accession: GSE142332
+  source: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE142332
+  statement: >-
+    STAR Methods, Data and code availability: "The datasets generated in this study are available at the Gene
+    Expression Omnibus (GEO) database (GEO: GSE142332)."
+  n_samples: >-
+    21 patients with matched leiomyoma and myometrium (42 tissue samples in the tensor) plus 7 additional
+    leiomyoma samples held outside the tensor; 3 ChIP-seq assays per sample (H3K27ac, H3K4me3, H3K4me1)
+  n_features: the 2000 bp bins of the reference genome, used in full and without any coverage filter
+  target: >-
+    leiomyoma versus myometrium (primary); MED12-mutant versus MED12-wild-type leiomyoma (secondary, 13 of the 21
+    training tumours and 4 of the 7 additional tumours are MED12-mutant)
+  downloaded: false
+  not_downloaded_reason: >-
+    No leaking step was found (see leakage.verdict), so docs/subagent_brief.md step 2 applies: "If the answer is
+    'none', record E5 and stop; that is a result." There is no A/B pair to build, and re-deriving the tensor
+    would mean re-binning aligned reads for 147 ChIP-seq libraries.
+code:
+  url: https://github.com/jssong-lab/DeCET
+  doi: 10.5281/zenodo.4540815
+  statement: >-
+    STAR Methods, Data and code availability: "The code used for this study can be found at
+    https://github.com/jssong-lab/DeCET (https://doi.org/10.5281/zenodo.4540815)."
+  clone: "/data/rba4/src/S003/DeCET, HEAD 1b1e93b, last commit 2021-02-12"
+  files_read:
+    - DeCET_downstream_analysis/classification_cross_validation.py
+    - DeCET_core_scripts/MOR_scaling_ChIPseq.py
+    - DeCET_core_scripts/DeCET_get_data_tensor.py
+    - DeCET_downstream_analysis/analysis_of_HOSVD_projections.ipynb
+leakage:
+  classes: []
+  evidence_level: E5
+  verdict: >-
+    LEAK_ABSENT. The tensor scaling and the HOSVD really are refitted on the sub-tensor that excludes the
+    held-out patient, and the held-out patient enters by a genuine out-of-sample projection onto the
+    training-only location vectors. Component count and every hyperparameter are fixed, not tuned inside the
+    loop, and no feature filtering of any kind is applied. This is a negative control.
+  text_evidence:
+    - section: "STAR Methods / Classification cross-validation"
+      text: "Leave-one-out cross-validation was used to verify the robustness of the classification. For each of the 21 patients in the full tensor dataset, the tensor scaling and HOSVD were applied to the subtensor with that patient's data removed. The SVM or STM classifier was then trained using the projections from the HOSVD with the 20 remaining patients. After training, the classifier was tested on the patient that was removed and the additional leiomyoma datasets not included in the full training tensor."
+    - section: "STAR Methods / Projection of additional samples"
+      text: "Given a histone modification ChIP-seq dataset for a new patient, projections onto the location vectors were obtained using the location vector matrix U(location) from the HOSVD. This was accomplished by first vectorizing the new dataset and subtracting a corresponding control, as was done for the samples used in the tensor."
+    - section: "Results / DeCET yields a robust epigenomic predictor of healthy and disease conditions"
+      text: "For each of the 21 patients with matched leiomyoma and myometrium data, we removed the selected patient and performed the HOSVD of the reduced data tensor; a new STM classifier was then trained on the 20 patients and tested on the left-out patient and 7 additional tumor samples (STAR Methods). The training and test accuracies were 100% for each of the 21 CV steps, demonstrating that the discriminatory epigenomic features were generalizable across patients."
+    - section: "STAR Methods / Tissue sample classification"
+      text: "For each condition, patient, and assay, the vector consisting of the projections onto the first 10 location vectors from the HOSVD was scaled to unit l2-norm. This same standardization was applied to both the tissue samples used in the tensor for the HOSVD and the additional test samples that were projected onto the obtained location vectors."
+  code_evidence:
+    - file: DeCET_downstream_analysis/classification_cross_validation.py
+      lines: "216-229"
+      text: "for repeat in range(0,n_iters): ... for i in range(dim[1]):\n            if(i != repeat):\n                tr_set.append(i)\n            else:\n                test_pt = i\n ... t = torch.tensor(t_full[:,tr_set,:,:])"
+      note: "dim[1] is the patient mode; the loop removes exactly one patient's slice before anything is fitted."
+    - file: DeCET_downstream_analysis/classification_cross_validation.py
+      lines: "230-248"
+      text: "elif(args.scale_function!=None):\n            scale_module = importlib.import_module(args.scale_function)\n            scale_function = scale_module.scale_function\n            t = scale_function(t)\n ... U, S = HOSVD(t)"
+      note: "the cross-sample scaling and the decomposition are both applied to `t`, the 20-patient sub-tensor, never to the full tensor."
+    - file: DeCET_downstream_analysis/classification_cross_validation.py
+      lines: "254-269"
+      text: "B = tensorly.tenalg.mode_dot(S, U[0], 0) ... B = B[:,:,:,:n_proj]\n        Bn = torch.norm(B, p=2, dim=-1, keepdim=True)\n        norm_proj = B.div(Bn)\n ... X = torch.reshape(norm_proj, (dim[0]*n_tr, dim[2]*n_proj))"
+      note: "training features are the first n_proj projections of the training HOSVD, l2-normalised per sample and assay."
+    - file: DeCET_downstream_analysis/classification_cross_validation.py
+      lines: "276-283"
+      text: "test_data = torch.tensor(t_full[:,test_pt,:,:])\n        test_data = test_data.to(device)\n        test_proj = torch.matmul(test_data, U[-1])\n        del test_data\n        test_proj = test_proj[:,:,:n_proj]\n        tn = torch.norm(test_proj, p=2, dim=-1, keepdim=True)\n        test_proj = test_proj.div(tn)"
+      note: >-
+        the out-of-sample extension: the held-out patient's own data vector, dotted with the location-vector
+        matrix U[-1] of the TRAINING decomposition. Nothing of the held-out patient entered U.
+    - file: DeCET_downstream_analysis/classification_cross_validation.py
+      lines: "295-308, 356, 374, 397, 416"
+      text: "alpha=0.0001; Lambda2=0.0; Lambda1=0.0005; Scale=0.1 ... clf = svm.LinearSVC(C=1, loss='squared_hinge', max_iter=10000 ,tol=1e-5, class_weight='balanced')\n        clf.fit(X, Y)"
+      note: "every hyperparameter is a literal; there is no grid search, so no tuning can see the held-out patient."
+    - file: DeCET_core_scripts/DeCET_get_data_tensor.py
+      lines: "94-143, 221-227"
+      text: "pt_hist = [[0.0 for i in range(math.ceil(chr_length[chro]/bin_size) + 1)] for chro in chr_list] ... filled_t[tuple(index)] = torch.from_numpy(vector_list[i])"
+      note: "every bin of the chosen genome is kept; there is no abundance, variance or coverage filter anywhere."
+    - file: DeCET_core_scripts/DeCET_get_data_tensor.py
+      lines: "155-218"
+      text: "def compute_scale(TR_vector, CT_vector): ... X = list(TR_vector) ... return scale"
+      note: "the Signal Extraction Scaling of step 1 sees only one sample's own signal and control vectors, so it is a per-sample transform."
+  still_uses_every_patient:
+    - item: "the number of location vectors kept, n_proj = 10"
+      assessment: >-
+        A truncation of the leading components by singular-value order, so it is label-free in form, and it is
+        not re-chosen inside the loop (it is a command-line argument, fixed for the whole run). Its value was
+        nonetheless picked per dataset by the authors with the whole dataset in view - 10 here, 13 for the REMC
+        adult tissues, 9 for the T cells, 20 for prostate cancer. Nothing in the text or the code chooses it by
+        classification accuracy, so it is recorded as an assumption, not as an L4 component-selection leak.
+    - item: "the ANOVA / variance-ratio choice of the 4th location vector (and the 7th for MED12)"
+      assessment: >-
+        This uses all 42 samples and both condition labels, and the 99.9th-percentile threshold for a location
+        vector entry is likewise set on the full data. It serves the identification of altered genomic regions
+        (Figures S3B-S3F, S4D-S4F) and does not enter the classifier: the classifier's features are the FIRST 10
+        location vectors in singular-value order, and the discriminatory vector is among them by rank, not by
+        choice. Confirmed in analysis_of_HOSVD_projections.ipynb cell 5, which is a separate notebook working
+        from the full-tensor HOSVD.
+    - item: "the 7 additional leiomyoma samples"
+      assessment: >-
+        Never in any training tensor, in any CV step, so they cannot leak into fitting. They are however the
+        same 7 samples reported for every classifier and every CV step, which makes them a repeatedly consulted
+        test set rather than an untouched one. The paper reports their misclassifications openly.
+    - item: "the median-of-ratios and per-assay scaling are not re-applied to the held-out patient's vector"
+      assessment: >-
+        `test_data` is read from `t_full` (line 276) and projected without passing through `scale_function`.
+        This is harmless and was checked against the released scaling code: MOR_scaling_ChIPseq.py divides each
+        sample's location vector by a single scalar (`t[i,j,k,:] /= s[i,j,k]`, line 29) and then each assay
+        sub-tensor by another single scalar (line 36). Both are scalar multiples of a sample's location vector,
+        and the projection vector is l2-normalised per sample and assay immediately afterwards (lines 281-282),
+        so the scalars cancel exactly in the features. The scaling that matters - the relative weighting of
+        samples inside the decomposition - is refitted on the sub-tensor, as the text says.
+  text_code_discrepancies:
+    - section: "STAR Methods / Classification cross-validation"
+      text: "For classifying subpopulations of leiomyoma samples, the full set of patient data (including matched healthy tissue) was included in the HOSVD. The classifier was then trained and tested using only the projections for leiomyoma samples."
+      evidence_level: E3
+      reading: >-
+        Read out of context this sentence says the MED12 classification used an HOSVD of all 21 patients, which
+        would be an L3 leak. The code shows it means that both conditions were kept in the tensor, not that all
+        patients were: lines 266 and 269 take norm_proj[1,:,:,:], the leiomyoma condition of the 20 TRAINING
+        patients, from the same per-split decomposition, and line 342 tests on X_test[1], the held-out patient's
+        own leiomyoma sample projected out of sample. The Results agree - "the classifier correctly predicted
+        the MED12 mutation status of the 20 training, 1 left-out validation, and 7 additional test samples".
+    - section: "Results / Epigenomic alterations accurately classify leiomyoma subtypes"
+      text: "We next examined the classification ability of a single histone modification projected onto the HOSVD location vectors obtained from the full data tensor (STAR Methods)."
+      evidence_level: E3
+      reading: >-
+        "full data tensor" here contrasts the complete three-assay tensor with a single-assay one, not the
+        21-patient tensor with the 20-patient one; the per-assay MED12 classifiers of lines 415-432 sit inside
+        the same leave-one-patient-out loop and use norm_proj from the training decomposition.
+  not_leakage:
+    - Signal Extraction Scaling of the control against the signal uses one sample's own two vectors
+    - l2-normalisation of a sample's own 10-vector of projections is a per-sample transform
+    - the fixed 2000 bp binning grid is external and data-independent
+pipeline:
+  preprocessing: >-
+    reads binned into fixed 2000 bp windows; per-sample Signal Extraction Scaling and subtraction of the matched
+    control, negatives clipped to zero; median-of-ratios scaling across patients and conditions per assay; each
+    assay sub-tensor scaled to total weight 1
+  feature_selection: none for the classifier
+  dimension_reduction: >-
+    HOSVD of the order-4 tensor (condition x patient x assay x genomic location), refitted per split; each sample
+    represented by the 3 x 10 matrix of its projections onto the first 10 location vectors, l2-normalised per assay
+  model: >-
+    support tensor machine (rank-1 CP weight matrix, lambda = 0.0005, 400 x 250 alternating gradient steps,
+    learning rate 1e-4) for the joint three-mark classifier; scikit-learn LinearSVC (C = 1, squared hinge, l2,
+    class_weight balanced) for the single-mark and concatenated classifiers
+  cv: leave-one-patient-out over the 21 matched patients, with the decomposition refitted inside each split
+primary:
+  task: >-
+    leiomyoma versus myometrium for the 21 matched patients (the first cross-validated performance in the
+    Results; the abstract gives no numeric value)
+  model: support tensor machine on the 3 x 10 HOSVD projections of all three histone modifications
+  metric: accuracy
+  published_value: 1.0
+  published_claim: "The training and test accuracies were 100% for each of the 21 CV steps, demonstrating that the discriminatory epigenomic features were generalizable across patients."
+  claim_type: accuracy_level
+reproduction:
+  fidelity: not_attempted
+  note: >-
+    No reproduction was attempted and none is needed for this study's purpose: the question put to it was
+    whether the decomposition is refitted per split, and both the text and the released code answer yes. The
+    released script also cannot be run as it stands on a current environment - it calls torch.symeig, removed
+    after PyTorch 1.8 - and its STM initialisation is unseeded (np.random.rand at lines 301-303, 329-331), so an
+    exact rerun would not be bit-reproducible anyway. Neither affects the leakage judgement.
+conclusion: Maintained
+conclusion_reason: >-
+  Every stage that is fitted is already fitted inside the fold, so condition A as docs/analysis_plan.md defines
+  it does not exist for this paper: A and B coincide by construction and there is no Delta to estimate. This is
+  recorded as a negative control, not as a study that could not be run.
+stopping:
+  reason_codes: [LEAK_ABSENT]
+  explanation: >-
+    docs/subagent_brief.md step 2: no information crosses from the held-out patient into any fitted step, so E5
+    is recorded and the study stops there.
