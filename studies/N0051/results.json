@@ -93,8 +93,9 @@
  },
  "selection_on_all_patients": {
   "n_lncrna_in": 6386,
-  "n_differentially_expressed": 379,
-  "n_pr_lncrna_after_coexpression": 166,
+  "n_pr_lncrna_coexpression_only": 2703,
+  "n_differentially_expressed_of_all_lncrna": 379,
+  "n_after_both_filters": 166,
   "n_univariate_cox": 72,
   "n_in_final_model": 4,
   "final_model": [

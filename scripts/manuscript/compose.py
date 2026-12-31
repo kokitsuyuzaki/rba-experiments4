@@ -5,7 +5,7 @@ Every number in the text comes from this script, never from a figure read by eye
 The values are also written to manuscript/numbers.json so that check_numbers.py can confirm the English
 manuscript, the Japanese manuscript and the built documents all carry the same ones.
 """
-import json, re
+import json, re, sys
 from pathlib import Path
 import numpy as np, pandas as pd
 
@@ -76,9 +76,27 @@ def collect() -> dict:
         a = abl[abl.condition.str.startswith("C_")]
         if len(a):
             d["ablation_steps"] = ints(a.condition.nunique())
-    # the reason codes behind every paper that was looked at but not reanalysed
+    rk = s.get("rankings", {}) or {}
+    if rk.get("n_pairs"):
+        d.update(rank_papers=ints(rk["n_papers"]), rank_comparisons=ints(rk["n_comparisons"]),
+                 rank_pairs=ints(rk["n_pairs"]), rank_pairs_reversed=ints(rk["n_pairs_reversed"]),
+                 rank_share_reversed=f"{100 * rk['share_pairs_reversed']:.0f}",
+                 rank_winner_changes=ints(rk["n_winner_changes"]),
+                 rank_share_winner=f"{100 * rk['share_winner_changes']:.0f}")
+    rp = s.get("reproduction", {}) or {}
+    for k, v in (rp.get("by_fidelity") or {}).items():
+        d[f"fidelity_{k.lower()}"] = ints(v)
+    if s.get("fields_rebuilt"):
+        d["n_fields_rebuilt"] = ints(s["fields_rebuilt"])
+    if len(abl):
+        sys.path.insert(0, str(R / "scripts/visualization"))
+        from common import step_family, MULTI
+        fams = abl.condition.map(step_family)
+        d["ablation_families"] = ints(fams[~fams.isin(MULTI | {"other"})].nunique())
+
+    # the reason codes behind the papers that were read and excluded
     if "reason_code" in triage:
-        rc = triage.loc[triage.decision != "eligible", "reason_code"].fillna("").str.strip()
+        rc = triage.loc[triage.decision == "excluded", "reason_code"].fillna("").str.strip()
         rc = rc[rc != ""].value_counts()
         d["reasons"] = "; ".join(f"{k} {v}" for k, v in rc.head(8).items())
         for k, v in rc.items():

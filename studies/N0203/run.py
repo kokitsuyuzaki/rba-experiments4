@@ -24,16 +24,16 @@ because SVA has to be refitted and its held-out samples placed by frozen SVA; se
 import json, sys
 from pathlib import Path
 import numpy as np, pandas as pd
-from sklearn.model_selection import RepeatedStratifiedKFold
 from sklearn.neighbors import KNeighborsClassifier
 
 ROOT = Path(__file__).resolve().parents[2]; sys.path[:0] = [str(ROOT / "scripts")]
 from rba4 import evaluate, record, paired_ci
 from rba4.metrics import summarise
+sys.path.insert(0, str(Path(__file__).parent))
+from pipeline import minmax, best_k, KGRID
 
 D = Path("/data/rba4/processed/N0203")
 PUBLISHED = ["VWCE", "CLDN15", "ADCYAP1R1"]
-KGRID = list(range(5, 25, 2))          # caret method="knn", tuneLength=10
 CONDS = {
     "A":        ("all", "published", "all"),
     "B":        ("fold", "fold", "train"),
@@ -44,31 +44,6 @@ CONDS = {
     "K_genes":  ("fold", "published", "train"),
     "K_minmax": ("fold", "fold", "all"),
 }
-
-
-def minmax(V, rows):
-    """KnowSeq's rescaling to [-1, 1], with the minimum and maximum taken over `rows`."""
-    lo, hi = V[rows].min(0), V[rows].max(0)
-    rng = np.where(hi > lo, hi - lo, 1.0)
-    return np.where(hi > lo, (V - lo) / rng * 2 - 1, V)
-
-
-def best_k(V, y, tr, seed):
-    """knn_trn: min-max on the training rows, centre and scale, repeated 10-fold CV, 3 repeats."""
-    Z = minmax(V, tr)[tr]
-    Z = (Z - Z.mean(0)) / np.where(Z.std(0) > 0, Z.std(0), 1)
-    yt = y[tr]
-    cv = list(RepeatedStratifiedKFold(n_splits=10, n_repeats=3, random_state=seed).split(Z, yt))
-    best = (-1.0, KGRID[0])
-    for k in KGRID:
-        acc = []
-        for a, b in cv:
-            m = KNeighborsClassifier(n_neighbors=min(k, len(a))).fit(Z[a], yt[a])
-            acc.append((m.predict(Z[b]) == yt[b]).mean())
-        v = float(np.mean(acc))
-        if v > best[0] + 1e-12:
-            best = (v, k)
-    return best[1]
 
 
 def main():

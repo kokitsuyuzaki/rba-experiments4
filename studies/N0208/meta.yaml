@@ -9,26 +9,41 @@ field: transcriptomics
 data:
   accession: "GSE32863;GSE118370;GSE136043;GSE140797;GSE10072;GSE31210;GSE30219;GSE7670"
   source: "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE32nnn/GSE32863/matrix/GSE32863_series_matrix.txt.gz"
-  files: "eight GEO series matrices (GSE32863 training; GSE118370, GSE136043, GSE140797, GSE10072, GSE31210, GSE30219, GSE7670 validation)"
-  n_samples: 878
-  n_features: 48804
-  target: "lung adenocarcinoma vs normal lung tissue, from Sample_source_name_ch1"
+  files: >-
+    eight GEO series matrices (GSE32863 training; GSE118370, GSE136043, GSE140797, GSE10072, GSE31210,
+    GSE30219, GSE7670 validation) plus four platform files added by this audit to map probes to gene symbols
+    (GPL570.annot.gz, GPL96.annot.gz, GPL6884.annot.gz and GPL13497_family.soft.gz)
+  n_samples: 864
+  n_features: 11302
+  target: "lung adenocarcinoma vs normal lung tissue; 185 normal and 679 LUAD per Table 1 (the TCGA cohort of the paper's other analyses is not part of this target)"
   download_ok: "yes"
   download_bytes: 182654059
 code:
   url: ""
-  note: "no code or repository is given"
+  note: >-
+    CODE_MISSING: the article names the R packages used but gives no repository, script or data-availability
+    link, and does not list which 113 of the possible combinations of its 12 base algorithms were run.
 leakage:
   classes: [L2, L6]
   evidence_level: E1
   quotes:
     - section: "Materials and methods > Acquisition and analysis of lung adenocarcinoma data"
       text: "To address potential batch effects arising from different experimental batches, we applied the ComBat algorithm from the sva R package to harmonize the combined dataset prior to model training"
+    - section: "Materials and methods > Machine learning"
+      text: "Based on the DEGs identified from the training set (GSE32863), this study applied a combination of 113 machine learning algorithms to conduct an in-depth analysis across all datasets for screening the most critical core genes."
+    - section: "Materials and methods > Machine learning"
+      text: "The performance was assessed by calculating the Area Under the Receiver Operating Characteristic Curve (AUC) for each algorithm across all datasets, visualized via heatmaps, to identify the best-performing algorithm combination."
+    - section: "Results > Machine learning screening of core genes"
+      text: "The RF + NaiveBayes model demonstrated superior performance, achieving a mean AUC of 100% [15] (Fig. 7a). This approach identified four core genes: FGD5, LRRC36, C8B, and MYOC."
   paths:
     L2: "ComBat is fitted on the training series together with all seven validation series, so validation expression values shape the correction applied to the training data"
     L6: "the winning combination of 113 algorithm pairs is picked by AUC computed across all datasets, validation sets included"
   not_leakage:
     - "log2 transformation of each array is a within-sample transform"
+    - >-
+      the differential-expression step is restricted to the training series: "Based on the DEGs identified
+      from the training set (GSE32863)".  It is kept training-fitted in every condition of this audit, so the
+      two conditions isolate exactly the two leaking paths.
 pipeline:
   preprocessing: "ComBat harmonisation of the training series together with all validation series before model training; the winning algorithm combination chosen by AUC across all datasets"
   feature_selection: "differential expression on the harmonised combined dataset; best of 113 algorithm combinations by AUC across all datasets"
@@ -40,8 +55,8 @@ primary:
   model: "Random Forest + Naive Bayes ensemble (best of 113 algorithm combinations)"
   metric: "AUC"
   published_value: 1.00
-  published_claim: "mean AUC of 100 percent for the selected model"
-  claim_type: accuracy_level
+  published_claim: "The RF + NaiveBayes model demonstrated superior performance, achieving a mean AUC of 100% [15] (Fig. 7a)"
+  claim_type: metric_value
 reproduction:
   fidelity: ""
   note: "not yet reproduced; triage only"

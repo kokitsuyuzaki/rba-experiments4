@@ -28,10 +28,19 @@ Where the paper's five are lost is specific and worth recording: **four of the f
 expression filter** (P < 0.05 and |log2FC| >= 1 against the 50 solid-tissue normals). Only ZNF232-AS1 survives
 all three screens, and it is not picked by the LASSO. The counts tell the same story from the other side — the
 paper reports 307 PR-lncRNAs of 4,668 and 209 of those differentially expressed, while this matrix of 6,386
-expressed lncRNAs yields 379 differentially expressed and 166 after both filters. The paper gives no annotation
-release, no quantification pipeline, no expression filter and no software for the differential expression test,
-so the 4,668-lncRNA starting matrix cannot be rebuilt; that, rather than any step of the modelling, is what the
-cascade fails to reproduce.
+expressed lncRNAs yields 379 differentially expressed and 166 after both filters.
+
+The co-expression filter is where the two cascades diverge most, and the divergence is the opposite of what the
+later counts suggest: on its own, |Pearson R| > 0.4 with P < 0.001 against at least one of the 52 pyroptosis
+genes keeps **2,703 of the 6,386 lncRNAs here (42%)**, against the paper's 307 of 4,668 (6.6%). A filter that
+admits two in five features is not doing the work the paper's did. The paper states no transform, and these
+correlations are computed on TPM as deposited; a log transform, a per-gene standardisation or a requirement to
+correlate with more than one pyroptosis gene would each tighten it, and the paper's text distinguishes none of
+them. No alternative was adopted, because choosing the one that lands nearest 307 would be fitting the pipeline
+to the paper's numbers. The choice is in any case common to every condition, so it cannot bias the A/B contrast.
+The paper gives no annotation release, no quantification pipeline, no expression filter and no software for the
+differential expression test either, so the 4,668-lncRNA starting matrix cannot be rebuilt; that, rather than
+any step of the modelling, is what the cascade fails to reproduce.
 
 ## Moving the fitted steps inside the loop
 

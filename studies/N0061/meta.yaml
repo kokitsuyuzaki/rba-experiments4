@@ -17,8 +17,8 @@ code:
   url: https://github.com/ELELAB/ALL_markers
   note: additional repositories given are https://github.com/ELELAB/RNA_DE_pipeline and https://osf.io/kgfpv/; the paper names TCGAbiolinks, limma, edgeR, DESeq2, glmnet, varSelRF and randomForest in R
 leakage:
-  classes: [L2]
-  evidence_level: E1
+  classes: [L1, L2]
+  evidence_level: E3
   quotes:
     - section: Methods - Feature selection using elastic net logistic regression
       text: "We used this batch‐corrected data as input for elastic net logistic regression."
@@ -26,11 +26,30 @@ leakage:
       text: "We used a quarter of the B‐ALL samples and a quarter of the T‐ALL samples as a test dataset (96 samples), while the remaining samples constituted the training data (282 samples)."
     - section: Results - Definition of a minimal subset of subtype-related markers
       text: "From elastic net logistic regression, performed on batch‐corrected data of the whole dataset (42 271 ENSEMBL gene IDs and 378 samples), we found 31 ENSEMBL gene IDs that were selected as features in all 10 runs"
+    - section: released code, TARGET_batch/TARGET_ALL_P2_bmp_batch_functions.R (github.com/ELELAB/ALL_markers)
+      text: "subtype_design <- model.matrix(~subtype_group) ... TCGAbatch_Correction_updated(tabDF = target_all_p2_bmp_filt, batch.factor = \"Year\", adjustment = NULL, ClinicalDF = target_all_p2_bmp_subtype, design.matrix = subtype_design)"
+    - section: installed package source, TCGAbiolinks::TCGAbatch_Correction_updated
+      text: "ComBat(dat = tabDF, batch = batch.factor.v, mod = design.matrix, par.prior = TRUE)"
   paths:
-    L2: the ComBat-style TCGABatch_Correction for year of diagnosis, and the GC-content/library-size normalisation and 25th-quantile expression filter before it, are fitted on all 378 samples, and the 282/96 train/test split is taken only afterwards
+    L2: >-
+      the ComBat-style TCGABatch_Correction for year of diagnosis, and the GC-content/library-size
+      normalisation and 25th-quantile expression filter before it, are fitted on all 378 samples, and the
+      282/96 train/test split is taken only afterwards
+    L1: >-
+      the released batch-correction script passes design.matrix = model.matrix(~subtype_group) to
+      TCGAbatch_Correction_updated, which hands it to sva::ComBat as `mod`, so the subtype label of all 378
+      samples - including the 96 test samples - is a covariate of the batch-effect fit whose residuals are the
+      elastic net's input. The Methods text names only the batch factor, so the supervised design is settled
+      by the released code: evidence level E3 for this path, E1 for the L2 path.
   not_leakage:
     - the elastic net's own coefficient shrinkage and feature selection run on the training half only, so the supervised selection itself is honest
-    - the voom transformation and the differential expression analyses feed the marker narrative, not the reported test-set prediction error
+    - >-
+      within-lane GC-content normalisation is computed per sample (EDASeq withinLaneNormalization on that
+      sample's own loess fit), so it carries nothing between samples and is left in place in every condition
+    - >-
+      the voom transformation itself is a per-sample counts-per-million log, so it is left in place in every
+      condition; note however that voom IS in the prediction chain - the released code feeds
+      voom(filtered)$E to the batch correction and the batch-corrected matrix to cv.glmnet
 pipeline:
   preprocessing: TCGAanalyze_Preprocessing outlier removal; GC-content and library-size normalisation; 25th-quantile filtering of lowly expressed genes; TCGABatch_Correction for year of diagnosis
   feature_selection: none before the split; the elastic net selects within the training half, and the 31-gene intersected set is the genes retained in all 10 seed runs

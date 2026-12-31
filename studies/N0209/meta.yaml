@@ -9,15 +9,21 @@ field: transcriptomics
 data:
   accession: "GSE110169;GSE110174;GSE185047;GSE22098;GSE29536;GSE39088;GSE45291;GSE61635;GSE69683;GSE72326;GSE72747;GSE93272;GSE99967"
   source: "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE45nnn/GSE45291/matrix/GSE45291_series_matrix.txt.gz"
-  files: "thirteen GEO series matrices spanning the SLE and control cohorts"
+  files: >-
+    thirteen GEO series matrices were fetched at triage; the SLE vs. CTL model uses nine batches from eight of
+    them (GSE110174, GSE39088, GSE61635, GSE45291, GSE185047, GSE29536 split into its two gxbdataset batches,
+    GSE22098, GSE72326), plus five platform annotation files added by this audit to map probes to symbols
   n_samples: 943
-  n_features: ""
+  n_features: 13111
   target: "systemic lupus erythematosus vs healthy control whole blood"
   download_ok: "partial"
   download_bytes: 775239788
 code:
   url: ""
-  note: "code and a Zenodo archive are cited in the paper; the exact URL was not recorded during triage"
+  note: >-
+    CODE_MISSING: STAR Methods has a "Resource availability" section with a lead contact and a materials
+    statement but no data-and-code-availability entry, and the article text contains no repository, Zenodo or
+    DOI link for code.  The pipeline is reimplemented from the text.
 leakage:
   classes: [L2]
   evidence_level: E1
@@ -27,19 +33,35 @@ leakage:
   paths:
     L2: "ComBat is fitted on the merged 943-sample dataset before the 70/30 split, so the held-out 30 percent contributes to the batch correction"
   not_leakage:
-    - "standardisation is applied to train and test separately, per the same sentence"
+    - >-
+      standardisation uses the training mean and standard deviation: "We standardized the test set based on
+      the mean and the standard deviation of the train set"
+    - >-
+      SGFI feature-group selection runs on the train set only: "we employed the SGFI algorithm implemented in
+      R on the train set"
+    - >-
+      the C/gamma tuning, the classification-threshold search and the 10-fold cross-validation that picks the
+      gene-set combination are all described as being carried out on the train set
+  second_path_not_assessable: >-
+    per-dataset quantile normalisation (RMA for Affymetrix, neqc for Illumina) is fitted across each series'
+    train and test samples together, so it is a second L2 path; it cannot be moved inside the fold because the
+    deposited series matrices are already normalised by the original submitters and the CEL/IDAT-level
+    re-processing of nine batches is out of scope here.  Recorded, not tested.
 pipeline:
   preprocessing: "ComBat batch correction of the merged 943-sample dataset before the 70/30 split; standardisation then applied to train and test sets"
-  feature_selection: "none beyond the batch-corrected merged matrix"
+  feature_selection: >-
+    SGFI over 46 curated gene sets on the train set (100 subsampling repetitions at 67%, inner 10-fold CV),
+    then 10-fold CV on the train set to pick the gene-set combination with the highest F1; the winner is
+    IFN + TNF induced genes + Mito Large Ribo, 189 genes
   dimension_reduction: "none"
-  model: "radial-kernel SVM"
-  cv: "holdout 70/30"
+  model: "radial-kernel SVM, C and gamma tuned by tuneParams() over C in (2^-5, 2^15) and gamma in (0, 0.01), then a classification threshold tuned on train subsamples"
+  cv: "stratified holdout 70/30; 10-fold CV on the train set is used for model choice, the 30% test set for the reported metrics"
 primary:
   task: "SLE vs healthy control whole blood"
   model: "radial-kernel SVM"
   metric: "AUC"
   published_value: 0.979
-  published_claim: "AUC of 0.979 on the test set"
+  published_claim: "The model achieved excellent classification of SLE vs. CTL samples with an area under the curve (AUC) of 0.979 and an accuracy, sensitivity, and specificity above 0.9 (Figure 2B)"
   claim_type: metric_value
 reproduction:
   fidelity: ""

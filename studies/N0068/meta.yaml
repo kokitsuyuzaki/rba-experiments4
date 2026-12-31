@@ -80,5 +80,29 @@ primary:
   published_claim: "Causal inference identified key predictors and their Average Treatment Effects (ATEs) such as exercise-induced angina (ATE: 0.36) and ST slope (ATE: 0.33), informing a hybrid ensemble model that achieved 89% accuracy while reducing dimensionality."
   claim_type: accuracy_level
 reproduction:
-  fidelity: ""
-  note: "to be filled in after the pipeline is written"
+  fidelity: F1
+  verdict: reproduced
+  a0_value: 0.8835
+  a0_note: >-
+    the authors' own table (combined_statslogExcluded_SMOTE_GenderBalancedWithCTGAN.csv) and their own
+    split (train_test_split(test_size=0.2, stratify=y, random_state=123)), rerun here: accuracy 0.8835,
+    precision 0.8854 on 309 test rows, against the stored output of their notebook 08 cell 23 (0.8867 /
+    0.886 / 309) and the published 0.89. The eleven average treatment effects are recovered to 9.2e-15
+    and the six selected features are theirs exactly.
+  note: >-
+    F1 rather than F2: the data are the authors' released tables and the pipeline is their released code,
+    transcribed from the Colab notebooks into pipeline.py rather than executed as notebooks. Three
+    things are assumptions and are recorded in notes.md: (1) the realised feature rule is the six largest
+    |ATE| rather than the paper's stated |ATE| >= 0.1, because the authors kept oldpeak at 0.0926;
+    (2) imblearn's dtype preservation, which truncates the synthetic values of the integer columns, is
+    reproduced explicitly in IntSmote; (3) the CTGAN gender-balancing path cannot be recomputed - the
+    notebook sets no seed for CTGANSynthesizer and sdv is not installed - so conditions A and B cover the
+    SMOTE path only and are a lower bound on this paper's resampling leak.
+    Separately from the verdict: A0 is measured on a test set about 40% of which is synthetic, and the
+    same pipeline scoring real patients only reaches 0.855, so A0 - A = 2.9 pp of the headline number
+    comes from what is scored rather than from the order of operations.
+  a_value: 0.8549
+  b_value: 0.8524
+  delta: 0.0024
+  delta_ci: [-0.0163, 0.0272]
+  conclusion: maintained

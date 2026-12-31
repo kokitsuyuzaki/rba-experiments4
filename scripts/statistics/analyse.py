@@ -76,6 +76,34 @@ def main():
             r = spearmanr(v[m], D.scale[m]); A.append(dict(variable=lab, n=int(m.sum()), spearman=float(r.statistic), p=float(r.pvalue)))
         else: A.append(dict(variable=lab, n=int(m.sum()), spearman=None, p=None, note="fewer than 10 papers"))
     out["associations"] = A
+
+    # how often the ordering of methods moves, over the papers that compare two or more on one dataset and metric
+    pairs = reversed_pairs = 0; winners = []
+    for (sid, ds, metric), g in P.groupby(["study_id", "dataset", "metric"]):
+        if g.model.nunique() < 2:
+            continue
+        v = g[["A", "B"]].to_numpy()
+        for i in range(len(v)):
+            for j in range(i + 1, len(v)):
+                pairs += 1
+                if np.sign(v[i, 0] - v[j, 0]) != np.sign(v[i, 1] - v[j, 1]):
+                    reversed_pairs += 1
+        winners.append(g.sort_values("A", ascending=False).model.iloc[0]
+                       != g.sort_values("B", ascending=False).model.iloc[0])
+    out["rankings"] = dict(n_comparisons=len(winners), n_papers=int(P[P.groupby(["study_id", "dataset", "metric"])
+                           .model.transform("nunique") >= 2].study_id.nunique()),
+                           n_pairs=pairs, n_pairs_reversed=reversed_pairs,
+                           share_pairs_reversed=(reversed_pairs / pairs if pairs else None),
+                           n_winner_changes=int(sum(winners)),
+                           share_winner_changes=(float(np.mean(winners)) if winners else None))
+
+    # how closely the reproduction of the published analysis came to the printed value
+    rep = S[S.has_results] if "has_results" in S else S
+    out["reproduction"] = dict(n_with_results=int(len(rep)),
+                               by_fidelity={str(k): int(v) for k, v in rep.fidelity.fillna("unrecorded")
+                                            .value_counts().items()})
+
+    out["fields_rebuilt"] = int(rep.field.nunique()) if "field" in rep else None
     (ROOT / "results/tables/summary.json").write_text(json.dumps(out, indent=1, default=float))
     print(json.dumps(out, indent=1, default=float)[:2000])
 main()

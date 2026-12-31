@@ -7,7 +7,7 @@ N0208	GSE10072_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE1
 N0208	GSE31210_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE31nnn/GSE31210/matrix/GSE31210_series_matrix.txt.gz	59914213	6d74024711fcb64ce6a6db3565682045e140b60ecdc8c214302e25b8f92847fb	2026-12-31T01:36:24+00:00	ok
 N0208	GSE30219_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE30nnn/GSE30219/matrix/GSE30219_series_matrix.txt.gz	70069140	c587ad74755691a6084d0d8fc57213e88e44cc98bce7ac910b89cc0b88bacc42	2026-12-31T01:36:25+00:00	ok
 N0208	GSE7670_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE7nnn/GSE7670/matrix/GSE7670_series_matrix.txt.gz	3312092	f321f33535c8b929f08499e12e3c2a950030b84bfeb47de8ba8bbd32b934dad7	2026-12-31T01:36:25+00:00	ok
-N0208	GPL570.annot.gz	https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL570nnn/GPL570/annot/GPL570.annot.gz	0		2026-12-31T01:36:41+00:00	FAILED
-N0208	GPL96.annot.gz	https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL96nnn/GPL96/annot/GPL96.annot.gz	0		2026-12-31T01:36:40+00:00	FAILED
-N0208	GPL6884.annot.gz	https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL6884nnn/GPL6884/annot/GPL6884.annot.gz	0		2026-12-31T01:36:40+00:00	FAILED
-N0208	GPL13497_family.soft.gz	https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL13497nnn/GPL13497/soft/GPL13497_family.soft.gz	0		2026-12-31T01:36:56+00:00	FAILED
+N0208	GPL570.annot.gz	https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPLnnn/GPL570/annot/GPL570.annot.gz	8471521	d7cd44352127b1e34f3a720ebea86093ef255a38f1612a85a2962b71bde8f394	2026-12-31T02:28:56+00:00	ok
+N0208	GPL96.annot.gz	https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPLnnn/GPL96/annot/GPL96.annot.gz	4522748	88e0b22362bac779eb220b3b185c80faa6510a92b9358eaad159a561ab4351c4	2026-12-31T02:28:56+00:00	ok
+N0208	GPL6884.annot.gz	https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL6nnn/GPL6884/annot/GPL6884.annot.gz	6942892	8bef75ebe5b7e28bf61cf398a31e28d63d3a9884405a3510f60ac534a0b59abb	2026-12-31T02:28:56+00:00	ok
+N0208	GPL13497_family.soft.gz	https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL13nnn/GPL13497/soft/GPL13497_family.soft.gz	1855469419	7480d4a435aff9a3b0a4f26ebc1934914fea812732b7812df0e94b78c8b42b16	2026-12-31T02:28:56+00:00	ok

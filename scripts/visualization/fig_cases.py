@@ -86,10 +86,12 @@ def main():
     for ax in axs.ravel()[n:]:
         ax.set_visible(False)
     fig.legend(handles=[plt.Line2D([], [], marker="o", ls="", color=PALETTE["published"], label="leaky order"),
-                        plt.Line2D([], [], marker="o", ls="", color=PALETTE["drop"], label="only this step leaks"),
-                        plt.Line2D([], [], marker="o", ls="", color=PALETTE["gain"], label="only this step corrected"),
+                        plt.Line2D([], [], marker="o", ls="", color=PALETTE["drop"], label="only this step corrected"),
+                        plt.Line2D([], [], marker="o", ls="", color=PALETTE["gain"], label="only this step leaks"),
                         plt.Line2D([], [], marker="o", ls="", color=PALETTE["corrected"], label="leakage-free")],
-               loc="lower center", ncols=4, frameon=False, fontsize=7)
+               loc="lower center", ncols=4, frameon=False, fontsize=7,
+               bbox_to_anchor=(0.5, -0.02))
+    fig.subplots_adjust(bottom=0.1)
     print(save(fig, FIG / "fig6"))
 
 

@@ -39,15 +39,18 @@ same fitted model, scored on just the real records of the same test part).
 (The verdict column uses the plan's rule, |published − A0| over the 21-split mean, 5 pp for "reproduced".)
 
 The pipeline reproduces because it is short and fully described apart from the model's hyperparameters, which
-the paper does not print. Two readings had to be chosen, and `results.json` lists all four combinations of them
-for each table (field `a0_sweep`): the reading used for the figures above is ENN editing both classes
+the paper does not print. Three readings had to be chosen, and `results.json` lists all eight combinations of
+them for each table (field `a0_sweep`): the reading used for the figures above is ENN editing both classes
 (`sampling_strategy="all"`, which is imblearn's own default inside `SMOTEENN` and what the paper's text says:
 "ENN ... removes samples (from both classes)") and the column mean taken over the valid values. The paper's
 stated rule for SMOTE's neighbour count, `max(1, min(2, min_class_count - 1))`, gives k = 2 everywhere and is
 the one used. Note, as provenance only, that the counts implied by the published PIMA row (precision 0.9661 =
 57/59, recall 0.9828 = 57/58, accuracy 0.9725 = 106/109) require a balanced table of 543 rows and a test part
 of 109; k = 2 gives 578 and 116 while imblearn's default k = 5 gives exactly 543 and 109. Nothing was changed
-to chase that: the stated rule is kept, and the k = 5 variant sits in `a0_sweep` for the reader.
+to chase that: the stated rule is kept, and the k = 5 variant sits in `a0_sweep` for the reader. The one
+reading that really matters is the ENN one: all four variants with ENN editing both classes give a PIMA F1
+between 0.9375 and 0.9844, and all four with imblearn's bare default (majority class only) give 0.822 to 0.868,
+nowhere near the published 0.9744.
 
 ## What the correction changes
 

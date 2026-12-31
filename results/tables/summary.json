@@ -1,14 +1,14 @@
 {
- "n_papers_with_results": 16,
+ "n_papers_with_results": 17,
  "n_papers_in_ledger": 58,
  "by_family": [
   {
    "family": "accuracy",
-   "n": 8,
-   "median": 0.001222825,
+   "n": 9,
+   "median": 0.0,
    "q1": 0.0,
-   "q3": 0.016376625,
-   "ci_lo": 0.0,
+   "q3": 0.0150325,
+   "ci_lo": -0.0035335,
    "ci_hi": 0.020409,
    "max_drop": 0.189701,
    "max_gain": -0.0422223
@@ -48,18 +48,18 @@
   }
  ],
  "share_at_0.01": {
-  "dropped": 0.3125,
-  "unchanged": 0.5625,
-  "improved": 0.125
+  "dropped": 0.29411764705882354,
+  "unchanged": 0.5882352941176471,
+  "improved": 0.11764705882352941
  },
  "share_at_0.02": {
-  "dropped": 0.25,
-  "unchanged": 0.625,
-  "improved": 0.125
+  "dropped": 0.23529411764705882,
+  "unchanged": 0.6470588235294118,
+  "improved": 0.11764705882352941
  },
  "share_at_0.05": {
-  "dropped": 0.125,
-  "unchanged": 0.875,
+  "dropped": 0.11764705882352941,
+  "unchanged": 0.8823529411764706,
   "improved": 0.0
  },
  "cluster_bootstrap_median_all": [
@@ -78,11 +78,11 @@
   },
   {
    "leak_class": "L2",
-   "n": 10,
-   "median": 0.005818839974077066,
+   "n": 11,
+   "median": 0.0049,
    "ci": [
-    -0.01115355,
-    0.10236675
+    -0.00601875,
+    0.023446
    ]
   },
   {
@@ -134,21 +134,40 @@
  "associations": [
   {
    "variable": "log10_n",
-   "n": 10,
-   "spearman": 0.042948018339789416,
-   "p": 0.9062243097567702
+   "n": 11,
+   "spearman": -0.0917469804271967,
+   "p": 0.7884783134215824
   },
   {
    "variable": "log10_p",
-   "n": 10,
-   "spearman": 0.08000340850184665,
-   "p": 0.8261083919046589
+   "n": 11,
+   "spearman": 0.1379343147670613,
+   "p": 0.6858872950189032
   },
   {
    "variable": "log10_p_over_n",
-   "n": 10,
-   "spearman": -0.042948018339789416,
-   "p": 0.9062243097567702
+   "n": 11,
+   "spearman": 0.03669879217087869,
+   "p": 0.9146916426486271
   }
- ]
+ ],
+ "rankings": {
+  "n_comparisons": 42,
+  "n_papers": 4,
+  "n_pairs": 474,
+  "n_pairs_reversed": 147,
+  "share_pairs_reversed": 0.310126582278481,
+  "n_winner_changes": 12,
+  "share_winner_changes": 0.2857142857142857
+ },
+ "reproduction": {
+  "n_with_results": 19,
+  "by_fidelity": {
+   "F3": 7,
+   "F2": 5,
+   "F1": 4,
+   "unrecorded": 3
+  }
+ },
+ "fields_rebuilt": 10
 }

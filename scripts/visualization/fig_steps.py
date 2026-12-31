@@ -19,8 +19,8 @@ def main():
     a = a.merge(perf[["study_id", "dataset", "model", "metric", "family"]].rename(columns={"family": "metric_family"}),
                 on=["study_id", "dataset", "model", "metric"], how="left")
     # each C_<stage> isolates one leaking step against an otherwise corrected pipeline
-    # a C_<stage> condition isolates one leaking step against an otherwise corrected pipeline, so its
-    # distance to B is that step's own contribution; conditions that move several steps are left out here
+    # a K_<stage> condition leaves one step leaking against an otherwise corrected pipeline, so its distance
+    # to B is that step's own contribution; conditions that move several steps are left out here
     c = a[(a.kind == "one step leaking") & (~a.family.isin(MULTI))].dropna(subset=["delta_to_B"])
     c = c[c.metric_family.isin(["accuracy", "auroc", "cindex", "correlation"])]   # bounded, higher is better
     c = c.assign(points=c.delta_to_B * 100)
@@ -55,6 +55,7 @@ def main():
         if len(v):
             ax["sup"].plot([np.median(v)], [i], marker="|", ms=16, color="#111111")
     ax["sup"].axvline(0, color="#444444", lw=0.8)
+    ax["sup"].margins(x=0.08)
     ax["sup"].set(yticks=range(c.uses_labels.nunique()), yticklabels=sorted(c.uses_labels.unique()),
                   xlabel="points of the metric attributable to the step",
                   title="b  What the step is allowed to see")

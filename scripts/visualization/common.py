@@ -60,7 +60,9 @@ def ablation() -> pd.DataFrame:
     a = pd.read_csv(T / "ablation.tsv", sep="\t")
     if len(a):
         a["family"] = a.condition.map(step_family)
-        a["kind"] = np.where(a.condition.str.startswith("C_"), "one step leaking", "one step corrected")
+        # core.run_conditions: C_<stage> corrects that one stage and leaves the rest leaking;
+        # K_<stage> leaves only that stage leaking and corrects the rest
+        a["kind"] = np.where(a.condition.str.startswith("C_"), "one step corrected", "one step leaking")
     return a
 
 

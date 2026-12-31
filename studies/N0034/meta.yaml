@@ -127,9 +127,14 @@ reproduction:
     Nothing was tuned to close the gap.
   conclusion: Inconclusive
   conclusion_note: >-
-    By section 9 of the plan, Inconclusive applies on two counts at once: A0 is not reproduced as "reproduced",
-    and the 95% paired bootstrap interval of A - B on accuracy, [0.0, +21.4] pp, is more than 20 pp wide and
-    contains zero. The point estimate A - B = +7.1 pp is one patient. The paper's independent validations (78%
+    By section 9 of the plan, Inconclusive applies on three counts: A0 is not reproduced as "reproduced", the 95%
+    paired bootstrap interval of A - B on accuracy, [0.0, +21.4] pp, is more than 20 pp wide and contains zero,
+    and the point estimate is not robust to the one choice the paper leaves open. The point estimate A - B =
+    +7.1 pp is one patient, and under the second model - the 40 most significant probes, matching the paper's own
+    probe count - every condition gives 13 of 14 and A - B on accuracy is exactly 0.0 pp [0.0, 0.0], with only
+    AUROC separating them (A 1.000 against B 0.9688, +3.1 pp [0.0, +13.3]). Condition A's perfect AUROC also
+    shows that the one misclassified patient is a five-neighbour vote artefact rather than a separation failure,
+    which is what GeneSpring's abstention cutoff would have absorbed. The paper's independent validations (78%
     in region R9, 80% in the second test set, signature fixed) are not affected by the L1 path and are not part
     of this verdict.
   reason_code: METHOD_UNDERSPECIFIED

@@ -22,6 +22,7 @@ Boruta runs on the training part in every condition, as the paper describes, and
 import json, sys, time
 from pathlib import Path
 import numpy as np, pandas as pd
+from joblib import Parallel, delayed
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedShuffleSplit
 
@@ -37,7 +38,7 @@ NJOBS = 4
 
 
 def main():
-    X = np.load(D / "beta_raw.npy")
+    X = np.load(D / "beta_raw.npy", mmap_mode="r")
     s5 = pd.read_pickle(D / "samples.pkl")
     y = s5.eht.to_numpy(int)
     strat = s5.Hypertension_type.to_numpy()
@@ -52,21 +53,30 @@ def main():
     ALIAS = {"A": ["A"], "B": ["B"], "only_qnorm": ["K_qnorm", "C_sdfilter"],
              "only_sdfilter": ["K_sdfilter", "C_qnorm"]}
 
-    runs, timing = [], {}
-    for seed in SEEDS:
-        folds = [(tr, te) for tr, te in StratifiedShuffleSplit(
+    def split(seed):
+        return [(tr, te) for tr, te in StratifiedShuffleSplit(
             1, test_size=TEST_SIZE, random_state=seed).split(np.arange(len(y)), strat)]
-        for key, leaky in SETS.items():
-            t0 = time.time()
-            r = oof(pipe, X, y, folds, leaky, seed=seed, nested=False, n_jobs=1)
-            timing[key] = round(time.time() - t0, 1)
-            for name in ALIAS[key]:
-                runs.append({**r, "condition": name, "seed": seed})
-        base = np.column_stack([s5.Age.to_numpy(float), (s5.Sex == "M").to_numpy(float)])
+
+    def one(seed, key):
+        """One repetition of one condition set.  Boruta on 48,000 probes is the cost, so the work is
+        spread over (seed, condition set) pairs rather than over folds: there is one fold apiece."""
+        t0 = time.time()
+        r = oof(pipe, X, y, split(seed), SETS[key], seed=seed, nested=False, n_jobs=1)
+        print(f"seed {seed} {key}: {round(time.time() - t0, 1)} s", flush=True)
+        return seed, key, r
+
+    jobs = [(seed, key) for seed in SEEDS for key in SETS]
+    done = Parallel(n_jobs=NJOBS, verbose=0)(delayed(one)(s, k) for s, k in jobs)
+
+    runs = []
+    for seed, key, r in done:
+        for name in ALIAS[key]:
+            runs.append({**r, "condition": name, "seed": seed})
+    base = np.column_stack([s5.Age.to_numpy(float), (s5.Sex == "M").to_numpy(float)])
+    for seed in SEEDS:
         rd = oof(Pipe([], LogisticRegression(max_iter=5000, class_weight="balanced")),
-                 base, y, folds, (), seed=seed, nested=False)
+                 base, y, split(seed), (), seed=seed, nested=False)
         runs.append({**rd, "condition": "D", "seed": seed})
-        print(f"seed {seed} done; per-condition seconds {timing}", flush=True)
 
     record("N0272", runs, "binary", dataset="S-BSST831 whole-blood EPIC methylome, EHT vs PHT",
            model="logistic regression", ids=ids)

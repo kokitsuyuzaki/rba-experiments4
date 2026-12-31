@@ -124,7 +124,7 @@ def main():
                  "operations over repeated stratified 70/30 splits -- stands in for A0"),
         A0_auroc=tab["A"]["auroc"], A0_auroc_range=[min(perseed["A"]), max(perseed["A"])],
         delta_A_minus_B_pp={m: 100 * (tab["A"][m] - tab["B"][m]) for m in ("auroc", "accuracy", "f1")},
-        ci_A_vs_B={m: list(map(float, paired_ci(runs, m))) for m in ("auroc", "accuracy", "f1")})
+        ci_A_vs_B={m: list(map(float, paired_ci(runs, m))) for m in ("auroc",)})
     (ROOT / "studies/N0209/results.json").write_text(json.dumps(out, indent=1))
     print(json.dumps({k: v for k, v in out.items() if k != "cohort_check"}, indent=1))
 

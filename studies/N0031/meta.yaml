@@ -79,11 +79,30 @@ reproduction:
   conclusion_note: >-
     For the primary target the resampling leak cannot act, because the original dataset is not resampled: A - B
     is exactly 0.0 pp on accuracy with a paired bootstrap interval of [0.0, 0.0], so the 93.53% claim stands
-    whatever the protocol. On the balanced dataset A - B on accuracy is +0.83 pp, 95% paired bootstrap
-    [-2.56, +5.13], which is below the 2 pp threshold of section 8 and is therefore "no change" as well; on AUROC
-    it is +2.84 pp [0.00, +9.46]. What inflates the published augmented numbers is not training on synthetic
-    rows derived from test rows but scoring synthetic rows: A0, which evaluates the augmented test partition the
-    way the paper does, is 4.1 pp above A, which evaluates only the 78 real test rows, and 5.0 pp above B.
+    whatever the protocol, and the conclusion on the primary target is Maintained.
+  conclusion_augmented_datasets:
+    balanced: >-
+      Maintained. A - B on accuracy is +0.83 pp, 95% paired bootstrap [-2.56, +5.13], below the 2 pp threshold of
+      section 8; on AUROC +2.84 pp [0.00, +9.46]. A - C_smote +0.96 pp [-2.56, +5.13], A - C_scale 0.00 pp
+      [0.00, 0.00].
+    upsampled: >-
+      Attenuated. A - B on accuracy is +4.04 pp, 95% paired bootstrap [0.00, +11.54], and on AUROC +6.75 pp
+      [+0.53, +16.60], the only interval in this study that excludes zero. A - C_smote is identical to A - B and
+      A - C_scale is exactly zero, so the resampler accounts for all of it. Condition B gives 0.9026 accuracy and
+      0.9135 AUROC against 0.9019 and 0.9271 on the unaugmented dataset, so once the synthetic rows are confined
+      to the training part of each split, enlarging the data to 2,387 rows buys nothing at all.
+  conclusion_mechanism: >-
+    Most of the inflation of the published augmented numbers comes from scoring synthetic rows rather than from
+    training on rows derived from the test part. A0, which evaluates the augmented test partition as the paper
+    does, is 4.1 pp above A on the balanced dataset (where A - B is 0.8 pp) and 4.4 pp above A on the upsampled
+    dataset (where A - B is 4.0 pp). This is also why the authors' own stricter protocol returned a higher number
+    rather than a lower one: "after splitting" still resamples the test side, and A0's 0.9593 and 0.9873 track
+    their 0.9567 and 0.9994 closely, while the honest B gives 0.9096 and 0.9026.
+  per_step: >-
+    The min-max scaling contributes exactly nothing in every variant: C_scale equals A, K_scale equals B, and the
+    paired interval for A - C_scale is a point at zero. The conflict between section 4 (normalise the whole
+    dataset) and section 5.3.1 (fit scaling inside each fold) therefore has no consequence for any reported
+    value.
   assumptions:
     - >-
       The 75:25 split is taken from section 5.3.1 ("the data were first partitioned into 75% training and 25%

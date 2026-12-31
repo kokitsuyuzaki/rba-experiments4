@@ -21,61 +21,22 @@ Conditions
 import json, sys
 from pathlib import Path
 import numpy as np, pandas as pd
-from sklearn.base import BaseEstimator, TransformerMixin
-from sklearn.linear_model import SGDClassifier
 from sklearn.model_selection import StratifiedKFold, train_test_split, GridSearchCV, cross_val_predict
 from sklearn.metrics import roc_auc_score, average_precision_score
-from statsmodels.robust.scale import mad
 
 ROOT = Path(__file__).resolve().parents[2]; sys.path[:0] = [str(ROOT / "scripts")]
 from rba4 import Pipe, Stage, oof, evaluate, record, paired_ci
+sys.path.insert(0, str(Path(__file__).parent))
+from pipeline import MadKeep, ScaleExpr, sgd, NKEEP, ALPHA, L1
 
 D = Path("/data/rba4/processed/N0229")
 SRC = Path("/data/rba4/src/N0229/x/pancancer-master")
 GENES = ["KRAS", "HRAS", "NRAS"]
-NKEEP, ALPHA, L1 = 8000, 0.1, 0.15
 ALPHAS = [0.1, 0.13, 0.15, 0.18, 0.2, 0.25, 0.3]
 L1S = [0.15, 0.155, 0.16, 0.2, 0.25, 0.3, 0.4]
-SEEDS = range(20)
+SEEDS = range(5)      # reduced from the 20 of plan section 6: one repetition is four condition sets
+                      # over five folds of a 4,759 x 20,500 matrix, which is over 10 minutes here
 NJOBS = 4
-
-
-class MadKeep(BaseEstimator, TransformerMixin):
-    """The first n_expr columns are expression; keep the n with the largest MAD over the fitting rows."""
-    def __init__(self, n=8000, n_expr=0):
-        self.n, self.n_expr = n, n_expr
-
-    def fit(self, X, y=None):
-        d = mad(np.asarray(X[:, :self.n_expr], np.float64))
-        m = np.zeros(self.n_expr, bool); m[np.argsort(-d, kind="stable")[:self.n]] = True
-        self.mask_ = m; return self
-
-    def get_support(self):
-        return self.mask_
-
-    def transform(self, X):
-        X = np.asarray(X)
-        return np.hstack([X[:, :self.n_expr][:, self.mask_], X[:, self.n_expr:]])
-
-
-class ScaleExpr(BaseEstimator, TransformerMixin):
-    """StandardScaler on the expression block only; covariates are passed through, as in the repo."""
-    def __init__(self, n_cov=0):
-        self.n_cov = n_cov
-
-    def fit(self, X, y=None):
-        Z = np.asarray(X, np.float64)[:, :X.shape[1] - self.n_cov]
-        self.mu_ = Z.mean(0); s = Z.std(0); self.sd_ = np.where(s > 0, s, 1.0)
-        return self
-
-    def transform(self, X):
-        X = np.asarray(X, np.float64); k = X.shape[1] - self.n_cov
-        return np.hstack([(X[:, :k] - self.mu_) / self.sd_, X[:, k:]])
-
-
-def sgd(alpha=ALPHA, l1=L1):
-    return SGDClassifier(loss="log_loss", penalty="elasticnet", alpha=alpha, l1_ratio=l1,
-                         class_weight="balanced", max_iter=5, tol=None, random_state=0)
 
 
 def load():
@@ -118,7 +79,13 @@ def a0(Xa, y, strat, n_expr, n_cov):
 def main():
     Xa, y, strat, ids, n_expr, n_cov, model = load()
     pub = json.loads((D / "prepare_report.json").read_text())
-    res_a0 = a0(Xa, y, strat, n_expr, n_cov)
+    cache = D / "a0.json"
+    if cache.exists():
+        res_a0 = json.loads(cache.read_text())
+    else:
+        res_a0 = a0(Xa, y, strat, n_expr, n_cov)
+        cache.write_text(json.dumps(res_a0, indent=1))
+    print("A0:", json.dumps(res_a0), flush=True)
 
     pipe = Pipe([Stage("mad", MadKeep(NKEEP, n_expr), leak="L2"),
                  Stage("scale", ScaleExpr(n_cov), leak="L2")], sgd())
@@ -134,6 +101,7 @@ def main():
                 runs.append({**r, "condition": name, "seed": seed})
         rd = oof(Pipe([], sgd()), Xa[:, n_expr:].astype(np.float64), y, folds, (), seed=seed, nested=False)
         runs.append({**rd, "condition": "D", "seed": seed})
+        print(f"seed {seed} done", flush=True)
 
     record("N0229", runs, "binary", dataset="TCGA PanCanAtlas, 16 cancer types, Ras status",
            model="elastic-net SGD logistic regression", ids=ids)

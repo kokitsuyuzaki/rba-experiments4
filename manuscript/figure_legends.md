@@ -37,7 +37,7 @@ without a paper are left blank rather than drawn as zero. (d) The number of pape
 Figure 4 | What the size of the difference travels with. The difference A − B against (a) the number of
 samples, (b) the number of features per sample, (c) the fraction of features the selection step keeps, and (d)
 the number of leakage paths the paper contains. A rank correlation is shown only where at least ten papers
-contribute; otherwise the panel states the count.
+contribute; otherwise the panel states the count, and a panel with no paper reporting the quantity is empty.
 
 ---
 
@@ -48,13 +48,13 @@ rank when corrected, for the papers that put several methods on the same data an
 (b) The margin between the best method and the runner-up before and after correction, with papers whose winner
 changes drawn in red. (c) The share of method pairs whose order swaps, and the share of papers whose best
 method changes. (d) The verdict on each paper's own stated conclusion, by criteria fixed before the results
-were seen.
+were seen; the panel is empty until that adjudication is complete.
 
 ---
 
 ## Figure 6
 
 Figure 6 | Representative papers in full. Each panel shows one paper's whole ladder of conditions for its
-primary comparison: the published order, the conditions that leak in exactly one step, the conditions that
-correct exactly one step, and the fully corrected analysis. The first panels are chosen by the kind of leaking
+primary comparison: the published order, the conditions that correct exactly one step (C), the conditions
+that leave exactly one step leaking (K), and the fully corrected analysis. The first panels are chosen by the kind of leaking
 step and not by how far the number moved; the last two are the largest and the smallest change observed.

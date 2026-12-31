@@ -11,7 +11,7 @@ N0051	10.3389/fimmu.2022.836576	2022	Frontiers in Immunology	auroc_1y	0.735	F3	0
 N0060	10.1016/j.isci.2026.116295	2026	iScience	auroc	0.77	not_attempted		
 N0061	10.1002/1878-0261.70046	2025	Molecular Oncology	prediction error (misclassification rate on the 96-sample test set)	0.0			
 N0063	10.1371/journal.pone.0346063	2026	PLOS One	AUC	0.69			
-N0068	10.1038/s41598-026-35451-3	2026	Scientific Reports	accuracy	0.89		0.854891	0.852446
+N0068	10.1038/s41598-026-35451-3	2026	Scientific Reports	accuracy	0.89	F1	0.854891	0.852446
 N0070	10.1186/s13036-024-00437-0	2024	Journal of Biological Engineering	AUC	0.846			
 N0073	10.1016/j.jgeb.2026.100715	2026	Journal of Genetic Engineering & Biotechnology	balanced accuracy	0.914			
 N0080	10.3390/ijms272210482	2026	International Journal of Molecular Sciences	cindex	0.752			
@@ -29,7 +29,7 @@ N0187	10.3390/cimb48101039	2026	Current Issues in Molecular Biology	AUC	0.98
 N0203	10.3390/genes15030312	2024	Genes	accuracy	1.0			
 N0205	10.1186/s12920-024-01916-5	2024	BMC medical genomics	AUC	0.633			
 N0208	10.1007/s12672-026-04505-3	2026	Discover oncology	AUC	1.0			
-N0209	10.1016/j.isci.2023.108042	2023	iScience	AUC	0.979			
+N0209	10.1016/j.isci.2023.108042	2023	iScience	AUC	0.979		0.932862	0.936395
 N0211	10.3390/s25247503	2025	Sensors (Basel, Switzerland)	accuracy	0.89			
 N0212	10.1016/j.crmeth.2025.101140	2025	Cell reports methods	accuracy	0.97			
 N0218	10.1038/s41591-022-01789-0	2022	Nature medicine	AUC	0.74			

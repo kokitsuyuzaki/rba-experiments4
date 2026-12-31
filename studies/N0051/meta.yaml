@@ -167,7 +167,13 @@ reproduction:
   known_gap: >-
     Refitting the three screens on all 344 patients keeps 379 differentially expressed lncRNAs of 6,386, 166
     after the co-expression filter and 72 at univariate Cox P < 0.05 (the paper: 307 PR-lncRNAs of 4,668, 209
-    differentially expressed, 71 univariate Cox), and the LASSO plus AIC reduction then returns four lncRNAs
+    differentially expressed, 71 univariate Cox). The co-expression filter is where the cascades diverge most:
+    on its own it keeps 2,703 of the 6,386 lncRNAs here, 42%, against the paper's 307 of 4,668, 6.6%. The paper
+    states no transform for the correlation, which is computed here on TPM as deposited; a log transform, a
+    per-gene standardisation or a requirement to correlate with more than one pyroptosis gene would each tighten
+    it, and none was adopted, because picking the variant that lands nearest 307 would be fitting the pipeline to
+    the paper's numbers. The choice is common to every condition and cannot bias the A/B contrast. The LASSO plus
+    AIC reduction then returns four lncRNAs
     (AP003469.2, AC009779.2, AL049840.5, AL117336.2), none of the paper's five. Four of the five fail the
     differential-expression filter; only ZNF232-AS1 passes all three screens, and the LASSO does not pick it.
     The cause is the unreconstructable 4,668-lncRNA starting matrix, not a step of the modelling.

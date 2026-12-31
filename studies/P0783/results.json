@@ -1,0 +1,191 @@
+{
+ "class1": {
+  "dataset": "class1",
+  "n": 6181,
+  "n_pos": 564,
+  "n_features": 39,
+  "n_seeds": 3,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "inner_folds": 3,
+  "k_grid": [
+   1,
+   2,
+   3,
+   5,
+   8,
+   12,
+   16,
+   20,
+   25,
+   30,
+   34,
+   39
+  ],
+  "seconds": 0.2,
+  "published": {
+   "auroc_tuned": 0.781,
+   "auroc_relief_default": 0.765169092,
+   "n_selected": 39
+  },
+  "relief_order_vs_published": {
+   "n_published": 39,
+   "n_features": 39,
+   "identical_prefix": true,
+   "spearman_on_published": 1.0,
+   "overlap_top10": 10,
+   "overlap_top_published": 39,
+   "my_top20": [
+    37,
+    30,
+    25,
+    26,
+    29,
+    28,
+    32,
+    38,
+    36,
+    10,
+    7,
+    13,
+    33,
+    12,
+    34,
+    24,
+    14,
+    18,
+    3,
+    15
+   ],
+   "published_top20": [
+    37,
+    30,
+    25,
+    26,
+    29,
+    28,
+    32,
+    38,
+    36,
+    10,
+    7,
+    13,
+    33,
+    12,
+    34,
+    24,
+    14,
+    18,
+    3,
+    15
+   ]
+  },
+  "auroc_pooled": {
+   "A": 0.7603,
+   "B": 0.7545,
+   "C_relief": 0.7603,
+   "C_tuning": 0.7592
+  },
+  "auroc_fold_mean": {
+   "A": [
+    0.7628,
+    0.7632,
+    0.7538
+   ],
+   "B": [
+    0.7617,
+    0.7545,
+    0.7487
+   ],
+   "C_relief": [
+    0.7628,
+    0.7632,
+    0.7538
+   ],
+   "C_tuning": [
+    0.7639,
+    0.7584,
+    0.7549
+   ]
+  },
+  "chosen_k": {
+   "A": [
+    34,
+    39
+   ],
+   "B": [
+    25,
+    30,
+    34,
+    39
+   ],
+   "C_relief": [
+    34,
+    39
+   ],
+   "C_tuning": [
+    25,
+    34,
+    39
+   ]
+  },
+  "delta_A_minus_B": {
+   "auroc": [
+    0.005799685268168135,
+    -0.0059362476539856854,
+    0.01724561648077365
+   ],
+   "accuracy": [
+    0.003073936256269172,
+    -0.002103219543763135,
+    0.008089305937550528
+   ]
+  },
+  "delta_A_minus_cond": {
+   "B": 0.0058,
+   "C_relief": 0.0,
+   "C_tuning": 0.0011
+  },
+  "selection_stability": {
+   "A": {
+    "n_median": 39.0,
+    "jaccard_between_folds": 0.9410551134689066
+   },
+   "B": {
+    "n_median": 34.0,
+    "jaccard_between_folds": 0.8913033922390726
+   },
+   "C_relief": {
+    "n_median": 39.0,
+    "jaccard_between_folds": 0.9410551134689066
+   },
+   "C_tuning": {
+    "n_median": 34.0,
+    "jaccard_between_folds": 0.878549262322082
+   }
+  },
+  "A0_full_k_sweep": {
+   "best_by_fold_mean": {
+    "k": 39,
+    "auroc_pooled": 0.763221,
+    "auroc_fold_mean": 0.762838,
+    "auroc_fold_sd": 0.033678
+   },
+   "best_by_pooled": {
+    "k": 39,
+    "auroc_pooled": 0.763221,
+    "auroc_fold_mean": 0.762838,
+    "auroc_fold_sd": 0.033678
+   },
+   "auroc_at_published_k": {
+    "k": 39,
+    "auroc_pooled": 0.763221,
+    "auroc_fold_mean": 0.762838,
+    "auroc_fold_sd": 0.033678
+   }
+  }
+ }
+}

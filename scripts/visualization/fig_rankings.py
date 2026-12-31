@@ -57,7 +57,7 @@ def main():
                               marker="o", ms=3)
         ax["margin"].set(xticks=[0, 1], xticklabels=["leaky", "corrected"],
                          ylabel="best minus second best", title="b  Margin at the top")
-        annotate_n(ax["margin"], len(M))
+        annotate_n(ax["margin"], len(M), where=(0.98, 0.93))
 
         # (c) how often the ordering of a pair of methods swaps
         pairs = reversed_pairs = 0

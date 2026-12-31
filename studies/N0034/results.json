@@ -1,0 +1,550 @@
+{
+ "n_samples": 14,
+ "n_melioidosis": 8,
+ "n_other": 6,
+ "r5_samples": [
+  "I001",
+  "M001",
+  "M002",
+  "M006",
+  "M007",
+  "I008",
+  "M008",
+  "I009",
+  "M009",
+  "I010",
+  "M012",
+  "I012",
+  "M014",
+  "I014"
+ ],
+ "r5_pathogens": [
+  "Streptococcus non A,B",
+  "B.pseudomallei",
+  "B.pseudomallei",
+  "B.pseudomallei",
+  "B.pseudomallei",
+  "E.coli",
+  "B.pseudomallei",
+  "Staphylococcus aureus",
+  "B.pseudomallei",
+  "E.coli",
+  "B.pseudomallei",
+  "C.albicans",
+  "B.pseudomallei",
+  "Salmonella spp."
+ ],
+ "n_probes": 48687,
+ "n_detected_in_two_of_14": 13446,
+ "n_selected_all_14": 202,
+ "n_symbols_selected_all_14": 187,
+ "table5_probes_on_chip": 49,
+ "table5_symbols_on_chip": 36,
+ "table5_symbols_recovered": 28,
+ "table5_symbols_recovered_list": [
+  "AIF1",
+  "APOL3",
+  "ASPHD2",
+  "C19orf12",
+  "CD74",
+  "DUSP3",
+  "ELMO2",
+  "FER1L3",
+  "HLA-DMA",
+  "HLA-DMB",
+  "HLA-DRA",
+  "HMFN0839",
+  "LAP3",
+  "MAPBPIP",
+  "MSRB2",
+  "MTHFD2",
+  "PSMA5",
+  "PSMB2",
+  "PSMB8",
+  "PSME2",
+  "RARRES3",
+  "SSB",
+  "STX11",
+  "TMSB10",
+  "UBE2L3",
+  "WARS",
+  "ZAK",
+  "ZNF281"
+ ],
+ "table5_symbols_not_recovered": [
+  "C6orf32",
+  "CFH",
+  "HLA-DPA1",
+  "HLA-DRB3",
+  "IQWD1",
+  "LGALS3BP",
+  "MGC24665",
+  "OLR1"
+ ],
+ "published": {
+  "training_accuracy": 1.0,
+  "test_set_1_accuracy": 0.78,
+  "test_set_2_accuracy": 0.8,
+  "n_classifiers": 37,
+  "n_probes_hu6v2": 40,
+  "claim": "class prediction analysis identified a 37 transcript candidate diagnostic signature that distinguished melioidosis from sepsis caused by other organisms with 100% accuracy in a training set"
+ },
+ "conditions": {
+  "all": {
+   "accuracy": {
+    "A": 0.9285714285714286,
+    "B": 0.8571428571428571,
+    "C_pergene": 0.9285714285714286,
+    "K_pergene": 0.7857142857142857,
+    "C_detect": 0.9285714285714286,
+    "K_detect": 0.8571428571428571,
+    "C_select": 0.7857142857142857,
+    "K_select": 0.9285714285714286,
+    "A0": 0.9285714285714286,
+    "A0_table5": 0.8571428571428571
+   },
+   "correct_of_14": {
+    "A": 13,
+    "B": 12,
+    "C_pergene": 13,
+    "K_pergene": 11,
+    "C_detect": 13,
+    "K_detect": 12,
+    "C_select": 11,
+    "K_select": 13,
+    "A0": 13,
+    "A0_table5": 12
+   },
+   "auroc": {
+    "A": 0.9791666666666667,
+    "B": 0.9479166666666667,
+    "C_pergene": 0.9791666666666667,
+    "K_pergene": 0.9270833333333334,
+    "C_detect": 0.9791666666666667,
+    "K_detect": 0.9479166666666667,
+    "C_select": 0.9270833333333334,
+    "K_select": 0.9791666666666667,
+    "A0": 0.9791666666666667,
+    "A0_table5": 0.9375
+   },
+   "n_selected_median": {
+    "A": 202.0,
+    "B": 175.5,
+    "C_pergene": 202.0,
+    "K_pergene": 175.5,
+    "C_detect": 202.0,
+    "K_detect": 175.5,
+    "C_select": 175.5,
+    "K_select": 202.0,
+    "A0": 205.0,
+    "A0_table5": 49.0
+   },
+   "n_selected_range": {
+    "A": [
+     202,
+     202
+    ],
+    "B": [
+     160,
+     294
+    ],
+    "C_pergene": [
+     202,
+     202
+    ],
+    "K_pergene": [
+     160,
+     294
+    ],
+    "C_detect": [
+     201,
+     202
+    ],
+    "K_detect": [
+     160,
+     294
+    ],
+    "C_select": [
+     160,
+     294
+    ],
+    "K_select": [
+     201,
+     202
+    ],
+    "A0": [
+     205,
+     205
+    ],
+    "A0_table5": [
+     49,
+     49
+    ]
+   },
+   "ci_A_vs_B": {
+    "accuracy": [
+     0.07142857142857151,
+     0.0,
+     0.2142857142857143
+    ],
+    "auroc": [
+     0.03125,
+     0.0,
+     0.12121212121212122
+    ],
+    "balanced_accuracy": [
+     0.08333333333333326,
+     0.0,
+     0.25
+    ]
+   },
+   "ci_A_vs_C": {
+    "pergene": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "detect": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "select": [
+     0.1428571428571429,
+     0.0,
+     0.3571428571428571
+    ]
+   },
+   "confusion_pred_by_true": {
+    "A": [
+     [
+      6,
+      1
+     ],
+     [
+      0,
+      7
+     ]
+    ],
+    "B": [
+     [
+      5,
+      1
+     ],
+     [
+      1,
+      7
+     ]
+    ],
+    "C_pergene": [
+     [
+      6,
+      1
+     ],
+     [
+      0,
+      7
+     ]
+    ],
+    "K_pergene": [
+     [
+      5,
+      2
+     ],
+     [
+      1,
+      6
+     ]
+    ],
+    "C_detect": [
+     [
+      6,
+      1
+     ],
+     [
+      0,
+      7
+     ]
+    ],
+    "K_detect": [
+     [
+      5,
+      1
+     ],
+     [
+      1,
+      7
+     ]
+    ],
+    "C_select": [
+     [
+      5,
+      2
+     ],
+     [
+      1,
+      6
+     ]
+    ],
+    "K_select": [
+     [
+      6,
+      1
+     ],
+     [
+      0,
+      7
+     ]
+    ],
+    "A0": [
+     [
+      6,
+      1
+     ],
+     [
+      0,
+      7
+     ]
+    ],
+    "A0_table5": [
+     [
+      6,
+      2
+     ],
+     [
+      0,
+      6
+     ]
+    ]
+   }
+  },
+  "top40": {
+   "accuracy": {
+    "A": 0.9285714285714286,
+    "B": 0.9285714285714286,
+    "C_pergene": 0.9285714285714286,
+    "K_pergene": 0.9285714285714286,
+    "C_detect": 0.9285714285714286,
+    "K_detect": 0.9285714285714286,
+    "C_select": 0.9285714285714286,
+    "K_select": 0.9285714285714286,
+    "A0": 0.9285714285714286,
+    "A0_table5": 0.8571428571428571
+   },
+   "correct_of_14": {
+    "A": 13,
+    "B": 13,
+    "C_pergene": 13,
+    "K_pergene": 13,
+    "C_detect": 13,
+    "K_detect": 13,
+    "C_select": 13,
+    "K_select": 13,
+    "A0": 13,
+    "A0_table5": 12
+   },
+   "auroc": {
+    "A": 1.0,
+    "B": 0.96875,
+    "C_pergene": 1.0,
+    "K_pergene": 0.9791666666666667,
+    "C_detect": 1.0,
+    "K_detect": 0.96875,
+    "C_select": 0.9166666666666667,
+    "K_select": 1.0,
+    "A0": 0.9895833333333334,
+    "A0_table5": 0.9375
+   },
+   "n_selected_median": {
+    "A": 40.0,
+    "B": 40.0,
+    "C_pergene": 40.0,
+    "K_pergene": 40.0,
+    "C_detect": 40.0,
+    "K_detect": 40.0,
+    "C_select": 40.0,
+    "K_select": 40.0,
+    "A0": 40.0,
+    "A0_table5": 49.0
+   },
+   "n_selected_range": {
+    "A": [
+     40,
+     40
+    ],
+    "B": [
+     40,
+     40
+    ],
+    "C_pergene": [
+     40,
+     40
+    ],
+    "K_pergene": [
+     40,
+     40
+    ],
+    "C_detect": [
+     40,
+     40
+    ],
+    "K_detect": [
+     40,
+     40
+    ],
+    "C_select": [
+     40,
+     40
+    ],
+    "K_select": [
+     40,
+     40
+    ],
+    "A0": [
+     40,
+     40
+    ],
+    "A0_table5": [
+     49,
+     49
+    ]
+   },
+   "ci_A_vs_B": {
+    "accuracy": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "auroc": [
+     0.03125,
+     0.0,
+     0.13340909090909092
+    ],
+    "balanced_accuracy": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "ci_A_vs_C": {
+    "pergene": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "detect": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "select": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "confusion_pred_by_true": {
+    "A": [
+     [
+      6,
+      1
+     ],
+     [
+      0,
+      7
+     ]
+    ],
+    "B": [
+     [
+      6,
+      1
+     ],
+     [
+      0,
+      7
+     ]
+    ],
+    "C_pergene": [
+     [
+      6,
+      1
+     ],
+     [
+      0,
+      7
+     ]
+    ],
+    "K_pergene": [
+     [
+      6,
+      1
+     ],
+     [
+      0,
+      7
+     ]
+    ],
+    "C_detect": [
+     [
+      6,
+      1
+     ],
+     [
+      0,
+      7
+     ]
+    ],
+    "K_detect": [
+     [
+      6,
+      1
+     ],
+     [
+      0,
+      7
+     ]
+    ],
+    "C_select": [
+     [
+      6,
+      1
+     ],
+     [
+      0,
+      7
+     ]
+    ],
+    "K_select": [
+     [
+      6,
+      1
+     ],
+     [
+      0,
+      7
+     ]
+    ],
+    "A0": [
+     [
+      6,
+      1
+     ],
+     [
+      0,
+      7
+     ]
+    ],
+    "A0_table5": [
+     [
+      6,
+      2
+     ],
+     [
+      0,
+      6
+     ]
+    ]
+   }
+  }
+ }
+}

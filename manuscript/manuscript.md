@@ -13,15 +13,19 @@ tensor factorisation, synthetic over-sampling — are often fitted on an entire 
 so that every held-out sample has already shaped the features and the coordinate system in which it is later
 predicted. How far this moves the numbers in the published life-science literature is not known. We searched the
 open full text of 18,509 papers, read 17,329 of them by machine, triaged 280 by hand and
-rebuilt 18 benchmarks from their own deposited data, comparing the authors' order of operations with
+rebuilt 19 benchmarks from their own deposited data, comparing the authors' order of operations with
 an otherwise identical analysis in which every fitted step is confined to the training part of each outer fold.
 The two runs share samples, folds, seeds, algorithms, hyperparameter grids, search budgets and metrics, so the
-difference between them is attributable to the order alone, and single-step conditions separate the contribution
-of each step. Across the papers rebuilt so far the correction moves the headline accuracy-type result by a median
+only thing that differs between them is where each fitted step was fitted — with one documented exception, that a
+paper which chose a quantity on its reported folds has that choice made by an inner cross-validation in the
+corrected run. Single-step conditions separate the contribution of each step. Across the papers rebuilt so far the correction moves the headline accuracy-type result by a median
 of 0.0 points (interquartile range 0.0 to 1.5) and the area under the ROC
-curve by a median of 0.6 points (0.2 to 2.3), with the largest single change
-19.0 points; 69% of papers move by less than two points and
-25% by more. The effect is therefore neither universal nor negligible, and its size is a
+curve by a median of 0.4 points (-0.4 to 1.9), with the largest single change
+19.0 points. Of the 17 papers with a representative comparison,
+65% move by less than two points, 24% fall by more and
+12% improve by more. Among the 4 papers that put several methods on one
+dataset and metric, 31% of method pairs (147 of 474) change
+order and the best method changes in 12 of 42 comparisons. The effect is therefore neither universal nor negligible, and its size is a
 property of the individual analysis rather than of the leakage path alone. This is an interim report: the audit
 continues, and every number here is regenerated from the deposited tables.
 
@@ -70,17 +74,21 @@ Twelve full-text queries over six publication periods returned 36,619 records, 1
 identifier and normalised title and removing reviews, editorials, letters, comments, errata and retractions. Full
 text was retrieved for 17,329 of them. A sentence-level screen for a fitted step placed before, or applied
 across, the evaluation split flagged 3,271 papers for reading. Of the 280 read in full
-so far, 42 were eligible, 226 were excluded and 12 could not be decided. The
-dominant reasons for exclusion were not access but design and reporting: OTHER 72; DATA_REQUEST 46; NO_CV_METRIC 37; LEAK_ABSENT 34; DATA_NONPUBLIC 24; METHOD_UNDERSPECIFIED 7; LEAK_UNCERTAIN 5; RAW_MISSING 5 (Figure 1a; Supplementary
-Table S9).
+so far, 42 were eligible, 226 were excluded and 12 could not be decided. Access was not the main obstacle. The
+largest single group, 70 papers, were method, tool or benchmark papers rather than applied
+analyses; 37 reported no out-of-sample estimate at all, because every performance figure
+was computed on the same samples used to select the features, leaving nothing to correct;
+34 turned out to handle the step correctly. Access accounted for 46
+papers whose data require an application we did not make and 24 with no public data at
+all. The full breakdown is in Supplementary Table S9.
 
 <!-- FIGURE 1 -->
 
-In particular, a large group of papers report every performance figure on the same samples used to
-select the features, with no split at all, so there is no out-of-sample estimate to correct.
-
-58 papers are in the ledger with their evidence recorded, and 18 have been rebuilt and
-evaluated end to end, spanning 18 fields. Availability decided which papers reached this stage, and the
+The study ledger holds 58 papers with their evidence recorded — the eligible papers from the triage
+together with the seed candidates and the special cases carried from the start of the project — and
+19 of them have been rebuilt and evaluated end to end, across 10 fields. Of
+those, 4 reproduce the published analysis from the authors' own code, 5 from the
+text alone and 7 only in part, which is recorded per paper in Supplementary Table S5. Availability decided which papers reached this stage, and the
 set is therefore purposive: it supports statements about how much the numbers move in the analyses we could
 rebuild, and not an estimate of how common leakage is in the literature.
 
@@ -92,34 +100,39 @@ Figure 2 shows every rebuilt paper as a pair: the value under the authors' order
 the same analysis confines each fitted step to the training folds. Differences are reported so that a positive
 value means the corrected run performed worse, and metric families are never pooled. For accuracy-type metrics the
 median difference is 0.0 points over 9 papers (interquartile range 0.0 to
-1.5, largest 19.0); for the area under the ROC curve it is 0.6 points
-over 5 papers (0.2 to 2.3, largest 19.6).
+1.5, largest 19.0); for the area under the ROC curve it is 0.4 points
+over 6 papers (-0.4 to 1.9, largest 19.6).
 
-Pooling only the direction of the change, 25% of papers fell by more than two points,
-69% stayed within two points and 6% improved by more than two points.
+Pooling only the direction of the change, over the 17 papers with a representative comparison,
+24% fell by more than two points, 65% stayed within two points and
+12% improved by more than two points.
 Widening the band to five points leaves 12% dropped and 88% unchanged;
-narrowing it to one point leaves 31% dropped and 56% unchanged. The
+narrowing it to one point leaves 29% dropped and 59% unchanged. The
 distribution is strongly right-skewed: most corrections change little, and a minority change a great deal.
 
 ### Which step is responsible
 
 <!-- FIGURE 3 -->
 
-916 single-step conditions across 21 distinct steps separate the contribution of
-each fitted step from their joint effect (Figure 3). Steps are grouped by what they are allowed to see. The
-largest single-step effects come from batch correction and from scaling or normalisation fitted across the whole
-cohort, not only from supervised feature selection, which is the path the methodological literature emphasises.
-Where several paths coexist, their effects are not additive, and the single-step conditions are reported alongside
-the joint difference rather than summed.
+936 single-step conditions, covering 21 named steps that fall into
+10 families, separate the contribution of each fitted step from their joint effect
+(Figure 3). Steps are grouped by what they are allowed to see. The largest single-step effects we have measured
+come from batch correction and from scaling or normalisation fitted across the whole cohort, rather than from
+supervised feature selection, which is the path the methodological literature emphasises — but each of those
+cells rests on one or two papers, as Figure 3d shows, and the comparison between step families is not yet
+supported. Where several paths coexist their effects are not additive, so the single-step conditions are
+reported alongside the joint difference and never summed.
 
 ### What the size of the change travels with
 
 <!-- FIGURE 4 -->
 
-Figure 4 relates each paper's difference to the number of samples, the number of features per sample, the fraction
-of features kept by the selection step, and the number of coexisting leakage paths. With 16 papers
-rebuilt, the associations are not yet estimated; the plan fixes a minimum of ten papers per association and the
-panels state the count rather than showing a correlation that the data cannot support.
+Figure 4 relates each paper's difference to the number of samples, the number of features per sample, the
+fraction of features kept by the selection step, and the number of coexisting leakage paths. The plan requires
+at least ten papers before an association is estimated at all; panels that clear it carry a rank correlation and
+panels that do not state the count instead, and one panel is empty because no rebuilt paper has yet recorded the
+number of features its selection step kept. At this size every one of these estimates is provisional, and none
+is used to support a claim in this report.
 
 ### Decompositions, and the cases with no corrected analysis
 
@@ -154,10 +167,16 @@ assumed that every correction lowers a number would have drawn the wrong conclus
 
 <!-- FIGURE 6 -->
 
-Figure 5 asks what happens to the comparisons that the papers rest on: the rank of each method, the margin between
-the best method and the runner-up, and the verdict on each paper's own stated conclusion by criteria fixed before
-the results were seen. Figure 6 shows the full ladder of conditions for representative papers, one per kind of
-leaking step together with the largest and the smallest change observed.
+Rankings move more than the headline numbers do. Among the 4 papers that compare several methods
+on one dataset and metric, 147 of 474 method pairs (31%)
+swap order when the leakage is corrected, and the best method changes in 12 of
+42 comparisons (29%). A method can therefore lose its place in a benchmark
+without the published accuracy of any single method changing much, which is the part of this result that bears
+on how benchmarks are read. Figure 5a and 5b show where each method lands and what happens to the margin at the
+top. The verdict on each paper's own stated conclusion is adjudicated separately, by criteria fixed before the
+results were seen; that adjudication is not complete for the papers rebuilt so far and Figure 5d is empty until
+it is. Figure 6 shows the full ladder of conditions for representative papers, one per kind of leaking step
+together with the largest and the smallest change observed.
 
 ## Discussion
 
