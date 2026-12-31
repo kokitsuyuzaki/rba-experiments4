@@ -1,38 +1,49 @@
-"""Every studies/<ID>/ folder has its own `pipeline.py`.
+"""Make the per-study test modules coexist in one pytest session.
 
-Each study's test module prepends its own study folder to sys.path and then does `from pipeline import ...`.
-Without help, the first test module collected owns the name `pipeline` in sys.modules and every later study's
-test imports the wrong file, which makes the whole suite fail to collect as soon as two studies have tests.
+Every studies/<ID>/ folder has its own `pipeline.py`, and each study's test module prepends its own study
+folder to sys.path and then does `from pipeline import ...`. With more than one such module in a session two
+things go wrong, and both are fixed here:
 
-This drops the name before each test module is imported, so each `from pipeline import ...` resolves against
-the study folder that module has just prepended; it remembers which module object each test file ended up
-with, and puts that one back in sys.modules while that file's tests run, so a `from pipeline import ...`
-inside a test body still sees its own study's module.
+1. The first module collected owns the name `pipeline` in sys.modules, so every later study's test imports
+   the wrong file and the session fails to collect. The name is therefore dropped before each test module is
+   imported, and the module object each test file bound to is put back while that file's tests run, so a
+   `from pipeline import ...` inside a test body also sees its own study's module.
+2. sys.path ends up ordered by collection, so the study folder in front belongs to whichever module was
+   collected last. A joblib/loky worker started by a test pickles a stage by its qualified name
+   `pipeline.<Class>` and re-imports `pipeline` from that front folder, which is then the wrong study. The
+   running test file's own study folder is therefore moved to the front of sys.path before each test.
+
+Nothing here changes what any test asserts; it only makes each module see the study folder it asked for.
 """
+import re
 import sys
+from pathlib import Path
 
-_OWNED = {}          # test file -> the pipeline module it imported
-
-
-def _key(path):
-    return str(path)
+ROOT = Path(__file__).resolve().parents[1]
+_OWNED = {}          # test file nodeid -> the pipeline module it imported
 
 
 def pytest_collectstart(collector):
     """Fires immediately before a collector imports its module."""
-    if _key(getattr(collector, "path", "")).endswith(".py"):
+    if str(getattr(collector, "path", "")).endswith(".py"):
         sys.modules.pop("pipeline", None)
 
 
 def pytest_collectreport(report):
     """After a test file has been imported, remember the pipeline module it bound to."""
-    nid = report.nodeid
-    if nid.endswith(".py") and "pipeline" in sys.modules:
-        _OWNED[nid] = sys.modules["pipeline"]
+    if report.nodeid.endswith(".py") and "pipeline" in sys.modules:
+        _OWNED[report.nodeid] = sys.modules["pipeline"]
 
 
 def pytest_runtest_setup(item):
-    """Put that file's own pipeline module back before its tests run."""
+    """Put this file's own study folder first on sys.path and its own pipeline module back in sys.modules."""
+    m = re.fullmatch(r"test_(.+)\.py", Path(str(item.path)).name)
+    if m:
+        d = ROOT / "studies" / m.group(1)
+        if d.is_dir():
+            s = str(d)
+            while s in sys.path: sys.path.remove(s)
+            sys.path.insert(0, s)
     for nid, mod in _OWNED.items():
         if item.nodeid.startswith(nid + "::"):
             sys.modules["pipeline"] = mod

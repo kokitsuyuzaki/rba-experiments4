@@ -51,12 +51,20 @@ leakage:
     E1 for the leak itself, which the paper states three times in plain words, including once as a volunteered
     limitation. The released code contradicts those sentences; that contradiction is recorded separately below
     and is NOT resolved - see attribution.
+  quotes_note: >-
+    Quotations are verbatim except that typeset mathematics and punctuation are transliterated to ASCII
+    (ell -> l, the set symbol and superscripts of a tensor space -> "in R^(a x b x c)", <= for the
+    inequality sign, straight for curly quotation marks and apostrophes), and elisions are marked with
+    "...". Each elided segment was checked against the article text word for word.
   quotes:
     - section: "2.4 Multi-site data harmonization"
       text: "The batch-effect correction tool \u201cComBat\u201d was employed to harmonize between-site and between-protocol variations in structural and diffusion metrics ... Prior to pipeline construction (Section 2.6), multi-site ROI, age, and sex differences were minimized using the ComBat technique."
     - section: "2.7 Pipeline performance evaluation"
       text: "More specifically, given an M \u00d7 N ComBat-harmonized and imbalance corrected ROI data matrix, where M (row) is the total number of participants and N (column) is the number of ROI variables ... the following steps were sequentially applied: 1) The rows of the data and group label matrices were randomly shuffled together ... A 80/20 percent stratified (based on group label) partition split was then applied to the matrices"
-      note: the harmonised matrix is the thing that is then split, so harmonisation precedes the split
+      note: >-
+        The harmonised matrix is the thing that is then split, so harmonisation precedes the split.
+        Quoted from the article text with the elisions marked; the JATS XML runs the numbered list
+        together as "applied:1)The rows", and the spacing here follows the typeset article.
     - section: "4.6 Model features / Limitations (run-in heading)"
       text: "First, because ComBat is applied to the entire data set, and then split into a train, validation, and test dataset, a bias is likely introduced into the classification pipeline. More specifically, because the harmonization parameters learned by ComBat included the test data, the test data is not completely unseen which may slightly enhance classification performance."
       note: the authors' own statement of the leak and of its expected direction
@@ -103,6 +111,20 @@ leakage:
       lines: "98-99"
       text: "vc = self.X[\"combined\"].value_counts().loc[lambda x: x>9].index.tolist()\n\t\tself.X = self.X.loc[self.X[\"combined\"].isin(vc)]"
       note: an undocumented cohort filter (drop every label-by-site group of ten or fewer) that the paper does not mention
+    - file: manage_files.py / run_enigma.ipynb
+      lines: "17 (cell 1 documents it)"
+      text: "self.hmz = int(input(\"hmz :\"))"
+      note: >-
+        the notebook documents hmz as "Harmonize with neuroCombat (0=No or 1=Yes)", but self.hmz is read and
+        then never used anywhere in the repository, not even in an output filename; the released pipeline always
+        harmonises and offers no way to turn it off. A dead switch, and a further sign of a mid-development
+        snapshot rather than the analysis state.
+    - file: manage_files.py
+      lines: "15, 24"
+      text: "self.sdx = int(input(\"sdx :\"))\n\t\tself.predict, self.predict_val = (\"ENGEL\",1) if self.egl == 1 else (\"SDx\",self.sdx)"
+      note: >-
+        the driver selects a single SDx value, so the paper's "all patients with TLE" (SDx 3 and 4 together) is
+        not reachable through the released code at all
     - file: SVCModel.py
       lines: "15"
       text: "self.grid_dict = { 'classifier__C': [ 0.1, 0.25, 0.5, 0.7, 0.9, 1.0, 1.1, 1.5, 2.0  ] }"
@@ -208,8 +230,10 @@ reproduction:
     - >-
       ComBatSite.fit in pipeline.py substitutes the unshrunk gamma (the batch's standardised mean) and delta
       (one) for a batch holding a single row, where rba4.steps.ComBat divides by zero and returns NaN; and an
-      unseen site at transform time is left unadjusted rather than raising. With the filter above, neither case
-      arises in any condition reported here (n_singleton_batches_ and n_unseen_ are recorded in results.json).
+      unseen site at transform time is left unadjusted rather than raising. With the filter above neither case
+      arises in any condition reported here: results.json:site_coverage gives, per task and over all 20
+      repetitions, the smallest site in the cohort, the smallest site in the training split, and the sites
+      absent from the training split (none).
   combat_implementation_check: >-
     rba4.steps.ComBat and the authors' neurocombat_sklearn.CombatModel, fitted on the same structural cohort
     with the same batch and covariates, differ by at most 5.3e-7 of a standard deviation (fidelity.json).

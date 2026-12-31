@@ -47,6 +47,11 @@ leakage:
     held-out patient, and the held-out patient enters by a genuine out-of-sample projection onto the
     training-only location vectors. Component count and every hyperparameter are fixed, not tuned inside the
     loop, and no feature filtering of any kind is applied. This is a negative control.
+  quotes_note: >-
+    Quotations are verbatim except that typeset mathematics and punctuation are transliterated to ASCII
+    (ell -> l, the set symbol and superscripts of a tensor space -> "in R^(a x b x c)", <= for the
+    inequality sign, straight for curly quotation marks and apostrophes), and elisions are marked with
+    "...". Each elided segment was checked against the article text word for word.
   quotes:
     - section: "STAR Methods / Classification cross-validation"
       text: "Leave-one-out cross-validation was used to verify the robustness of the classification. For each of the 21 patients in the full tensor dataset, the tensor scaling and HOSVD were applied to the subtensor with that patient's data removed. The SVM or STM classifier was then trained using the projections from the HOSVD with the 20 remaining patients. After training, the classifier was tested on the patient that was removed and the additional leiomyoma datasets not included in the full training tensor."
@@ -126,8 +131,10 @@ leakage:
         would be an L3 leak. The code shows it means that both conditions were kept in the tensor, not that all
         patients were: lines 266 and 269 take norm_proj[1,:,:,:], the leiomyoma condition of the 20 TRAINING
         patients, from the same per-split decomposition, and line 342 tests on X_test[1], the held-out patient's
-        own leiomyoma sample projected out of sample. The Results agree - "the classifier correctly predicted
-        the MED12 mutation status of the 20 training, 1 left-out validation, and 7 additional test samples".
+        own leiomyoma sample projected out of sample. The Results agree - "correctly predicted the MED12 mutation
+        status of the 20 training, 1 left-out validation, and 7 additional test samples; for one CV step, only
+        one test sample was misclassified" - against the separate full-tensor sentence "correctly predicted the
+        MED12 mutation status of the 21 training and 7 test samples", which is the non-cross-validated fit.
     - section: "Results / Epigenomic alterations accurately classify leiomyoma subtypes"
       text: "We next examined the classification ability of a single histone modification projected onto the HOSVD location vectors obtained from the full data tensor (STAR Methods)."
       evidence_level: E3

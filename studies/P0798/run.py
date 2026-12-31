@@ -25,6 +25,7 @@ from sklearn.metrics import matthews_corrcoef, accuracy_score, recall_score
 from sklearn.model_selection import cross_validate, StratifiedKFold, train_test_split
 from sklearn.metrics import make_scorer
 from imblearn.over_sampling import RandomOverSampler
+from joblib import Parallel, delayed
 from rba4 import Pipe, Stage, Oversample, run_conditions, splits, evaluate, record, paired_ci, summarise
 from pipeline import VarThresh
 
@@ -113,12 +114,16 @@ for tag, runs in all_runs.items():
         v = [matthews_corrcoef(r["y"][r["fold"] == f], r["pred"][r["fold"] == f]) for f in np.unique(r["fold"])]
         fm.setdefault(r["condition"], []).append(float(np.mean(v)))
     conds = sorted(piv.index)
+    # paired bootstrap (analysis_plan.md section 6: sample-level, 1000 resamples); the calls are independent
+    jobs = [("ci", f"{m}_A_vs_B", "A", m) for m in ("mcc", "accuracy", "auroc")] + \
+           [("ci_vs_B", f"{c}_vs_B_mcc", c, "mcc") for c in conds if c != "B"]
+    vals = Parallel(8)(delayed(paired_ci)(runs, m, "binary", a, "B") for _, _, a, m in jobs)
     res[tag] = dict(
         pooled={c: {m: float(piv.loc[c, m]) for m in piv.columns} for c in conds},
         fold_mean_mcc={c: float(np.mean(v)) for c, v in fm.items()},
         n_features_kept_per_fold={c: None for c in []},
-        ci={f"{m}_A_vs_B": list(map(float, paired_ci(runs, m))) for m in ("mcc", "accuracy", "auroc")},
-        ci_vs_B={f"{c}_vs_B_mcc": list(map(float, paired_ci(runs, "mcc", a=c, b="B"))) for c in conds if c != "B"},
+        ci={k: list(map(float, v)) for (g, k, _, _), v in zip(jobs, vals) if g == "ci"},
+        ci_vs_B={k: list(map(float, v)) for (g, k, _, _), v in zip(jobs, vals) if g == "ci_vs_B"},
     )
     # how many features each condition keeps, and how unstable the kept set is between folds
     sel = {}

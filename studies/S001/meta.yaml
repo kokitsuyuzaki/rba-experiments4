@@ -37,6 +37,11 @@ leakage:
     NO_OOS_EXTENSION. Every stage of the validated pipeline is fitted on all 144 samples, and - decisively - the
     discriminant feature of a sample is a deterministic function of that sample's own class label, so no
     held-out sample can be placed in a training-only feature space without being told the thing to be predicted.
+  quotes_note: >-
+    Quotations are verbatim except that typeset mathematics and punctuation are transliterated to ASCII
+    (ell -> l, the set symbol and superscripts of a tensor space -> "in R^(a x b x c)", <= for the
+    inequality sign, straight for curly quotation marks and apostrophes), and elisions are marked with
+    "...". Each elided segment was checked against the article text word for word.
   quotes:
     - section: "2.6. TD-Based Unsupervised FE"
       text: "For real data, xijkm in R^(N x 24 x 2 x 3) represents the averaged value of the ith interval of the jth omics measurement group of the kth tissue (k=1: tumor, k=2: normal prostate) of the mth biological replicates (1<=m<=3)."

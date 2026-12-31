@@ -14,7 +14,7 @@ data:
   n_features: ""
   target: "faller vs non-faller in the last year, from the GSTRIDE column \"Falls during the last year - prior to test (YES/NO)\""
   download_ok: "partial"
-  download_bytes: 254164
+  download_bytes: 1315523521
 code:
   url: ""
   note: "no code or repository is given"

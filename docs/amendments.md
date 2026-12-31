@@ -48,3 +48,50 @@ with the paper's hyperparameters took 81 s against a nominal few seconds):
 3. The spatial-dependence conditions (A_state, B_state, folds grouped by state) use 5 repetitions.
 
 The main A-versus-B comparison keeps the 20 repetitions of §6.
+
+## 2026-12-31 — S001, S002, S003: three adjudication cases, recorded by the study agent
+
+Results seen at the time of writing: for S002, the structural TLE-HS-versus-HC conditions of a first run on the
+paper's own unfiltered cohort (A accuracy 0.661, B 0.703, no-harmonisation baseline 0.773); for S001 and S003
+no conditions exist to have seen. Nothing in the conditions, the metrics or the selection rules changes.
+
+**S001 (10.3390/genes11121493).** No condition was run and none is definable. The tensor's modes *are* the
+outcome: the sixteen classes are the pairs (multiomics measurement group, tissue), and the tissue is mode k of
+x(i,j,k,m) in R^(123817 x 24 x 2 x 3), so the discriminant feature u(1,j) u(2,k) u(1,m) of a held-out sample
+needs that sample's own tissue index k* and measurement-group index j* — that is, its label. There is no sample
+mode along which one sample can be removed and projected back; a "sample" is a cell of a 24 x 2 x 3 index grid.
+Reason code `NO_OOS_EXTENSION`, with `CODE_MISSING` secondary, conclusion `Not_assessable` by §9. The 49 GB
+GSE130408 archive was deliberately not downloaded: an A0 reproduction with no definable B to compare it against
+would not answer the question. The finding is checked instead against the paper's own Tables 2, 7 and 8 and
+against the algebra of a two-level tensor mode (`studies/S001/structure_check.py`).
+
+**S002 (10.1016/j.nicl.2021.102765).** Conditions A, B, K_scale, K_both and D were run. Five deviations:
+
+1. The C grid is the nine values of the released `SVCModel.py`, not the thirty-nine of §2.6.3, to keep one
+   condition inside the hour. The grid is identical in every condition.
+2. The chosen C is refitted on the whole 80% split, where §2.7 step 3 keeps the best of the ten fold-pipelines.
+3. Twenty repetitions, not the paper's one thousand (§6 of the plan).
+4. The released cohort filter of `enigma_data.partition` (keep only label-by-site groups of more than nine; the
+   paper does not mention it) is applied to the lateralisation and diffusion tasks, where without it a site
+   contributes a single participant or misses the training split altogether and parametric ComBat has nothing to
+   estimate. The primary structural task is reported both without the filter — the paper's own 336 + 336 — and
+   with it, as separate dataset rows.
+5. `ComBatSite.fit` in `studies/S002/pipeline.py` substitutes the unshrunk gamma and delta for a batch holding a
+   single row, where `rba4.steps.ComBat` divides by zero and returns NaN (the within-batch variance estimate is
+   then the constant 1 for every feature, so its variance across features is zero and the empirical-Bayes prior
+   parameters blow up). That is a latent bug in the shared library; it was left for the coordinator rather than
+   patched here, because other studies were running against `scripts/rba4/` at the time.
+
+The attribution question the paper poses — whether the published numbers came from the whole-cohort ComBat its
+text describes three times, or the in-fold ComBat its released pipeline implements — is recorded as **not
+established** (`LEAK_UNCERTAIN`, `leakage.attribution.held: true`): the only released snapshot was pushed
+2020-11-19, two months before the article was submitted and eight before the accepted revision, and it
+contradicts the text in four further checkable respects. The A/B pair is still run, because the input matrices
+are public and both candidate fit scopes are well defined. The measured levels are not treated as evidence
+about which version ran.
+
+**S003 (10.1016/j.celrep.2021.108927).** No condition was run, by step 2 of the brief: the scaling and the HOSVD
+are refitted on the sub-tensor that excludes the held-out patient, and that patient enters by a genuine
+out-of-sample projection onto the training location vectors. Reason code `LEAK_ABSENT`, evidence level `E5`,
+conclusion `Maintained`. Two sentences of the paper would, read literally, describe a representation-learning
+leak that the released code does not contain; both are recorded under `leakage.text_code_discrepancies`.

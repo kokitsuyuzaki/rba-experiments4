@@ -25,7 +25,7 @@ code:
     README; the repository contains no data, so the released code can settle the order of operations but the
     matrix must come from the supplementary file
 leakage:
-  classes: [L1, L2, L6]
+  classes: [L1, L2]
   evidence_level: E1
   quotes:
     - section: Results and discussion
@@ -44,10 +44,14 @@ leakage:
     L2: >-
       StandardScaler was fitted on the transposed combined matrix before the split, so each protein's
       centring and scaling used the test samples' intensities
-    L6: >-
-      the grid search over n_estimators, max_depth, min_samples_split and min_samples_leaf used 3-fold
-      cross-validation on the same data, and "The best hyperparameters and the highest accuracy were reported"
   not_leakage:
+    - >-
+      L6 was claimed at triage and is withdrawn: the released `Code3_basic_ML.py` calls
+      `grid_search.fit(X_train, y_train)`, so the search over n_estimators, max_depth, min_samples_split and
+      min_samples_leaf runs on the training 70 % only. The sentence "The best hyperparameters and the highest
+      accuracy were reported" refers to the search's own cross-validation score; the accuracy of Table 2 is the
+      held-out test accuracy (this audit reproduces 0.5625, not the search's 0.4915), so the reporting
+      cross-validation was not used to pick the model.
     - >-
       the PCA and LDA arms are alternative dimensionality reducers for the same classifier, not
       visualisation-only steps, so they carry the same L3-style path and are treated as comparison

@@ -89,8 +89,10 @@ Out of context this says the MED12 classification used a 21-patient decompositio
 *conditions* were kept in the tensor — the parenthetical is doing that work. Lines 266 and 269 take
 `norm_proj[1,:,:,:]`, the leiomyoma condition of the 20 **training** patients, from the same per-split
 decomposition, and line 342 tests on `X_test[1]`, the held-out patient's own leiomyoma sample projected out of
-sample. The Results agree: "the classifier correctly predicted the MED12 mutation status of the 20 training, 1
-left-out validation, and 7 additional test samples."
+sample. The Results agree: "correctly predicted the MED12 mutation status of the 20 training, 1 left-out
+validation, and 7 additional test samples; for one CV step, only one test sample was misclassified". The
+separate full-tensor sentence, "correctly predicted the MED12 mutation status of the 21 training and 7 test
+samples", is the non-cross-validated fit and says 21, which is the distinction the code keeps.
 
 > Results: "We next examined the classification ability of a single histone modification projected onto the
 > HOSVD location vectors obtained from the full data tensor (STAR Methods)."

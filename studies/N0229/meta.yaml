@@ -13,8 +13,8 @@ data:
   n_samples: 9075
   n_features: 8000
   target: "Ras pathway activation (gain-of-function mutation or copy gain in KRAS, NRAS or HRAS; loss in NF1)"
-  download_ok: ""
-  download_bytes: ""
+  download_ok: "yes"
+  download_bytes: 2662977403
 code:
   url: "https://github.com/greenelab/pancancer"
   note: "the published analysis pipeline, including the MAD filter"

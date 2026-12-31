@@ -32,7 +32,7 @@ code:
     equal-width binning discretisation; the DEG and clustering steps name limma-style differential expression,
     STRING and MCL.
 leakage:
-  classes: [L1, L2, L5]
+  classes: [L2, L5]
   evidence_level: E1
   quotes:
     - section: "Diagnostic classifiers"
@@ -51,13 +51,17 @@ leakage:
     L2: |
       The equal-width three-interval binning of each gene is computed over all samples of the dataset, so the two
       cut points applied to a held-out sample were fixed using that sample's own expression value.
-    L1: |
-      For GSE156063 only: 19 of the 52 descriptor genes were selected as down-regulated in the low-viral-load
-      class of GSE156063 itself. Viral load is derived from the SARS-CoV-2 status that the diagnostic classifier
-      predicts, so the labels of the samples later held out took part in choosing the features.
   not_leakage:
     - |
-      The remaining 33 descriptor genes come from differential expression on GSE151513, GSE158930, GSE148729,
+      L1 was claimed at triage and is withdrawn. The supplementary sheet
+      DEGs.xlsx/'6_CLASSIFIER_Descriptors_Enrich' lists the seven per-dataset fingerprint sets whose union the 52
+      descriptors are. The union of the six sets derived from cohorts other than GSE156063 (GSE151513 23,
+      GSE158930 33, GSE148729 38, GSE152075 26, GSE166190 28, GSE161731 22 genes) is already exactly the same 52
+      genes, and no gene is contributed by the GSE156063 experiment alone. The descriptor set therefore does not
+      depend on any GSE156063 label, and the supervised-selection path is empty. prepare.py checks this and
+      run.py also reports the conditions restricted to the 33 descriptors that no GSE156063 set contains at all.
+    - |
+      The remaining descriptor genes come from differential expression on GSE151513, GSE158930, GSE148729,
       GSE152075, GSE166190 and GSE161731, which are different cohorts from the evaluation datasets; for the other
       six evaluation datasets the gene set is an externally fixed panel and is not a leak.
     - The MCL clustering and STRING enrichment of the 52 genes are descriptive and are not used by the classifiers.
