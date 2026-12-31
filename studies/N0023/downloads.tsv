@@ -1,0 +1,7 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0023	GE-71_Data_Summary_Table.csv	https://physionet.org/files/cerebral-vasoreg-diabetes/1.0.0/Data_Description/GE-71_Data_Summary_Table.csv	132386	42b03eca822be7aafabbec38e947ab67561ef94f7f16dc706c02be920047ad0e	2026-12-31T00:26:56+00:00	ok
+N0023	GE-71_Files_Per_Subject.csv	https://physionet.org/files/cerebral-vasoreg-diabetes/1.0.0/Data_Description/GE-71_Files_Per_Subject.csv	2058	3233aa709fa5631f7fa381e4dc82de4ed4b82bd991de878521e76d3b85335fd9	2026-12-31T00:26:55+00:00	ok
+N0023	GE-71_File_and_channels.csv	https://physionet.org/files/cerebral-vasoreg-diabetes/1.0.0/Data_Description/GE-71_File_and_channels.csv	9047	6ef8178e8fd751b3da342ec4fa30b92fd4aa103cab06b9a31d34172e43552606	2026-12-31T00:26:55+00:00	ok
+N0023	GE-75_data_summary_table.csv	https://physionet.org/files/cerebral-perfusion-diabetes/1.0.0/data_description/GE-75_data_summary_table.csv	490653	ce717c2f9028907bde9854d94b1d7e1adefb16cfbf4886b576ee3263a04263cd	2026-12-31T00:27:01+00:00	ok
+N0023	GE-75_files_per_subject.csv	https://physionet.org/files/cerebral-perfusion-diabetes/1.0.0/data_description/GE-75_files_per_subject.csv	1926	d4ce706647f54a1c1e667016067fce71055df1b78f1e746cbe21267204cbb479	2026-12-31T00:26:56+00:00	ok
+N0023	GE-75_files_and_channels.csv	https://physionet.org/files/cerebral-perfusion-diabetes/1.0.0/data_description/GE-75_files_and_channels.csv	5338	00f81c09647b3ff47a115ba94e9ddec79b68050b7932eba486cb9137e31c9097	2026-12-31T00:26:57+00:00	ok
