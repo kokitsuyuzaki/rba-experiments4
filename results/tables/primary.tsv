@@ -1,0 +1,2 @@
+study_id	dataset	model	metric	family	A	B	delta	n_seeds	is_primary	doi	year	field	journal	leak_classes	evidence	n_samples	n_features	cv	model_meta	metric_meta	published	claim_type	fidelity	has_results	rel_delta	scale
+P1291	E-MEXP-3260	LDA on PC2 loading	accuracy	accuracy	0.947368	0.947368	0	1	1	10.3390/genes8100243	2017	transcriptomics	Genes	L3+L4	E1	19	22283	leave-one-out	LDA on PC2 loading	accuracy	0.947	accuracy_level	F2	True	0	0

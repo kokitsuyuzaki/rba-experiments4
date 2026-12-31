@@ -1,0 +1,79 @@
+{
+ "n_papers_with_results": 1,
+ "n_papers_in_ledger": 1,
+ "by_family": [
+  {
+   "family": "accuracy",
+   "n": 1,
+   "median": 0.0,
+   "q1": 0.0,
+   "q3": 0.0,
+   "ci_lo": NaN,
+   "ci_hi": NaN,
+   "max_drop": 0.0,
+   "max_gain": 0.0
+  }
+ ],
+ "share_at_0.01": {
+  "dropped": 0.0,
+  "unchanged": 1.0,
+  "improved": 0.0
+ },
+ "share_at_0.02": {
+  "dropped": 0.0,
+  "unchanged": 1.0,
+  "improved": 0.0
+ },
+ "share_at_0.05": {
+  "dropped": 0.0,
+  "unchanged": 1.0,
+  "improved": 0.0
+ },
+ "cluster_bootstrap_median_all": [
+  0.0,
+  0.0
+ ],
+ "by_leak_class": [
+  {
+   "leak_class": "L3",
+   "n": 1,
+   "median": 0.0,
+   "ci": [
+    NaN,
+    NaN
+   ]
+  },
+  {
+   "leak_class": "L4",
+   "n": 1,
+   "median": 0.0,
+   "ci": [
+    NaN,
+    NaN
+   ]
+  }
+ ],
+ "associations": [
+  {
+   "variable": "log10_n",
+   "n": 1,
+   "spearman": null,
+   "p": null,
+   "note": "fewer than 10 papers"
+  },
+  {
+   "variable": "log10_p",
+   "n": 1,
+   "spearman": null,
+   "p": null,
+   "note": "fewer than 10 papers"
+  },
+  {
+   "variable": "log10_p_over_n",
+   "n": 1,
+   "spearman": null,
+   "p": null,
+   "note": "fewer than 10 papers"
+  }
+ ]
+}

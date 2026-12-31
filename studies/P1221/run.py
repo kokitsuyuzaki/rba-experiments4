@@ -26,7 +26,7 @@ def model():
 
 def sscp(ar3d, a, b):
     """Per sample, the sum-of-squares-and-cross-products matrix of its own segment; nothing is shared."""
-    seg = ar3d[:, a:b, :]
+    seg = np.asarray(ar3d[:, a:b, :], dtype=np.float64)
     return np.einsum("mts,nts->smn", seg, seg)
 
 def metrics(y, S, classes):
@@ -38,7 +38,7 @@ def metrics(y, S, classes):
 
 def one_segment(k, a, b):
     ar3d = np.load(D / "ar3d.npy", mmap_mode="r")
-    T = sscp(np.asarray(ar3d, dtype=np.float64), a, b)
+    T = sscp(ar3d, a, b)
     cls = np.load(D / "wine.npz", allow_pickle=True)["classes"]
     names = sorted(set(cls)); y = np.searchsorted(names, cls)   # XGBoost needs integer classes
     folds = splits(y, "loo")

@@ -1,0 +1,5 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+P0849	pima_diabetes.csv	https://raw.githubusercontent.com/plotly/datasets/master/diabetes.csv	23873	698c203a14aa31941d2251175330c9199f3ccdb31597abbba2a3e35416257a72	2026-12-31T00:19:57+00:00	ok
+P0849	pima_uci_crosscheck.csv	https://raw.githubusercontent.com/jbrownlee/Datasets/master/pima-indians-diabetes.data.csv	23278	6bfe5d0f379d17a0e0819b996407e3c09bf80febd4287f2ed212190dfff154af	2026-12-31T00:19:57+00:00	ok
+P0849	diabetes_prediction_dataset.csv	https://huggingface.co/datasets/GB2024/diabetes/resolve/main/diabetes_prediction_dataset.csv	3810356	f233fc470e904201f35310d061cb46ca0a6bc7ca5c3e428b769fb4f87f69929b	2026-12-31T00:19:57+00:00	ok
+P0849	Diabetes-Dataset-2019.arff	https://openml.org/data/v1/download/22102166/Diabetes-Dataset-2019.arff	107875	0e1943ff10aa5750fd992c5f6b220e4437ec718d1755fdeed37996e970c28441	2026-12-31T00:20:00+00:00	ok

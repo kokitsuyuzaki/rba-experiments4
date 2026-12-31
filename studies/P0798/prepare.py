@@ -71,6 +71,14 @@ np.save(OUT / "internal.npy", np.sort(tr)); np.save(OUT / "external.npy", np.sor
 with zipfile.ZipFile(RAW / "PARP1_oversampling_lowvarianceremoved_datasplit.zip") as z:
     with z.open("oversampling_PubChem_removed_low_variance_0.1.csv") as f:
         D = pd.read_csv(f)
+D.index = F.index                       # row order verified below against the deposited X_train / X_test
+D.astype("uint8").to_pickle(OUT / "pubchem_fp_deposited_filtered.pkl")
+with zipfile.ZipFile(RAW / "PARP1_oversampling_lowvarianceremoved_datasplit.zip") as z:
+    Xt = pd.read_csv(z.open("oversampling_PubChem_X_train.csv")); yt = pd.read_csv(z.open("oversampling_PubChem_y_train.csv"))
+    Xe = pd.read_csv(z.open("oversampling_PubChem_X_test.csv"))
+split_ok = bool(np.array_equal(D.values[tr], Xt.values) and np.array_equal(D.values[te], Xe.values)
+                and np.array_equal(y.values[tr], yt.values.ravel()))
+
 keep = (F.values.var(0) > 0.01)
 mine = set(F.columns[keep]); theirs = set(D.columns)
 agree = int(np.array_equal(F.loc[:, sorted(theirs)].values, D[sorted(theirs)].values))
@@ -78,6 +86,8 @@ report = dict(n_compounds=len(F), n_bits=F.shape[1],
               deposited_kept_bits=len(theirs), my_kept_bits=len(mine),
               kept_bits_identical=sorted(mine) == sorted(theirs),
               values_identical_on_kept_bits=bool(agree),
+              cellwise_agreement_on_deposited_bits=float((F[sorted(theirs)].values == D[sorted(theirs)].values).mean()),
+              deposited_split_reproduced=split_ok,
               n_internal=len(tr), internal_active=int(y.values[np.sort(tr)].sum()),
               internal_inactive=int((1 - y.values[np.sort(tr)]).sum()),
               n_external=len(te), external_active=int(y.values[np.sort(te)].sum()))

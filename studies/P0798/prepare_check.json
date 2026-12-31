@@ -5,6 +5,8 @@
  "my_kept_bits": 392,
  "kept_bits_identical": false,
  "values_identical_on_kept_bits": false,
+ "cellwise_agreement_on_deposited_bits": 0.777389799869633,
+ "deposited_split_reproduced": true,
  "n_internal": 1614,
  "internal_active": 1372,
  "internal_inactive": 242,
