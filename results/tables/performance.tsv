@@ -246,6 +246,12 @@ N0097	GSE7123 CA patients	chained decision tree over six time points	mcc	mcc	1	0
 N0097	GSE7123 CA patients	chained decision tree over six time points	precision	accuracy	1	0.590909	0.409091	1	0
 N0097	GSE7123 CA patients	chained decision tree over six time points	sensitivity	accuracy	1	1	0	1	0
 N0097	GSE7123 CA patients	chained decision tree over six time points	specificity	accuracy	1	0.470588	0.529412	1	0
+N0100	zenodo.17238217 (males, ad libitum)	RandomForestRegressor on 45 TCA age factors	mae	error	16.655	15.362	-1.29295	2	0
+N0100	zenodo.17238217 (males, ad libitum)	RandomForestRegressor on 45 TCA age factors	medae	error	10.38	10.84	0.46	2	0
+N0100	zenodo.17238217 (males, ad libitum)	RandomForestRegressor on 45 TCA age factors	pearson	correlation	0.927304	0.945563	-0.0182585	2	1
+N0100	zenodo.17238217 (males, ad libitum)	RandomForestRegressor on 45 TCA age factors	r2	correlation	0.85729	0.888575	-0.0312855	2	0
+N0100	zenodo.17238217 (males, ad libitum)	RandomForestRegressor on 45 TCA age factors	rmse	error	25.2141	22.2796	-2.9345	2	0
+N0100	zenodo.17238217 (males, ad libitum)	RandomForestRegressor on 45 TCA age factors	spearman	correlation	0.932166	0.951944	-0.019778	2	0
 N0119	GSE149440 DREAM sub-challenge 1	ridge regression on SVD-ranked genes (M_GA_Team1)	mae	error	3.87147	4.44561	0.57414	1	0
 N0119	GSE149440 DREAM sub-challenge 1	ridge regression on SVD-ranked genes (M_GA_Team1)	medae	error	3.31796	3.58583	0.26787	1	0
 N0119	GSE149440 DREAM sub-challenge 1	ridge regression on SVD-ranked genes (M_GA_Team1)	pearson	correlation	0.813329	0.771179	0.04215	1	1

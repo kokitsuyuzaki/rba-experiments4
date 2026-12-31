@@ -28,14 +28,14 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 
 ## 5. 原著を再現できた論文数
 
-組み直して評価まで到達した 31 報の忠実度は、著者コードから再現できたもの（F1）が
+組み直して評価まで到達した 32 報の忠実度は、著者コードから再現できたもの（F1）が
 7 報、本文のみから再現したもの（F2）が 10 報、部分的再現（F3）が
 13 報。公表値と再現値の対照は補足表 S5。
 
 ## 6. リーケージ除去後まで実験できた論文数
 
-31 報。うち代表比較を定義できたのは 29 報で、分野は 12 に
-わたる。単一工程条件は 1,562 件（42 工程名、
+32 報。うち代表比較を定義できたのは 30 報で、分野は 13 に
+わたる。単一工程条件は 1,586 件（43 工程名、
 10 族）。
 
 ## 7. 前処理ごとの性能低下量
@@ -62,7 +62,7 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | scaling | accuracy | 9 | +0.00 | -12.50 | +5.88 |
 | scaling | auroc | 8 | +0.00 | -2.08 | +3.10 |
 | scaling | cindex | 2 | +0.03 | -0.04 | +0.03 |
-| scaling | correlation | 2 | +1.05 | -0.55 | +11.36 |
+| scaling | correlation | 3 | +0.39 | -0.73 | +11.36 |
 | supervised selection | accuracy | 8 | +0.00 | -36.84 | +88.89 |
 | supervised selection | auroc | 8 | +1.16 | -1.06 | +38.10 |
 | supervised selection | cindex | 3 | +1.04 | -0.87 | +12.52 |
@@ -102,6 +102,7 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | RandomForest on the 52 fingerprint genes | auroc | 1 | +1.04 |
 | RandomForestClassifier(random_state=42)  | accuracy | 1 | +0.24 |
 | RandomForestClassifier(random_state=42)  | auroc | 1 | +0.57 |
+| RandomForestRegressor on 45 TCA age fact | correlation | 1 | -0.37 |
 | SVM (radial) on the LASSO-selected HRGs | accuracy | 1 | +0.24 |
 | SVM (radial) on the LASSO-selected HRGs | auroc | 1 | +0.20 |
 | SoftVoting | accuracy | 1 | -0.81 |
@@ -130,7 +131,7 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 
 ## 9. 性能がほとんど変化しなかった事例
 
-あらかじめ定めた不変帯は 2 ポイント。該当は 14 報。
+あらかじめ定めた不変帯は 2 ポイント。該当は 15 報。
 
 | 論文 | 分野 | 指標 | A | B | 差（ポイント） |
 |---|---|---|---|---|---|
@@ -140,12 +141,12 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | N0051 | transcriptomics | auroc_1y | 0.6774 | 0.6834 | -0.60 |
 | N0068 | clinical | accuracy | 0.8549 | 0.8524 | +0.24 |
 | N0080 | transcriptomics | cindex | 0.6601 | 0.6454 | +1.47 |
+| N0100 | behavioural phenotyping | pearson | 0.9273 | 0.9456 | -1.83 |
 | N0208 | transcriptomics | auroc | 0.9679 | 0.9616 | +0.63 |
 | N0209 | transcriptomics | auroc | 0.9698 | 0.9747 | -0.49 |
 | N0229 | transcriptomics | auroc | 0.8601 | 0.8593 | +0.08 |
 | P0503 | environmental epidemiology | rmse | 0.7887 | 0.7945 | +0.58 |
 | P0783 | sports medicine / injury prognosis (multidisciplinary tabular data) | auroc | 0.7619 | 0.7509 | +1.10 |
-| P0849 | clinical tabular data (diabetes classification) | f1 | 0.6921 | 0.6771 | +1.50 |
 
 ## 10. 性能が大幅に低下した事例
 
