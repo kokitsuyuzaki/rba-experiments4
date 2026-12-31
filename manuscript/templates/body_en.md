@@ -662,15 +662,23 @@ beforehand from the papers that did not. Whether a leak costs anything depends o
 data carries, how imbalanced the classes are, how stable the selection is, and whether the split is honest in
 other respects — none of which an author knows before doing the analysis correctly and comparing.
 
-Conclusions move further than numbers. In the papers rebuilt here the headline accuracy often survived while
-the claim built on it did not: a signature's advantage over routine clinical variables disappeared, the
-statistical support for a benchmark winner evaporated, a method lost its place in a ranking. A reader who
-checks only whether the reported accuracy would have changed is checking the quantity that moves least.
+The number and the conclusion do not stand or fall together. Of {{cross_n}} papers, {{cross_disagree}} keep
+one and lose the other, and {{cross_steady_lost}} of those keep a headline number that moves by less than two
+points while the claim built on it does not survive: a signature's advantage over routine clinical variables
+disappeared, the statistical support for a benchmark winner evaporated, a method lost its place in a ranking.
+The two are near enough the same rate overall that we do not claim conclusions move further. The point is that
+checking only whether the reported accuracy would have changed answers a question the paper's own argument
+does not turn on.
 
-The features change even when the number does not. Where the selection step could be measured, the set chosen
-inside a fold overlapped the set chosen on all samples at a Jaccard index as low as 0.12. A paper whose
-accuracy is unaffected may still be naming different biomarkers, and in at least one case neither list was
-distinguishable from a random subset of the same size.
+The features change even when the number does not, and this is the part that recurs most. Where the selection
+step could be measured, the set chosen inside a fold overlapped the set chosen on all samples at a Jaccard
+index as low as 0.12, and in one paper after another a small or unresolvable difference in accuracy sat beside
+a selection that did not survive at all — 0.39, 0.57 and 0.144 in three papers whose deltas were 19.6, 0.2 and
+2.5 points. The sharpest case reproduces its published numbers to the digit under the authors' own code, and
+its 1,075-protein signature is barely more reproducible than drawing 1,075 proteins at random. **A signature
+chosen with the test labels in hand is not a finding about biology even when the accuracy it supports barely
+moves.** For a paper whose product is a gene list rather than a classifier, that is the whole of the matter,
+and the delta is the least informative thing the audit can report about it.
 
 And the correct order is not a trade-off. It is the same analysis with each fitted step fitted where it
 belongs; it costs implementation care and, for a nested search, computation, but it does not cost
@@ -680,8 +688,8 @@ argument about how much it would have differed.
 
 The take-home message is therefore the plain one: fit every step that learns from data inside the training
 part of each fold, and say in the Methods where it was fitted. What this audit adds is not permission to skip
-that, but a measurement of what is at stake when it is skipped, and the finding that what is at stake is
-usually a conclusion rather than a number.
+that, but a measurement of what is at stake when it is skipped. What is at stake is sometimes the number,
+sometimes the conclusion, and most often of all the list of features the paper is actually about.
 
 ### Limitations
 
