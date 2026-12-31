@@ -573,6 +573,30 @@ N0080	TCGA-CESC	seven-gene VM LASSO-Cox score	cindex	C_zscore	0.659747	0.0003088
 N0080	TCGA-CESC	seven-gene VM LASSO-Cox score	cindex	K_lam	0.647925	0.012131	0.0025426
 N0080	TCGA-CESC	seven-gene VM LASSO-Cox score	cindex	K_screen	0.653446	0.0066104	0.0080632
 N0080	TCGA-CESC	seven-gene VM LASSO-Cox score	cindex	K_zscore	0.645728	0.0143284	0.0003452
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	mae	C_norm	7.23053	0.13116	-0.03169
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	mae	C_sel	7.27744	0.17807	-0.0786
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	mae	K_norm	7.27744	0.17807	-0.0786
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	mae	K_sel	7.23053	0.13116	-0.03169
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	medae	C_norm	5.01084	-0.17229	0.22
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	medae	C_sel	4.87026	-0.31287	0.36058
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	medae	K_norm	4.87026	-0.31287	0.36058
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	medae	K_sel	5.01084	-0.17229	0.22
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	pearson	C_norm	0.771442	-0.020896	0.044612
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	pearson	C_sel	0.737356	0.01319	0.010526
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	pearson	K_norm	0.737356	0.01319	0.010526
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	pearson	K_sel	0.771442	-0.020896	0.044612
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	r2	C_norm	0.503345	0.005578	0.01151
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	r2	C_sel	0.501799	0.007124	0.009964
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	r2	K_norm	0.501799	0.007124	0.009964
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	r2	K_sel	0.503345	0.005578	0.01151
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	rmse	C_norm	9.65901	0.05439	0.11128
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	rmse	C_sel	9.67404	0.06942	0.09625
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	rmse	K_norm	9.67404	0.06942	0.09625
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	rmse	K_sel	9.65901	0.05439	0.11128
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	spearman	C_norm	0.822425	-0.00028	0.048353
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	spearman	C_sel	0.786125	0.03602	0.012053
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	spearman	K_norm	0.786125	0.03602	0.012053
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	spearman	K_sel	0.822425	-0.00028	0.048353
 N0089	GSE159104	GAT on 300 gene nodes	accuracy	C_epoch	0.5	-0.013158	0.0
 N0089	GSE159104	GAT on 300 gene nodes	accuracy	C_filter	0.486842	0.0	-0.013158
 N0089	GSE159104	GAT on 300 gene nodes	accuracy	K_epoch	0.486842	0.0	-0.013158
@@ -905,6 +929,10 @@ P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	cindex	C_scale	0.735525	-0.
 P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	cindex	C_screen	0.624094	0.11052	0.0003418
 P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	cindex	K_scale	0.624094	0.11052	0.0003418
 P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	cindex	K_screen	0.735525	-0.0009114	0.111773
+P0040	nodisease	ElasticNet-Cox (6% FDR screen)	cindex	C_scale	0.756005	0.0011168	0.125213
+P0040	nodisease	ElasticNet-Cox (6% FDR screen)	cindex	C_screen	0.63041	0.126712	-0.0003826
+P0040	nodisease	ElasticNet-Cox (6% FDR screen)	cindex	K_scale	0.63041	0.126712	-0.0003826
+P0040	nodisease	ElasticNet-Cox (6% FDR screen)	cindex	K_screen	0.756005	0.0011168	0.125213
 P0783	class1	random forest (class 1 features)	accuracy	C_relief	0.898021	0.0	0.003074
 P0783	class1	random forest (class 1 features)	accuracy	C_tuning	0.894354	0.003667	-0.000593
 P0783	class1	random forest (class 1 features)	auprc	C_relief	0.242958	0.0	0.00576467

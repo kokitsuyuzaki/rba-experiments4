@@ -95,13 +95,9 @@ def step_a0():
     rmse_p = -cross_val_score(xgb(BEST, 42, 1), Xdf[chosen_p], y, scoring="neg_root_mean_squared_error",
                               cv=cv5, n_jobs=NJOBS)
     r2_p = cross_val_score(xgb(BEST, 42, 1), Xdf[chosen_p], y, scoring="r2", cv=cv5, n_jobs=NJOBS)
-    rmse_all = -cross_val_score(xgb(best, 42, 1), Xdf, y, scoring="neg_root_mean_squared_error",
-                                cv=cv5, n_jobs=NJOBS)
-    r2_all = cross_val_score(xgb(best, 42, 1), Xdf, y, scoring="r2", cv=cv5, n_jobs=NJOBS)
+    # the all-138-feature cross-validation that the search itself scored is condition D of step_main, run there
+    # with twenty repetitions rather than one, so it is not recomputed here
     out = dict(seconds=round(time.time() - t0, 1), n=len(y), p=X.shape[1],
-               search_best_score_rmse=float(-search.best_score_),
-               rmse_mean_all_138_features=float(rmse_all.mean()), rmse_sd_all_138_features=float(rmse_all.std()),
-               r2_mean_all_138_features=float(r2_all.mean()), r2_sd_all_138_features=float(r2_all.std()),
                search_best_params=best, published_params=BEST,
                selected_15_search=chosen, selected_15_published_params=chosen_p,
                rmse_mean=float(rmse.mean()), rmse_sd=float(rmse.std()),

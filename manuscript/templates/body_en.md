@@ -126,11 +126,14 @@ distribution is strongly right-skewed: most corrections change little, and a min
 
 {{ablation_instances}} single-step conditions, covering {{ablation_steps}} named steps that fall into
 {{ablation_families}} families, separate the contribution of each fitted step from their joint effect
-(Figure 3). Steps are grouped by what they are allowed to see. The largest single-step effects we have measured
-come from batch correction and from scaling or normalisation fitted across the whole cohort, rather than from
-supervised feature selection, which is the path the methodological literature emphasises — but each of those
-cells rests on one or two papers, as Figure 3d shows, and the comparison between step families is not yet
-supported. Where several paths coexist their effects are not additive, so the single-step conditions are
+(Figure 3). Steps are grouped by what they are allowed to see. Taking each paper at its own primary dataset and
+metric, the largest single-step effect comes from {{step_top_family}} ({{step_top_max}} points, over
+{{step_top_papers}} papers), followed by {{step_second_family}} ({{step_second_max}} points). Scaling and
+normalisation, which are fitted without the labels, have a median effect of {{step_scaling_median}} points over
+{{step_scaling_papers}} papers and never exceed about one point in any paper rebuilt so far: on this evidence
+they are the cheapest of the paths to leave uncorrected. The comparison between families still rests on a handful of papers
+each, as Figure 3d shows, and should be read as a description of what has been measured rather than as an
+estimate. Where several paths coexist their effects are not additive, so the single-step conditions are
 reported alongside the joint difference and never summed.
 
 ### What the size of the change travels with
@@ -206,10 +209,11 @@ misrepresent the distribution, and we report all three directions by the same st
 
 Three consequences follow for practice. First, the order of operations belongs in the Methods section as
 explicitly as the model and the metric: a large part of the ambiguity we met was not disagreement about what is
-correct but silence about what was done. Second, the largest single-step effects we have measured come from steps usually treated as harmless
-housekeeping — normalisation, harmonisation, filtering — rather than from supervised selection; the comparison
-between step families rests on one or two papers each and is not yet established, but it is already enough to
-say that confining only the selection step cannot be assumed sufficient. Third, a performance drop is a statement about an estimate, not
+correct but silence about what was done. Second, supervised selection does carry the largest single-step effect we have measured, which is what the
+methodological literature would predict — but it is not alone: synthetic over-sampling and batch correction
+each reach a comparable size in some paper, while scaling and normalisation cost almost nothing anywhere. The
+comparison between families rests on a handful of papers each and is not established, but it is already enough
+to say that confining only the selection step cannot be assumed sufficient. Third, a performance drop is a statement about an estimate, not
 a verdict on a paper's biology: a signature whose cross-validated accuracy falls may still be a real signature,
 and we classify each paper's conclusion separately from its number.
 

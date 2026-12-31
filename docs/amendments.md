@@ -23,7 +23,8 @@ by citation following instead.
 ## 2026-12-31 — P0172 and P0503: budget and scope deviations recorded by the study agent
 
 Results seen at the time of writing: none of the conditions below had finished; only the published values,
-the released code and the availability probes were known.
+the released code and the availability probes were known. The deviations are as fixed then; where a budget was
+later recovered, the correction is noted inline and marked **[revised after the runs]**.
 
 **P0172 (10.3390/brainsci16020181).** No condition was run. The input to the step under test — the
 per-subject spatially constrained ICA feature vector before ComBat — is not published, and the released
@@ -31,6 +32,14 @@ scripts read matrices whose variable is already `combat_result`. Regenerating it
 toolbox in MATLAB, neither of which is installed. Reason code `RAW_MISSING`, with `ENV_FAIL` and `COMPUTE`
 secondary. Raw ABIDE I and II imaging is openly downloadable, so this is not `DATA_NONPUBLIC`. The leak
 classification is kept and reported with quotations; the performance comparison is not.
+**[revised after the runs]** In place of a condition, `run.py` measures what the released order of operations
+does to synthetic data of the paper's shape that contains no class signal at all. The result revised the
+weighting between the two recorded paths, though not the classification: the global supervised projection
+(LDA fitted on all rows with all labels, then a scaler, then a one-component PCA) manufactures 0.55 accuracy
+at 28 features and 0.717 at 3500 against 0.44–0.50 for the same pipeline fitted in-fold, while ComBat with the
+diagnosis in the design does not inflate accuracy at all here (0.49 at 28 features, 0.30 — below chance — at
+3500). The reported 83.23% is therefore attributed to the projection rather than to the harmonisation. This is
+not a condition of the plan and no real sample enters it.
 
 **P0503 (10.1177/25424823261449503).** Three deviations from §6 of the plan, all forced by the shared
 workstation (load average 120–230 on 32 cores from other studies running concurrently; a single XGBoost fit
@@ -47,7 +56,17 @@ with the paper's hyperparameters took 81 s against a nominal few seconds):
    Reason code `COMPUTE` for the missing joint condition.
 3. The spatial-dependence conditions (A_state, B_state, folds grouped by state) use 5 repetitions.
 
-The main A-versus-B comparison keeps the 20 repetitions of §6.
+The main A-versus-B comparison keeps the 20 repetitions of §6. **[revised after the runs]** It did: the
+A/B/D group completed all 20 repetitions. Only the tuning group (A_tune, C_tuning) and the spatial group
+(A_state, B_state) are at 5, so deviations 1 and 3 stand and the primary Delta is at full strength. Going
+from 5 repetitions to 20 moved the primary Delta from +0.0053 to +0.0058 RMSE and the interval from
+(−0.0073, +0.0290) to (−0.0059, +0.0250); the conclusion, no change, is the same at both budgets.
+
+A fourth deviation, decided before any condition result was seen and recorded here for completeness: no
+`C_impute`/`K_impute` condition was run for the median-imputation step. The public EPA input has no missing
+and no non-finite cells — the EQI readme states it and `prepare.py` asserts it — so the imputer is the
+identity map and those two conditions are arithmetically identical to A and B. The L2 path's contribution is
+zero by construction, not by measurement, and is reported as such.
 
 ## 2026-12-31 — S001, S002, S003: three adjudication cases, recorded by the study agent
 

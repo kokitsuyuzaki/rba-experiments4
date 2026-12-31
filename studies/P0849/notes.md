@@ -33,8 +33,9 @@ same fitted model, scored on just the real records of the same test part).
 | PIMA Indians | F1 | 0.9744 | 0.9844 | 0.9591 | reproduced (1.5 pp) |
 | PIMA Indians | accuracy | 0.9725 | 0.9828 | 0.9534 | reproduced (1.9 pp) |
 | PIMA Indians | ROC-AUC | 0.9986 | 0.9934 | 0.9881 | reproduced (1.1 pp) |
-| Diabetes 2019 | F1 | 0.9864 | 0.9579 | 0.9703 | reproduced (1.6 pp) |
-| Diabetes 2019 | accuracy | 0.9881 | 0.9572 | 0.9674 | reproduced (2.1 pp) |
+| Diabetes 2019 | F1 | 0.9864 | 0.9579 | 0.9815 | reproduced (0.5 pp) |
+| Diabetes 2019 | accuracy | 0.9881 | 0.9572 | 0.9814 | reproduced (0.7 pp) |
+| Diabetes 2019 | ROC-AUC | 0.9998 | 0.9952 | 0.9975 | reproduced (0.2 pp) |
 
 (The verdict column uses the plan's rule, |published − A0| over the 21-split mean, 5 pp for "reproduced".)
 
@@ -62,21 +63,23 @@ same model.
 | PIMA | F1 | 0.959 | 0.692 | 0.677 | +0.015 [−0.051, +0.082] |
 | PIMA | accuracy | 0.953 | 0.740 | 0.730 | +0.010 [−0.052, +0.071] |
 | PIMA | ROC-AUC | 0.988 | 0.827 | 0.817 | +0.010 [−0.027, +0.056] |
-| Diabetes 2019 | F1 | 0.970 | 0.765 | 0.749 | +0.018 [−0.018, +0.077] |
-| Diabetes 2019 | accuracy | 0.967 | 0.819 | 0.809 | +0.009 [−0.016, +0.042] |
-| Diabetes 2019 | ROC-AUC | 0.993 | 0.887 | 0.876 | +0.013 [−0.014, +0.057] |
+| Diabetes 2019 | F1 | 0.982 | 0.839 | 0.821 | +0.018 [−0.018, +0.077] |
+| Diabetes 2019 | accuracy | 0.981 | 0.898 | 0.889 | +0.009 [−0.016, +0.042] |
+| Diabetes 2019 | ROC-AUC | 0.998 | 0.947 | 0.934 | +0.013 [−0.014, +0.057] |
 
 So moving the two fitted steps inside the fold costs **one to two points of F1**, an interval that contains
 zero, which by the plan's rule (|Delta| < 2 pp) is "no change" for accuracy and ROC-AUC and borderline for F1.
-The per-step conditions split that small amount: with only the resampling moved inside
-(C_balance) PIMA F1 is 0.676 and with only the column means moved inside (C_impute) it is 0.683, against A at
-0.692 and B at 0.677 — that is, essentially all of the A − B gap comes from the resampling step and the column
-means contribute nothing beyond it. C_balance equals K_impute and C_impute equals K_balance by construction
-(there are exactly two steps), and the recorded numbers confirm it, so there is no interaction to report.
+The per-step conditions place that small amount almost entirely on the
+resampling step. On Diabetes 2019, where only one column (BMI) is imputed, C_balance equals B to four decimals
+(0.821) and C_impute equals A (0.839): refitting the single column mean inside the fold changes literally
+nothing, and the whole gap is SMOTE. On PIMA, where five columns are imputed, C_balance is 0.676 and C_impute
+0.683 against A at 0.692 and B at 0.677, so the resampling carries most of it and the column means a little.
+C_balance equals K_impute and C_impute equals K_balance by construction (there are exactly two steps), and the
+recorded numbers confirm it, so there is no interaction to report.
 
-**The honest headline is not A − B.** It is A0 − A: 0.959 → 0.692 in F1 on PIMA and 0.970 → 0.765 on
-Diabetes 2019, about 27 and 21 points. Splitting that further, A0_real_only — the same model, the same test
-part, but only the real records scored — gives 0.921 (PIMA) and 0.941 (Diabetes 2019), so roughly 4 points of
+**The honest headline is not A − B.** It is A0 − A: 0.959 → 0.692 in F1 on PIMA and 0.982 → 0.839 on
+Diabetes 2019, about 27 and 14 points. Splitting that further, A0_real_only — the same model, the same test
+part, but only the real records scored — gives 0.921 (PIMA) and 0.960 (Diabetes 2019), so roughly 4 points of
 PIMA's inflation come from scoring synthetic rows and the remaining ~23 points come from ENN having removed
 the hard real records from the test part before it was scored. The paper's headline figures therefore are not
 estimates of performance on new patients: they are estimates of performance on a pre-cleaned, partly synthetic

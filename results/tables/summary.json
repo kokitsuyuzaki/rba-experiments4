@@ -1,5 +1,5 @@
 {
- "n_papers_with_results": 25,
+ "n_papers_with_results": 26,
  "n_papers_in_ledger": 59,
  "n_papers_held_out": 2,
  "papers_held_out": [
@@ -60,13 +60,13 @@
   {
    "family": "error",
    "n": 1,
-   "median": 0.0067376799481541315,
-   "q1": 0.0067376799481541315,
-   "q3": 0.0067376799481541315,
+   "median": 0.007399896028807628,
+   "q1": 0.007399896028807628,
+   "q3": 0.007399896028807628,
    "ci_lo": NaN,
    "ci_hi": NaN,
-   "max_drop": 0.0067376799481541315,
-   "max_gain": 0.0067376799481541315
+   "max_drop": 0.007399896028807628,
+   "max_gain": 0.007399896028807628
   },
   {
    "family": "mcc",
@@ -78,21 +78,32 @@
    "ci_hi": NaN,
    "max_drop": 0.189701,
    "max_gain": 0.189701
+  },
+  {
+   "family": "other",
+   "n": 1,
+   "median": 0.04771,
+   "q1": 0.04771,
+   "q3": 0.04771,
+   "ci_lo": NaN,
+   "ci_hi": NaN,
+   "max_drop": 0.04771,
+   "max_gain": 0.04771
   }
  ],
  "share_at_0.01": {
-  "dropped": 0.44,
-  "unchanged": 0.44,
-  "improved": 0.12
+  "dropped": 0.46153846153846156,
+  "unchanged": 0.4230769230769231,
+  "improved": 0.11538461538461539
  },
  "share_at_0.02": {
-  "dropped": 0.32,
-  "unchanged": 0.6,
-  "improved": 0.08
+  "dropped": 0.34615384615384615,
+  "unchanged": 0.5769230769230769,
+  "improved": 0.07692307692307693
  },
  "share_at_0.05": {
-  "dropped": 0.16,
-  "unchanged": 0.84,
+  "dropped": 0.15384615384615385,
+  "unchanged": 0.8461538461538461,
   "improved": 0.0
  },
  "cluster_bootstrap_by_family": {
@@ -113,7 +124,7 @@
   {
    "subset": "all",
    "note": "every paper in the summary",
-   "n": 25,
+   "n": 26,
    "by_family": [
     {
      "family": "accuracy",
@@ -138,19 +149,24 @@
     {
      "family": "error",
      "n": 1,
-     "median": 0.0067376799481541315
+     "median": 0.007399896028807628
     },
     {
      "family": "mcc",
      "n": 1,
      "median": 0.189701
+    },
+    {
+     "family": "other",
+     "n": 1,
+     "median": 0.04771
     }
    ]
   },
   {
    "subset": "excluding E3",
    "note": "papers whose order of operations was settled only by released code",
-   "n": 23,
+   "n": 24,
    "by_family": [
     {
      "family": "accuracy",
@@ -175,19 +191,24 @@
     {
      "family": "error",
      "n": 1,
-     "median": 0.0067376799481541315
+     "median": 0.007399896028807628
     },
     {
      "family": "mcc",
      "n": 1,
      "median": 0.189701
+    },
+    {
+     "family": "other",
+     "n": 1,
+     "median": 0.04771
     }
    ]
   },
   {
    "subset": "excluding F3",
    "note": "papers reimplemented with an assumption about an unstated setting",
-   "n": 15,
+   "n": 16,
    "by_family": [
     {
      "family": "accuracy",
@@ -212,12 +233,17 @@
     {
      "family": "error",
      "n": 1,
-     "median": 0.0067376799481541315
+     "median": 0.007399896028807628
     },
     {
      "family": "mcc",
      "n": 1,
      "median": 0.189701
+    },
+    {
+     "family": "other",
+     "n": 1,
+     "median": 0.04771
     }
    ]
   },
@@ -249,7 +275,7 @@
     {
      "family": "error",
      "n": 1,
-     "median": 0.0067376799481541315
+     "median": 0.007399896028807628
     },
     {
      "family": "mcc",
@@ -316,7 +342,17 @@
    "leak_class": "L1",
    "family": "error",
    "n": 1,
-   "median": 0.0067376799481541315,
+   "median": 0.007399896028807628,
+   "ci": [
+    NaN,
+    NaN
+   ]
+  },
+  {
+   "leak_class": "L1",
+   "family": "other",
+   "n": 1,
+   "median": 0.04771,
    "ci": [
     NaN,
     NaN
@@ -366,7 +402,7 @@
    "leak_class": "L2",
    "family": "error",
    "n": 1,
-   "median": 0.0067376799481541315,
+   "median": 0.007399896028807628,
    "ci": [
     NaN,
     NaN
@@ -377,6 +413,16 @@
    "family": "mcc",
    "n": 1,
    "median": 0.189701,
+   "ci": [
+    NaN,
+    NaN
+   ]
+  },
+  {
+   "leak_class": "L2",
+   "family": "other",
+   "n": 1,
+   "median": 0.04771,
    "ci": [
     NaN,
     NaN
@@ -486,7 +532,7 @@
    "leak_class": "L6",
    "family": "error",
    "n": 1,
-   "median": 0.0067376799481541315,
+   "median": 0.007399896028807628,
    "ci": [
     NaN,
     NaN
@@ -506,7 +552,7 @@
    "leak_class": "L7",
    "family": "error",
    "n": 1,
-   "median": 0.0067376799481541315,
+   "median": 0.007399896028807628,
    "ci": [
     NaN,
     NaN
@@ -516,21 +562,21 @@
  "associations": [
   {
    "variable": "log10_n",
-   "n": 18,
-   "spearman": 0.08169614164262227,
-   "p": 0.7472533430922125
+   "n": 19,
+   "spearman": 0.008787359792202548,
+   "p": 0.9715189443868503
   },
   {
    "variable": "log10_p",
-   "n": 19,
-   "spearman": 0.3327464788732395,
-   "p": 0.16392659571998622
+   "n": 20,
+   "spearman": 0.21870286576168926,
+   "p": 0.35425095284863845
   },
   {
    "variable": "log10_p_over_n",
-   "n": 18,
-   "spearman": 0.18097246566403669,
-   "p": 0.47235823041449043
+   "n": 19,
+   "spearman": 0.08611612596358496,
+   "p": 0.725933415746841
   }
  ],
  "rankings": {
@@ -578,7 +624,7 @@
   "all_metrics_note": "results/tables/rankings.tsv holds every metric of every paper"
  },
  "conclusion_audit": {
-  "n_checked": 25,
+  "n_checked": 26,
   "n_flagged": 1,
   "n_contradictions": 0,
   "flagged": [
@@ -595,12 +641,12 @@
   "n_recorded": 14
  },
  "reproduction": {
-  "n_with_results": 27,
+  "n_with_results": 28,
   "by_fidelity": {
    "F3": 10,
    "F2": 7,
    "F1": 7,
-   "unrecorded": 3
+   "unrecorded": 4
   }
  },
  "fields_rebuilt": 12

@@ -75,7 +75,8 @@ def collect() -> dict:
     if len(abl):
         a = abl[abl.condition.str.startswith(("C_", "K_"))]
         if len(a):
-            d["ablation_steps"] = ints(a.condition.nunique())
+            # the condition names carry a C_ or K_ prefix; the step is what follows it
+            d["ablation_steps"] = ints(a.condition.str.replace(r"^[CK]_", "", regex=True).nunique())
             d["ablation_instances"] = ints(a.groupby(["study_id", "condition"]).ngroups)
     # The largest difference outside the two families the abstract already quotes, so that a paper whose
     # metric has its own scale is not left out of the summary by the choice of which families to quote.
@@ -118,6 +119,27 @@ def collect() -> dict:
         from common import step_family, MULTI
         fams = abl.condition.map(step_family)
         d["ablation_families"] = ints(fams[~fams.isin(MULTI | {"other"})].nunique())
+
+        # Which step family carries the largest single-step effect, read off the data rather than asserted.
+        # Only the K conditions of each paper's own primary dataset and metric are used, so families are not
+        # compared across metrics and a paper does not count once per metric.
+        k = abl[abl.condition.str.startswith("K_")].copy()
+        k["fam"] = k.condition.map(step_family)
+        k = k.merge(prim[["study_id", "dataset", "metric"]], on=["study_id", "dataset", "metric"])
+        k = k[~k.fam.isin(MULTI | {"other"})]
+        if len(k):
+            k["pts"] = k.delta_to_B * 100
+            by = k.groupby("fam").pts.agg(["median", "max"]).join(
+                k.groupby("fam").study_id.nunique().rename("papers"))
+            top = by.sort_values("max", ascending=False)
+            d["step_top_family"] = top.index[0]
+            d["step_top_max"] = f"{top['max'].iloc[0]:.1f}"
+            d["step_top_papers"] = ints(top["papers"].iloc[0])
+            d["step_second_family"] = top.index[1]
+            d["step_second_max"] = f"{top['max'].iloc[1]:.1f}"
+            if "scaling" in by.index:
+                d["step_scaling_median"] = f"{by.loc['scaling', 'median']:.1f}"
+                d["step_scaling_papers"] = ints(by.loc["scaling", "papers"])
 
     # the reason codes behind the papers that were read and excluded
     if "reason_code" in triage:

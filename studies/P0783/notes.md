@@ -57,11 +57,11 @@ count, the reported figure being the best of the sweep.
 | pool | what the paper reports | source | A0 here |
 |---|---|---|---|
 | class 1 (39 features) | Relief-AUC 0.765169092, all 39 features | Suppl. Table 15 | **0.7632** at k=39 (fold mean 0.7628 +/- 0.034) |
-| class 1-3 (257 features) | Relief-AUC 0.7733, 208 features | Suppl. Table 16 | **0.7647** at k=209; best of the sweep 0.7685 at k=230 |
+| class 1-3 (257 features) | Relief-AUC 0.7733, 208 features | Suppl. Table 16 | **0.7650** at k=208 (fold mean 0.7654 +/- 0.030); best of the sweep 0.7685 at k=230 |
 | class 1 | AUC 0.781 +/- 0.016 after tuning | abstract | not reproduced: the grid is not printed |
 | class 1-3 | AUC 0.784 +/- 0.014 after tuning | abstract | not reproduced: the grid is not printed |
 
-So the stage that is fully specified reproduces to within 0.2 and 0.9 percentage points — **reproduced** by the
+So the stage that is fully specified reproduces to within 0.2 and 0.8 percentage points — **reproduced** by the
 plan's rule. The published value P of 0.784 is the figure after a hyperparameter search whose grid appears
 nowhere (Supplementary Material Section 5 prints the winning values, not the ranges), so the directly
 comparable quantity is the default-hyperparameter Relief-AUC, and that is what conditions A, B and the per-step
@@ -74,7 +74,7 @@ counts; three repetitions of stratified 10-fold, 6181 samples each, pooled ROC-A
 
 | pool | A (paper's order) | B (both steps inside the fold) | A − B, 95% paired bootstrap |
 |---|---|---|---|
-| class 1-3, 257 features (primary) | 0.7611 | 0.7527 | **+0.0110 [-0.0019, +0.0229]** |
+| class 1-3, 257 features (primary) | 0.7619 | 0.7509 | **+0.0110 [-0.0019, +0.0229]** |
 | class 1, 39 features | 0.7603 | 0.7545 | **+0.0058 [-0.0059, +0.0172]** |
 
 In accuracy the same contrast is +0.0015 [-0.0018, +0.0044] (class 1-3) and +0.0031 [-0.0021, +0.0081]
@@ -87,12 +87,13 @@ paper's limitations paragraph apologises for:
 
 | pool | A | C_relief (ranking inside, count still on the reporting CV) | C_tuning (count by inner CV, ranking on all rows) | B |
 |---|---|---|---|---|
-| class 1-3 | 0.7611 | 0.7625 | 0.7559 | 0.7527 |
+| class 1-3 | 0.7619 | 0.7647 | 0.7527 | 0.7509 |
 | class 1 | 0.7603 | 0.7603 | 0.7592 | 0.7545 |
 
 Refitting Relief inside every fold while still choosing the subset size on the reported cross-validation costs
-**nothing**: -0.0014 on the primary pool (i.e. slightly better than A) and exactly 0.0000 on class 1. Choosing
-the size honestly while leaving the ranking leaky recovers +0.0052 and +0.0011 of the gap. The whole effect is
+**nothing**: -0.0028 on the primary pool (i.e. slightly better than A) and exactly 0.0000 on class 1. Choosing
+the size honestly while leaving the ranking leaky recovers +0.0092 of the +0.0110 gap on the primary pool and
++0.0011 of the +0.0058 gap on class 1. The whole effect is
 the L6 step — selecting the feature count on the very cross-validation that is reported — and the L1 step the
 authors themselves name in their limitations contributes nothing measurable.
 
@@ -105,10 +106,10 @@ leak only inflates a result when the leaked information changes the choice, and 
 much.
 
 The honest estimate is therefore close to the published one: a random forest with default hyperparameters on
-these released matrices reaches a ROC-AUC of about **0.753** with everything fitted inside the fold, against
-0.7733 published for the same stage and 0.784 after tuning. The gap to 0.7733 is 2.1 points, of which about
-1.1 is the leak measured here and the rest is the difference between the authors' single 10-fold run on a fine
-grid and this audit's three runs on a coarse grid.
+these released matrices reaches a ROC-AUC of about **0.751** with everything fitted inside the fold, against
+0.7733 published for the same stage and 0.784 after tuning. The gap to 0.7733 is 2.2 points, of which 1.1 is
+the leak measured here and the rest is the difference between the authors' single 10-fold run on a fine grid
+and this audit's three runs on a coarse grid.
 
 ## Claims
 

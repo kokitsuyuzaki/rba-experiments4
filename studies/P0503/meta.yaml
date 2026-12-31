@@ -137,19 +137,22 @@ reproduction:
     last modified after submission and may not be the code that produced the published table. No setting was
     adjusted to close the gap.
 results:
-  repetitions: 5
+  repetitions: 20
   repetitions_note: >-
-    Twenty were planned. One repetition of condition B takes well over ten minutes on this shared machine, so
-    the plan's allowance to reduce to five was taken, identically for every condition and group. Recorded in
+    The main A/B/D group ran the planned twenty repetitions with folds shared between conditions. The tuning
+    and spatial groups ran five: one repetition of a within-fold condition takes well over ten minutes on this
+    heavily shared machine, which the plan's section 10 allows as grounds to reduce to five. Recorded in
     docs/amendments.md.
   conditions:
-    A: {rmse: 0.7885, r2: 0.7033}
-    B: {rmse: 0.7939, r2: 0.6993}
-    D: {rmse: 0.7490, r2: 0.7323}
+    A: {rmse: 0.7887, r2: 0.7032}
+    B: {rmse: 0.7946, r2: 0.6987}
+    D: {rmse: 0.7511, r2: 0.7308}
     A_state: {rmse: 0.9448, r2: 0.5740}
     B_state: {rmse: 1.0067, r2: 0.5164}
-  delta_primary: 0.0053
-  delta_primary_ci: [-0.0073, 0.0290]
+  delta_primary: 0.0058
+  delta_primary_ci: [-0.0059, 0.0250]
+  delta_secondary_r2: 0.0044
+  delta_secondary_r2_ci: [-0.0046, 0.0192]
   delta_primary_note: >-
     Delta = B - A in RMSE, from a sample-level paired bootstrap (1000 draws) on the out-of-fold predictions,
     folds shared between A and B. 0.7 percent of the error, interval covering zero.
@@ -168,14 +171,17 @@ results:
     (0.789 to 0.945 RMSE, R2 0.70 to 0.57). Reported apart from the A/B contrast: holding out whole states is
     a different question, not a repair of the paper's procedure.
   selection_stability:
-    mean_jaccard_all_rows: 0.906
-    mean_jaccard_in_fold_random: 0.782
+    mean_jaccard_all_rows: 0.903
+    mean_jaccard_in_fold_random: 0.796
     mean_jaccard_in_fold_state: 0.582
     note: >-
       What the repair moves is not the error but the driver list, which is the paper's substantive output. The
-      socio-economic and precipitation-chemistry core survives every honest fold; coal mines (18/25),
-      recreational establishments (21/25) and benzo[a]pyrene (22/25) do not, and herbicide application, which
-      is not among the paper's 15, enters 13/25. Under state-held-out folds calcium falls to 14/25.
+      socio-economic and precipitation-chemistry core survives every one of the 100 honest random folds
+      (chloride, nitrate, median household value, families in poverty, open land, farms per acre, civic
+      establishment rate at 100/100, sulfate 98/100). The tail does not: walkability 93, benzo[a]pyrene 92,
+      calcium 89, income inequality 87, coal mines 78, while herbicide application, which is not among the
+      paper's 15, enters 56/100 and unemployment 32/100. Under state-held-out folds calcium falls to 14/25,
+      coal mines to 15/25 and benzo[a]pyrene to 16/25.
   secondary_reason_codes: [COMPUTE]
   tuning_group:
     A_tune: {rmse: 0.8027, r2: 0.6926}

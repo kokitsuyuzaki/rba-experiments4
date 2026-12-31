@@ -97,17 +97,18 @@ may not be the code that produced the published table.
 
 ## Conditions
 
-Five-fold `KFold(shuffle=True)`, published hyperparameters, five repetitions with the folds shared between
-conditions, uncertainty from a sample-level paired bootstrap (1000 draws) over the out-of-fold predictions.
+Five-fold `KFold(shuffle=True)`, published hyperparameters, **twenty repetitions** with the folds shared
+between conditions, uncertainty from a sample-level paired bootstrap (1000 draws) over the out-of-fold
+predictions.
 
 | condition | what is fitted where | RMSE | R² |
 |---|---|---|---|
-| A  | elimination on all 3141 counties, as released | 0.7885 | 0.7033 |
-| B  | elimination inside each training fold | 0.7939 | 0.6993 |
-| D  | no elimination at all — all 138 predictors | 0.7490 | 0.7323 |
+| A  | elimination on all 3141 counties, as released | 0.7887 | 0.7032 |
+| B  | elimination inside each training fold | 0.7946 | 0.6987 |
+| D  | no elimination at all — all 138 predictors | 0.7511 | 0.7308 |
 
-**Delta = B − A = +0.0053 RMSE (95 % CI −0.0073 to +0.0290)**, and in R², A − B = +0.0040
-(95 % CI −0.0057 to +0.0224): removing the leak costs 0.7 % of the error, and both intervals cover zero. By the plan's threshold this is **no change**, and the verdict on the paper's
+**Delta = B − A = +0.0058 RMSE (95 % CI −0.0059 to +0.0250)**, and in R², A − B = +0.0044
+(95 % CI −0.0046 to +0.0192): removing the leak costs 0.7 % of the error, and both intervals cover zero. By the plan's threshold this is **no change**, and the verdict on the paper's
 performance claim is **Maintained** — with the caveat that the level it is maintained at is not the published
 level.
 
@@ -159,14 +160,15 @@ The paper's claim is not really 0.89; it is the identity and order of the 15 dri
 leak protects. Measuring how often each feature survives when the elimination is run honestly inside each
 training fold (25 fold-level selections per condition):
 
-* mean Jaccard between selections: **0.906** fitted on all rows, **0.782** inside random folds, **0.582**
-  inside state-held-out folds.
-* Eight of the paper's drivers are in every one of the 25 random-fold selections (chloride, nitrate, sulfate,
-  median household value, families in poverty, open land, farms per acre, civic establishment rate) and the
-  socio-economic and precipitation-chemistry block survives everywhere. But coal mines appear in 18/25,
-  recreational establishments in 21/25, benzo[a]pyrene in 22/25, and herbicide application — which is not in
-  the paper's 15 — in 13/25. Under state-held-out folds calcium falls to 14/25, coal mines to 15/25,
-  benzo[a]pyrene to 16/25, while dinoseb and herbicide enter 10/25 and 11/25.
+* mean Jaccard between selections: **0.903** fitted on all rows, **0.796** inside random folds (100 fold-level
+  selections), **0.582** inside state-held-out folds (25).
+* Seven of the paper's drivers are in **every one** of the 100 random-fold selections (chloride, nitrate,
+  median household value, families in poverty, open land, farms per acre, civic establishment rate), with
+  sulfate at 98/100 — the socio-economic and precipitation-chemistry core is solid. The tail is not: walkability
+  93/100, benzo[a]pyrene 92/100, calcium 89/100, income inequality 87/100, coal mines **78/100**, and herbicide
+  application — which is *not* among the paper's 15 — enters **56/100**, with unemployment at 32/100 and
+  potassium precipitation at 26/100. Under state-held-out folds the tail collapses further: calcium 14/25,
+  coal mines 15/25, benzo[a]pyrene 16/25, while herbicide reaches 11/25 and dinoseb 10/25.
 
 So the published list of fifteen is a list that happens to be stable at this sample size for its
 socio-economic core, and unstable at its tail — and the tail is where the paper's novel environmental claims
@@ -174,9 +176,9 @@ sit. The performance number survives the leak repair; some of the named drivers 
 
 ## Deviations
 
-Recorded in `docs/amendments.md`: five repetitions rather than twenty for every group (a single B repetition
-takes well over ten minutes on this heavily shared machine, which the plan's §10 allows as grounds to reduce
-to five); a 12-candidate search with 3-fold inner cross-validation in place of the paper's 40 candidates for
+Recorded in `docs/amendments.md`: the main A/B/D group ran the full twenty repetitions, but the tuning and
+spatial groups ran five (a single B repetition takes well over ten minutes on this heavily shared machine,
+which the plan's §10 allows as grounds to reduce to five); a 12-candidate search with 3-fold inner cross-validation in place of the paper's 40 candidates for
 the L6 group, applied identically to both sides of that contrast; and no fully nested
 selection-plus-tuning condition, reason code `COMPUTE`.
 

@@ -25,6 +25,15 @@ STEP_FAMILY = {
     "balance": "resampling", "qnorm": "scaling", "pergene": "scaling",
     "detect": "unsupervised filter", "coexp": "unsupervised modules",
     "ucox": "supervised selection", "both": "several steps at once",
+    # short names the study implementations use, resolved against their own pipeline code
+    "over": "resampling",              # P0798 RandomOverSampler
+    "var": "unsupervised filter",      # P0798 remove_low_variance
+    "presence": "unsupervised filter", # N0097 detection/presence filter
+    "pcut": "supervised selection",    # N0097 p-value cutoff
+    "zscore": "scaling",               # N0080, N0089
+    "lam": "model selection",          # N0080 LASSO penalty chosen on the reported folds
+    "epoch": "model selection",        # N0089 training epoch chosen on the reported folds
+    "ate": "supervised selection",     # N0068 causal average-treatment-effect feature ranking
 }
 
 #: conditions that move more than one step, and so belong to the interaction analysis, not the per-step one

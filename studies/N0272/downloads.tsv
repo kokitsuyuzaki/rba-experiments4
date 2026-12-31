@@ -1,3 +1,4 @@
 study_id	file	url	bytes	sha256	retrieved_utc	status
-N0272	BetaValue_Raw.txt	https://ftp.ebi.ac.uk/biostudies/fire/S-BSST/831/S-BSST831/Files/BetaValue_Raw.txt	3381823154	cacaf984aa56cb4761a9eff6c270c875411f6717cbf4d35836e72d8b0e1b7cc6	2026-12-31T02:43:38+00:00	ok
-N0272	TableS5_sample_characteristics.xlsx	https://static-content.springer.com/esm/art%3A10.1186%2Fs13148-022-01347-y/MediaObjects/13148_2022_1347_MOESM5_ESM.xlsx	18337	4fae1c7b3a8c87dbb1473273a39ae8b1281e5b995efc630872e8d6291f9f5fcf	2026-12-31T00:57:47+00:00	ok
+N0272	BetaValue_Raw.txt	https://ftp.ebi.ac.uk/biostudies/fire/S-BSST/831/S-BSST831/Files/BetaValue_Raw.txt	3381823154	cacaf984aa56cb4761a9eff6c270c875411f6717cbf4d35836e72d8b0e1b7cc6	2026-12-31T02:51:06+00:00	ok
+N0272	BetaValue_Normalized.txt	https://ftp.ebi.ac.uk/biostudies/fire/S-BSST/831/S-BSST831/Files/BetaValue_Normalized.txt	2212592965	f031ec80dab88c7a62d399e39530404820b43156c7e657b621aed809e86249fd	2026-12-31T04:03:18+00:00	ok
+N0272	TableS5_sample_characteristics.xlsx	https://static-content.springer.com/esm/art%3A10.1186%2Fs13148-022-01347-y/MediaObjects/13148_2022_1347_MOESM5_ESM.xlsx	18337	4fae1c7b3a8c87dbb1473273a39ae8b1281e5b995efc630872e8d6291f9f5fcf	2026-12-31T02:50:38+00:00	ok

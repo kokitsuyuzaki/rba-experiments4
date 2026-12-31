@@ -59,11 +59,31 @@ pipeline:
 primary:
   task: B-ALL versus T-ALL in the TARGET-ALL-P2 bone-marrow cohort
   model: elastic net binomial logistic regression
-  metric: prediction error (misclassification rate on the 96-sample test set)
-  published_value: 0.0
+  metric: accuracy
+  metric_as_reported: prediction error (misclassification rate on the 96-sample test set); 0% error = accuracy 1.0
+  published_value: 1.0
   published_claim: "Elastic net regression yielded an average prediction error of 0% (no errors) across the 10 runs when predicting the 96‐sample test dataset."
   claim_type: accuracy_level
   note: the abstract gives no performance number, so the representative task and value are taken from the first performance figure in Results; the error is already 0%, so only a drop in the corrected conditions can be observed
 reproduction:
-  fidelity: ""
-  note: "to be filled in after the pipeline is written"
+  fidelity: F2
+  condition_a0: 0.0
+  verdict: reproduced
+  delta_a_minus_b: 0.1583
+  delta_metric: accuracy
+  delta_ci: [0.0833, 0.25]
+  conclusion: reversed
+  note: >-
+    A0 reproduces the published 0% prediction error exactly (0 errors in each of the 10 runs); with every
+    fitted step inside the fold the error is 15.83% (SD 2.59). The whole effect is the batch correction, and
+    within it the subtype in ComBat's design rather than the all-sample fit: with ComBat still fitted on all
+    378 samples but with design ~1 the error is 19.48%, worse than fitting it inside the fold. A baseline with
+    no normalisation, filter or batch correction at all (condition D) has an error of 0.31%, so the task
+    itself is nearly trivial and the published 0% rests on the supervised design. The preprocessing is a
+    Python reimplementation validated against a run of the authors' own TCGAbiolinks function bodies in R:
+    identical gene counts (60513 normalised, 45313 after the filter) and 99.998% bit-identical values; the
+    estimator is R cv.glmnet itself. The paper reports 42271 genes at the same point, a difference traced to
+    the input gene list rather than to any step under test.
+  labels_verified_against: >-
+    Table 1 of the paper - the subtype by year-of-diagnosis cross-tabulation matches in all eight years, and
+    the file-level counts reproduce the paper's 245 T-ALL and 142 B-ALL

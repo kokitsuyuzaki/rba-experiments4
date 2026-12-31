@@ -204,6 +204,12 @@ N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble 
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	sensitivity	accuracy	0.884314	0.880392	0.0039216	20	0
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	specificity	accuracy	0.818293	0.817683	0.0006097	20	0
 N0080	TCGA-CESC	seven-gene VM LASSO-Cox score	cindex	cindex	0.660056	0.645383	0.0146736	6	1
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	mae	error	7.09937	7.19884	0.09947	1	0
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	medae	other	5.18313	5.23084	0.04771	1	1
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	pearson	correlation	0.750546	0.72683	0.023716	1	0
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	r2	correlation	0.508923	0.491835	0.017088	1	0
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	rmse	error	9.60462	9.77029	0.16567	1	0
+N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	spearman	correlation	0.822145	0.774072	0.048073	1	0
 N0089	GSE159104	GAT on 300 gene nodes	accuracy	accuracy	0.486842	0.5	-0.013158	1	1
 N0089	GSE159104	GAT on 300 gene nodes	auprc	auroc	0.549211	0.476719	0.072492	1	0
 N0089	GSE159104	GAT on 300 gene nodes	auroc	auroc	0.5149	0.467082	0.047818	1	0
@@ -285,6 +291,7 @@ N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	precis
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	sensitivity	accuracy	0.575481	0.681731	-0.10625	20	0
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	specificity	accuracy	0.730894	0.673984	0.0569103	20	0
 P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	cindex	cindex	0.734614	0.623752	0.110862	5	1
+P0040	nodisease	ElasticNet-Cox (6% FDR screen)	cindex	cindex	0.757122	0.630792	0.126329	5	0
 P0417	multiomics:aggregate	BlockForest	mean_cindex_across_datasets	cindex	0.6425	0.6376	0.0049	1	1
 P0417	multiomics:aggregate	BlockVarSel	mean_cindex_across_datasets	cindex	0.6201	0.6154	0.0047	1	0
 P0417	multiomics:aggregate	Boost	mean_cindex_across_datasets	cindex	0.5991	0.5944	0.0047	1	0
@@ -315,12 +322,11 @@ P0417	twoblocks_mutation:aggregate	RandomBlock	mean_cindex_across_datasets	cinde
 P0417	twoblocks_mutation:aggregate	SplitWeights	mean_cindex_across_datasets	cindex	0.5862	0.5925	-0.0063	1	0
 P0417	twoblocks_mutation:aggregate	VarProb	mean_cindex_across_datasets	cindex	0.5943	0.5954	-0.0011	1	0
 P0417	twoblocks_mutation:aggregate	priorityLasso	mean_cindex_across_datasets	cindex	0.611	0.584	0.027	1	0
-P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperparameters)	mae	error	0.558225	0.56053	0.002305	5	0
-P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperparameters)	medae	other	0.407749	0.410954	0.0032052	5	0
-P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperparameters)	pearson	correlation	0.838682	0.836264	0.002418	5	0
-P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperparameters)	r2	correlation	0.70332	0.699273	0.0040468	5	0
-P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperparameters)	rmse	error	0.788491	0.793804	0.0053126	5	1
-P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperparameters)	spearman	correlation	0.825508	0.824686	0.0008222	5	0
+P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperparameters)	mae	error	0.558299	0.561185	0.00288665	20	0
+P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperparameters)	pearson	correlation	0.838593	0.835953	0.00264015	20	0
+P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperparameters)	r2	correlation	0.70316	0.698747	0.0044131	20	0
+P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperparameters)	rmse	error	0.78868	0.794516	0.00583615	20	1
+P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperparameters)	spearman	correlation	0.82636	0.824377	0.0019833	20	0
 P0783	class1	random forest (class 1 features)	accuracy	accuracy	0.898021	0.894947	0.003074	3	0
 P0783	class1	random forest (class 1 features)	auprc	auroc	0.242958	0.237194	0.00576467	3	0
 P0783	class1	random forest (class 1 features)	auroc	auroc	0.760287	0.754487	0.00579967	3	0
