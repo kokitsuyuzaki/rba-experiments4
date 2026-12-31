@@ -176,15 +176,30 @@ def summarise_mode(mode):
                             for m in ("f1_macro", "accuracy", "mcc", "auroc")}
         out["delta_A_minus_B_pp"] = {m: round(100 * (out["pooled"]["A"][m] - out["pooled"]["B"][m]), 2)
                                      for m in out["pooled"]["A"]}
-        out["delta_A_minus_C_pp_f1_macro"] = {
-            g: round(100 * (out["pooled"]["A"]["f1_macro"] - out["pooled"][f"C_{g}"]["f1_macro"]), 2)
-            for g in GROUPS if f"C_{g}" in have}
-        out["delta_K_minus_B_pp_f1_macro"] = {
-            g: round(100 * (out["pooled"][f"K_{g}"]["f1_macro"] - out["pooled"]["B"]["f1_macro"]), 2)
-            for g in GROUPS if f"K_{g}" in have}
+        # per-step differences are taken only over the seeds a condition shares with A (or B): the C and K
+        # conditions were run at the paper's own seed alone, so comparing them with a three-seed mean of A
+        # would mix a seed effect into the step effect.
+        f1 = {(r["condition"], r["seed"]): float(t[(t.condition == r["condition"]) & (t.seed == r["seed"])
+                                                   & (t.metric == "f1_macro")].value.iloc[0]) for r in runs}
+        def paired_delta(c1, c2):
+            s = sorted({s for c, s in f1 if c == c1} & {s for c, s in f1 if c == c2})
+            return (round(100 * float(np.mean([f1[c1, k] - f1[c2, k] for k in s])), 2), s) if s else (None, [])
+        out["delta_A_minus_B_pp_f1_macro_per_seed"] = {
+            str(k): round(100 * (f1["A", k] - f1["B", k]), 2) for k in sorted(sa)}
+        out["delta_A_minus_C_pp_f1_macro"] = {g: paired_delta("A", f"C_{g}")[0]
+                                              for g in GROUPS if f"C_{g}" in have}
+        out["delta_K_minus_B_pp_f1_macro"] = {g: paired_delta(f"K_{g}", "B")[0]
+                                              for g in GROUPS if f"K_{g}" in have}
+        out["per_step_seeds"] = {f"C_{g}": paired_delta("A", f"C_{g}")[1] for g in GROUPS if f"C_{g}" in have}
         if len(out["delta_A_minus_C_pp_f1_macro"]) == len(GROUPS):
+            # the interaction is formed at the one seed the C conditions share with A and B
+            s42 = sorted(set.intersection(*[{k for c, k in f1 if c == n}
+                                            for n in ["A", "B"] + [f"C_{g}" for g in GROUPS]]))
+            ab = round(100 * float(np.mean([f1["A", k] - f1["B", k] for k in s42])), 2)
             out["interaction_pp_f1_macro"] = round(
-                out["delta_A_minus_B_pp"]["f1_macro"] - sum(out["delta_A_minus_C_pp_f1_macro"].values()), 2)
+                ab - sum(out["delta_A_minus_C_pp_f1_macro"].values()), 2)
+            out["interaction_seeds"] = s42
+            out["delta_A_minus_B_pp_f1_macro_on_interaction_seeds"] = ab
     f = ROOT / f"studies/P0085/results{'' if mode == 'pareto' else '_' + mode}.json"
     f.write_text(json.dumps(out, indent=1))
     print(json.dumps({k: v for k, v in out.items()

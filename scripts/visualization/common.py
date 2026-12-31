@@ -34,7 +34,18 @@ STEP_FAMILY = {
     "lam": "model selection",          # N0080 LASSO penalty chosen on the reported folds
     "epoch": "model selection",        # N0089 training epoch chosen on the reported folds
     "ate": "supervised selection",     # N0068 causal average-treatment-effect feature ranking
+    "sel": "supervised selection",     # N0084 elastic-net variable selection
+    "shap": "supervised selection",    # P0085 SHAP-based feature ranking
+    "normalize": "scaling",            # N0061
+    "zbatch": "scaling",               # N0119 per-batch standardisation
+    "rma": "scaling",                  # N0119 robust multi-array average across all arrays
+    "batch": "batch correction",       # N0119 removeBatchEffect across all arrays
 }
+
+#: metric families on a bounded 0-1 scale, where a difference can be stated in points of the metric. An
+#: unbounded error (years, weeks, counts) has no such unit, so it is left out of the per-step comparison
+#: rather than multiplied by a hundred and presented beside a percentage point.
+BOUNDED = {"accuracy", "auroc", "cindex", "mcc", "correlation"}
 
 #: conditions that move more than one step, and so belong to the interaction analysis, not the per-step one
 MULTI = {"several steps at once"}

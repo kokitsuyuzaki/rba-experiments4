@@ -161,7 +161,7 @@ def collect() -> dict:
         d["n_fields_rebuilt"] = ints(s["fields_rebuilt"])
     if len(abl):
         sys.path.insert(0, str(R / "scripts/visualization"))
-        from common import step_family, MULTI
+        from common import step_family, MULTI, BOUNDED
         fams = abl.condition.map(step_family)
         d["ablation_families"] = ints(fams[~fams.isin(MULTI | {"other"})].nunique())
 
@@ -170,8 +170,8 @@ def collect() -> dict:
         # compared across metrics and a paper does not count once per metric.
         k = abl[abl.condition.str.startswith("K_")].copy()
         k["fam"] = k.condition.map(step_family)
-        k = k.merge(prim[["study_id", "dataset", "metric"]], on=["study_id", "dataset", "metric"])
-        k = k[~k.fam.isin(MULTI | {"other"})]
+        k = k.merge(prim[["study_id", "dataset", "metric", "family"]], on=["study_id", "dataset", "metric"])
+        k = k[~k.fam.isin(MULTI | {"other"}) & k.family.isin(BOUNDED)]
         if len(k):
             k["pts"] = k.delta_to_B * 100
             by = k.groupby("fam").pts.agg(["median", "max"]).join(
@@ -185,6 +185,18 @@ def collect() -> dict:
             if "scaling" in by.index:
                 d["step_scaling_median"] = f"{by.loc['scaling', 'median']:.1f}"
                 d["step_scaling_papers"] = ints(by.loc["scaling", "papers"])
+
+            # the split that holds across the most papers: whether the step is allowed to see the labels
+            uses = {"supervised selection", "model selection"}
+            k["sees"] = np.where(k.fam.isin(uses), "labels",
+                                 np.where(k.fam == "resampling", "resampling", "inputs"))
+            g = k.groupby("sees").pts.agg(["median", "max"]).join(
+                k.groupby("sees").study_id.nunique().rename("papers"))
+            for key, row in (("inputs", "inputs"), ("labels", "labels"), ("resampling", "resampling")):
+                if row in g.index:
+                    d[f"sees_{key}_median"] = f"{g.loc[row, 'median']:.2f}"
+                    d[f"sees_{key}_max"] = f"{g.loc[row, 'max']:.1f}"
+                    d[f"sees_{key}_papers"] = ints(g.loc[row, "papers"])
 
     # the reason codes behind the papers that were read and excluded
     if "reason_code" in triage:

@@ -95,6 +95,7 @@ about 2000 s a seed, far past the plan's ten-minute rule (§6).
 | K_screen | 0.6534 | 0.6640 | 0.123 | 0.0085 | 28 |
 | K_lam | 0.6479 | 0.6525 | 0.116 | 0.0247 | 30 |
 | A0 (no split) | 0.7523 | — | — | — | 28 |
+| D (Cox on age, stage, radiotherapy, in-fold) | 0.5924 | — | — | 0.0090 | — |
 
 **Δ (A − B) = +0.0147 C-index, 95% paired-bootstrap CI (−0.0436, +0.0709)** on the pooled
 out-of-fold predictions; +0.0060 on the fold means. Per seed: +0.021, +0.004, +0.033, −0.008, +0.023.
@@ -117,7 +118,9 @@ Per-step contribution, read off the pooled values:
 
 **Maintained** (plan §9). Δ = +1.47 pp is below the 2 pp "no change" threshold; the interval is 11.5 pp
 wide, inside the 20 pp inconclusiveness bound, and includes zero; A0 reproduces the published value
-exactly.
+exactly. The ladder's second attenuation clause does not fire either: against the clinical baseline D
+(0.5924, a Cox model on age, FIGO stage and radiotherapy with nothing learned from the expression matrix),
+condition A's margin is 6.8 pp and condition B's is 5.3 pp, well over half.
 
 That verdict is the expected one and the reason for running this paper. The optimism in this analysis is
 almost entirely the A0 − A gap of **8.8 pp** — the difference between scoring the patients the model was
@@ -129,7 +132,9 @@ published leakage decomposition to sixteen significant figures.
 
 ## Compute
 
-40 condition×seed jobs on six workers. The four fixed-λ conditions take about 25 s a seed; the four
+40 condition×seed jobs on six workers, plus condition D (added afterwards, in `baseline.py`, because the
+condition set takes 2.5 hours; the folds, seeds and scoring are identical and its rows are appended to the
+metrics file under their own model name so the A/B rows are untouched). The four fixed-λ conditions take about 25 s a seed; the four
 inner-λ conditions about 2000–2250 s a seed on a machine at load ~180. About 2.5 hours in total. The
 vectorised Efron partial-likelihood solver in `pipeline.py` (`cox_univariate`) is ~79× faster than
 looping `lifelines` over the 187 genes and agrees with it to 2e-4 in the coefficient
@@ -143,6 +148,8 @@ studies/N0080/pipeline.py        ZScoreImpute, CoxScreen, LassoCox, cox_univaria
 studies/N0080/run.py             A0, A, B, C_*, K_*
 studies/N0080/screen_check.py    the univariate screen against Supplementary Table S10
 studies/N0080/screen_check.json
+studies/N0080/baseline.py        condition D, the clinical Cox baseline, on the same folds and seeds
+studies/N0080/baseline.json
 studies/N0080/results.json
 studies/N0080/published_table_s10.csv, studies/N0080/published_vmrg_symbols.txt
 tests/test_N0080.py              contract of the three custom steps and of the leaky/corrected switch

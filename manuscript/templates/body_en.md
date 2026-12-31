@@ -133,10 +133,16 @@ distribution is strongly right-skewed: most corrections change little, and a min
 {{ablation_families}} families, separate the contribution of each fitted step from their joint effect
 (Figure 3). Steps are grouped by what they are allowed to see. Taking each paper at its own primary dataset and
 metric, the largest single-step effect comes from {{step_top_family}} ({{step_top_max}} points, over
-{{step_top_papers}} papers), followed by {{step_second_family}} ({{step_second_max}} points). Scaling and
-normalisation, which are fitted without the labels, have a median effect of {{step_scaling_median}} points over
-{{step_scaling_papers}} papers and never exceed about one point in any paper rebuilt so far: on this evidence
-they are the cheapest of the paths to leave uncorrected. The comparison between families still rests on a handful of papers
+{{step_top_papers}} papers), followed by {{step_second_family}} ({{step_second_max}} points). The split that holds over the most papers is whether the
+step is allowed to see the labels. Steps fitted on the inputs alone — scaling, normalisation, filtering,
+harmonisation, imputation, decomposition — have a median effect of {{sees_inputs_median}} points over
+{{sees_inputs_papers}} papers: in the typical analysis they cost nothing at all. Steps that use the labels —
+feature selection, and the choice of a threshold, a feature count or a model on the reported folds — have a
+median of {{sees_labels_median}} over {{sees_labels_papers}} papers, and synthetic resampling a median of
+{{sees_resampling_median}} over {{sees_resampling_papers}}. The medians are not the whole story and should not
+be read as a licence either: the largest single inputs-only effect we have measured is
+{{sees_inputs_max}} points, from harmonisation in a cohort where the batches themselves carried the outcome.
+The rule a median supports is about the typical case, not about the case in hand. The comparison between families still rests on a handful of papers
 each, as Figure 3d shows, and should be read as a description of what has been measured rather than as an
 estimate. Where several paths coexist their effects are not additive, so the single-step conditions are
 reported alongside the joint difference and never summed.

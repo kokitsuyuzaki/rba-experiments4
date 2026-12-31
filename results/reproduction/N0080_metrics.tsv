@@ -40,3 +40,8 @@ N0080	TCGA-CESC	seven-gene VM LASSO-Cox score	K_lam	20261013	cindex	0.632344	sur
 N0080	TCGA-CESC	seven-gene VM LASSO-Cox score	K_lam	20261014	cindex	0.633433	survival
 N0080	TCGA-CESC	seven-gene VM LASSO-Cox score	K_lam	20261015	cindex	0.651866	survival
 N0080	TCGA-CESC	seven-gene VM LASSO-Cox score	A0	0	cindex	0.752293	survival
+N0080	TCGA-CESC	clinical Cox baseline (age, stage, radiotherapy)	D	20261011	cindex	0.602243	survival
+N0080	TCGA-CESC	clinical Cox baseline (age, stage, radiotherapy)	D	20261012	cindex	0.588169	survival
+N0080	TCGA-CESC	clinical Cox baseline (age, stage, radiotherapy)	D	20261013	cindex	0.595206	survival
+N0080	TCGA-CESC	clinical Cox baseline (age, stage, radiotherapy)	D	20261014	cindex	0.59743	survival
+N0080	TCGA-CESC	clinical Cox baseline (age, stage, radiotherapy)	D	20261015	cindex	0.578998	survival

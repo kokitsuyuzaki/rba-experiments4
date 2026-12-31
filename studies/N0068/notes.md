@@ -113,7 +113,9 @@ the last digit:
 
 **Maintained** (plan §9): |Δ| = 0.24 pp is below the 2 pp "no change" threshold and well below the 5 pp
 attenuation threshold, the CI is 4.3 pp wide and comfortably inside the 20 pp inconclusiveness bound, and
-A0 reproduces the published value. Whole-dataset SMOTE on 918 rows with an 11-feature tabular model does
+A0 reproduces the published value. The ladder's second attenuation clause is close but does not fire:
+against the baseline D (0.8492) condition A's margin is 0.57 pp and condition B's is 0.33 pp, which is
+57% of it rather than at most half — though at this size the comparison is noise either way. Whole-dataset SMOTE on 918 rows with an 11-feature tabular model does
 not measurably inflate this result — the paper's assertion that its resampling "does not raise ethical
 concerns regarding data leakage" happens to be harmless *here*, though the reasoning offered for it
 ("generalization has already been established") does not support it.

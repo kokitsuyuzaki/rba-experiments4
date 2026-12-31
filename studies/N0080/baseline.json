@@ -1,0 +1,44 @@
+{
+ "n_samples": 290,
+ "covariates": [
+  "age",
+  "clinical_stage",
+  "radiotherapy"
+ ],
+ "stage_levels": [
+  "Stage I",
+  "Stage IA",
+  "Stage IA1",
+  "Stage IA2",
+  "Stage IB",
+  "Stage IB1",
+  "Stage IB2",
+  "Stage II",
+  "Stage IIA",
+  "Stage IIA1",
+  "Stage IIA2",
+  "Stage IIB",
+  "Stage III",
+  "Stage IIIA",
+  "Stage IIIB",
+  "Stage IVA",
+  "Stage IVB"
+ ],
+ "seeds": [
+  20261011,
+  20261012,
+  20261013,
+  20261014,
+  20261015
+ ],
+ "pooled_oof_cindex_per_seed": [
+  0.6022428039589576,
+  0.5881685281031508,
+  0.5952056660310542,
+  0.5974303096340688,
+  0.5789975483519477
+ ],
+ "pooled_oof_cindex_mean": 0.5924089712158358,
+ "sd_over_seeds": 0.009049685475826274,
+ "note": "condition D of the plan: a Cox model on the paper's own clinical covariates, every step inside the training fold, on the same ten-fold splits and seeds as run.py"
+}

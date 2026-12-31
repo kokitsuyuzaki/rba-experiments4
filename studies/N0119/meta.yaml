@@ -69,5 +69,51 @@ primary:
   published_claim: "The findings indicate that whole-blood gene expression predicts ultrasound-based gestational ages in normal and complicated pregnancies (r = 0.83)"
   claim_type: correlation_level
 reproduction:
-  fidelity: ""
-  note: "to be filled in after the pipeline is written"
+  fidelity: F3
+  verdict: reproduced
+  a0_value: null
+  a0_note: >-
+    There is no A0: the participating team's code is on Synapse behind a login, so the model is
+    reimplemented from the paper's description. Condition A gives r = 0.8133 and RMSE 4.902 weeks against
+    the published r = 0.83 and RMSE 4.5 weeks, a gap of 1.7 pp in the correlation, so the reproduction is
+    judged on A. Two independent checks support the build: the all-735 RMA implemented here, after the
+    same batch adjustment, agrees with the gene-level matrix the organisers deposited in GEO with a median
+    per-gene correlation of 0.9814 (100% of genes above 0.9, median absolute difference 0.032 on the log2
+    scale) and a median per-array correlation of 0.9997; and the median polish agrees with R's medpolish
+    to 3.6e-15.
+  note: >-
+    preprocessCore 1.72.0 aborts in every C routine with "return code from pthread_create() is 22" in this
+    environment, so the background correction uses affy::bg.adjust and the quantile normalisation, median
+    polish and out-of-sample extension are implemented in numpy (rma.py).
+    The load-bearing assumption is the reading of team 1's per-batch standardisation. Standardising all
+    735 arrays of a batch together is pathological here, because the eleven batches are split very
+    unevenly between the challenge's halves (batch 10 is 38 training / 6 test, batch 5 is 7 / 67, batch 32
+    is 32 / 0): it leaves a batch-specific offset in the training rows and the complementary, oppositely
+    signed offset in the test rows, which the ridge memorises (training RMSE 0.035 weeks) and then applies
+    backwards, biasing test predictions upward by 8 to 48 weeks and giving r = 0.590. Team 1 published
+    0.83, so that is not what they did, and with the test labels blinded they could not have seen it.
+    Condition A therefore standardises each half of each batch on its own rows, which reproduces both of
+    their published statistics and is still a leak. Both readings are run: the other is reported as the
+    A_joint and B_joint variants and in sensitivity.json. Other assumptions: ridge alpha at the library
+    default, the gene count fixed at the published 6000, the SVD gene score read as the squared projection
+    onto the leading singular vectors, removeBatchEffect implemented as per-batch recentring, and no
+    outlier arrays excluded because no list is published.
+  a_value: 0.8133
+  b_value: 0.7712
+  delta: 0.0421
+  delta_ci: [0.0181, 0.0635]
+  delta_rmse_weeks: 0.718
+  delta_rmse_ci: [0.366, 1.054]
+  conclusion: attenuated
+  conclusion_basis: >-
+    Delta of 4.2 pp is below the 5 pp threshold of plan section 9, but the second clause applies: against
+    the in-fold baseline D (r = 0.7361) the published pipeline's margin falls from 7.7 pp in A to 3.5 pp in
+    B, more than halved. The interval excludes zero and Delta also exceeds the 2 pp "no change" threshold
+    of section 8, though not the 5 pp sensitivity threshold.
+  step_attribution: >-
+    the organisers' RMA over all 735 arrays contributes nothing - C_rma reproduces A to four decimals
+    (0.8133) with an RMSE 0.01 weeks worse - and removeBatchEffect over all 735 contributes exactly
+    nothing, C_batch being identical to A and K_batch to B, because the per-batch standardisation that
+    follows removes the same location differences again. The whole 4.2 pp is team 1's per-batch
+    standardisation: C_zbatch gives 0.7686 and K_zbatch recovers all of A. The gene sets A and B select
+    overlap almost completely (Jaccard 0.975), so the effect is in the values and not in the genes.

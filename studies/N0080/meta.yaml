@@ -76,6 +76,12 @@ reproduction:
   delta: 0.0147
   delta_ci: [-0.0436, 0.0709]
   conclusion: maintained
+  baseline_d: 0.5924
+  conclusion_basis: >-
+    Delta of 1.47 pp is below both the 5 pp attenuation threshold and the 2 pp "no change" threshold of
+    plan section 8, and the ladder's second attenuation clause does not fire: against the clinical Cox
+    baseline D (C-index 0.5924 on age, FIGO stage and radiotherapy) condition A's margin is 6.8 pp and
+    condition B's is 5.3 pp, well over half.
   positive_control: true
   step_attribution: >-
     of the 1.47 pp between A and B, the L1 univariate Cox screen carries 1.21 pp (C_screen 0.6480,

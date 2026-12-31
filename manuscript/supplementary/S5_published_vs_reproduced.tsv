@@ -20,13 +20,13 @@ N0089	10.1371/journal.pone.0359656	2026	PLOS One	auroc	0.624	F2	0.519993	0.45970
 N0097	10.1186/1479-5876-6-44	2008	Journal of Translational Medicine	accuracy	0.857	F3	0.714286	0.678571
 N0100	10.1126/science.aea9795	2026	Science	pearson	0.94			
 N0110	10.3389/fbinf.2026.1794098	2026	Frontiers in Bioinformatics	AUROC	0.932			
-N0119	10.1016/j.xcrm.2021.100323	2021	Cell Reports Medicine	pearson	0.83		0.590382	0.771179
+N0119	10.1016/j.xcrm.2021.100323	2021	Cell Reports Medicine	pearson	0.83	F3	0.813329	0.771179
 N0123	10.1136/jitc-2020-002226	2021	Journal for ImmunoTherapy of Cancer	accuracy	0.895			
 N0124	10.3389/fmicb.2023.1125676	2023	Frontiers in Microbiology	accuracy at patient level, by majority vote over 5 spectra with the feedback loop	1.0			
 N0150	10.3390/diagnostics12040821	2022	Diagnostics	accuracy	0.9884			
 N0163	10.1016/j.tranon.2024.101889	2024	Translational Oncology	AUROC				
 N0187	10.3390/cimb48101039	2026	Current Issues in Molecular Biology	AUC	0.98			
-N0203	10.3390/genes15030312	2024	Genes	accuracy	1.0			
+N0203	10.3390/genes15030312	2024	Genes	accuracy	1.0		0.922591	0.578073
 N0205	10.1186/s12920-024-01916-5	2024	BMC medical genomics	AUC	0.633			
 N0208	10.1007/s12672-026-04505-3	2026	Discover oncology	auroc	1.0	F3	0.967913	0.961637
 N0209	10.1016/j.isci.2023.108042	2023	iScience	auroc	0.979	F3	0.969829	0.974729
@@ -52,7 +52,7 @@ P0783	10.1038/s41746-026-02413-y	2026	npj Digital Medicine	auroc	0.784	F2	0.7618
 P0798	10.17179/excli2022-5602	2023	EXCLI journal	mcc	0.963413	F1	0.895704	0.706003
 P0849	10.1038/s41598-025-26583-z	2025	Scientific Reports	f1	0.9744	F3	0.692132	0.6771
 P1221	10.1016/j.acax.2019.100005	2019	Analytica Chimica Acta: X	auroc_micro		F2		
-P1287	10.3390/ijms17050696	2016	International Journal of Molecular Sciences	accuracy	0.9184	F3	0.938776	0.918367
+P1287	10.3390/ijms17050696	2016	International Journal of Molecular Sciences	accuracy	0.9184	F3	0.966292	0.94382
 P1291	10.3390/genes8100243	2017	Genes	accuracy	0.947	F2	0.947368	0.947368
 P1365	10.1186/s13321-025-01066-5	2025	Journal of Cheminformatics	r2	0.53	F2	0.529771	0.528919
 S001	10.3390/genes11121493	2020	Genes	accuracy	0.625	not_attempted		

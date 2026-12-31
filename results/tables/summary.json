@@ -1,5 +1,5 @@
 {
- "n_papers_with_results": 28,
+ "n_papers_with_results": 29,
  "n_papers_in_ledger": 59,
  "n_papers_held_out": 2,
  "papers_held_out": [
@@ -15,13 +15,13 @@
  "by_family": [
   {
    "family": "accuracy",
-   "n": 11,
-   "median": 0.0150325,
+   "n": 12,
+   "median": 0.01839725,
    "q1": 0.0,
-   "q3": 0.023381,
+   "q3": 0.027678750000000002,
    "ci_lo": 0.0,
-   "ci_hi": 0.025,
-   "max_drop": 0.158333,
+   "ci_hi": 0.0303575,
+   "max_drop": 0.344518,
    "max_gain": -0.0422223
   },
   {
@@ -49,13 +49,13 @@
   {
    "family": "correlation",
    "n": 2,
-   "median": -0.0899728335,
-   "q1": -0.13538491675,
-   "q3": -0.04456075025,
-   "ci_lo": -0.180797,
-   "ci_hi": 0.000851333,
-   "max_drop": 0.000851333,
-   "max_gain": -0.180797
+   "median": 0.0215006665,
+   "q1": 0.011175999749999999,
+   "q3": 0.031825333250000004,
+   "ci_lo": 0.000851333,
+   "ci_hi": 0.04215,
+   "max_drop": 0.04215,
+   "max_gain": 0.000851333
   },
   {
    "family": "error",
@@ -81,24 +81,24 @@
   }
  ],
  "share_at_0.01": {
-  "dropped": 0.4642857142857143,
-  "unchanged": 0.42857142857142855,
-  "improved": 0.10714285714285714
+  "dropped": 0.5172413793103449,
+  "unchanged": 0.41379310344827586,
+  "improved": 0.06896551724137931
  },
  "share_at_0.02": {
-  "dropped": 0.35714285714285715,
-  "unchanged": 0.5357142857142857,
-  "improved": 0.10714285714285714
+  "dropped": 0.41379310344827586,
+  "unchanged": 0.5172413793103449,
+  "improved": 0.06896551724137931
  },
  "share_at_0.05": {
-  "dropped": 0.17857142857142858,
-  "unchanged": 0.7857142857142857,
-  "improved": 0.03571428571428571
+  "dropped": 0.20689655172413793,
+  "unchanged": 0.7931034482758621,
+  "improved": 0.0
  },
  "cluster_bootstrap_by_family": {
   "accuracy": [
    0.0,
-   0.025
+   0.0303575
   ],
   "auroc": [
    -0.00490045,
@@ -109,8 +109,8 @@
    0.110862
   ],
   "correlation": [
-   -0.180797,
-   0.000851333
+   0.000851333,
+   0.04215
   ],
   "error": [
    0.007399896028807628,
@@ -121,12 +121,12 @@
   {
    "subset": "all",
    "note": "every paper in the summary",
-   "n": 28,
+   "n": 29,
    "by_family": [
     {
      "family": "accuracy",
-     "n": 11,
-     "median": 0.0150325
+     "n": 12,
+     "median": 0.01839725
     },
     {
      "family": "auroc",
@@ -141,7 +141,7 @@
     {
      "family": "correlation",
      "n": 2,
-     "median": -0.0899728335
+     "median": 0.0215006665
     },
     {
      "family": "error",
@@ -158,12 +158,12 @@
   {
    "subset": "excluding E3",
    "note": "papers whose order of operations was settled only by released code",
-   "n": 26,
+   "n": 27,
    "by_family": [
     {
      "family": "accuracy",
-     "n": 10,
-     "median": 0.008739075
+     "n": 11,
+     "median": 0.0150325
     },
     {
      "family": "auroc",
@@ -178,7 +178,7 @@
     {
      "family": "correlation",
      "n": 2,
-     "median": -0.0899728335
+     "median": 0.0215006665
     },
     {
      "family": "error",
@@ -199,8 +199,8 @@
    "by_family": [
     {
      "family": "accuracy",
-     "n": 5,
-     "median": 0.021762
+     "n": 6,
+     "median": 0.023381
     },
     {
      "family": "auroc",
@@ -214,8 +214,8 @@
     },
     {
      "family": "correlation",
-     "n": 2,
-     "median": -0.0899728335
+     "n": 1,
+     "median": 0.000851333
     },
     {
      "family": "error",
@@ -232,12 +232,12 @@
   {
    "subset": "excluding single splits",
    "note": "papers evaluated on one train/test split rather than cross-validation",
-   "n": 13,
+   "n": 14,
    "by_family": [
     {
      "family": "accuracy",
-     "n": 5,
-     "median": 0.020409
+     "n": 6,
+     "median": 0.022116999999999998
     },
     {
      "family": "auroc",
@@ -269,7 +269,7 @@
   {
    "subset": "reproduced only",
    "note": "papers whose published value was reproduced",
-   "n": 14,
+   "n": 15,
    "by_family": [
     {
      "family": "accuracy",
@@ -285,6 +285,11 @@
      "family": "cindex",
      "n": 2,
      "median": 0.0627678
+    },
+    {
+     "family": "correlation",
+     "n": 1,
+     "median": 0.04215
     }
    ]
   }
@@ -293,11 +298,11 @@
   {
    "leak_class": "L1",
    "family": "accuracy",
-   "n": 5,
-   "median": 0.021762,
+   "n": 6,
+   "median": 0.023381,
    "ci": [
-    0.0,
-    0.158333
+    0.001222825,
+    0.25142549999999997
    ]
   },
   {
@@ -333,11 +338,11 @@
   {
    "leak_class": "L2",
    "family": "accuracy",
-   "n": 7,
-   "median": 0.021762,
+   "n": 8,
+   "median": 0.023381,
    "ci": [
     0.0,
-    0.035715
+    0.158333
    ]
   },
   {
@@ -364,10 +369,10 @@
    "leak_class": "L2",
    "family": "correlation",
    "n": 2,
-   "median": -0.0899728335,
+   "median": 0.0215006665,
    "ci": [
-    -0.180797,
-    0.000851333
+    0.000851333,
+    0.04215
    ]
   },
   {
@@ -394,10 +399,10 @@
    "leak_class": "L3",
    "family": "accuracy",
    "n": 2,
-   "median": 0.0102045,
+   "median": 0.011236,
    "ci": [
     0.0,
-    0.020409
+    0.022472
    ]
   },
   {
@@ -414,10 +419,10 @@
    "leak_class": "L4",
    "family": "accuracy",
    "n": 2,
-   "median": 0.0102045,
+   "median": 0.011236,
    "ci": [
     0.0,
-    0.020409
+    0.022472
    ]
   },
   {
@@ -453,11 +458,11 @@
   {
    "leak_class": "L6",
    "family": "accuracy",
-   "n": 2,
-   "median": 0.028061999999999997,
+   "n": 3,
+   "median": 0.035715,
    "ci": [
-    0.020409,
-    0.035715
+    0.022472,
+    0.344518
    ]
   },
   {
@@ -524,21 +529,21 @@
  "associations": [
   {
    "variable": "log10_n",
-   "n": 21,
-   "spearman": -0.12093638313689462,
-   "p": 0.6015394159266317
+   "n": 22,
+   "spearman": 0.06274735496951296,
+   "p": 0.7814692796628308
   },
   {
    "variable": "log10_p",
-   "n": 22,
-   "spearman": 0.08545557441992077,
-   "p": 0.7053427352247269
+   "n": 23,
+   "spearman": 0.3722772277227722,
+   "p": 0.08023532256167848
   },
   {
    "variable": "log10_p_over_n",
-   "n": 21,
-   "spearman": 0.09752934123943113,
-   "p": 0.6740665850670668
+   "n": 22,
+   "spearman": 0.21311489030185934,
+   "p": 0.34097014945028076
   }
  ],
  "rankings": {
@@ -594,7 +599,7 @@
   "all_metrics_note": "results/tables/rankings.tsv holds every metric of every paper"
  },
  "conclusion_audit": {
-  "n_checked": 28,
+  "n_checked": 29,
   "n_flagged": 1,
   "n_contradictions": 0,
   "flagged": [
@@ -608,12 +613,12 @@
     "winner_changes": true
    }
   ],
-  "n_recorded": 19
+  "n_recorded": 20
  },
  "reproduction": {
-  "n_with_results": 30,
+  "n_with_results": 31,
   "by_fidelity": {
-   "F3": 12,
+   "F3": 13,
    "F2": 10,
    "F1": 7,
    "unrecorded": 1

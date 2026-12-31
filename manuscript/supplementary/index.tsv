@@ -4,8 +4,8 @@ S2	S2_evidence.tsv	440	study_id, doi, decision, leak_classes, evidence_level, re
 S3	S3_availability.tsv	440	study_id, doi, accession, data_url, download_ok, notes
 S4	S4_metadata.tsv	59	study_id, doi, title, year, field, journal, leak_classes, evidence, n_samples, n_features, cv, model, metric, published, claim_type, fidelity, conclusion_verdict, reproduction_verdict, leak_count, in_summary, out_of_summary_reason, preprocessing, feature_selection, dimension_reduction, n_selected, target, has_results
 S5	S5_published_vs_reproduced.tsv	59	study_id, doi, year, journal, metric, published, fidelity, reproduced_leaky, corrected
-S6	S6_leaky_vs_corrected.tsv	503	study_id, dataset, model, metric, family, A, B, delta, n_seeds, is_primary
-S7	S7_ablation.tsv	1460	study_id, dataset, model, metric, condition, value, delta_from_A, delta_to_B
-S8	S8_rankings.tsv	503	study_id, dataset, model, metric, family, A, B, delta, n_seeds, is_primary, rank_A, rank_B
+S6	S6_leaky_vs_corrected.tsv	520	study_id, dataset, model, metric, family, A, B, delta, n_seeds, is_primary
+S7	S7_ablation.tsv	1562	study_id, dataset, model, metric, condition, value, delta_from_A, delta_to_B
+S8	S8_rankings.tsv	520	study_id, dataset, model, metric, family, A, B, delta, n_seeds, is_primary, rank_A, rank_B
 S9	S9_reasons.tsv	359	study_id, doi, decision, reason_code, notes
 S10	S10_software.tsv	34	environment, package, version, build, channel

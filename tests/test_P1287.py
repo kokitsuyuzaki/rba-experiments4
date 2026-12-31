@@ -92,3 +92,28 @@ def test_accuracy_scorer_matches_a_hard_threshold(n):
     y = g.integers(0, 2, 50)
     s = g.random(50)
     assert accuracy_scorer(y, s) == pytest.approx(((s > 0.5).astype(int) == y).mean())
+
+
+def test_both_profiles_are_prepared_with_the_shapes_and_counts_of_table_1():
+    """prepare.py must land on exactly the probe and sample counts Table 1 prints for each profile."""
+    import pandas as pd
+    from prepare import DATASETS
+    d = Path("/data/rba4/processed/P1287")
+    for acc, spec in DATASETS.items():
+        f = d / f"expr_{acc}.pkl"
+        if not f.exists():
+            pytest.skip(f"{acc} not prepared")
+        Z, y = pd.read_pickle(f), pd.read_csv(d / f"labels_{acc}.tsv", sep="\t", index_col=0)["y"].values
+        assert Z.shape == spec["shape"][::-1]                      # samples x probes
+        assert ((y == 1).sum(), (y == 0).sum()) == spec["counts"]
+        assert np.allclose(Z.values.mean(1), 0, atol=1e-10)        # standardised per sample, over probes
+        assert np.allclose(Z.values.std(1, ddof=0), 1, atol=1e-3)
+
+
+def test_each_profile_searches_a_grid_that_contains_its_published_L():
+    """Condition A0 is impossible if the published L is outside the grid, so the grids must contain it."""
+    from run import DATASETS as RUN_DATASETS
+    for acc, spec in RUN_DATASETS.items():
+        assert spec["l_published"] in spec["l_grid"], acc
+        assert sum(sum(r) for r in spec["published_confusion"]) == spec["published_correct"] + \
+            spec["published_confusion"][0][1] + spec["published_confusion"][1][0]

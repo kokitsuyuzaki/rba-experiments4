@@ -59,13 +59,48 @@ of that instability, not of the leak. The interaction term (A − B) − sum(A �
 single-step effects do not add at all — unsurprising when every step changes accuracy by at most one
 sample.
 
+## The second profile of the same cancer: GSE36915 (HCC miRNA)
+The paper applies the same method to a miRNA profile of the same cancer, the second block of Table 3, and
+that profile was run as well — same code, same conditions, same metric, reported separately. Its series
+matrix holds 1,145 probes and 89 samples, exactly Table 1's 58 selected + 1,087 non-selected probes and 68
+tumours + 21 controls.
+
+| condition | correct of 89 | accuracy | L chosen |
+|---|---|---|---|
+| A0 published: everything on 89 samples, L = 10 | 83 | 0.933 | 10 |
+| A everything on 89 samples, L by the reported loop | 86 | 0.966 | 12 |
+| B everything inside the fold, L by inner CV | 84 | 0.944 | 6–12 |
+| C_select only the probe selection inside the fold | 85 | 0.955 | 9 |
+| C_feat only the second decomposition inside the fold | 86 | 0.966 | 12 |
+| C_tuning only the choice of L inside the fold | 86 | 0.966 | 9, 12 |
+| K_select only the probe selection on all samples | 83 | 0.933 | 6–12 |
+| K_feat only the second decomposition on all samples | 84 | 0.944 | 6–12 |
+| K_tuning only the choice of L on the reporting CV | 86 | 0.966 | 12 |
+
+A0 gives 83 of 89 (0.933) against the published 85 of 89 (0.955), a 2.25 pp difference — **reproduced** —
+and again every error is a tumour called a control with all 21 controls right, as in the paper. A − B is
+**+2.25 pp (two samples), paired bootstrap 95% CI [−2.25, +6.74] pp**. AUROC is useless here: every
+condition sits between 0.994 and 1.000, condition B reaching exactly 1.000, because the two groups are
+nearly separable on this platform.
+
+Two things are weaker on this profile than on the mRNA one. The selection does not reproduce exactly: the
+same rule selects 77 probes where Table 1 says 58, and the separating components are PC1, PC3, PC4 and PC6
+rather than a set of three — PC1 does separate the groups here (p = 1.4e-4), where on GSE45114 it did not
+(p = 0.95). The unstated candidate set for Omega is the most likely cause and it is recorded as an
+assumption, not resolved. And condition A chose L = 12, the top of a grid fixed before the run, so its
++2.25 pp against B is a lower bound. Note also that the paper's own L = 10 is *not* the best choice on this
+profile: A0 (L = 10) scores below B. Where the tuning is this flat, the direction of a two-sample
+difference should not be over-read.
+
 ## Why the leak costs so little here
 The probe list is barely fold-dependent: selection inside a fold picks 254 to 280 probes (median 268,
 against 269 on all 49 samples) and such a fold-specific list shares a Jaccard index of 0.95 with the full
 one, 0.92 with the other folds' lists. The components that carry the signal are also stable: PC2 of the
 full matrix separates the groups at p = 5e-9, so dropping one of 49 samples does not change which
 components the t test picks. When the selection and the embedding are that reproducible, fitting them on
-49 rather than 48 samples adds nothing the classifier can use. The same was true of P1291, by the same
+49 rather than 48 samples adds nothing the classifier can use. GSE36915 behaves the same way with slightly
+more movement: in-fold selection picks 69 to 99 probes (median 77, against 77 on all 89 samples), sharing a
+Jaccard index of 0.90 with the full list and 0.85 between folds. The same was true of P1291, by the same
 author and with the same family of method.
 
 ## What this does and does not settle
@@ -76,12 +111,15 @@ t test on all 49 labels). That those lists change by only a few probes when one 
 evidence about their stability, not about the pairs being real.
 
 ## What could not be done
-- Only the primary profile (GSE45114) was analysed; the other eleven rows of Table 1 were not. Several of
-  the accessions the paper prints disagree between Table 1 and Section 3.1: GSE19337 against GSE13937
+- Only the two hepatocellular-carcinoma profiles (GSE45114 mRNA, GSE36915 miRNA) were analysed; the other
+  ten rows of Table 1 were not. Several of the accessions the paper prints disagree between Table 1 and
+  Section 3.1: GSE19337 against GSE13937
   (ESCC miRNA), GSE84318 against GSE64318 (prostate miRNA), GSE28884 against GSE29173 (breast miRNA), and
   the fourth block of Table 3 is headed "Pancreatic cancer" although Table 1 and Section 3.1.4 have
   prostate cancer there. These are recorded, not resolved.
 - No code was released, so there is no condition A0 in the F1 sense; A0 here is the published procedure
   reimplemented from the text, with the published L.
 - The supplementary tables (the miRNA-mRNA pairs themselves) were not checked against the selection; the
-  chi-square selection is what this audit reproduces, and it reproduces exactly.
+  chi-square selection is what this audit reproduces, and on GSE45114 it reproduces exactly.
+- On GSE36915 the published probe count (58) was not reproduced (77 selected). The candidate set for Omega
+  is not stated anywhere in the paper, and no code was released to settle it.

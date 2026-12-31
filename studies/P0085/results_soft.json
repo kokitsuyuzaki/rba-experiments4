@@ -9,6 +9,8 @@
   "TN": 366
  },
  "seeds": [
+  0,
+  1,
   42
  ],
  "groups": {
@@ -69,7 +71,11 @@
  },
  "runtime_seconds": {
   "A0|42": 152.1,
+  "A|0": 949.9,
+  "A|1": 629.4,
   "A|42": 891.4,
+  "B|0": 575.6,
+  "B|1": 724.4,
   "B|42": 882.6,
   "C_combat|42": 656.8,
   "C_impute|42": 1071.0,
@@ -82,11 +88,11 @@
  },
  "pooled": {
   "A": {
-   "accuracy": 0.7261,
-   "auroc": 0.8817,
-   "balanced_accuracy": 0.718,
-   "f1_macro": 0.725,
-   "mcc": 0.5657
+   "accuracy": 0.7308,
+   "auroc": 0.884,
+   "balanced_accuracy": 0.7228,
+   "f1_macro": 0.7296,
+   "mcc": 0.5734
   },
   "A0": {
    "accuracy": 0.7261,
@@ -96,11 +102,11 @@
    "mcc": 0.5646
   },
   "B": {
-   "accuracy": 0.7106,
-   "auroc": 0.8668,
-   "balanced_accuracy": 0.7018,
-   "f1_macro": 0.7093,
-   "mcc": 0.5407
+   "accuracy": 0.7218,
+   "auroc": 0.8704,
+   "balanced_accuracy": 0.7128,
+   "f1_macro": 0.7209,
+   "mcc": 0.5584
   },
   "C_combat": {
    "accuracy": 0.7261,
@@ -160,9 +166,9 @@
   }
  },
  "fold_mean_f1_macro": {
-  "A": 0.7246,
+  "A": 0.7293,
   "A0": 0.7229,
-  "B": 0.7089,
+  "B": 0.7203,
   "C_combat": 0.7247,
   "C_impute": 0.7213,
   "C_shap": 0.7004,
@@ -174,7 +180,11 @@
  },
  "fold_mean_f1_macro_per_seed": {
   "A0|42": 0.7229,
+  "A|0": 0.7287,
+  "A|1": 0.7346,
   "A|42": 0.7246,
+  "B|0": 0.727,
+  "B|1": 0.7249,
   "B|42": 0.7089,
   "C_combat|42": 0.7247,
   "C_impute|42": 0.7213,
@@ -186,9 +196,9 @@
   "K_vartop|42": 0.723
  },
  "n_seeds_per_condition": {
-  "A": 1,
+  "A": 3,
   "A0": 1,
-  "B": 1,
+  "B": 3,
   "C_combat": 1,
   "C_impute": 1,
   "C_shap": 1,
@@ -200,38 +210,38 @@
  },
  "ci_A_vs_B": {
   "f1_macro": [
-   0.01567,
-   -0.00562,
-   0.03496
+   0.00872,
+   -0.01395,
+   0.03067
   ],
   "accuracy": [
-   0.0155,
-   -0.00517,
-   0.03488
+   0.00904,
+   -0.01292,
+   0.03101
   ],
   "mcc": [
-   0.025,
-   -0.00841,
-   0.05543
+   0.015,
+   -0.02051,
+   0.04882
   ],
   "auroc": [
-   0.01486,
-   0.00857,
-   0.02082
+   0.01359,
+   0.00787,
+   0.02003
   ]
  },
  "delta_A_minus_B_pp": {
-  "accuracy": 1.55,
-  "auroc": 1.49,
-  "balanced_accuracy": 1.62,
-  "f1_macro": 1.57,
-  "mcc": 2.5
+  "accuracy": 0.9,
+  "auroc": 1.36,
+  "balanced_accuracy": 1.0,
+  "f1_macro": 0.87,
+  "mcc": 1.5
  },
  "delta_A_minus_C_pp_f1_macro": {
-  "impute": 0.34,
-  "combat": -0.09,
-  "vartop": 0.08,
-  "shap": 2.43
+  "impute": 0.8,
+  "combat": 0.37,
+  "vartop": 0.54,
+  "shap": 2.89
  },
- "interaction_pp_f1_macro": -1.19
+ "interaction_pp_f1_macro": -3.73
 }

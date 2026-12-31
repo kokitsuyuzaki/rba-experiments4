@@ -163,3 +163,47 @@ reproduction:
   note: >-
     Reimplemented from the text, with the three assumptions above. The number of selected probes reproduces
     exactly (269, Table 1). The leave-one-out confusion matrix reproduces to one sample.
+  verdict: reproduced
+  verdict_basis: >-
+    Condition A0 (the published order of operations, L fixed at the published 4, leave-one-out over the same
+    49 samples) gives 46 of 49 correct, accuracy 0.9388, against the published 45 of 49 = 0.9184: a
+    difference of 2.04 pp, inside the plan's 5 pp band. The error structure matches as well: in both the
+    published and the reproduced confusion matrix every error is a tumour called a control and all 25
+    controls are correct (published 20/24 tumours, reproduced 21/24).
+  secondary_verdict: reproduced
+  secondary_verdict_basis: >-
+    GSE36915, condition A0 with the published L = 10: 83 of 89 correct, accuracy 0.9326, against the
+    published 85 of 89 = 0.9551, a difference of 2.25 pp. Again every error is a tumour called a control and
+    all 21 controls are correct (published 64/68 tumours, reproduced 62/68).
+  caveats:
+    - >-
+      For GSE36915 the probe selection does not reproduce exactly: the same rule applied to that series
+      matrix selects 77 probes where Table 1 lists 58, and the selected component set is Omega = {PC1, PC3,
+      PC4, PC6} rather than the three components found for GSE45114 (PC1 separates the groups here,
+      p = 1.4e-4). The mRNA profile reproduces the published count exactly (269). The likely cause is the
+      unstated candidate set for Omega, the first of the assumptions above; it is recorded, not resolved.
+    - >-
+      For GSE36915 condition A chose L = 12, the top of the grid, so the reported A - B difference for that
+      profile is a lower bound: a wider grid could only raise A. The grid was fixed before the run.
+    - >-
+      AUROC is saturated on GSE36915 (0.994 to 1.000 across every condition, condition B reaching exactly
+      1.000), so only accuracy discriminates between conditions there. Accuracy is the primary metric in any
+      case, by the rule recorded above.
+results:
+  conditions: [A0, A, B, C_select, C_feat, C_tuning, K_select, K_feat, K_tuning]
+  repetitions: 1
+  repetitions_note: >-
+    Leave-one-out with a deterministic pipeline: one repetition is the whole procedure, as the plan
+    prescribes. Re-running the nine conditions on GSE45114 in a second, independent process reproduced all
+    nine accuracies and all nine chosen-L sets exactly.
+  primary_delta_A_minus_B_pp: 2.04
+  primary_delta_A_minus_B_ci_pp: [0.0, 6.12]
+  secondary_delta_A_minus_B_pp: 2.25
+  secondary_delta_A_minus_B_ci_pp: [-2.25, 6.74]
+  conclusion: maintained
+  conclusion_basis: >-
+    Condition B still classifies 45 of 49 samples of GSE45114 (0.9184, exactly the published figure) and 84
+    of 89 of GSE36915 (0.9438) against a majority-class baseline of 0.5102 and 0.7640. The discrimination
+    the paper claims therefore survives the correction; the published number is about two points optimistic
+    on each profile, with a paired bootstrap interval that touches zero.
+  reason_codes: []
