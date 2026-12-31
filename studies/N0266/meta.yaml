@@ -257,6 +257,7 @@ results:
     genes_all_samples: [MAP3K8, VWF]
     n_selected_published: 8
     n_selected_per_fold_B: [3, 2, 2, 3, 2]
+    jaccard_all_vs_fold_B: [0.25, 1.0, 0.3333, 0.25, 0.3333]
     mean_jaccard_all_vs_fold_B: 0.4333333333333333
     distinct_gene_sets_in_5_folds_B: 4
   labelled_design_arm:
@@ -268,7 +269,15 @@ results:
   external_validation_GSE112155:
     published_eight_genes: {accuracy: 0.4, balanced_accuracy: 0.4, mcc: -0.2182178902359924, auroc: 0.45}
     this_rebuild_two_genes: {accuracy: 0.5, balanced_accuracy: 0.5, mcc: 0.0, auroc: 0.47}
+    n_samples: 20
+    n_KC: 10
+    n_Ctrl: 10
+    chance_level: 0.5
+    chance_level_note: >-
+      the series is exactly balanced at 10 and 10, so the majority-class rate and the
+      balanced-chance rate coincide at 0.50 and "at or below chance" means both at once.
     note: >-
       the paper reports no accuracy on this series, only that five of the eight genes keep their
       direction of change, so this contradicts no stated claim; the cross-cohort standardisation is
-      an assumption. Both signatures are at or below chance on a 10/10 series.
+      an assumption. The published eight fall below chance on accuracy, balanced accuracy, MCC and
+      AUROC alike; this rebuild's two genes land exactly at chance.

@@ -22,25 +22,39 @@ N_BOOT = 2000
 OUT = Path(__file__).resolve().parent / "chance.json"
 
 
-def interval(d: pd.DataFrame, metric: str, n_boot: int = N_BOOT, seed: int = 0):
-    """Sample-level bootstrap of one condition, averaged over the repetitions."""
+METRICS = ("accuracy", "balanced_accuracy", "auroc")
+
+
+def intervals(d: pd.DataFrame, n_boot: int = N_BOOT, seed: int = 0) -> dict:
+    """Sample-level bootstrap of one condition, averaged over the repetitions, for every metric at once.
+
+    evaluate() computes the whole metric family per call, so each resample is scored once and all three
+    metrics are read off it; scoring per metric would triple the work for the same numbers.
+    """
     g = np.random.default_rng(seed)
     seeds = sorted(d.seed.unique())
-    per = []
-    point = []
+    per: dict[str, list] = {m: [] for m in METRICS}
+    point: dict[str, list] = {m: [] for m in METRICS}
     for s in seeds:
         h = d[d.seed == s].sort_values("index")
         y, sc, pr = h.y.to_numpy(), h.score.to_numpy(), h.pred.to_numpy()
-        point.append(evaluate(y, sc, pr)[metric])
+        e = evaluate(y, sc, pr)
+        for m in METRICS:
+            point[m].append(e[m])
         for _ in range(n_boot // len(seeds)):
             i = g.integers(0, len(y), len(y))
             try:
-                per.append(evaluate(y[i], sc[i], pr[i])[metric])
+                e = evaluate(y[i], sc[i], pr[i])
             except (ValueError, IndexError):
                 # a resample of 65 rows from a 13/52 split can contain no minority sample at all, and the
                 # threshold metrics are then undefined; such a draw is dropped rather than scored as zero
                 continue
-    return [float(np.mean(point)), *[float(x) for x in np.nanpercentile(per, [2.5, 97.5])]]
+            for m in METRICS:
+                per[m].append(e[m])
+    return {
+        m: [float(np.mean(point[m])), *[float(x) for x in np.nanpercentile(per[m], [2.5, 97.5])]]
+        for m in METRICS
+    }
 
 
 def main() -> None:
@@ -63,9 +77,7 @@ def main() -> None:
             "n_samples": int(len(y0)),
         }
         for cond, dc in da.groupby("condition"):
-            block[cond] = {
-                m: interval(dc, m) for m in ("accuracy", "balanced_accuracy", "auroc")
-            }
+            block[cond] = intervals(dc)
         out[arm] = block
 
     OUT.write_text(json.dumps(out, indent=1))

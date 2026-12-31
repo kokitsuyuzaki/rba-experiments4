@@ -182,3 +182,184 @@ primary:
   secondary_published_values:
     auroc: 0.9664
     n_cpgs_retained: 20
+reproduction:
+  fidelity: F3
+  fidelity_note: >-
+    the authors' own data and their own factoriser (MeDeCom 1.0.1 built from source, commit e57e7d1;
+    factorize.alternate with exactly the arguments runMeDeCom passes for its full-data fit, and
+    factorize.regr for the out-of-sample projection), their kappa = 8 and lambda = 0.001, their nested
+    10-fold scheme, their Ward clustering and their glmnet model reimplemented as an L1 logistic regression;
+    with assumptions where the article does not specify, listed below.
+  assumptions:
+    - >-
+      "most variably methylated" is taken as the variance across samples. Variance and SD give the same
+      ranking, so that choice is immaterial between them; a MAD-based protocol would differ and was not tried.
+    - >-
+      the detection-p-value filter is replaced by dropping CpGs with any missing value across the 65 samples
+      (no per-probe detection p-values are deposited), and the SNP filter by dropping CpGs with an annotated
+      SNP at the interrogated CpG or the single-base extension. The cross-reactive probe list of reference 26
+      is not resolvable to a specific list and is not applied. All three sit upstream of every condition.
+    - >-
+      Ward's minimum variance method is scipy's "ward" linkage on Euclidean distances, i.e. R's ward.D2, not
+      the older ward.D.
+    - >-
+      the Lasso's penalty is chosen by inner cross-validated accuracy (a lambda.min-style rule). The article
+      does not say whether lambda.min or lambda.1se selected its lambda; a lambda.1se-style rule gives
+      accuracy 0.9262 and a median of 58 non-zero CpGs instead of 0.9292 and 78.
+    - >-
+      the inner cross-validation that selects the penalty uses min(10, size of the smaller training class)
+      folds, so its fold count follows the label vector. Under the published labels the smaller training
+      class holds 11 or 12 samples and the count is always 10; when the clustering is refitted inside the
+      fold it occasionally holds fewer (4 of 50 folds in B, 3 of 50 in C_label, minimum 3), and the count
+      drops with it. The penalty grid and the number of passes over it are identical in every condition;
+      this asymmetry comes from the data, since a refitted clustering sometimes splits more unevenly, and is
+      recorded rather than equalised, because equalising it would mean giving some arms a different budget.
+    - >-
+      in the in-fold conditions the two cluster ids are oriented by agreement with the published labels ON
+      THE TRAINING SAMPLES ONLY, so that pooled out-of-fold predictions mean one thing. Accuracy is exactly
+      invariant to this orientation (flipping both the training targets and the held-out targets flips the
+      model's predictions with them); it affects only the pooled AUROC and the reported agreement statistic.
+  deviations:
+    - >-
+      condition A fits the 5000-CpG selection and the MeDeCom factorisation on the 65 ICI samples, not on
+      the combined 461-sample TCGA+ICI cohort the paper used, because the TCGA half could not be obtained
+      (see data.not_obtained). With 396 samples permanently in the fitting set, dropping six ICI samples
+      would perturb both steps less, so this overstates the feature-side leak rather than understating it.
+    - >-
+      the target is a reconstruction. The published cluster assignments are not deposited, and the partition
+      recomputed here (13 / 52) is not the authors' - theirs showed a DC enrichment, this one does not.
+  cohort_check:
+    n_samples: 65
+    sites: {FFM: 39, B: 14, WUE: 12}
+    n_irecist_evaluable: 61
+    n_cpgs_after_filtering: 805141
+  a0_note: >-
+    condition A is the A0 of this study: the paper's order of operations, its cohort, its model, its nested
+    10-fold scheme and its metric. No separate A0 is claimed, because the authors released no code and no
+    fold indices, so their exact partition cannot be reproduced.
+  verdict: reproduced
+  verdict_note: >-
+    accuracy 0.9292 pooled (0.9305 as the mean of per-fold values) against the published 0.895: 3.4 pp,
+    inside the plan's 5 pp band. AUROC 0.9896 against 0.9664. Nothing was tuned toward either value. The
+    reproduction holds against a partition that is demonstrably not the authors' and that shows no
+    disease-control enrichment, which is evidence for the structural finding rather than against it.
+  metric: accuracy
+  n_folds: 10
+  seeds: 5
+  seeds_reason_code: COMPUTE
+  seeds_note: >-
+    5 repetitions rather than the plan's 20. One repetition needs 20 MeDeCom fits of 5000 CpGs by about 58
+    samples at kappa = 8 with 10 restarts, roughly 81 s each, so a repetition exceeds the plan's 10-minute
+    threshold; the 103 fits took about 80 minutes across two R processes. This is the direct cause of the
+    wide A-minus-B interval and therefore of the Inconclusive verdict.
+  medecom:
+    version: 1.0.1
+    commit: e57e7d138a842a67d0f0da6f3dcc305c7ed26494
+    build_note: >-
+      installed into a private library at /data/rba4/src/N0123/Rlib. Two changes were needed and neither
+      touches the algorithm: RnBeads was removed from Depends (it is used only by the LMC-interpretation and
+      annotation helpers, never by the factorisation, and no RnBeads build exists for R 4.5), and the
+      hard-coded -std=c++11 was dropped from src/Makevars because RcppEigen 0.5's Eigen requires C++14 or
+      later. The shared rba4-r environment was not modified beyond adding pracma, gtools, gplots and RUnit.
+    oos_check: >-
+      on a synthetic rank-3 mixture, factorize.regr against the fitted T recovers the in-sample proportions
+      to 1.2e-4, so the fixed-T simplex projection is a faithful out-of-sample extension.
+  target_stability: >-
+    across three independent all-sample fits (different random seeds, 10 restarts each) the 13/52 partition
+    is recovered identically, adjusted Rand index 1.000. The target is a deterministic, reproducible function
+    of the 5000 CpGs.
+results:
+  reproduction_verdict: reproduced
+  conclusion_verdict: Inconclusive
+  conclusion_rule: >-
+    docs/analysis_plan.md section 9, applied from the top. Not assessable: no, the claim is a metric value
+    for a named task and it was recomputed. Inconclusive: YES, and the rule stops here - A0 is reproduced so
+    not on that ground, but the A-minus-B accuracy interval is [-0.0615, 0.2000], 26.2 pp wide and containing
+    zero, which is exactly the plan's condition. Reversed, Attenuated and Maintained are not reached; for the
+    record, A-minus-B accuracy is +5.5 pp, which would have crossed the Attenuated threshold, and both arms
+    stay above the majority-class rate, so Reversed would not have fired.
+  conclusion_note: >-
+    Neither verdict is the result. The quantity under audit is not a prediction measurement: the classifier's
+    target is computed from the classifier's input, in every condition, and the external outcome the
+    construction is offered as a surrogate for is predicted at chance (AUROC 0.5258 under the paper's own
+    order of operations, 0.5037 corrected, on the 61 patients with iRECIST follow-up, against a majority-class
+    rate of 0.6393). "Inconclusive" must not be read as "the leak may have been harmless"; there was no
+    prediction claim here for the leak to damage.
+  primary_metric: accuracy
+  conditions:
+    A:          {accuracy: 0.9292, balanced_accuracy: 0.8404, auroc: 0.9896, mcc: 0.7680, note: "the paper's order of operations"}
+    C_varsel:   {accuracy: 0.9323, balanced_accuracy: 0.8365, auroc: 0.9920, mcc: 0.7802, note: "only the 5000-CpG selection corrected; equals K_label"}
+    C_label:    {accuracy: 0.8338, balanced_accuracy: 0.7718, auroc: 0.8865, mcc: 0.5810, note: "only the target's chain corrected; equals K_varsel"}
+    B:          {accuracy: 0.8738, balanced_accuracy: 0.8011, auroc: 0.9283, mcc: 0.6665, note: "every fitted step inside the fold"}
+    D:          {accuracy: 0.8000, balanced_accuracy: 0.5000, auroc: 0.5000, note: "majority class"}
+    D_permuted: {accuracy: 0.7969, balanced_accuracy: 0.4981, auroc: 0.2621,
+                 note: "random label with the same 13/52 marginal. Balanced accuracy 0.4981 is the
+                 interpretable figure; the AUROC of 0.2621 means only no signal, since fitting 5000 features
+                 to 58 permuted training labels overfits the permutation and the out-of-fold scores then run
+                 against the held-out permuted labels."}
+  accuracy_fold_mean: {A: 0.9305, C_varsel: 0.9324, C_label: 0.8386, B: 0.8752}
+  deltas:
+    A_minus_B:        {accuracy: [0.0554, -0.0615, 0.2000], auroc: [0.0613, -0.0032, 0.1600], balanced_accuracy: [0.0392, -0.1593, 0.2606]}
+    A_minus_C_varsel: {accuracy: [-0.0031, -0.0615, 0.0462], auroc: [-0.0024, -0.0240, 0.0164], balanced_accuracy: [0.0038, -0.1333, 0.1250]}
+    A_minus_C_label:  {accuracy: [0.0954, -0.0158, 0.2154], auroc: [0.1031, 0.0200, 0.2173], balanced_accuracy: [0.0686, -0.1511, 0.2866]}
+    ci: "point estimate then the 2.5th and 97.5th percentiles of a 1000-draw sample-level paired bootstrap"
+  interaction_accuracy: -0.0369
+  interaction_note: "(A - B) - sum over the two paths of (A - C_step) = 0.0554 - 0.0923. Sub-additive."
+  dominant_path: label
+  path_attribution: >-
+    the leak the paper's own Methods state - ranking the 5000 most variable CpGs over every sample - is worth
+    -0.3 pp of accuracy [-6.2, +4.6] and -0.2 pp of AUROC, inside the plan's no-change band. The in-fold and
+    all-sample selections overlap with a Jaccard index of 0.8339, so there is little for it to change. All of
+    the movement sits in the chain that defines the target, and that movement is not a leak correction: it
+    changes what is being predicted.
+  n_selected_all_samples: 5000
+  n_selected_per_fold: 5000
+  jaccard_selection_fold_vs_all_samples: [0.8339, 0.7947, 0.8755]
+  label_stability:
+    agreement_heldout_vs_published: [0.7735, 0.1429, 1.0]
+    agreement_all_vs_published: [0.7618, 0.5077, 0.9846]
+    note: >-
+      fraction of samples whose in-fold cluster id equals the published all-sample cluster id, as mean, min
+      and max over the 50 folds. Because the target moves, A and B do not score the same quantity and
+      A-minus-B is not a like-for-like delta; it is reported as the plan requires, with this caveat attached.
+  circularity_survives_correction: >-
+    with every step inside the fold, condition B still reaches balanced accuracy 0.8011 and AUROC 0.9283,
+    against 0.4981 and 0.2621 for a label permuted to the same marginal and 0.5000 for the majority baseline.
+    Refitting the chain on training samples changes which function of the input the target is, not the fact
+    that it is one.
+  secondary_irecist_arm:
+    task: "iRECIST disease control versus progressive disease, the external outcome, on the 61 patients with radiological follow-up"
+    n: 61
+    classes: {DC: 22, PD: 39}
+    majority_class_accuracy: 0.6393
+    A: {accuracy: 0.6197, balanced_accuracy: 0.5163, auroc: 0.5258, mcc: 0.0416}
+    B: {accuracy: 0.6098, balanced_accuracy: 0.4987, auroc: 0.5037, mcc: 0.0055}
+    A_minus_B: {accuracy: [0.0098, -0.0984, 0.0820], auroc: [0.0220, -0.1387, 0.1466]}
+    note: >-
+      both arms fall below the majority-class rate and sit at chance discrimination. Reported as secondary
+      and never as the paper's primary claim. The paper's own global analyses say the same thing: "Using PCA
+      neither BRAF/NRAS mutational status, brain metastases status, nor radiological response status showed a
+      clear association to the principal components ... Accordingly, differential methylation analysis did not
+      reveal major differentially methylated CpGs".
+  not_done:
+    - "the combined-cohort scope of condition A (DATA_LINK_DEAD; the direction of the resulting bias is stated)"
+    - "the authors' own cluster assignments, which are not deposited (LABEL_MISSING)"
+    - "20 repetitions; 5 were run (COMPUTE), which is why the A-minus-B interval is too wide to resolve"
+    - "the detection-p-value and cross-reactive probe filters (METHOD_UNDERSPECIFIED), both upstream of every condition"
+    - "the published 20-CpG signature: 78 non-zero coefficients here under the accuracy-maximising penalty, 58 under a lambda.1se-style rule"
+  paths:
+    - studies/N0123/prepare.py
+    - studies/N0123/prepare_anno.R
+    - studies/N0123/pipeline.py
+    - studies/N0123/medecom_jobs.R
+    - studies/N0123/run.py
+    - studies/N0123/chance.py
+    - studies/N0123/chance.json
+    - studies/N0123/results.json
+    - studies/N0123/notes.md
+    - tests/test_N0123.py
+    - results/reproduction/N0123_metrics.tsv
+    - results/predictions/N0123.tsv.gz
+    - results/predictions/N0123_irecist.tsv.gz
+stopping:
+  reason_codes: [DATA_LINK_DEAD, LABEL_MISSING, COMPUTE, METHOD_UNDERSPECIFIED]

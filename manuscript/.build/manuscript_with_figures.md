@@ -13,19 +13,19 @@ tensor factorisation, synthetic over-sampling — are often fitted on an entire 
 so that every held-out sample has already shaped the features and the coordinate system in which it is later
 predicted. How far this moves the numbers in the published life-science literature is not known. We searched the
 open full text of 18,509 papers, read 17,329 of them by machine, triaged 440 by hand and
-rebuilt 42 benchmarks from their own deposited data, comparing the authors' order of operations with
+rebuilt 43 benchmarks from their own deposited data, comparing the authors' order of operations with
 an otherwise identical analysis in which every fitted step is confined to the training part of each outer fold.
 The two runs share samples, folds, seeds, algorithms, hyperparameter grids, search budgets and metrics, so the
 only thing that differs between them is which samples each fitted step saw, and — for a paper that chose a
 feature count, a rank or a model on the folds it reported — where that choice was made. A paper whose two runs
 cannot be scored on the same samples is reported on its own and kept out of every pooled statistic. Single-step conditions separate the contribution of each step. Across the papers rebuilt so far the correction moves the headline accuracy-type result by a median
-of 1.7 points (interquartile range 0.1 to 3.1) and the area under the ROC
-curve by a median of 0.6 points (-0.1 to 2.3), with the largest change in any bounded family 34.5 points, in the accuracy family. Papers whose own metric has a different scale are not covered by either median: the largest such difference is a published Matthews correlation of 0.90 for a cheminformatics / QSAR classifier falling to 0.71, which is close to the value that paper's own external test set had already reported. Of the 41 papers whose two
+of 1.7 points (interquartile range 0.1 to 2.9) and the area under the ROC
+curve by a median of 0.4 points (-0.4 to 2.2), with the largest change in any bounded family 34.5 points, in the accuracy family. Papers whose own metric has a different scale are not covered by either median: the largest such difference is a published Matthews correlation of 0.90 for a cheminformatics / QSAR classifier falling to 0.71, which is close to the value that paper's own external test set had already reported. Of the 42 papers whose two
 runs are scored on the same samples,
-54% move by less than two points, 39% fall by more and
-7% improve by more. Only 8 papers so far put several methods on one
-dataset and metric; across them 7 of 22 method pairs change order and the best
-method changes for 1, but 12 of those pairs come from a single paper,
+52% move by less than two points, 38% fall by more and
+10% improve by more. Only 8 papers so far put several methods on one
+dataset and metric; across them 9 of 26 method pairs change order and the best
+method changes for 2, but 12 of those pairs come from a single paper,
 so this is an observation and not yet an estimate. The effect is therefore neither universal nor negligible, and its size is a
 property of the individual analysis rather than of the leakage path alone — which is the reason it cannot be
 anticipated, and why the finding that most numbers moved little is not an argument for leaving the steps
@@ -101,9 +101,9 @@ full breakdown by individual code is in Supplementary Table S9.
 
 The study ledger holds 59 papers with their evidence recorded — the eligible papers from the triage
 together with the seed candidates and the special cases carried from the start of the project — and
-42 of them have been rebuilt and evaluated end to end, across 15 fields. Of
+43 of them have been rebuilt and evaluated end to end, across 15 fields. Of
 those, 7 were rebuilt from the authors' own code and data, 12 reimplemented from the
-text on the authors' data, and 19 reimplemented with an assumption about a setting the paper does
+text on the authors' data, and 23 reimplemented with an assumption about a setting the paper does
 not state. The fidelity code records how a paper was rebuilt, not how closely its number was matched; the
 published value beside the reproduced one is in Supplementary Table S5. Of the rebuilt papers, 1 is kept out of every
 pooled statistic, because its two runs cannot be scored on the same samples; the reason is recorded in
@@ -122,36 +122,42 @@ zero to one the difference is given in points of that metric; for an unbounded e
 fixed meaning, it is given as a percentage of the error itself. The share of papers that moved by more than a
 given band is a count of papers, each judged on its own family's scale, and not an average across families. For accuracy-type metrics the
 median difference is 1.7 points over 18 papers (interquartile range 0.1 to
-3.1, largest 34.5); for the area under the ROC curve it is 0.6 points
-over 13 papers (-0.1 to 2.3, largest 19.6).
+2.9, largest 34.5); for the area under the ROC curve it is 0.4 points
+over 14 papers (-0.4 to 2.2, largest 19.6).
 
-Pooling only the direction of the change, over the 41 papers with a representative comparison,
-39% fell by more than two points, 54% stayed within two points and
-7% improved by more than two points.
+Pooling only the direction of the change, over the 42 papers with a representative comparison,
+38% fell by more than two points, 52% stayed within two points and
+10% improved by more than two points.
 Widening the band to five points leaves 17% dropped and 83% unchanged;
-narrowing it to one point leaves 51% dropped and 39% unchanged. The
-distribution is strongly right-skewed: most corrections change little, and a minority change a great deal.
+narrowing it to one point leaves 50% dropped and 38% unchanged. In
+1 of these papers the two arms are identical by construction, because the leaking step
+does not touch the target the paper's primary comparison is scored on; dropping it leaves
+51% unchanged over 41 papers, so the share does not rest on that free
+pass. The distribution is strongly right-skewed: most corrections change little, and a minority change a great
+deal. Several of the unchanged papers are small leave-one-out studies in which a single sample spans the whole
+two-point band, so "unchanged" there means the comparison could not have resolved a difference of that size
+either way.
 
 ### Which step is responsible
 
 ![Which step the difference comes from. (a) The contribution of each leaking step on its own, taken from the conditions that leave one step as published and correct the rest; points are coloured by metric family and the median is taken within a family, never across families. (b) The same effects grouped by what the step is allowed to see: the labels, or only the inputs. (c) Median contribution by step and downstream model; cells without a paper are left blank rather than drawn as zero. (d) The number of papers behind each cell of (c).](/home/ubuntu/rba-experiments4/manuscript/figures/fig3.png){width=100%}
 
-172 single-step conditions, covering 53 named steps that fall into
+180 single-step conditions, covering 54 named steps that fall into
 10 families, separate the contribution of each fitted step from their joint effect
 (Figure 3). Taking each paper at its own primary dataset and metric, the division that holds over the most
 papers is not between named techniques but between what a step is allowed to see while it is being fitted.
 
 A step fitted on the inputs alone — scaling, normalisation, filtering, imputation, a decomposition, a batch
 correction told only which batch each sample came from — never learns anything about the outcome. Over
-46 such conditions in 29 papers the median effect is
+49 such conditions in 30 papers the median effect is
 0.00 points and **the largest is 4.2**. A step that is allowed to see the
 labels — feature selection, the choice of a threshold, a feature count, an epoch or a model on the reported
 folds, and a batch correction whose design matrix was handed the outcome — has a median of
-1.30 over 27 conditions in 20 papers and
+0.84 over 28 conditions in 21 papers and
 **a largest of 41.5**. Synthetic resampling, which manufactures rows from the labelled
 training set, sits between them at a median of 1.16 with a largest of
 18.8. Points of one metric are not points of another, so the same split within the
-accuracy family alone gives 0.00 against 2.00 at the median and
+accuracy family alone gives 0.00 against 0.66 at the median and
 4.2 against 41.5 at the maximum, and within the AUROC family
 0.01 against 0.86 and 0.5 against
 20.1; the pooled figures are given only where all three groups are pooled the same way.
@@ -172,21 +178,21 @@ corrected arm — so the single-step conditions are reported alongside the joint
 ### How the result holds up under the pre-specified sensitivity analyses
 
 The plan names five subsets to recompute the primary comparison over, fixed before the results were seen. All
-41 papers give medians of 1.7 points in the accuracy family and
-0.6 in AUROC. Excluding the papers whose order of operations was settled only by released code
-rather than by the text leaves 39 and gives 1.5 and 0.9;
+42 papers give medians of 1.7 points in the accuracy family and
+0.4 in AUROC. Excluding the papers whose order of operations was settled only by released code
+rather than by the text leaves 40 and gives 1.5 and 0.6;
 excluding those reimplemented from the text with assumptions about settings the paper does not state leaves
-22 and gives 1.2 and 0.2; excluding those evaluated on a single
-split rather than a cross-validation leaves 19 and gives 2.2 and
+19 and gives 1.9 and 0.2; excluding those evaluated on a single
+split rather than a cross-validation leaves 20 and gives 2.1 and
 0.4; and restricting to papers whose published number we reproduced leaves
-25 and gives 2.1 and 1.2. No subset moves the conclusion
+28 and gives 2.2 and 1.2. No subset moves the conclusion
 that the median correction is small and the tail is long, and the subsets that cut the set roughly in half do
 not move the accuracy median by more than a point. Supplementary Table S10 gives every family in every subset.
 
 Repetition counts are a genuine departure to record. The plan asks for 20 repetitions of a randomised scheme,
 reducible to 5 with a recorded reason. 7 of the papers use a deterministic scheme — leave
 one out, or a split the paper itself publishes — where there is nothing to repeat. Of the rest,
-20 meet the floor and 14 do not, 5 of them falling below
+20 meet the floor and 15 do not, 5 of them falling below
 even the reduced floor, with a minimum of 2. In every case the reason is the cost of a single run
 on a shared machine, and in every case the same folds and seeds are shared between the conditions being
 compared, so the deficit widens the intervals rather than biasing the difference. The per-paper counts are in
@@ -372,9 +378,9 @@ assumed that every correction lowers a number would have drawn the wrong conclus
 
 Rankings appear to move more than the headline numbers do, on a base too small to measure. Only
 8 of the rebuilt papers compare several methods on one dataset and metric. Taking each of them at
-its own primary metric, 7 of 22 method pairs swap order when the leakage is
-corrected and the best method changes for 1 of the 8; 12 of the
-22 pairs come from N0004 alone, and **every reversal and the only change of winner is
+its own primary metric, 9 of 26 method pairs swap order when the leakage is
+corrected and the best method changes for 2 of the 8; 12 of the
+26 pairs come from N0004 alone, and **every reversal and the only change of winner is
 that one paper's**: the eight pairs contributed by the other six papers do not reverse at all. That paper also
 has no published per-method numbers to compare against — its figures exist only as panels — and its published
 arm is saturated at an AUROC of 1.000. The observation worth
@@ -382,13 +388,13 @@ recording is the mechanism rather than the rate: a method can lose its place in 
 accuracy of every method in it moves very little, because what the correction removes is shared across methods
 unevenly. Every metric of every such paper is in Supplementary Table S8. Figure 5a and 5b show where each method lands and what happens to the margin at the
 top. The verdict on each paper's own stated conclusion is adjudicated separately, by criteria fixed before the
-results were seen and applied in the order the plan sets. 37 of the 41 papers
-with a representative comparison have been adjudicated so far: 20 Maintained, 7 Inconclusive, 5 Attenuated, 4 Reversed, 1 Not assessable, with Figure 5d showing
+results were seen and applied in the order the plan sets. 42 of the 42 papers
+with a representative comparison have been adjudicated so far: 23 Maintained, 8 Inconclusive, 5 Attenuated, 4 Reversed, 1 PENDING, 1 Not assessable, with Figure 5d showing
 the distribution. Reapplying the rule mechanically to the aggregated tables now contradicts
 0 of those verdicts; when it was first run it contradicted one, where a paper whose
 reproduction had failed had been recorded as Maintained because the difference between its arms was inside the
 no-change band. The plan applies the clause on an unreproduced baseline first, so that verdict is now
-Inconclusive and the band finding is kept as a note. A further 3 verdicts are flagged
+Inconclusive and the band finding is kept as a note. A further 4 verdicts are flagged
 rather than contradicted, because each rests on a clause the aggregated tables cannot evaluate and the plan
 applies before the clause this check reaches: the Reversed clause fires when the published arm's lower bound
 is above chance while the corrected arm's interval includes it, or when a comparator overtakes the proposed
@@ -526,7 +532,7 @@ over-sampling (L5), and selection of features, ranks, models or hyperparameters 
 is reported as the result (L6). The strength of the evidence was recorded separately: stated in the text with the
 cross-validation it refers to (E1), fixed unambiguously by the text, an equation or a figure (E2), ambiguous in the
 text but settled by released code (E3), suspected but not established (E4), correct handling confirmed (E5), or a
-different evaluation aim, so outside the scope (E6). Papers settled only by code are counted separately throughout.
+different evaluation aim, so outside the scope (E6). Papers whose order of operations is settled only by released code, with the text silent or ambiguous, carry evidence level E3 and are reported both in the ledger and as one of the pre-specified sensitivity subsets, where the primary comparison is recomputed with them removed; they are not given a separate column in every table.
 
 A step that uses nothing beyond the sample it transforms is not a path: scaling each sample to its own mean and
 variance, logarithms, fixed external references, projections used only for a figure, and selection carried out

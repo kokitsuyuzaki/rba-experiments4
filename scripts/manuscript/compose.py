@@ -74,6 +74,15 @@ def collect() -> dict:
             sh = s.get(f"share_at_{b}", {})
             for key in ("dropped", "unchanged", "improved"):
                 d[f"share_{key}_{b.replace('.', '')}"] = f"{100 * sh.get(key, 0):.0f}"
+            # the same shares over the papers whose two arms could have differed, for the sentence that says so
+            shm = s.get(f"share_at_{b}_measured", {})
+            for key in ("dropped", "unchanged", "improved"):
+                if key in shm:
+                    d[f"sharem_{key}_{b.replace('.', '')}"] = f"{100 * shm[key]:.0f}"
+            if shm.get("n"):
+                d[f"sharem_n_{b.replace('.', '')}"] = ints(shm["n"])
+        if s.get("n_structural_zero"):
+            d["n_structural_zero"] = ints(s["n_structural_zero"])
     if len(abl):
         a = abl[abl.condition.str.startswith(("C_", "K_"))]
         if len(a):

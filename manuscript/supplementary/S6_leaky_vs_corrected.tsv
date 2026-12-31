@@ -203,7 +203,7 @@ N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble 
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	precision	accuracy	0.859021	0.858423	0.0005981	20	0
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	sensitivity	accuracy	0.884314	0.880392	0.0039216	20	0
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	specificity	accuracy	0.818293	0.817683	0.0006097	20	0
-N0070	GSE25628+GSE51981_eutopic	BLR	accuracy	accuracy	0.834	0.828	0.006	20	1
+N0070	GSE25628+GSE51981_eutopic	BLR	accuracy	accuracy	0.834	0.828	0.006	20	0
 N0070	GSE25628+GSE51981_eutopic	BLR	auprc	auroc	0.86358	0.867009	-0.00342845	20	0
 N0070	GSE25628+GSE51981_eutopic	BLR	auroc	auroc	0.898162	0.905882	-0.00772055	20	0
 N0070	GSE25628+GSE51981_eutopic	BLR	balanced_accuracy	accuracy	0.806801	0.804044	0.0027574	20	0
@@ -217,7 +217,7 @@ N0070	GSE25628+GSE51981_eutopic	BLR	sensitivity	accuracy	0.73125	0.7375	-0.00625
 N0070	GSE25628+GSE51981_eutopic	BLR	specificity	accuracy	0.882353	0.870588	0.0117646	20	0
 N0070	GSE25628+GSE51981_eutopic	LASSO	accuracy	accuracy	0.834	0.838	-0.004	20	0
 N0070	GSE25628+GSE51981_eutopic	LASSO	auprc	auroc	0.834938	0.865484	-0.0305464	20	0
-N0070	GSE25628+GSE51981_eutopic	LASSO	auroc	auroc	0.884191	0.910662	-0.0264705	20	0
+N0070	GSE25628+GSE51981_eutopic	LASSO	auroc	auroc	0.884191	0.910662	-0.0264705	20	1
 N0070	GSE25628+GSE51981_eutopic	LASSO	balanced_accuracy	accuracy	0.806801	0.814706	-0.0079044	20	0
 N0070	GSE25628+GSE51981_eutopic	LASSO	brier	error	0.127187	0.113816	-0.0133704	20	0
 N0070	GSE25628+GSE51981_eutopic	LASSO	f1	accuracy	0.738392	0.745992	-0.00759985	20	0
@@ -237,6 +237,18 @@ N0070	GSE25628+GSE51981_eutopic	SVM-RFE	mcc	mcc	0.6479	0.641943	0.00595695	20	0
 N0070	GSE25628+GSE51981_eutopic	SVM-RFE	precision	accuracy	0.819841	0.811905	0.00793645	20	0
 N0070	GSE25628+GSE51981_eutopic	SVM-RFE	sensitivity	accuracy	0.7	0.7	0.0	20	0
 N0070	GSE25628+GSE51981_eutopic	SVM-RFE	specificity	accuracy	0.914706	0.911764	0.00294115	20	0
+N0070	GSE25628+GSE51981_eutopic	XGBoost	accuracy	accuracy	0.808	0.834	-0.026	20	0
+N0070	GSE25628+GSE51981_eutopic	XGBoost	auprc	auroc	0.834794	0.83367	0.0011243	20	0
+N0070	GSE25628+GSE51981_eutopic	XGBoost	auroc	auroc	0.871691	0.869118	0.00257345	20	0
+N0070	GSE25628+GSE51981_eutopic	XGBoost	balanced_accuracy	accuracy	0.757904	0.790257	-0.0323529	20	0
+N0070	GSE25628+GSE51981_eutopic	XGBoost	brier	error	0.136233	0.136986	0.000753375	20	0
+N0070	GSE25628+GSE51981_eutopic	XGBoost	f1	accuracy	0.671381	0.710677	-0.0392966	20	0
+N0070	GSE25628+GSE51981_eutopic	XGBoost	f1_macro	accuracy	0.76703	0.79627	-0.0292401	20	0
+N0070	GSE25628+GSE51981_eutopic	XGBoost	logloss	error	0.47594	0.506042	0.0301016	20	0
+N0070	GSE25628+GSE51981_eutopic	XGBoost	mcc	mcc	0.56056	0.620211	-0.0596517	20	0
+N0070	GSE25628+GSE51981_eutopic	XGBoost	precision	accuracy	0.780054	0.810245	-0.0301913	20	0
+N0070	GSE25628+GSE51981_eutopic	XGBoost	sensitivity	accuracy	0.61875	0.66875	-0.05	20	0
+N0070	GSE25628+GSE51981_eutopic	XGBoost	specificity	accuracy	0.897059	0.911764	-0.0147059	20	0
 N0080	TCGA-CESC	seven-gene VM LASSO-Cox score	cindex	cindex	0.660056	0.645383	0.0146736	6	1
 N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	mae	error	7.09937	7.19884	0.09947	1	0
 N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	medae	error	5.18313	5.23084	0.04771	1	1
@@ -413,6 +425,39 @@ N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN 
 N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	precision	accuracy	0.92518	0.923347	0.00183355	20	0
 N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	sensitivity	accuracy	0.988646	0.989083	-0.0004368	20	0
 N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	specificity	accuracy	0.660185	0.650926	0.00925915	20	0
+N0211	all_phenotypes	RandomForest	accuracy	accuracy	0.718919	0.713513	0.0054056	5	1
+N0211	all_phenotypes	RandomForest	accuracy_foldmean	accuracy	0.71931	0.713793	0.005517	1	0
+N0211	all_phenotypes	RandomForest	auprc	auroc	0.77531	0.778158	-0.002848	5	0
+N0211	all_phenotypes	RandomForest	auroc	auroc	0.789048	0.784223	0.0048246	5	0
+N0211	all_phenotypes	RandomForest	balanced_accuracy	accuracy	0.715612	0.712016	0.0035958	5	0
+N0211	all_phenotypes	RandomForest	brier	error	0.191813	0.194154	0.0023408	5	0
+N0211	all_phenotypes	RandomForest	f1	accuracy	0.743681	0.73219	0.011491	5	0
+N0211	all_phenotypes	RandomForest	f1_foldmean	accuracy	0.743888	0.731272	0.012616	1	0
+N0211	all_phenotypes	RandomForest	f1_macro	accuracy	0.716145	0.712024	0.0041212	5	0
+N0211	all_phenotypes	RandomForest	logloss	error	0.667797	0.644943	-0.0228538	5	0
+N0211	all_phenotypes	RandomForest	mcc	mcc	0.434121	0.42444	0.009681	5	0
+N0211	all_phenotypes	RandomForest	precision	accuracy	0.724306	0.730552	-0.0062464	5	0
+N0211	all_phenotypes	RandomForest	precision_foldmean	accuracy	0.73042	0.73692	-0.0065	1	0
+N0211	all_phenotypes	RandomForest	sensitivity	accuracy	0.764557	0.734177	0.0303798	5	0
+N0211	all_phenotypes	RandomForest	sensitivity_foldmean	accuracy	0.764667	0.734	0.030667	1	0
+N0211	all_phenotypes	RandomForest	specificity	accuracy	0.666667	0.689855	-0.0231884	5	0
+N0211	all_phenotypes	RandomForest	specificity_foldmean	accuracy	0.667473	0.69011	-0.022637	1	0
+N0211	phenotype_0	RandomForest	accuracy	accuracy	0.79375	0.79375	0.0	1	0
+N0211	phenotype_0	RandomForest	accuracy_foldmean	accuracy	0.791556	0.793286	-0.00173	1	0
+N0211	phenotype_0	RandomForest	f1	accuracy	0.15	0.218889	-0.068889	1	0
+N0211	phenotype_0	RandomForest	f1_foldmean	accuracy	0.08	0.126667	-0.046667	1	0
+N0211	phenotype_1	RandomForest	accuracy	accuracy	0.66087	0.721739	-0.060869	1	0
+N0211	phenotype_1	RandomForest	accuracy_foldmean	accuracy	0.658952	0.716095	-0.057143	1	0
+N0211	phenotype_1	RandomForest	f1	accuracy	0.592274	0.641961	-0.049687	1	0
+N0211	phenotype_1	RandomForest	f1_foldmean	accuracy	0.508286	0.546952	-0.038666	1	0
+N0211	phenotype_2	RandomForest	accuracy	accuracy	0.718033	0.688525	0.029508	1	0
+N0211	phenotype_2	RandomForest	accuracy_foldmean	accuracy	0.719625	0.683564	0.036061	1	0
+N0211	phenotype_2	RandomForest	f1	accuracy	0.792073	0.761547	0.030526	1	0
+N0211	phenotype_2	RandomForest	f1_foldmean	accuracy	0.794746	0.757135	0.037611	1	0
+N0211	phenotype_3	RandomForest	accuracy	accuracy	0.6875	0.675	0.0125	1	0
+N0211	phenotype_3	RandomForest	accuracy_foldmean	accuracy	0.680111	0.663397	0.016714	1	0
+N0211	phenotype_3	RandomForest	f1	accuracy	0.810225	0.8	0.010225	1	0
+N0211	phenotype_3	RandomForest	f1_foldmean	accuracy	0.794032	0.775273	0.018759	1	0
 N0223	TCGA-THCA_surrogate_universe	LASSO-Cox eRNA risk score	cindex	cindex	0.59618	0.615615	-0.0194352	20	0
 N0223	TCGA-THCA_surrogate_universe	LASSO-Cox eRNA risk score	td_auc_10y	other	0.520894	0.541691	-0.0207971	20	0
 N0223	TCGA-THCA_surrogate_universe	LASSO-Cox eRNA risk score	td_auc_3y	other	0.545695	0.57485	-0.0291545	20	1
@@ -443,7 +488,17 @@ N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	mcc	mc
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	precision	accuracy	0.643989	0.641875	0.00211475	20	0
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	sensitivity	accuracy	0.575481	0.681731	-0.10625	20	0
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	specificity	accuracy	0.730894	0.673984	0.0569103	20	0
-N0266	merged	SVM(sigmoid)	accuracy	accuracy	0.929825	0.899123	0.030702	3	1
+N0266	labelled_design	SVM(sigmoid)	accuracy	accuracy	0.947368	0.921053	0.026315	2	1
+N0266	labelled_design	SVM(sigmoid)	auprc	auroc	0.982989	0.963447	0.0195425	2	0
+N0266	labelled_design	SVM(sigmoid)	auroc	auroc	0.978693	0.948864	0.0298295	2	0
+N0266	labelled_design	SVM(sigmoid)	balanced_accuracy	accuracy	0.941761	0.916903	0.0248575	2	0
+N0266	labelled_design	SVM(sigmoid)	f1	accuracy	0.955556	0.932576	0.0229805	2	0
+N0266	labelled_design	SVM(sigmoid)	f1_macro	accuracy	0.94552	0.918657	0.026863	2	0
+N0266	labelled_design	SVM(sigmoid)	mcc	mcc	0.892441	0.837994	0.0544475	2	0
+N0266	labelled_design	SVM(sigmoid)	precision	accuracy	0.934783	0.922431	0.0123525	2	0
+N0266	labelled_design	SVM(sigmoid)	sensitivity	accuracy	0.977273	0.943182	0.0340915	2	0
+N0266	labelled_design	SVM(sigmoid)	specificity	accuracy	0.90625	0.890625	0.015625	2	0
+N0266	merged	SVM(sigmoid)	accuracy	accuracy	0.929825	0.899123	0.030702	3	0
 N0266	merged	SVM(sigmoid)	auprc	auroc	0.98821	0.956318	0.031892	3	0
 N0266	merged	SVM(sigmoid)	auroc	auroc	0.982718	0.950758	0.03196	3	0
 N0266	merged	SVM(sigmoid)	balanced_accuracy	accuracy	0.922348	0.891572	0.0307763	3	0

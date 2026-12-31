@@ -129,8 +129,14 @@ Pooling only the direction of the change, over the {{n_primary}} papers with a r
 {{share_dropped_002}}% fell by more than two points, {{share_unchanged_002}}% stayed within two points and
 {{share_improved_002}}% improved by more than two points.
 Widening the band to five points leaves {{share_dropped_005}}% dropped and {{share_unchanged_005}}% unchanged;
-narrowing it to one point leaves {{share_dropped_001}}% dropped and {{share_unchanged_001}}% unchanged. The
-distribution is strongly right-skewed: most corrections change little, and a minority change a great deal.
+narrowing it to one point leaves {{share_dropped_001}}% dropped and {{share_unchanged_001}}% unchanged. In
+{{n_structural_zero}} of these papers the two arms are identical by construction, because the leaking step
+does not touch the target the paper's primary comparison is scored on; dropping it leaves
+{{sharem_unchanged_002}}% unchanged over {{sharem_n_002}} papers, so the share does not rest on that free
+pass. The distribution is strongly right-skewed: most corrections change little, and a minority change a great
+deal. Several of the unchanged papers are small leave-one-out studies in which a single sample spans the whole
+two-point band, so "unchanged" there means the comparison could not have resolved a difference of that size
+either way.
 
 ### Which step is responsible
 

@@ -77,6 +77,22 @@ def verdict_of(m: dict) -> str:
     return ""
 
 
+def delta_is_structural(m: dict) -> bool:
+    """Whether this paper's two arms are identical by construction rather than by measurement.
+
+    A paper can have a leaking step that does not touch the comparison its own primary target is scored on --
+    an over-sampler applied only to a variant the paper does not headline, for instance -- in which case A and
+    B are the same run and the difference is exactly zero before anything is computed. Such a paper belongs in
+    the ledger and in the per-step analysis, but counting it among the papers whose result "stayed within two
+    points" would be counting a free pass, so it is marked and reported separately.
+    """
+    for block in (m, m.get("primary") or {}, m.get("results") or {}, m.get("result") or {}):
+        if isinstance(block, dict) and block.get("delta_structural_zero") is True:
+            return True
+    note = str(((m.get("primary") or {}).get("note") or "")).lower()
+    return "condition a equals condition b exactly" in note
+
+
 def selected_count(study_dir: Path) -> str:
     """How many features the selection step kept under the authors' order, from the study's own results file.
 
@@ -181,6 +197,7 @@ def main():
                               # to reverse; it says so here and the ranking analysis leaves it out
                               models_are_methods=bool((m.get("results") or m.get("result") or {})
                                                       .get("ranking_comparable", True)),
+                              delta_structural_zero=delta_is_structural(m),
                               target=dt.get("target", ""), has_results=p.exists()))
         metric_of[sid] = pr.get("metric", ""); model_of[sid] = pr.get("model", "")
         dataset_of[sid] = pr.get("dataset", "")

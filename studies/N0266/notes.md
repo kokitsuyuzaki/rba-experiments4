@@ -151,8 +151,13 @@ its batch is absent from the merged set, so ComBat cannot map it):
 | the paper's own eight genes | 0.40 | 0.40 | −0.218 | 0.450 |
 | this rebuild's two genes | 0.50 | 0.50 | 0.000 | 0.470 |
 
-Both are at or below chance on a 10/10 series. This does not contradict a claim the paper made —
-it never claimed an accuracy there — and the cross-cohort normalisation is my choice, recorded as
+GSE112155 is **10 control and 10 keratoconus, 20 samples**, so the classes are exactly balanced and
+the majority-class rate and the balanced-chance rate coincide at **0.50**; "at or below chance"
+means both at once, with no distinction to draw. The published eight land at 0.40 accuracy with an
+MCC of −0.218 and an AUROC of 0.450 — below chance on every one of the four, i.e. ranking the 20
+samples slightly the wrong way round. The two-gene rebuild lands exactly at chance (0.50, MCC 0.000).
+
+This does not contradict a claim the paper made — it never claimed an accuracy there — and the cross-cohort normalisation is my choice, recorded as
 an assumption. But the series the paper calls its validation set does not support a diagnostic
 model, and nothing in the paper's own use of it would have revealed that.
 
@@ -180,8 +185,18 @@ maximum sits elsewhere (k = 80).
 
 * *Not assessable* — no; the claim recomputes.
 * *Inconclusive* — no. A0 is `reproduced`, and the A − B interval is 18.4 pp wide, under the 20 pp
-  threshold, so the clause does not fire even though the interval contains zero. It is close to
-  firing, and with 3 repetitions on 76 samples that is the honest description.
+  threshold, so the clause does not fire even though the interval contains zero.
+
+  **This is the load-bearing consequence of the COMPUTE limit, and it should be read next to the
+  verdict rather than at the end.** The interval is 18.4 pp wide because the estimate rests on
+  3 repetitions of stratified 5-fold on 76 samples instead of the plan's 20 repetitions — the
+  machine killed any process longer than a few minutes (see *Not done*). The Inconclusive clause
+  needs the width to exceed 20 pp *and* the interval to contain zero; it has the second and misses
+  the first by 1.6 pp. More repetitions would narrow the interval and so push it further from
+  Inconclusive rather than toward it, but they could also move the point estimate, and at 3
+  repetitions neither the width nor the sign of Delta is settled. "Maintained" here therefore
+  rests on a precision this run does not have much of, and the distance from Inconclusive is one
+  repetition's worth of noise.
 * *Reversed* — no. This is an accuracy-level claim, not a ranking one, and both arms sit far above
   the 0.5789 majority-class rate (A 0.9298, B 0.8991).
 * *Attenuated* — Delta is 3.07 pp, below the 5 pp threshold. Does not fire.

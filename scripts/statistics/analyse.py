@@ -63,7 +63,19 @@ def main():
     out["by_family"] = fam
     for t in THRESH:
         out[f"share_at_{t}"] = dict(dropped=float((D.scale > t).mean()), unchanged=float((D.scale.abs() <= t).mean()),
-                                    improved=float((D.scale < -t).mean()))
+                                    improved=float((D.scale < -t).mean()), n=int(len(D)))
+    # A paper whose two arms are identical by construction contributes a difference of exactly zero that was
+    # never at risk of being anything else, so the same shares are given again without those papers. If the
+    # two agree, the "unchanged" share is not resting on free passes.
+    if "delta_structural_zero" in S:
+        free = set(S.loc[S.delta_structural_zero == True, "study_id"])
+        Dm = D[~D.study_id.isin(free)]
+        out["n_structural_zero"] = int(len(D) - len(Dm))
+        if len(Dm) and len(Dm) != len(D):
+            for t in THRESH:
+                out[f"share_at_{t}_measured"] = dict(
+                    dropped=float((Dm.scale > t).mean()), unchanged=float((Dm.scale.abs() <= t).mean()),
+                    improved=float((Dm.scale < -t).mean()), n=int(len(Dm)))
     # pooling across metric families is not allowed, so every pooled statistic below is computed per family
     out["cluster_bootstrap_by_family"] = {
         str(f): cluster_boot(g, "dataset") for f, g in D.groupby("family") if len(g) >= 2}

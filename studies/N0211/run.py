@@ -133,6 +133,41 @@ def pooled(runs, metric, mask=None):
     return {c: float(np.mean(v)) for c, v in per_seed.items()}
 
 
+def paired_ci_mask(runs, metric, mask, a="A", b="B", n=1000, seed=0):
+    """Sample-level paired bootstrap of a - b restricted to a fixed subset of subjects.
+
+    rba4.paired_ci covers the whole evaluated cohort; this is the same estimator over one reported stratum.
+    The subset is the *same* set of subjects in both arms (the published order's partition), so the two arms
+    really are paired here, which is what plan section 9's interval-width trigger needs.
+    """
+    d = {(r["condition"], r["seed"]): r for r in runs}
+    seeds = sorted({s for c, s in d if c == a})
+    g = np.random.default_rng(seed)
+
+    def aligned(r):
+        o = np.argsort(r["index"], kind="stable")
+        idx = r["index"][o]
+        keep = mask[idx]
+        return idx[keep], r["y"][o][keep], np.asarray(r["score"])[o][keep], r["pred"][o][keep]
+
+    A = [aligned(d[a, s]) for s in seeds]
+    B = [aligned(d[b, s]) for s in seeds]
+    for x, z in zip(A, B):
+        assert np.array_equal(x[0], z[0]), "A and B cover different subjects in this stratum"
+    val = lambda R, i: metric_of(metric, R[1][i], R[2][i], R[3][i])
+    point = float(np.mean([val(x, slice(None)) - val(z, slice(None)) for x, z in zip(A, B)]))
+    bs = []
+    for t in range(n):
+        j = t % len(seeds)
+        m = len(A[j][0])
+        i = g.integers(0, m, m)
+        v = val(A[j], i) - val(B[j], i)
+        if np.isfinite(v):
+            bs.append(v)
+    lo, hi = np.nanpercentile(bs, [2.5, 97.5])
+    return point, float(lo), float(hi)
+
+
 def arm_ci(runs, condition, metric, mask=None, n=2000, seed=0):
     """A single arm's own sample-level bootstrap interval, for the plan's section 9 chance test and for the
     per-phenotype figures, which are subsets rather than a paired A-minus-B contrast."""
@@ -307,6 +342,15 @@ def summarise_all(runs, X, y, strata, smap, n, sid):
         out["ci"][f"A_vs_B_{metric}"] = list(paired_ci(runs, metric))
     for s in ["impute", "scale", "phenotype", "tuning"]:
         out["ci"][f"A_vs_C_{s}_accuracy"] = list(paired_ci(runs, "accuracy", b=f"C_{s}"))
+
+    # the same paired estimator restricted to the primary target's stratum, which is where the published
+    # value lives; plan section 9's interval-width trigger is tested on both
+    cau0 = smap["cautious_analogue_stratum"]
+    out["ci"]["A_vs_B_accuracy_cautious_analogue"] = list(
+        paired_ci_mask(runs, "accuracy", strata == cau0))
+    for s in ["impute", "scale", "phenotype", "tuning"]:
+        out["ci"][f"A_vs_C_{s}_accuracy_cautious_analogue"] = list(
+            paired_ci_mask(runs, "accuracy", strata == cau0, b=f"C_{s}"))
 
     d_ab = out["ci"]["A_vs_B_accuracy"][0]
     out["interaction_accuracy"] = float(d_ab - sum(out["ci"][f"A_vs_C_{s}_accuracy"][0]

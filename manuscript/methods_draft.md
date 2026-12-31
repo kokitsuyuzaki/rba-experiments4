@@ -38,7 +38,7 @@ over-sampling (L5), and selection of features, ranks, models or hyperparameters 
 is reported as the result (L6). The strength of the evidence was recorded separately: stated in the text with the
 cross-validation it refers to (E1), fixed unambiguously by the text, an equation or a figure (E2), ambiguous in the
 text but settled by released code (E3), suspected but not established (E4), correct handling confirmed (E5), or a
-different evaluation aim, so outside the scope (E6). Papers settled only by code are counted separately throughout.
+different evaluation aim, so outside the scope (E6). Papers whose order of operations is settled only by released code, with the text silent or ambiguous, carry evidence level E3 and are reported both in the ledger and as one of the pre-specified sensitivity subsets, where the primary comparison is recomputed with them removed; they are not given a separate column in every table.
 
 A step that uses nothing beyond the sample it transforms is not a path: scaling each sample to its own mean and
 variance, logarithms, fixed external references, projections used only for a figure, and selection carried out
