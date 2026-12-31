@@ -9,13 +9,13 @@ N0031	10.1371/journal.pone.0357291	2026	PLoS One	accuracy	0.9353	F3	0.901923	0.9
 N0034	10.1186/gb-2009-10-11-r127	2009	Genome Biology	accuracy	1.0	F3	0.928571	0.928571
 N0051	10.3389/fimmu.2022.836576	2022	Frontiers in Immunology	auroc_1y	0.735	F3	0.677424	0.683443
 N0060	10.1016/j.isci.2026.116295	2026	iScience	auroc	0.77	not_attempted		
-N0061	10.1002/1878-0261.70046	2025	Molecular Oncology	prediction error (misclassification rate on the 96-sample test set)	0.0		1.0	0.841667
+N0061	10.1002/1878-0261.70046	2025	Molecular Oncology	accuracy	1.0	F2	1.0	0.841667
 N0063	10.1371/journal.pone.0346063	2026	PLOS One	AUC	0.69			
 N0068	10.1038/s41598-026-35451-3	2026	Scientific Reports	accuracy	0.89	F1	0.854891	0.852446
 N0070	10.1186/s13036-024-00437-0	2024	Journal of Biological Engineering	AUC	0.846			
 N0073	10.1016/j.jgeb.2026.100715	2026	Journal of Genetic Engineering & Biotechnology	balanced accuracy	0.914			
 N0080	10.3390/ijms272210482	2026	International Journal of Molecular Sciences	cindex	0.752	F1	0.660056	0.645383
-N0084	10.1016/j.isci.2023.108558	2023	iScience	median absolute error in years	4.2		5.18313	5.23084
+N0084	10.1016/j.isci.2023.108558	2023	iScience	medae	4.2	F3	5.18313	5.23084
 N0089	10.1371/journal.pone.0359656	2026	PLOS One	mean AUC over the 20 repeated cross-validation splits	0.624		0.486842	0.5
 N0097	10.1186/1479-5876-6-44	2008	Journal of Translational Medicine	accuracy	0.857	F3	0.714286	0.678571
 N0100	10.1126/science.aea9795	2026	Science	Pearson correlation between estimated and true age	0.94			
@@ -28,7 +28,7 @@ N0163	10.1016/j.tranon.2024.101889	2024	Translational Oncology	AUROC
 N0187	10.3390/cimb48101039	2026	Current Issues in Molecular Biology	AUC	0.98			
 N0203	10.3390/genes15030312	2024	Genes	accuracy	1.0			
 N0205	10.1186/s12920-024-01916-5	2024	BMC medical genomics	AUC	0.633			
-N0208	10.1007/s12672-026-04505-3	2026	Discover oncology	auroc	1.0		0.967913	0.961637
+N0208	10.1007/s12672-026-04505-3	2026	Discover oncology	auroc	1.0	F3	0.967913	0.961637
 N0209	10.1016/j.isci.2023.108042	2023	iScience	auroc	0.979	F3	0.969829	0.974729
 N0211	10.3390/s25247503	2025	Sensors (Basel, Switzerland)	accuracy	0.89			
 N0212	10.1016/j.crmeth.2025.101140	2025	Cell reports methods	accuracy	0.97			

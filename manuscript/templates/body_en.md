@@ -183,7 +183,7 @@ assumed that every correction lowers a number would have drawn the wrong conclus
 Rankings appear to move more than the headline numbers do, on a base too small to measure. Only
 {{rank_papers}} of the rebuilt papers compare several methods on one dataset and metric. Taking each of them at
 its own primary metric, {{rank_pairs_reversed}} of {{rank_pairs}} method pairs swap order when the leakage is
-corrected and the best method changes for {{rank_winner_changes}} of the three; {{rank_dominant_pairs}} of those
+corrected and the best method changes for {{rank_winner_changes}} of the {{rank_papers}}; {{rank_dominant_pairs}} of those
 pairs come from {{rank_dominant}} alone, which is also the paper whose winner changes. The observation worth
 recording is the mechanism rather than the rate: a method can lose its place in a benchmark while the published
 accuracy of every method in it moves very little, because what the correction removes is shared across methods

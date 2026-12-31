@@ -11,7 +11,20 @@ from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.ensemble import RandomForestClassifier
 
 SD_CUT = 0.4
-BORUTA_ITER = 100      # the R package default; BorutaPy stops early once every probe is decided
+# Additional file 1, Table S8 ("Parameters chosen for Boruta package. For details, see
+# https://github.com/scikit-learn-contrib/boruta_py"): RandomForestClassifier(n_jobs=-1,
+# class_weight='balanced', max_depth=5, bootstrap=True, criterion='gini'), n_estimator 'auto',
+# max_iter 5000, random_state 0.  n_jobs is 1 here because the repetitions are what run in parallel.
+BORUTA_ITER = 5000
+BORUTA_DEPTH = 5
+BORUTA_TREES = "auto"
+
+# Additional file 1, Table S7: the EHT vs PHT split the paper drew
+TABLE_S7 = dict(train_eht=170, train_pht=34, valid_eht=43, valid_pht=8, train=204, valid=51)
+# Additional file 1, Table S4, the "EHT vs PHT LR" column: the top performing probes the paper lists
+# (eleven of the 135 Boruta pre-selected for that comparison)
+TABLE_S4_EHT_LR = ["cg11334870", "cg25901000", "cg23792383", "cg02384475", "cg13188409", "cg09766769",
+                   "cg23356920", "cg07219314", "cg10864924", "cg00276040", "cg21839504"]
 
 
 class QuantileNorm(BaseEstimator, TransformerMixin):
@@ -60,14 +73,15 @@ class SdKeep(BaseEstimator, TransformerMixin):
 class BorutaSelect(BaseEstimator, TransformerMixin):
     """Boruta on the fitting rows, the paper's feature pre-selection.
 
-    Two departures, both recorded in notes.md.  The forest is left at randomForest's unbounded depth,
-    as the R package the paper used would have it; with a depth cap Boruta confirms nothing at all on
-    this many probes.  And because a fold must never be left with no features, confirmed probes are
-    topped up with Boruta's tentative ones and then, if still short of min_k, with the largest |t|
-    probes of the fitting rows.  Every step of that is fitted on the training part alone, so the
-    top-up changes how strong the selection is, never whose data it sees."""
-    def __init__(self, max_iter=BORUTA_ITER, n_estimators=100, random_state=0, min_k=10):
-        self.max_iter, self.n_estimators, self.random_state, self.min_k = max_iter, n_estimators, random_state, min_k
+    The forest and the search are exactly Additional file 1's Table S8, which names boruta_py and its
+    settings.  One departure, recorded in notes.md: a fold must never be left with no features, so
+    confirmed probes are topped up with Boruta's tentative ones and then, if still short of min_k,
+    with the largest |t| probes of the fitting rows.  Each of those is fitted on the training part
+    alone, so the top-up changes how strong the selection is, never whose data it sees."""
+    def __init__(self, max_iter=BORUTA_ITER, n_estimators=BORUTA_TREES, max_depth=BORUTA_DEPTH,
+                 random_state=0, min_k=10):
+        self.max_iter, self.n_estimators, self.max_depth = max_iter, n_estimators, max_depth
+        self.random_state, self.min_k = random_state, min_k
 
     def fit(self, X, y):
         # Boruta 0.3 is the version the paper cites ("the boruta package (v. 0.3)"), and it still
@@ -78,8 +92,8 @@ class BorutaSelect(BaseEstimator, TransformerMixin):
                 setattr(np, name, t)
         from boruta import BorutaPy
         X = np.asarray(X, np.float32); y = np.asarray(y)
-        rf = RandomForestClassifier(n_estimators=self.n_estimators, n_jobs=1,
-                                    class_weight="balanced", random_state=self.random_state)
+        rf = RandomForestClassifier(n_jobs=1, class_weight="balanced", max_depth=self.max_depth,
+                                    bootstrap=True, criterion="gini", random_state=self.random_state)
         b = BorutaPy(rf, n_estimators=self.n_estimators, max_iter=self.max_iter,
                      random_state=self.random_state, verbose=0)
         b.fit(X, y)

@@ -54,3 +54,12 @@ Large files live in `/data/rba4/{raw,processed}/<ID>/`, never in the repository.
 `studies/P1291/` is the model to copy: a paper whose feature selection, both principal component analyses and the
 choice of component all used every sample and all their labels, reproduced to the reported probe count, p-value
 and confusion table, and whose accuracy does not move when all of that is recomputed inside the folds.
+
+## Recording how many features the selection step kept
+
+If the analysis has a selection step, record in `studies/<ID>/results.json` the number of features it keeps
+under the authors' order of operations, under the key `n_selected_all_samples` (or `n_selected_A`), and the
+number it keeps inside each fold if you measure that too. The aggregation reads only those key names, because a
+key like `n_genes` usually holds the size of the input matrix and reading it as a selection count would put a
+wrong number on Figure 4. A study that records neither is counted as not reporting it, and the figure panel
+says so rather than guessing.

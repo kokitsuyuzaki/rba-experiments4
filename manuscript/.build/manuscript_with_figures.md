@@ -93,8 +93,8 @@ all. The full breakdown is in Supplementary Table S9.
 The study ledger holds 59 papers with their evidence recorded — the eligible papers from the triage
 together with the seed candidates and the special cases carried from the start of the project — and
 28 of them have been rebuilt and evaluated end to end, across 12 fields. Of
-those, 7 were rebuilt from the authors' own code and data, 7 reimplemented from the
-text on the authors' data, and 10 reimplemented with an assumption about a setting the paper does
+those, 7 were rebuilt from the authors' own code and data, 8 reimplemented from the
+text on the authors' data, and 12 reimplemented with an assumption about a setting the paper does
 not state. The fidelity code records how a paper was rebuilt, not how closely its number was matched; the
 published value beside the reproduced one is in Supplementary Table S5. 2 rebuilt papers are kept
 out of every pooled statistic because their two runs cannot be scored on the same samples, and the reason is
@@ -183,17 +183,17 @@ assumed that every correction lowers a number would have drawn the wrong conclus
 Rankings appear to move more than the headline numbers do, on a base too small to measure. Only
 4 of the rebuilt papers compare several methods on one dataset and metric. Taking each of them at
 its own primary metric, 7 of 15 method pairs swap order when the leakage is
-corrected and the best method changes for 1 of the three; 12 of those
+corrected and the best method changes for 1 of the 4; 12 of those
 pairs come from N0004 alone, which is also the paper whose winner changes. The observation worth
 recording is the mechanism rather than the rate: a method can lose its place in a benchmark while the published
 accuracy of every method in it moves very little, because what the correction removes is shared across methods
 unevenly. Every metric of every such paper is in Supplementary Table S8. Figure 5a and 5b show where each method lands and what happens to the margin at the
 top. The verdict on each paper's own stated conclusion is adjudicated separately, by criteria fixed before the
-results were seen and applied in the order the plan sets. 14 of the 26 papers
-with a representative comparison have been adjudicated so far: 8 Maintained,
+results were seen and applied in the order the plan sets. 17 of the 26 papers
+with a representative comparison have been adjudicated so far: 10 Maintained,
 5 Inconclusive and 1 Attenuated, with Figure 5d showing the
 distribution. Reapplying the rule mechanically to the aggregated tables contradicts
-0 of those verdicts. One is flagged as resting on the clause about the width of the
+1 of those verdicts. One is flagged as resting on the clause about the width of the
 paired interval, which the tables do not carry and which the rule applies before the clause on reversal; the
 paper's own record gives that interval. The remaining papers are not yet adjudicated, and a Maintained verdict
 concerns predictive performance alone, not the whole of a paper's biological finding. Figure 6 shows the full ladder of conditions for representative papers, one per kind of leaking step

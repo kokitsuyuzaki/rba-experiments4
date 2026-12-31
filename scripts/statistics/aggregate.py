@@ -57,6 +57,27 @@ def verdict_of(m: dict) -> str:
     return ""
 
 
+def selected_count(study_dir: Path) -> str:
+    """How many features the selection step kept under the authors' order, from the study's own results file.
+
+    Only keys that say so unambiguously are read: a study that records the size of its input matrix under a
+    name like n_genes is not reporting a selection count, and guessing from such a name would put a wrong
+    number on a figure. Studies that record nothing are left blank and the figure says so.
+    """
+    f = study_dir / "results.json"
+    if not f.exists():
+        return ""
+    try:
+        d = json.loads(f.read_text())
+    except Exception:
+        return ""
+    for k, v in d.items():
+        if isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0 and (
+                k.startswith("n_selected_all") or k == "n_selected_A"):
+            return str(int(v))
+    return ""
+
+
 def summary_gate(sid: str, classes, has_results: bool) -> dict:
     """Whether a paper may enter the pooled summary, and why not when it may not.
 
@@ -117,7 +138,7 @@ def main():
                               preprocessing=pl.get("preprocessing", ""),
                               feature_selection=pl.get("feature_selection", ""),
                               dimension_reduction=pl.get("dimension_reduction", ""),
-                              n_selected=pl.get("n_selected", ""),
+                              n_selected=pl.get("n_selected", "") or selected_count(m["dir"]),
                               target=dt.get("target", ""), has_results=p.exists()))
         metric_of[sid] = pr.get("metric", ""); model_of[sid] = pr.get("model", "")
         dataset_of[sid] = pr.get("dataset", "")

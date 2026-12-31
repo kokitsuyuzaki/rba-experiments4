@@ -35,18 +35,20 @@ NAR = len(S)
 SETS = {"all": np.arange(NAR), "train": np.flatnonzero(S.train.values == 1)}
 
 
-def _bg():
-    return np.memmap(OUT / "pm_bg.f32", np.float32, "r", shape=(NAR, NP))
+def _bg(i):
+    """One array's background-corrected PM intensities, as rma.R wrote them."""
+    v = np.fromfile(OUT / "bg" / f"{S.gsm.iloc[i]}.f32", np.float32)
+    assert len(v) == NP and v.max() > 0, (i, S.gsm.iloc[i], len(v))
+    return v.astype(np.float64)
 
 
 def targets():
-    B = _bg()
     acc = {k: np.zeros(NP) for k in SETS}
     member = {k: np.zeros(NAR, bool) for k in SETS}
     for k, j in SETS.items():
         member[k][j] = True
     for i in range(NAR):
-        v = np.sort(np.asarray(B[i], np.float64))
+        v = np.sort(_bg(i))
         for k in SETS:
             if member[k][i]:
                 acc[k] += v
@@ -80,12 +82,11 @@ def alloc():
 def qn(w, nw):
     ref = {nm: np.fromfile(OUT / f"target_{nm}.f32", np.float32).astype(np.float64) for nm in SETS}
     assert all(len(v) == NP for v in ref.values())
-    B = _bg()
     dst = {nm: np.memmap(OUT / f"pm_qn_{nm}.f32", np.float32, "r+", shape=(NAR, NP)) for nm in SETS}
     mine = range(w - 1, NAR, nw)
     for n, i in enumerate(mine):
         # average ranks over ties, as normalize.quantiles does, then interpolate into each reference
-        r = rankdata(np.asarray(B[i], np.float64), method="average")
+        r = rankdata(_bg(i), method="average")
         for nm in SETS:
             dst[nm][i] = np.log2(np.maximum(_map(r, ref[nm]), 1e-6)).astype(np.float32)
         if n % 10 == 0:

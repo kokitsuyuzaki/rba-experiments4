@@ -58,5 +58,68 @@ primary:
   published_claim: "The RF + NaiveBayes model demonstrated superior performance, achieving a mean AUC of 100% [15] (Fig. 7a)"
   claim_type: metric_value
 reproduction:
-  fidelity: ""
-  note: "not yet reproduced; triage only"
+  fidelity: F3
+  verdict: reproduced
+  conclusion: Maintained
+  published_value: 1.00
+  a0_value: 0.9864
+  a0_detail: >-
+    A0 reruns the authors' own design -- fit on GSE32863, apply to the seven validation series, score the AUC
+    of each of the eight datasets and average -- for all twelve selector+classifier pairs.  The pair the paper
+    names, Random Forest selection followed by Naive Bayes, reaches a mean AUC of 0.9864 over the eight
+    datasets (GSE118370, GSE136043, GSE140797 and the training series GSE32863 each exactly 1.000; GSE10072
+    0.998, GSE30219 0.978, GSE31210 0.965, GSE7670 0.951), so |0.9864 - 1.00| = 1.4 pp and the published value
+    is reproduced.  The pair that the paper's own selection rule would pick out of this twelve -- the highest
+    mean AUC across all datasets -- is LASSO selection with LDA at 0.9972, i.e. 0.3 pp from the published 1.00.
+    898 differentially expressed genes pass limma BH q < 0.05 and |log2FC| >= 1 on GSE32863 in every case.
+  a0_aggregation_note: >-
+    the paper's statistic is the mean of the per-dataset AUCs, and four of its eight datasets are either the
+    training series itself or series of 10-14 arrays, all of which reach 1.000 trivially.  The same best model
+    scores 0.9430 when the 866 samples are pooled into one ROC instead of averaged by dataset: 5.4 pp of the
+    headline comes from the aggregation alone, before any question of leakage.
+  a_value: 0.9679
+  b_value: 0.9616
+  delta_a_minus_b_pp: 0.63
+  delta_ci_pp: [-0.93, 2.63]
+  no_change: true
+  per_step:
+    C_combat: >-
+      ComBat refitted inside the training folds, the model still chosen on the reported evaluation: AUC
+      0.9703.  A - C_combat = -0.24 pp (95% CI -1.82 to +1.13), so the harmonisation path contributes
+      nothing measurable and if anything costs a little.
+    C_tuning: >-
+      the selector+classifier pair chosen by an inner cross-validation of each training fold, ComBat still
+      fitted on everything: AUC 0.9555.  A - C_tuning = +1.24 pp (95% CI -0.76 to +3.23), so the choice of
+      model on the reported evaluation carries essentially all of the inflation.
+    K_combat: "identical to C_tuning by construction (two leaking steps): AUC 0.9555"
+    K_tuning: "identical to C_combat by construction: AUC 0.9703"
+    interaction: >-
+      (A - B) - sum(A - C_i) = 0.63 - 1.00 = -0.37 pp: the two paths overlap slightly rather than adding.
+  cohort:
+    rebuilt: 866
+    published: 864
+    detail: >-
+      every per-series count of Table 1 is reproduced exactly except GSE7670, where the reconstruction finds
+      27 tumour/adjacent-normal pairs and Table 1 states 26 without saying which pair was dropped, so all 27
+      are kept.  Table 1's own total, 185 normal + 679 LUAD = 864, reconciles with the abstract's 1398 samples
+      once TCGA's 53 + 481 are added.
+  table1_caveat: >-
+    GSE30219's "293 LUAD" in Table 1 is in fact every tumour histology deposited in that series: 85 ADC,
+    61 SQC, 56 LCNE, 39 BAS, 24 CARCI, 21 SCC, 4 other and 3 LCC, against 14 non-tumoral lung.  Only 85 of
+    the 293 are adenocarcinoma.  This audit reproduces the paper's grouping faithfully, because the object of
+    measurement is that paper's pipeline, but the diagnostic claim rests on a cohort in which 208 of 680
+    "LUAD" samples are other lung cancers.
+  note: >-
+    Two leaking paths, separated as the brief requires.  The harmonisation (L2) moves the paper's own metric
+    by -0.24 pp and the choice of model on the reported evaluation (L6) by +1.24 pp; together they move it by
+    +0.63 pp (95% paired bootstrap -0.93 to +2.63), which is "no change" at the plan's 2 pp primary threshold
+    and at the 1 pp sensitivity threshold.  Conclusion Maintained.
+    The signature of the L6 path is visible in which pair wins: in condition A only two of the twelve pairs
+    are ever chosen (lasso+RF in 3 of 5 seeds, RF+RF in 2), while in condition B, where the choice is made
+    inside each training fold, six different pairs win across the 50 folds.
+    Fidelity F3: the authors' split cannot carry condition B (ComBat has no out-of-sample extension for a
+    batch absent from its fit), so A/B/C/K run on a pooled stratified 10-fold cross-validation of the merged
+    cohort and the authors' split is reported as A0; the 113-combination list is not published, so a
+    documented 3 x 4 = 12-pair reconstruction out of the paper's own 12 base algorithms is used, which makes
+    the L6 figure a lower bound; and k = 4 core genes is taken from the paper's result rather than tuned.
+    Five repetitions, not twenty (plan section 6).

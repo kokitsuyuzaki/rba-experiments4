@@ -106,3 +106,28 @@ def test_labels_match_the_paper():
     assert len(s5) == 255
     assert s5.Hypertension_type.value_counts().to_dict() == {"PA": 101, "CS": 57, "PPGL": 55, "PHT": 42}
     assert int(s5.eht.sum()) == 213 and int((s5.eht == 0).sum()) == 42
+
+
+def test_split_matches_table_s7():
+    """Additional file 1, Table S7: the EHT vs PHT split is 170 + 34 for training and 43 + 8 for
+    validation.  Stratifying the 20% holdout on hypertension type has to return exactly that."""
+    import pandas as pd
+    from sklearn.model_selection import StratifiedShuffleSplit
+    from pipeline import TABLE_S7
+    if not (PROC / "samples.pkl").exists():
+        pytest.skip("run studies/N0272/prepare.py first")
+    s5 = pd.read_pickle(PROC / "samples.pkl")
+    y = s5.eht.to_numpy(int)
+    tr, te = next(iter(StratifiedShuffleSplit(1, test_size=0.2, random_state=0)
+                       .split(np.arange(len(y)), s5.Hypertension_type.to_numpy())))
+    assert len(tr) == TABLE_S7["train"] and len(te) == TABLE_S7["valid"]
+    assert int((y[tr] == 0).sum()) == TABLE_S7["train_pht"]
+    assert int((y[te] == 0).sum()) == TABLE_S7["valid_pht"]
+    assert int(y[tr].sum()) == TABLE_S7["train_eht"] and int(y[te].sum()) == TABLE_S7["valid_eht"]
+
+
+def test_boruta_parameters_are_table_s8():
+    from pipeline import BorutaSelect, BORUTA_ITER, BORUTA_DEPTH, BORUTA_TREES
+    b = BorutaSelect()
+    assert (b.max_iter, b.max_depth, b.n_estimators, b.random_state) == (5000, 5, "auto", 0)
+    assert (BORUTA_ITER, BORUTA_DEPTH, BORUTA_TREES) == (5000, 5, "auto")

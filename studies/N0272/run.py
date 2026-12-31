@@ -33,9 +33,10 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedShuffleSplit
 
 ROOT = Path(__file__).resolve().parents[2]; sys.path[:0] = [str(ROOT / "scripts")]
-from rba4 import Pipe, Stage, oof, evaluate, record, paired_ci
+from rba4 import Pipe, Stage, oof, evaluate, record, paired_ci, transform_fold
 sys.path.insert(0, str(Path(__file__).parent))
-from pipeline import QuantileNorm, Logit2, SdKeep, BorutaSelect, SD_CUT, BORUTA_ITER
+from pipeline import (QuantileNorm, Logit2, SdKeep, BorutaSelect, SD_CUT, BORUTA_ITER,
+                      BORUTA_DEPTH, BORUTA_TREES, TABLE_S4_EHT_LR, TABLE_S7)
 
 D = Path("/data/rba4/processed/N0272")
 TEST_SIZE = 0.2
@@ -46,12 +47,16 @@ NJOBS = 4
 
 def main():
     X = np.load(D / "beta_raw.npy", mmap_mode="r")
+    probes = np.array((D / "probes.txt").read_text().split())
     s5 = pd.read_pickle(D / "samples.pkl")
     y = s5.eht.to_numpy(int)
     strat = s5.Hypertension_type.to_numpy()
     ids = s5.col.to_numpy()
 
-    lr = lambda: LogisticRegression(max_iter=5000, class_weight="balanced")
+    # Additional file 1, Table S9: LR with Ridge (L2) regularisation and cost strength C = 1.0.
+    # No class weighting is named there, and the paper reports up- and down-sampling as separate
+    # experiments (Fig. S3), so the base model is left unweighted.
+    lr = lambda: LogisticRegression(penalty="l2", C=1.0, max_iter=5000)
     pipe = Pipe([Stage("qnorm", QuantileNorm(), leak="L2"),
                  Stage("mval", Logit2(), leak=""),
                  Stage("sdfilter", SdKeep(), leak="L2"),
@@ -94,12 +99,29 @@ def main():
             runs.append({**r, "condition": name, "seed": seed})
     base = np.column_stack([s5.Age.to_numpy(float), (s5.Sex == "M").to_numpy(float)])
     for seed in SEEDS:
-        rd = oof(Pipe([], LogisticRegression(max_iter=5000, class_weight="balanced")),
-                 base, y, split(seed), (), seed=seed, nested=False)
+        rd = oof(Pipe([], lr()), base, y, split(seed), (), seed=seed, nested=False)
         runs.append({**rd, "condition": "D", "seed": seed})
 
     record("N0272", runs, "binary", dataset="S-BSST831 whole-blood EPIC methylome, EHT vs PHT",
            model="logistic regression", ids=ids)
+
+    # Which of the eleven probes Additional file 1's Table S4 lists for "EHT vs PHT LR" does the
+    # published order of operations pick here?  oof only keeps the last selecting stage's indices,
+    # which are relative to the probe filter's output, so one fold is refitted to compose the masks.
+    s4 = {}
+    if XN is not None:
+        pn = np.array((D / "probes_norm.txt").read_text().split())
+        tr, te = split(0)[0]
+        _, _, _, fitted = transform_fold(pipe_pub, XN, y, tr, te, frozenset(SETS["A_pub"]), seed=0)
+        f = dict(fitted)
+        kept = np.flatnonzero(f["sdfilter"].mask_)[np.flatnonzero(f["boruta"].mask_)]
+        s4 = dict(fold1_A_pub_selected=int(len(kept)),
+                  fold1_A_pub_confirmed=int(f["boruta"].n_confirmed_),
+                  fold1_A_pub_tentative=int(f["boruta"].n_tentative_),
+                  fold1_A_pub_fallback=bool(f["boruta"].fallback_),
+                  fold1_A_pub_overlap_with_table_s4=sorted(set(pn[kept]) & set(TABLE_S4_EHT_LR)),
+                  table_s4_probes_present_in_matrix=sorted(set(pn) & set(TABLE_S4_EHT_LR)))
+        print("Table S4 check:", json.dumps(s4), flush=True)
 
     mean = lambda c, m: float(np.mean([evaluate(r["y"], r["score"], r["pred"])[m]
                                        for r in runs if r["condition"] == c]))
@@ -122,6 +144,12 @@ def main():
             + ([("A_pub", "B_pub")] if any(r["condition"] == "A_pub" for r in runs) else [])},
         n_boruta_selected_median={c: float(np.median(sel(c))) if sel(c) else None for c in conds if c != "D"},
         combat_slide="not reproducible: S-BSST831 has no sample sheet, so Slide is not public",
+        split_sizes=dict(table_s7=TABLE_S7, here=dict(
+            train=int(len(split(0)[0][0])), valid=int(len(split(0)[0][1])),
+            train_pht=int((y[split(0)[0][0]] == 0).sum()), valid_pht=int((y[split(0)[0][1]] == 0).sum()))),
+        boruta=dict(max_iter=BORUTA_ITER, max_depth=BORUTA_DEPTH, n_estimators=BORUTA_TREES,
+                    source="Additional file 1, Table S8"),
+        table_s4=dict(listed=TABLE_S4_EHT_LR, **s4),
         prepare_report=json.loads((D / "prepare_report.json").read_text()),
     )
     dAB = out["balanced_accuracy"]["A"] - out["balanced_accuracy"]["B"]

@@ -66,10 +66,33 @@ pipeline:
 primary:
   task: chronological age of human PBMC donors in the GSE226636 aging cohort
   model: elastic net combining transcriptomic and NAD-epitranscriptomic signatures
-  metric: median absolute error in years
+  metric: medae
+  metric_as_reported: "median absolute error (MAE; unit, years) - the paper's MAE is a median, confirmed by evalMetrics in the released helper.R"
   published_value: 4.2
   published_claim: "We further combined signature from transcriptome and epitranscriptome, yielding an improved prediction model (MAE = 4.2; Pearson's R = 0.90 and p = 1.4e-13)"
   claim_type: error_level
 reproduction:
-  fidelity: ""
-  note: "to be filled in after the pipeline is written"
+  fidelity: F3
+  condition_a0: 5.183
+  verdict: not_reproduced
+  delta_a_minus_b: 0.048
+  delta_metric: medae
+  delta_sign: "B - A (error metric)"
+  delta_ci: [-1.4998, 1.4088]
+  conclusion: maintained
+  split_source: >-
+    Data/metadata.csv of the released code (Zenodo 10.5281/zenodo.10068529, thereallda/enONE-paper) carries the
+    authors' own Discovery=35 / Validation=26 assignment of the 61 aging-cohort subjects, which GEO does not
+  note: >-
+    A0 gives a median absolute error of 5.18 years against the published 4.2 (23.4% relative, hence
+    not_reproduced by the plan's rule) and Pearson R 0.751 against 0.90. Two departures account for most of the
+    gap and were not closed, because closing a gap by tuning is forbidden: the paper's combined clock takes the
+    union of the variables two single-omic elastic nets selected on a 70% partition of the discovery cohort
+    (31 features), which was not reproduced - the whole pre-selected set of about 1675 features is handed to
+    one elastic net here; and the NAD-RNA enrichment test is run on the filtered raw counts with edgeR's own
+    offsets rather than on the RUVg-corrected counts. Moving both fitted steps inside the fold changes the
+    median absolute error by 0.048 years (95% paired bootstrap -1.50 to +1.41), inside the plan's no-change
+    band of 2% of A; correcting only the normalisation gives 5.01 and correcting only the age correlation 4.87,
+    both better than the published order, so no step is separable. The estimate is a median over 35 subjects,
+    so only a difference of well over a year would have been detectable.
+  reason_code: ""

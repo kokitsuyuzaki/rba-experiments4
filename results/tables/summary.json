@@ -208,7 +208,7 @@
   {
    "subset": "excluding F3",
    "note": "papers reimplemented with an assumption about an unstated setting",
-   "n": 16,
+   "n": 14,
    "by_family": [
     {
      "family": "accuracy",
@@ -217,8 +217,8 @@
     },
     {
      "family": "auroc",
-     "n": 6,
-     "median": 0.004132
+     "n": 5,
+     "median": 0.001988
     },
     {
      "family": "cindex",
@@ -239,11 +239,6 @@
      "family": "mcc",
      "n": 1,
      "median": 0.189701
-    },
-    {
-     "family": "other",
-     "n": 1,
-     "median": 0.04771
     }
    ]
   },
@@ -287,17 +282,17 @@
   {
    "subset": "reproduced only",
    "note": "papers whose published value was reproduced",
-   "n": 10,
+   "n": 12,
    "by_family": [
     {
      "family": "accuracy",
-     "n": 3,
-     "median": 0.00244565
+     "n": 4,
+     "median": 0.013722825000000001
     },
     {
      "family": "auroc",
-     "n": 6,
-     "median": -0.002028125
+     "n": 7,
+     "median": 0.0008442
     },
     {
      "family": "cindex",
@@ -625,8 +620,8 @@
  },
  "conclusion_audit": {
   "n_checked": 26,
-  "n_flagged": 1,
-  "n_contradictions": 0,
+  "n_flagged": 2,
+  "n_contradictions": 1,
   "flagged": [
    {
     "study_id": "N0004",
@@ -636,17 +631,26 @@
     "delta_points": 0.0,
     "reproduction": "no_published_value",
     "winner_changes": true
+   },
+   {
+    "study_id": "N0084",
+    "recorded": "Maintained",
+    "implied_by_rule": "Inconclusive",
+    "kind": "contradiction",
+    "delta_points": 0.05,
+    "reproduction": "not_reproduced",
+    "winner_changes": false
    }
   ],
-  "n_recorded": 14
+  "n_recorded": 17
  },
  "reproduction": {
   "n_with_results": 28,
   "by_fidelity": {
-   "F3": 10,
-   "F2": 7,
+   "F3": 12,
+   "F2": 8,
    "F1": 7,
-   "unrecorded": 4
+   "unrecorded": 1
   }
  },
  "fields_rebuilt": 12

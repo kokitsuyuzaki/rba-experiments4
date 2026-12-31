@@ -12,19 +12,21 @@ D=/data/rba4/processed/N0119
 
 step () { echo "=== $* ($(date +%H:%M:%S))"; }
 
-step assemble
-[ -f "$D/pm_array.f32" ] || $PY -I studies/N0119/prepare.py assemble
 step background
 if [ ! -f "$D/bg_complete" ]; then
   for w in 1 2 3 4; do $RS studies/N0119/rma.R bg "$w" 4 > "logs/N0119_bg$w.log" 2>&1 & done
   wait
   $PY -I - <<'CHK'
-import numpy as np, pathlib
+import numpy as np, pandas as pd, pathlib
 D = pathlib.Path("/data/rba4/processed/N0119")
-done = sorted({int(x) for f in D.glob("bg_done_*.txt") for x in f.read_text().split()})
-assert done == list(range(1, 736)), f"only {len(done)} of 735 arrays background-corrected"
+S = pd.read_csv(D / "samples.csv")
+bad = [g for g in S.gsm if not (D / "bg" / f"{g}.f32").exists()
+       or (D / "bg" / f"{g}.f32").stat().st_size != 4 * 3579193]
+assert not bad, f"{len(bad)} arrays missing after background correction: {bad[:5]}"
+flat = [g for g in S.gsm if float(np.fromfile(D / "bg" / f"{g}.f32", np.float32)[::1000].max()) == 0.0]
+assert not flat, f"{len(flat)} background-corrected arrays are all zero: {flat[:5]}"
 (D / "bg_complete").write_text("735\n")
-print("all 735 arrays background-corrected")
+print("all 735 arrays background-corrected and non-zero")
 CHK
 fi
 step targets
