@@ -1,0 +1,125 @@
+study_id: P0040
+doi: 10.1186/s12920-026-02418-2
+pmid: 42387537
+pmcid: PMC13595788
+title: Improved prognostic survival models for pediatric medulloblastoma using high dimensional gene expression data
+year: 2026
+journal: BMC Medical Genomics
+field: transcriptomics / survival prediction
+data:
+  accession: GSE85217
+  source: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE85217
+  files:
+    - GSE85217_M_exp_763_MB_SubtypeStudy_TaylorLab.txt.gz (normalised log2 expression, 21641 ENSG genes x 763 samples)
+    - "Cavalli et al. 2017 Cancer Cell, Table S1 (mmc2.xlsx): Study_ID, Age, AgeGroup, Gender, histology, Met status, Dead, OS (years), Subgroup, Subtype for the same 763 samples"
+  n_samples: 487
+  n_features: 21641
+  target: overall survival (time in years, death indicator)
+  note: >
+    The paper took both objects from the GlioVis portal ("The gene expression and corresponding clinical data were
+    obtained from the publicly available GlioVis portal [33] and originated from the Cavalli et al. dataset [6]").
+    GlioVis serves exactly the GSE85217 matrix and the Cavalli clinical annotation, which are both reachable without
+    registration from GEO and from the journal's supplementary material, so no portal account was needed.
+  cohort_reconstruction: >
+    Restricting the 763 samples to age < 21 years with non-missing subgroup, metastatic status, vital status and
+    survival time gives exactly 487 patients, and reproduces Table 1 closely: age < 3 years 74 (paper 74),
+    M+ 156 (155), LCA 55 (55), Classic 271 (271), MBEN 14 (14), Desmoplastic 62 (63), male 315 / female 169
+    (315 / 169), WNT 40 (40), Group 3 102 (102), Group 4 230 (229), SHH 115 (116), median follow-up 4.15 years
+    (paper "approximately 50 months"). Deaths are 134 here against 128 in Table 1, a 1.2 pp difference in the event
+    rate that is most likely a follow-up update between the Cavalli table and the GlioVis copy the authors used.
+    Histology is missing for 85 of the 487 (84 in Table 1), so LCA is coded as an indicator with missing = non-LCA.
+  not_obtained:
+    item: MYC and MYCN focal amplification status
+    reason_code: DATA_NONPUBLIC
+    detail: >
+      The paper derived these itself from the GSE85218/GSE85212 HumanMethylation450 arrays with conumee
+      ("Copy-number profiles were estimated from Illumina HumanMethylation450 BeadChip data using the conumee
+      (version 1.42.0) framework"). No per-sample amplification call is published: Cavalli Table S1 carries only
+      chromosome-arm calls and Table S4 only subtype-level GISTIC peaks. Re-deriving them would mean reprocessing
+      6.2 GB of raw IDATs with a package that is not in this environment, and any call would be our own, not theirs.
+      Both analysed covariate sets therefore omit these two covariates; the consequences are stated under
+      reproduction.
+code:
+  url: ""
+  reason_code: CODE_MISSING
+  note: no code or repository is given; the paper names R with glmnet-style coordinate descent, pec, survcomp, ggplot2
+leakage:
+  classes: [L1, L6, L2]
+  evidence_level: E1
+  quotes:
+    - section: "Methods / Gene screening and feature selection using FDR"
+      text: "Because the number of genes greatly exceeded the sample size, screening was conducted on the full cohort as an initial dimensionality-reduction step to define a stable pool of candidate predictors prior to model training. All subsequent model fitting, hyperparameter tuning, and performance evaluation were performed within the cross-validation framework using held-out data."
+      class: L1
+    - section: "Methods / Gene screening and feature selection using FDR"
+      text: "For each gene, a covariate-adjusted Cox proportional hazards model was fitted, adjusting for molecular subgroup, metastatic status, LCA histology, age group, and MYC/MYCN amplification status to estimate each gene\u2019s independent contribution to risk, with FDR controlled accordingly [13, 40]."
+      class: L1
+    - section: "Discussion"
+      text: "In addition, gene screening was performed prior to cross-validation to stabilize the feature space in this ultra-high-dimensional setting; consequently, predictive performance may reflect a modest degree of optimism."
+      class: L1
+    - section: "Methods / Gene screening and feature selection using FDR"
+      text: "Using a 10-fold cross validation framework, gene subsets selected at each screening proportion were evaluated across all survival models. ... Mean values of the IBS and C-index were then computed across 10-folds for each screening rate and model. These metrics were used to identify the optimal screening proportion, the best performing model, and the corresponding set of prognostic genes for downstream analysis."
+      class: L6
+    - section: "Methods / Data processing and model validation framework"
+      text: "Gene-expression profiles were preprocessed through background correction, summarization, and normalization. Expression values were log\u2082-transformed and standardized (z-scores) to ensure comparability across samples and genes. Duplicate probes were averaged, and genes with missing or invariant values were removed."
+      class: L2
+    - section: "Methods / Model validation and comparison"
+      text: "For each model, out of sample predictions were generated by training on the nine training folds and predicting on the held-out test fold. This process was repeated until every fold served once as the test set. The out of sample predictions from all folds were then pooled for each model."
+      class: ""
+      note: fixes that the reported C index and IBS are computed on pooled out-of-fold predictions, which is how this audit computes them
+  paths:
+    L1: >
+      the covariate-adjusted univariate Cox screen that defines the candidate gene pool used the survival times and
+      death indicators of all 487 patients, including those held out in every fold of the reported cross-validation
+    L6: >
+      the FDR threshold (6% of the six tried) and the model (Elastic Net of the seven tried) were chosen by comparing
+      the same 10-fold cross-validated IBS and C index values that are then reported as the performance of the choice
+    L2: >
+      the per-gene mean and standard deviation used to z-score the expression matrix were computed over all 487
+      patients
+  not_leakage:
+    - the log2 transform and the array-level background correction / summarisation inherited from GSE85217 (fixed per-sample steps)
+    - dropping genes with missing or invariant values (no outcome involved; kept identical in every condition because it removes nothing in this matrix)
+pipeline:
+  preprocessing: per-gene z-score of the 21641 log2 expression values
+  feature_selection: >
+    covariate-adjusted univariate Cox (gene added to a model containing age group, metastatic status, molecular
+    subgroup, LCA histology and, in the paper, MYC/MYCN amplification), Benjamini-Hochberg across genes, threshold 6%
+  model: Elastic Net penalised Cox (l1_ratio 0.5), shrinkage parameter by 5-fold cross-validation of the training rows
+  cv: 10-fold cross-validation, out-of-fold predictions pooled
+  metric: Integrated Brier Score (primary in the paper) and Harrell's C index (secondary)
+primary:
+  task: overall survival of the 487 pediatric medulloblastoma patients of the Cavalli cohort
+  model: Elastic Net penalised Cox on the 6% FDR gene set plus the clinical/molecular covariates
+  metric: cindex
+  published_value: 0.800
+  published_value_source: "Table 3, Model 1B (canonical subgroup baseline + gene signature); its IBS is 0.115"
+  secondary_published_values:
+    canonical_baseline_cindex: 0.690
+    canonical_baseline_ibs: 0.160
+    nodisease_signature_cindex: 0.797
+    nodisease_signature_ibs: 0.118
+    nodisease_baseline_cindex: 0.633
+    nodisease_baseline_ibs: 0.166
+    elastic_net_6pct_ibs: 0.116
+    genes_at_1pct_fdr: 15
+    genes_at_6pct_fdr: 146
+    elastic_net_panel_size: 49
+  published_claim: "Model 1B showed clearly improved predictive performance relative to Model 1 A, with a higher C-index (0.800 vs. 0.690) and a lower IBS (0.115 vs. 0.160). These results indicate that the addition of the gene signature improved discrimination and reduced prediction error beyond the current stratification framework."
+  claim_type: improvement_over_baseline
+reproduction:
+  fidelity: F3
+  assumptions:
+    - "MYC and MYCN amplification are absent from the covariate set (see data.not_obtained); the two covariate sets run are canonical_noamp (age group, metastatic status, canonical subgroup, LCA) and nodisease (age group, metastatic status, canonical subgroup), the latter matching the paper's own \"Model without histology (LCA) and MYC/MYCN amplification\" exactly."
+    - "The Elastic Net mixing parameter is not stated; l1_ratio = 0.5 is assumed."
+    - "The shrinkage parameter is tuned by 5-fold cross-validation inside each training set (the paper says only \"hyperparameter tuning ... within the cross-validation framework\")."
+    - "The screening p-value is the Rao score test of the gene added to the covariate model, computed for all genes at once. Validated against survival::coxph Wald p-values on the full cohort: Spearman correlation of log p 0.99999, Jaccard 0.97 of the sets kept at 6% FDR (studies/P0040/check_screening.json)."
+    - "The inner cross-validation that chooses the FDR threshold in condition B_fdrchoice is 5-fold (the library default); the paper has no inner loop."
+    - "10 rather than 20 repetitions of the 10-fold cross-validation, because one repetition of B_fdrchoice takes more than 10 min (plan section 6)."
+  known_gap:
+    gene_counts: >
+      The screen keeps 42 genes at 1% FDR and 424 at 6% against the published 15 and 146 (nodisease covariates: 131
+      and 771). The direction is what dropping MYC/MYCN amplification predicts: both are strongly prognostic in the
+      paper's own Table 2 (HR 2.16 and 2.03) and are correlated with expression, so adjusting for them removes gene
+      signal. The remaining covariate coefficients agree with Table 2 in sign and roughly in size
+      (age group, metastatic status, Group 3, Group 4, WNT, LCA), so the cohort and the coding are right.
+      This is reported, not tuned away.

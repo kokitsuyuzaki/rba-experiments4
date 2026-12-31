@@ -1,0 +1,201 @@
+study_id: P0085
+doi: 10.3390/diagnostics16203413
+pmid: 42938252
+pmcid: PMC13703602
+title: Multi-Platform Transcriptomic Classification of LUAD Driver Mutation Subtypes via Heterogeneous
+  Ensemble Learning
+year: 2026
+journal: Diagnostics
+field: transcriptomics
+eligibility:
+  cv_metric_reported: true
+  cv_type: stratified 5-fold
+data:
+  accession: GSE31210, GSE13213, GSE72094
+  source: https://www.ncbi.nlm.nih.gov/geo/
+  files: >-
+    GSE31210/GSE13213/GSE72094 series matrices, plus the platform annotations GPL570.annot.gz,
+    GPL6480.annot.gz and the GPL15048 platform table of GPL15048_family.soft.gz
+  n_samples: 774
+  n_features: 16156
+  target: >-
+    three driver-mutation subtypes, EGFR mutant (219), KRAS mutant (189), triple negative (366), from the
+    sample characteristics: "gene alteration status" (GSE31210), "egfr status"/"k-ras status" (GSE13213),
+    "egfr_status"/"kras_status" (GSE72094). The 11 ALK-fusion samples of GSE31210 are excluded, as in the
+    paper.
+  matches_paper: >-
+    Exactly. 16,156 common genes (Section 2.2: "The intersection of the three GEO cohorts resulted in 16,156
+    common genes"), 132,303 missing values (Section 2.2: "A total of 132,303 missing values"), n = 774 and
+    EGFR 219 / KRAS 189 / TN 366 (Section 2.1).
+  pre_selection_input_public: true
+  external_cohort_not_used: >-
+    The TCGA-LUAD external validation (Section 3.3) is outside the audited comparison: its harmonisation,
+    feature selection and threshold calibration are all stated to be independent of the TCGA samples, so it
+    carries no fit-scope leak of the kind measured here.
+code:
+  url: https://github.com/SibelKervanci/nsclc-driver-mutation-classification
+  clone: /data/rba4/src/P0085/repo
+  commit: 308b141 (Update requirements.txt)
+  note: >-
+    The repository holds geo_data_preparation.py (GEO parsing, probe-to-gene mapping, median imputation,
+    ComBat, top-2000-variance filter), bayesian.py (the one-off Optuna search behind BEST_PARAMS) and
+    luad_mutation_classifier.py (the second ComBat, the SHAP selection, the five-fold evaluation and the
+    ensembles). The expression matrices themselves are not redistributed.
+leakage:
+  classes: [L1, L2]
+  evidence_level: E1
+  quotes:
+    - section: 2.2. Preprocessing and Feature Filtering
+      text: >-
+        Median imputation and variance-based gene pre-filtering (top 2000 genes) were performed once on the
+        pooled cohort prior to the outer cross-validation split, rather than per-fold. This is an additional,
+        unquantified source of the same optimistic-bias risk already acknowledged and bounded for SHAP
+        feature selection (Section 2.5, Table 3); we expect its magnitude to be smaller, since it precedes
+        any model-based decision, but we did not separately measure it in the present study.
+    - section: 2.4. Batch Effect Correction (ComBat)
+      text: >-
+        ComBat batch-correction parameters (Section 2.4) were estimated once on the full internal cohort
+        prior to the 5-fold split, allowing held-out test samples to contribute to the estimated parameters
+        within each fold. To quantify the resulting bias, ComBat, SHAP feature selection, and hyperparameter
+        tuning were all re-derived using only one held-out fold's (fold 2/5) training partition, via the same
+        reference-batch technique used for external validation. This yielded F1-macro = 0.707 (vs. 0.726 for
+        the fixed pipeline on this fold; delta F1 = -0.019), indicating a real but moderate bias; a full
+        five-fold reconstruction was not performed due to its computational cost.
+    - section: 2.5. SHAP-Based Feature Selection
+      text: >-
+        To prevent data leakage, SHAP-based feature selection was performed on the training set of the first
+        outer (internal) cross-validation fold, and the same gene set was consistently applied across all
+        subsequent folds and the TCGA-LUAD external validation cohort. ... This design should be explicitly
+        acknowledged as carrying a mild data leakage risk: because the same 500-gene set (selected using
+        outer fold 1's training partition) is subsequently used to featurize the test partitions of outer
+        folds 2-5, those four folds are not fully independent of the fold-1 training data at the
+        feature-selection stage, even though model fitting and evaluation within each fold remain leak-free.
+    - section: 2.6.1. Cross-Validation Design and Prevention of Data Leakage
+      text: >-
+        Two exceptions to this per-fold design should be noted explicitly: SHAP-based feature selection, and
+        median imputation and variance-based gene pre-filtering were each performed once, on the pooled
+        cohort or on the first fold's training partition, and then reused across all folds. These represent
+        an acknowledged, partially unquantified source of optimistic bias, bounded where feasible by the
+        leak-free sensitivity analysis.
+    - section: 2.6.1. Cross-Validation Design and Prevention of Data Leakage
+      text: >-
+        (1) Feature scaling (StandardScaler) was applied only to the training set of each fold; the test set
+        was not included in this step. (2) SMOTE sampling was applied only to the training set of each fold;
+        the test set was never oversampled, and evaluation was performed on the original class distribution.
+        (3) Bayesian hyperparameter optimization was performed only on the training set of the first outer
+        fold; the optimal parameters were fixed and applied uniformly to all five folds.
+  code_quotes:
+    - file: geo_data_preparation.py, main()
+      text: "expr_combined = expr_combined.fillna(expr_combined.median())"
+      note: per-gene median over all 785 labelled samples, before any split
+    - file: geo_data_preparation.py, main()
+      text: >-
+        result = neuroCombat(dat=data, covars=pd.DataFrame({"batch": codes}), batch_col="batch")
+      note: >-
+        ComBat over all 16,156 genes and all samples, with the batch as the only covariate - the outcome is
+        not protected by a covariate, so the correction is free to move class-carrying signal
+    - file: geo_data_preparation.py, select_top_genes()
+      text: "top = expr.var(axis=0).sort_values(ascending=False).head(n).index"
+      note: top-2000 inter-sample variance over all samples
+    - file: luad_mutation_classifier.py, section 3
+      text: >-
+        combat_out = neuroCombat(dat=X_raw.T.values, covars=covars_df, batch_col="batch")
+      note: a second ComBat, on the already-corrected top-2000 matrix, again over all 774 samples
+    - file: luad_mutation_classifier.py, section 5
+      text: >-
+        train_idx_0, test_idx_0 = folds[0] ... rf_shap.fit(X_tr0_res, y_tr0_res) ...
+        top_idx = np.argsort(mean_shap)[::-1][:N_FEATURES_SHAP].tolist()
+      note: the 500 genes come from outer fold 1's training partition and are reused in folds 2-5
+    - file: luad_mutation_classifier.py, section 8
+      text: "X_tr_sel_f = X_tr_raw_f[:, top_idx]; X_te_sel_f = X_te_raw_f[:, top_idx]"
+      note: every fold is featurised with that one gene set
+  paths:
+    L2: >-
+      Median imputation (per-gene medians), both ComBat harmonisations (per-gene, per-batch location and
+      scale parameters) and the top-2000-variance filter were all fitted on the pooled 774 samples before
+      the stratified five-fold split that produced the reported numbers. Each held-out sample's own
+      expression values entered the gene medians, the batch means and variances, and the variance ranking
+      that decided which 2,000 of the 16,156 genes survive. ComBat was run with the batch as the only
+      covariate, so no part of the correction is constrained to preserve the class signal.
+    L1: >-
+      The 500 genes are the top of a mean |SHAP| ranking taken from a Random Forest trained with the labels.
+      That forest was trained on outer fold 1's training partition of the all-sample-harmonised matrix, so
+      the test samples of folds 2-5 - four fifths of the reported evaluation - were part of the data from
+      which their own features were chosen. Here condition A fits the same selection on all 774 samples,
+      which is the stronger version of the same path; condition A0 reproduces the paper's exact variant.
+  not_leakage:
+    - >-
+      StandardScaler was already fitted on each fold's training rows only (Section 2.6.1 (1)); it is fitted
+      on the training rows in every condition here.
+    - >-
+      SMOTE was already applied to each fold's training rows only, with evaluation on the original class
+      distribution (Section 2.6.1 (2)); the same holds in every condition here.
+    - >-
+      The ParetoVoting weights are re-optimised inside every outer fold on an inner three-fold split of that
+      fold's training partition (Section 2.6.5); that is leak-free in the paper and is left unchanged.
+    - >-
+      Restricting the gene universe to genes shared with TCGA before harmonisation uses gene identity only,
+      not TCGA values or labels (Section 2.4); it concerns the external cohort, which is not audited here.
+  residual_not_measured: >-
+    The Bayesian hyperparameter search (BEST_PARAMS, and the in-pipeline SVM search) also ran once on outer
+    fold 1's training partition and was then applied to folds 2-5. Re-running a 50-trial search inside every
+    fold would give condition B a different search budget from condition A, which the analysis plan
+    forbids, so the published hyperparameters are held fixed in every condition and this residual path is
+    not part of the measured A - B difference. The paper's own single-fold check puts the combined
+    SHAP + hyperparameter effect at delta F1 = -0.051 before ComBat is also corrected (Section 4).
+pipeline:
+  preprocessing: >-
+    probe-to-gene mapping and averaging, gene intersection across cohorts, per-gene median imputation,
+    ComBat over 16,156 genes, top-2000-variance filter, ComBat over 2,000 genes
+  feature_selection: mean |SHAP| of a Random Forest (200 trees, depth 10, balanced), top 500 genes
+  scaling: StandardScaler, inside each fold
+  resampling: SMOTE, k = 5, on the training rows of each fold
+  model: >-
+    heterogeneous ensemble of XGBoost, LightGBM, Random Forest, CatBoost and SVM; ParetoVoting weights from
+    NSGA-II (200 trials, objectives mean macro-F1 and mean MCC over an inner 3-fold CV of the fold's
+    training rows), SoftVoting as the equal-weight alternative
+  cv: stratified 5-fold, random_state 42
+primary:
+  task: >-
+    three-class EGFR / KRAS / TN classification of the pooled internal cohort (n = 774) under the internal
+    stratified five-fold cross-validation - the first task carrying a performance value in the abstract
+  model: ParetoVoting
+  model_choice: >-
+    The abstract's first performance value is ParetoVoting's ("ParetoVoting achieved the best internal
+    performance"); SoftVoting, which the paper carried forward to external validation, is run as a secondary
+    model on the same folds.
+  metric: f1_macro
+  metric_choice: the first metric given for that model in the abstract
+  published_value: 0.7364
+  published_value_source: >-
+    Abstract ("F1-macro = 0.736") and Section 3.2 / Table 5 ("ParetoVoting ... F1-macro = 0.7364 +/- 0.023,
+    Accuracy = 0.7365, MCC = 0.5826, AUROC = 0.8772"). The published figure is the mean of the five
+    per-fold macro-F1 values.
+  published_claim: >-
+    "The ParetoVoting ensemble demonstrated the highest performance across all metrics (F1-macro = 0.7364 +/-
+    0.023, Accuracy = 0.7365, MCC = 0.5826, AUROC = 0.8772) ... Ensemble methods consistently outperformed
+    single classifiers." (Section 3.2)
+  claim_type: performance_level_and_ranking
+reproduction:
+  fidelity: F2
+  assumptions:
+    - >-
+      ComBat is the parametric empirical-Bayes implementation of scripts/rba4/steps.py rather than the
+      neuroCombat package the authors call; both implement Johnson et al. (2007) with a batch-only design.
+    - >-
+      The released code refits the five base learners inside each of the 200 NSGA-II trials although nothing
+      that affects them changes between trials; the inner-fold probabilities are computed once here, which
+      leaves the selected weights identical and cuts the cost by a factor of 200.
+    - >-
+      The inner-CV seed of the NSGA-II search is the repetition seed rather than 42 + fold index; this
+      changes only which inner split is used, not the design.
+    - >-
+      The in-pipeline SVM search (Section 2.6.3) was rerun once with the paper's own protocol
+      (studies/P0085/tune_svm.py) and its result fixed, as the paper fixes BEST_PARAMS.
+    - >-
+      Repetitions are 5 rather than the plan's 20 (plan section 6 and section 12 reason code COMPUTE): one
+      repetition over the twelve conditions runs for hours on a shared machine.
+  note: >-
+    The data preparation reproduces the published gene count, missing-value count, sample count and class
+    counts exactly; the model code is reimplemented from the released script with the two substitutions
+    above.

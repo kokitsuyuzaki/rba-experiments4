@@ -41,8 +41,11 @@ for (an in names(cfg)) {
     idx <- sort(as.numeric(gsub(".Rda", "", gsub("res", "", files))))
     for (i in idx) {
       load(file.path(dir, paste0("res", i, ".Rda")))                      # -> res
-      # 'settingind' is the row of scenariogrid; results are stored one list element per setting
-      si <- res$settingind
+      # The file name is the row of scenariogrid: this is how Evaluation_AnalysisCluster.R matches the two
+      # ("indres2 <- sort(...); scenariogrid2 <- scenariogrid2[indres2,]" followed by loading res<indres2[k]>.Rda).
+      # The 'settingind' element stored inside the files is NOT the grid row -- in folders with missing
+      # iterations it equals the rank of the file among those present -- and using it mixes up the settings.
+      si <- i
       for (b in seq_along(res$riskpreds)) {
         yt <- res$ytrue[[b]]; ys <- res$ytruestatus[[b]]; rp <- res$riskpreds[[b]]
         if (is.null(rp) || length(rp) == 0) next

@@ -1,0 +1,54 @@
+study_id: N0063
+doi: 10.1371/journal.pone.0346063
+pmid: 41984875
+pmcid: PMC13082611
+title: Bioinformatics analysis and qRT-PCR validation of iron metabolism-related genes in pediatric asthma
+year: 2026
+journal: PLOS One
+field: transcriptomics
+data:
+  accession: GSE27011, GSE40888, GSE40732
+  source: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE27011
+  files: three GEO series matrices (GSE27011 54 arrays, GSE40888 105 arrays, GSE40732 194 arrays)
+  n_samples: 283
+  n_features: ""
+  target: pediatric asthma (155) vs control (128); labels in the Sample_characteristics_ch1 fields of each series
+code:
+  url: ""
+  note: no code or repository is given; the paper names GEOquery, sva/ComBat, limma, clusterProfiler, glmnet, e1071/kernlab/caret and pROC in R
+leakage:
+  classes: [L1, L2, L6]
+  evidence_level: E1
+  quotes:
+    - section: Materials and methods - Data download
+      text: "To reduce the batch effects caused by the diversity of sources and chip platforms across the GEO datasets, we applied the combat function from the R package sva"
+    - section: Materials and methods - Differentially expressed genes involved in iron metabolism and asthma in children
+      text: "Based on sample categorization within the combined datasets, we classified the specimens into PA and control groups."
+    - section: Materials and methods - Establishment of a PA diagnostic model
+      text: "analysis, which is known for its high accuracy and minimal error rate, to analyze the model performance through 10-fold cross-validation."
+    - section: Results - Establishment of the PA diagnostic model
+      text: "As the number of genes increases, the accuracy gradually rises, with the best accuracy being observed for four genes (0.6835)."
+  paths:
+    L1: the 15 iron-metabolism differentially expressed genes that become the model's candidate features were chosen by limma on all 283 samples and all their labels
+    L2: ComBat batch correction, and the limma normalisation that precedes it, were fitted jointly across the three series, so every held-out sample contributed to the correction applied to it
+    L6: the number of genes kept (four) is the point of highest accuracy on the same 10-fold SVM cross-validation curve that is reported as the model's performance
+  not_leakage:
+    - the log2/probe annotation step and the per-array quantile step of the original platform processing are per-array and are left in place in every condition
+    - the principal component analysis is used only to display the effect of batch correction, not as a feature
+pipeline:
+  preprocessing: limma normalisation and annotation of probe-level data; ComBat (sva) batch correction across GSE27011, GSE40888 and GSE40732
+  feature_selection: limma differential expression (|logFC| > 0, BH adj.P < 0.05) intersected with 179 iron-metabolism genes, giving 15 IMRDEGs; SVM-RFE then fixes the gene count at four
+  dimension_reduction: none
+  model: LASSO binomial logistic regression risk score on the four selected genes (lambda.min by 10-fold CV)
+  cv: 10-fold
+primary:
+  task: pediatric asthma versus control in the combined GSE27011 + GSE40888 + GSE40732 dataset
+  model: LASSO risk score on C19orf12, IREB2, XK and GDF15
+  metric: AUC
+  published_value: 0.69
+  published_claim: "A discrimination model based on machine learning algorithms isolated four key genes, with an area under the receiver operating characteristic curve of 0.69, indicating moderate diagnostic discrimination."
+  claim_type: discrimination_level
+  note: the published 0.69 is an apparent ROC of the risk score on the whole combined dataset; the only cross-validated figure in the paper is the SVM 10-fold accuracy 0.6835 (error 0.365) at four genes
+reproduction:
+  fidelity: ""
+  note: "to be filled in after the pipeline is written"

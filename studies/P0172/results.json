@@ -1,0 +1,37 @@
+{
+ "study_id": "P0172",
+ "conditions_run": [],
+ "reason_code": "RAW_MISSING",
+ "secondary_reason_codes": [
+  "ENV_FAIL",
+  "COMPUTE"
+ ],
+ "published_value": {
+  "metric": "accuracy",
+  "value": 0.8323,
+  "quote": "For combined sites, the VSN achieved the highest performance (ACC: 83.23%, AUC: 87.90%, SP: 84.74%, SN: 81.42%)."
+ },
+ "why_not_run": [
+  "The data availability statement releases only the raw ABIDE I/II imaging and the SVM/ComBat scripts; no feature matrix, no component time courses and no intermediate file is published.",
+  "The released ComBat script reads per-site <SITE>_Comp_<NN>.mat files that the repository states are not included; the released SVM scripts read files whose variable is already `combat_result`, i.e. the output of the step under test, so they cannot be used to test it.",
+  "Regenerating the input would require the authors' DPARSFA (SPM/MATLAB) preprocessing and the GIFT toolbox's spatially constrained ICA with the NeuroMark template; neither MATLAB nor Octave is installed here and GIFT has no equivalent implementation, so the ICA feature extraction cannot be rerun on 996 subjects.",
+  "Even the published derivatives do not close the gap: the Preprocessed Connectomes outputs exist for ABIDE I only (cpac, dparsf, ccs, niak), while ABIDE II publishes RawData plus fmriprep/mriqc/denoise outputs, and the cohort spans both releases (sites BNI, GU, NYU1, OHSU, SDSU, TCD-type ABIDE II sites alongside ABIDE I sites).",
+  "No alternative cohort may be substituted (docs/subagent_brief.md step 3)."
+ ],
+ "structural_findings": [
+  "ComBat is fitted on all 996 subjects before cross-validation (paper, Methods 2.5).",
+  "The released ComBat script puts the diagnosis label of all subjects into the design matrix (doCombat.m:253), which the paper's Methods does not say and which makes the harmonisation a supervised step.",
+  "The released SVM scripts fit the LDA (with all labels), the StandardScaler and the PCA on all rows and only then start LeaveOneOut, contradicting 'PCA was only applied to training folds (not to test data) to avoid data leakage' in Methods 2.6.",
+  "The released scripts report the maximum over 100 repetitions, and sweep the PCA retained variance over 99 settings, rather than reporting a single pre-specified configuration.",
+  "The released scripts split with LeaveOneOut over pooled subjects, not leave-one-site-out as the text describes."
+ ],
+ "combat_label_mechanism": {
+  "n": 240,
+  "p": 28,
+  "n_sites": 4,
+  "note": "features contain no class signal before harmonisation",
+  "best_single_feature_auroc_raw": 0.5407,
+  "best_single_feature_auroc_combat_without_label": 0.5639,
+  "best_single_feature_auroc_combat_with_label_as_covariate": 0.5555
+ }
+}

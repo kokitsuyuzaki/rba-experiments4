@@ -1,0 +1,80 @@
+study_id: N0097
+doi: 10.1186/1479-5876-6-44
+pmid: 18691426
+pmcid: PMC2546378
+title: The prediction of interferon treatment effects based on time series microarray gene expression profiles
+year: 2008
+journal: Journal of Translational Medicine
+field: transcriptomics
+data:
+  accession: GSE7123
+  source: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE7123
+  files: >-
+    GSE7123_series_matrix.txt.gz (MAS5 per-array signal, 22283 probe sets x 397 arrays),
+    GSE7123_family.soft.gz (sample characteristics with race and response category),
+    GSE7123_RAW.tar (344 of 397 CEL files; 53 are absent per GSE7123_Missing_CEL_README.txt)
+  n_samples: 58 patients (348 arrays at 6 time points)
+  n_features: 22283
+  target: >-
+    good versus poor virological response, derived from the GEO Resp field
+    (Marked or Intermediate = good, Poor = poor); verified to reproduce the paper's
+    counts exactly: CA 17 good / 13 poor, AA 19 good / 9 poor
+code:
+  url: ""
+  note: >-
+    no repository is given; Additional files 1 and 2 are said to contain the processed
+    microarray data and R code, and were not retrieved for this triage
+leakage:
+  classes: [L2, L6]
+  evidence_level: E1
+  quotes:
+    - section: Methods / Data preprocessing
+      text: "First, we normalized the data of total 348 microarrays using quantile method and log2-trasformed them. Only probes that were present in at least 75% microarrays with log2 intensities greater than 7 were kept for further analysis."
+      note: >-
+        verbatim from the rendered JATS text; in the XML the two "log2" carry <sub>2</sub>
+        markup, so this sentence is not contiguous in the raw file
+    - section: Results / Time-dependent diagnostic model
+      text: "To balance the numbers of differentially expressed genes in different groups, P values given to identify differentially expressed genes in all patients, AA patients and CA patients were 0.00001, 0.001 and 0.0001, respectively."
+    - section: Results / Time-dependent diagnostic model
+      text: "In the preliminary research, we found that the numbers of differentially expressed genes in all patients, AA patients and CA patients under the same cut-off P value were quite different."
+  paths:
+    L2: >-
+      quantile normalisation was fitted jointly across all 348 arrays, and the presence
+      filter that cut 22283 probe sets to about 13620 was applied across all arrays,
+      before the leave-one-out cross-validation; the held-out patient's six arrays
+      therefore contributed to both the reference quantile distribution and the probe set
+    L6: >-
+      the differential-expression P-value cutoffs (1e-5, 1e-3, 1e-4 for all / AA / CA)
+      were chosen in a preliminary analysis of the whole cohort to balance the number of
+      selected genes, and the leave-one-out accuracies are reported under those cutoffs
+  not_leakage:
+    - >-
+      the per-patient voting feature selection (t test, Wilcoxon, eBayes, SAM) is stated to
+      run inside each leave-one-out iteration ("At each time of leave-one-out cross-validation,
+      we used the data of N-1 patients to build a model"), so the selection itself is not a leak
+    - log2 transformation is a per-value transform and is left in place in every condition
+pipeline:
+  preprocessing: quantile normalisation of all 348 arrays; log2; presence filter (>=75% of arrays, log2 intensity > 7)
+  feature_selection: >-
+    voting over Student's t test, Wilcoxon test, empirical Bayes and SAM; a probe set is kept
+    if it passes 3 of the 4 tests at the group-specific P-value cutoff; run per time point
+  dimension_reduction: none
+  model: C4.5 decision tree per time point, chained across day 0, 1, 2, 7, 14 and 28
+  cv: leave-one-out over patients
+primary:
+  task: >-
+    good versus poor response to pegylated interferon and ribavirin in the 28 African-American
+    patients of GSE7123
+  model: chained C4.5 time-dependent diagnostic model
+  metric: accuracy
+  published_value: 0.857
+  published_claim: "The model could correctly predict all Caucasian American patients' treatment effects at very early time point. The prediction accuracy of African-American patients achieved 85.7%."
+  claim_type: accuracy_level
+  note: >-
+    the abstract names the Caucasian-American task first but gives no number for it; the first
+    number in the abstract is the 85.7% African-American accuracy, which is taken as the
+    representative value. The Caucasian-American accuracy is 100% (Table 1) and the
+    all-patients accuracy is 72.4%.
+reproduction:
+  fidelity: ""
+  note: "to be filled in after the pipeline is written"

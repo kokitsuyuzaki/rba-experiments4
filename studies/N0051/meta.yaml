@@ -11,7 +11,7 @@ data:
   source: https://portal.gdc.cancer.gov/projects/TCGA-LIHC
   files: 424 open-access STAR gene-count files (371 primary tumour, 3 recurrent tumour, 50 solid tissue normal) plus the GDC case clinical table with vital status and follow-up days
   n_samples: 342
-  n_features: ""
+  n_features: "" # not stated by the paper; 16901 GENCODE v36 lncRNA genes are available, and the paper reports 307 PR-lncRNAs, 209 differentially expressed and 71 univariate-Cox candidates
   target: overall survival (time and event) of TCGA-LIHC hepatocellular carcinoma patients; patients with survival time < 30 days or missing expression were excluded (n = 35 of 377)
 code:
   url: ""
@@ -44,4 +44,4 @@ primary:
   claim_type: discrimination_level
 reproduction:
   fidelity: ""
-  note: to be filled in later; triage only. The matrix that goes into the screening step (GDC STAR gene counts for all 424 TCGA-LIHC RNA-seq samples) and the survival labels were downloaded and verified; no pipeline has been written.
+  note: "to be filled in later; triage only. No pipeline has been written. Downloads verified on 2026-12-31: 425 files, 1787425722 bytes, all status ok (see downloads.tsv). The 424 STAR gene-count files parse (GENCODE v36, 60660 genes of which 16901 annotated lncRNA, with counts, TPM and FPKM), covering 369 01A + 2 01B + 2 02A + 1 02B tumour and 50 11A normal samples from 371 unique patients, all of which match a submitter_id in the GDC clinical table; that table holds all 377 TCGA-LIHC cases with vital_status (245 alive, 132 dead) and days_to_death / days_to_last_follow_up."

@@ -1,0 +1,75 @@
+study_id: N0084
+doi: 10.1016/j.isci.2023.108558
+pmid: 38094247
+pmcid: PMC10716591
+title: Epitranscriptome analysis of NAD-capped RNA by spike-in-based normalization and prediction of chronological age
+year: 2023
+journal: iScience
+field: transcriptomics
+data:
+  accession: GSE226636
+  source: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE226636
+  files: "GSE226636_Counts.csv.gz (gene-level raw counts) and GSE226636_series_matrix.txt.gz (per-sample age, age group, sex, Enrich/Input assay flag)"
+  n_samples: 61
+  n_features: 31
+  target: "chronological age in years, taken from the series matrix characteristic 'age: NN years'"
+  note: >-
+    the counts file holds 76290 genes x 138 libraries, i.e. 69 subjects each with a paired Enrich and Input
+    library; the paper analyses 61 subjects after enONE quality control, and its random discovery (N=35) /
+    validation (N=26) assignment is not recorded in GEO
+code:
+  url: https://doi.org/10.5281/zenodo.10068529
+  note: >-
+    enONE is also released as an R package at https://github.com/thereallda/enONE; the paper names caret
+    (v6.0-93), glmnet (v4.1-4) and randomForest (v4.7-1.1) for the clock
+leakage:
+  classes: [L1, L2]
+  evidence_level: E2
+  quotes:
+    - section: STAR Methods / Quantification and statistical analysis - Age prediction model
+      text: "To build a robust aging clock, we pre-selected features using the age-correlated NAD-RNAs (p < 0.05 and | R s | ≥ 0.3) and transcripts (p < 0.05 and | R s | ≥ 0.5) as a starting point."
+    - section: STAR Methods / Quantification and statistical analysis - Age prediction model
+      text: "Aging cohort was randomly split into the discovery cohort (N = 35) for model training, and the validation cohort (N = 26) for independent evaluation."
+    - section: STAR Methods / Quantification and statistical analysis - Age prediction model
+      text: "Furthermore, we performed a cross-validation scheme for arriving the least biased estimates of the accuracy of the aging clocks, consisting of leaving out a single sample from the regression, predicting age for that sample, and iterating over all samples on discovery cohort."
+    - section: STAR Methods / Quantification and statistical analysis - Analysis of age-associated NAD-RNA
+      text: "The resulting correlation metrics was then filtered, such that only NAD-RNAs that were significantly correlated with age"
+  paths:
+    L1: >-
+      the starting feature set is the set of NAD-RNAs and transcripts whose Spearman correlation with age is
+      significant; that correlation is computed over the whole aging cohort, so the age of every held-out
+      subject contributed to the choice of features that the leave-one-out loop then scores
+    L2: >-
+      enONE normalisation - a global scaling step plus factors of unwanted variation estimated by singular
+      value decomposition over the spike-in anchor set - is fitted on the full count matrix of all libraries
+      before the discovery/validation split and before the leave-one-out loop, so each held-out subject's
+      counts shaped the normalisation applied to it
+  not_leakage:
+    - log transformation of feature levels is a per-value transform and is left in place in every condition
+    - the Drosophila and other spike-in RNAs are a fixed external reference added in equal amount to every sample
+    - PCA with prcomp on the top 20,000 vst-transformed genes is used for quality control and visualisation only and is not a feature of the clock
+  note: >-
+    the first quote is the JATS with tags stripped and whitespace collapsed; the italic subscript renders as
+    '| R s |' there and as '| Rs |' in the pre-rendered text dump, and the source puts non-breaking spaces
+    around the '<' in 'p < 0.05'
+pipeline:
+  preprocessing: >-
+    enONE quality control (outlier samples and lowly expressed transcripts removed), then enONE
+    spike-in-based normalisation (one global scaling method combined with an RUV-style regression on the
+    anchor set, chosen by the enONE performance score), then log transformation
+  feature_selection: "Spearman correlation with age over the whole cohort: p < 0.05 and |Rs| >= 0.3 for NAD-RNAs, p < 0.05 and |Rs| >= 0.5 for transcripts"
+  dimension_reduction: none for the clock
+  model: elastic net regression (lasso, ridge and random forest regression reported as comparisons)
+  cv: >-
+    leave-one-out over the discovery cohort (N=35), with hyperparameters tuned by grid search under LOOCV on a
+    70% training split of that cohort; the validation cohort (N=26) is an independent hold-out
+primary:
+  task: chronological age of human PBMC donors in the GSE226636 aging cohort
+  model: elastic net combining transcriptomic and NAD-epitranscriptomic signatures
+  metric: median absolute error in years
+  published_value: 4.2
+  published_claim: "We further combined signature from transcriptome and epitranscriptome, yielding an improved prediction model (MAE = 4.2; Pearson's R = 0.90 and p = 1.4e-13)"
+  claim_type: error_level
+reproduction:
+  fidelity: ""
+  note: "to be filled in after the pipeline is written"

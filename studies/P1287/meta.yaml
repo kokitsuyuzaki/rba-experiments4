@@ -1,0 +1,143 @@
+study_id: P1287
+doi: 10.3390/ijms17050696
+pmid: 27171078
+pmcid: PMC4881522
+title: Identification of More Feasible MicroRNA-mRNA Interactions within Multiple Cancers Using Principal
+  Component Analysis Based Unsupervised Feature Extraction
+year: 2016
+journal: International Journal of Molecular Sciences
+field: transcriptomics
+eligibility:
+  cv_metric_reported: true
+  note: >-
+    The paper does report cross-validated predictive performance, so the reason code NO_CV_METRIC does not
+    apply. Section 3.5 states "The leave-one-out cross validation was employed since we set CV = T", and
+    Table 3 gives, for each of the twelve datasets of Table 1, the leave-one-out confusion matrix together
+    with L, a Fisher exact p-value and an odds ratio. Accuracy is computable exactly from those confusion
+    matrices; AUROC is not, because no scores are published.
+  cv_type: loo
+data:
+  accession: GSE45114
+  source: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE45114
+  files: GSE45114_series_matrix.txt.gz
+  platform: GPL5918, CapitalBio Human 22k oligonucleotide microarray
+  n_samples: 49
+  n_features: 23232
+  target: >-
+    hepatocellular carcinoma (24, "tissue_type: C, Cancer") versus control (25, "tissue_type: P,
+    Pericancerous"), from !Sample_characteristics_ch1 of the series matrix. The pericancerous tissues are
+    the paper's "healthy controls" for this dataset: they are the only non-tumour samples in the series
+    matrix, and 24 tumours + 25 controls is exactly what Table 1 lists for GSE45114.
+  matches_paper: >-
+    23,232 probes = 269 selected + 22,963 non-selected (Table 1); 24 tumours + 25 controls (Table 1).
+  other_datasets_in_paper: >-
+    Eleven further mRNA/miRNA profiles (Table 1). Table 1 and Table 3 cite three accessions that do not
+    exist or do not match the text (GSE19337 and GSE84318 in Table 1 against GSE13937 and GSE64318 in
+    Section 3.1; "Pancreatic cancer" in the fourth block of Table 3 where Table 1 has prostate cancer).
+    Only the primary dataset was analysed here.
+code:
+  url: ""
+  note: >-
+    No code or repository is given. The text names R, the lda function of MASS, the fdrtool package and
+    fisher.test; nothing else about the implementation is published.
+leakage:
+  classes: [L3, L4, L6]
+  evidence_level: E1
+  quotes:
+    - section: 3.2. PCA-Based Unsupervised FE
+      text: >-
+        In contrast to standard PCA, which embeds the samples, PCA-based unsupervised FE embeds the genes
+        (miRNAs or mRNAs). Then kth principal component (PC) score uki attributed to the ith gene is
+        computed as an element of the eigenvector uk of the gram matrix G = XX^T
+      note: inline mathematical markup rendered as plain text
+    - section: 3.2. PCA-Based Unsupervised FE
+      text: >-
+        After identifying a set Omega_k of PCs with distinctly different loadings between tumors and normal
+        tissues (t test, p<0.05), the outlier genes are identified by a chi squared distribution, assuming a
+        Gaussian distribution of the PC scores
+      note: inline mathematical markup rendered as plain text
+    - section: 3.2. PCA-Based Unsupervised FE
+      text: "Then, if the BH criterion [7]-adjusted Pi is below 0.01, gene i is identified as an outlier."
+    - section: 3.5. Discrimination between Patients and Healthy Controls
+      text: >-
+        In this analysis, the PC loadings were recomputed using only the mRNAs or miRNAs selected by the
+        PCA-based unsupervised FE (Table 1). The recomputed loadings were then attributed to samples. The
+        leave-one-out cross validation was employed since we set CV = T. We also weighted both classes
+        equally by setting prior = rep(1/2,2). The first L PC loadings were used for discrimination, and the
+        optimal L for each cancer was found by trial-and-error.
+    - section: 2.8. Discrimination Performance between Patients and Healthy Controls
+      text: >-
+        Before discussing the identified miRNA-mRNA pairs, we demonstrate the feasibility of miRNA/mRNA
+        identification by PCA-based unsupervised FE (see methods). To this end, we performed a discrimination
+        analysis between patients and healthy controls (Table 3), using only the miRNAs/mRNAs identified by
+        PCA-based unsupervised FE (see Table 1).
+  paths:
+    L3: >-
+      Both decompositions are computed on the full matrix of all 49 samples. The gene-space singular vectors
+      that drive the probe selection come from all 49 samples, and the second decomposition, which turns the
+      269 selected probes into the L features fed to the discriminant, is likewise computed once on all 49
+      samples; the held-out sample of every leave-one-out fold contributed to both.
+    L4: >-
+      The set Omega of principal components that the chi-square statistic is summed over is chosen by a t
+      test of the sample loadings against the tumour/control labels of all 49 samples (p < 0.05). Every
+      held-out label therefore helped decide which components define the selection statistic.
+    L6: >-
+      L, the number of PC loadings handed to the discriminant, "was found by trial-and-error" against the
+      same leave-one-out run that is then reported as the performance of the method (Table 3, column L).
+  not_leakage:
+    - >-
+      Per-sample standardisation over the probes (Section 3.1.1 and the convention of Section 3.2) uses
+      nothing from any other sample; it is applied once in prepare.py and left in place in every condition.
+    - >-
+      The chi-square cut-off (BH-adjusted p < 0.01) and the component cut-off (t test p < 0.05) are fixed
+      constants stated in the text, not quantities tuned on the data.
+  code_evidence: none, no code was released
+pipeline:
+  preprocessing: per-sample standardisation over the 23,232 probes (mean 0, variance 1)
+  feature_selection: >-
+    chi-square(|Omega|) on the sum over the components of Omega of squared, sd-scaled gene-space singular
+    vector elements; Benjamini-Hochberg adjusted p < 0.01
+  component_selection: Omega = components whose sample loadings separate the groups at t-test p < 0.05
+  dimension_reduction: second decomposition of the selected probes; the first L sample-side PC loadings
+  model: linear discriminant analysis, pooled within-class covariance, prior = rep(1/2, 2)
+  cv: leave-one-out
+primary:
+  task: >-
+    hepatocellular carcinoma versus healthy control in the HCC mRNA profile GSE45114. The abstract gives no
+    performance value, so by the plan's rule the first task of the body Results is used: Section 2.1 is HCC
+    and the first block of Table 3 is HCC mRNA.
+  model: linear discriminant analysis on the first L = 4 PC loadings of the 269 selected probes
+  metric: accuracy
+  metric_choice: >-
+    The abstract names no metric for this model. Of the fallback order AUROC -> accuracy -> R2 -> C-index,
+    AUROC has no published counterpart - Table 3 reports a confusion matrix, a Fisher p-value and an odds
+    ratio, and no scores - so the published value cannot be computed for it. Accuracy is computable exactly
+    from the published confusion matrix and is used as the primary metric; AUROC is reported alongside, for
+    the reproduction only.
+  published_value: 0.9184
+  published_value_source: >-
+    Table 3, HCC mRNA block: 20 of 24 tumours and 25 of 25 controls correct under leave-one-out, i.e. 45 of
+    49. The paper does not print the ratio; it is computed here from the published confusion matrix.
+  published_claim: >-
+    "The discrimination was obviously successful; the p-values were very small while the odds ratios were
+    very large (exceeding 10, and often exceeding 100) for a small number of (a few) PC loadings."
+    (Section 2.8)
+  claim_type: predictability
+reproduction:
+  fidelity: F3
+  assumptions:
+    - >-
+      Which components are candidates for Omega is not stated. All components are tested, which is the
+      literal reading of Section 3.2; for GSE45114 this gives Omega = {PC2, PC3, PC4}.
+    - >-
+      The range searched by the paper's "trial-and-error" over L is not stated. L in 1..10 is used, which
+      contains the published L = 4 and the largest L of the mRNA rows of Table 3.
+    - >-
+      136 of the 1,138,368 values of the series matrix are missing and the paper does not say how they were
+      handled; they are set to the sample's own mean, i.e. 0 after standardisation.
+    - >-
+      The t test of Section 3.2 is taken as the two-sample t test with a pooled variance (R's default
+      var.equal = FALSE would be Welch's; both give Omega = {PC2, PC3, PC4} here).
+  note: >-
+    Reimplemented from the text, with the three assumptions above. The number of selected probes reproduces
+    exactly (269, Table 1). The leave-one-out confusion matrix reproduces to one sample.

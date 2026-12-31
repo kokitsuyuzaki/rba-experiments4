@@ -1,0 +1,12 @@
+{
+ "params": {
+  "C": 1.2620854689897716,
+  "kernel": "rbf",
+  "gamma": "auto"
+ },
+ "inner_cv_f1_macro": 0.714415754288618,
+ "n_trials": 50,
+ "fold": "outer fold 1 of StratifiedKFold(5, shuffle=True, random_state=42)",
+ "n_train": 619,
+ "n_genes": 500
+}

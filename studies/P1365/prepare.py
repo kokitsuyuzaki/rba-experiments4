@@ -102,7 +102,14 @@ def load_old(path):
         def find_class(self, mod, name):
             if (mod, name) == ("sklearn.tree._tree", "Tree"): return Tree
             return super().find_class(mod, name)
-    return U(io.BytesIO(Path(path).read_bytes())).load()
+    obj = U(io.BytesIO(Path(path).read_bytes())).load()
+    if hasattr(obj, "estimators_"):          # pre-1.2 forests carry base_estimator, not estimator
+        from sklearn.tree import DecisionTreeRegressor
+        if not hasattr(obj, "estimator"): obj.estimator = DecisionTreeRegressor()
+        for t in obj.estimators_:
+            if not hasattr(t, "monotonic_cst"): t.monotonic_cst = None
+            if not hasattr(t, "estimator"): t.estimator = None
+    return obj
 
 
 pred_file = OUT / "human_animal_pred.pkl"

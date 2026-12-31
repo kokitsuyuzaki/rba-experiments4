@@ -1,0 +1,49 @@
+study_id: N0068
+doi: 10.1038/s41598-026-35451-3
+pmid: 41922385
+pmcid: PMC13183878
+title: Advancing cardiovascular disease diagnosis with an interpretable and responsible AI framework
+year: 2026
+journal: Scientific Reports
+field: clinical
+data:
+  accession: UCI Heart Disease (UCI Machine Learning Repository dataset 45)
+  source: https://archive.ics.uci.edu/dataset/45/heart+disease
+  files: combined_statslogExcluded.csv (918 x 12, pre-SMOTE input), combined_statslogExcluded_SMOTE.csv (1016 x 12), cleveland.csv (303 x 12) from the authors' public Google Drive folder, plus the UCI source archive heart_disease_uci.zip
+  n_samples: 918
+  n_features: 11
+  target: presence of heart disease (target column; 508 positive, 410 negative before SMOTE)
+code:
+  url: https://github.com/SakibHasanSimanto/CVD-AI-Research
+  note: the repository holds only a README; the code is a chain of public Google Colab notebooks and the data a public Google Drive folder, both linked from it
+leakage:
+  classes: [L5]
+  evidence_level: E1
+  quotes:
+    - section: Methodology - Modeling on multi-regional data
+      text: "The oversampling procedure was applied once on the combined dataset, after which clinical features were removed to create separate clinical and non-clinical subsets."
+    - section: Methodology - Modeling on multi-regional data
+      text: "Given that generalization has already been established, the use of SMOTE does not raise ethical concerns regarding data leakage."
+  paths:
+    L5: SMOTE interpolates new minority-class rows between neighbours drawn from all 918 rows, and the 80/20 split is taken afterwards on the 1016 resampled rows, so synthetic points built from test-set patients sit in the training set
+  code_evidence:
+    - the released notebook applies SMOTE(random_state=42).fit_resample(X, y) to the whole combined dataset, writes combined_statslogExcluded_SMOTE.csv, and only then calls train_test_split(X, y, test_size=0.2, stratify=y, random_state=123)
+  not_leakage:
+    - Optuna hyperparameter search uses cross_val_score with cv=10 restricted to the training split, so tuning itself does not see the test rows
+    - the agglomerative clustering that creates the synthetic region feature is excluded from the final models
+pipeline:
+  preprocessing: SMOTE oversampling of the whole 918-row combined dataset to 1016 rows; CTGAN gender balancing in a parallel branch
+  feature_selection: none for the ensemble models; the causal-guided voting classifier keeps only features with average treatment effect at least 0.1
+  dimension_reduction: none
+  model: causal-guided ensemble voting classifier over XGBoost, LightGBM and Random Forest, with TabNet, FT-Transformer, TabPFN and a Bayesian neural network as comparators
+  cv: holdout 80/20 stratified (random_state 123) on the SMOTE-expanded data; inner 10-fold CV for Optuna tuning
+primary:
+  task: presence of heart disease in the Multi-Region (Cleveland + Hungary + Switzerland + Long Beach VA) dataset
+  model: causal-guided ensemble voting classifier (CGEVC)
+  metric: accuracy
+  published_value: 0.89
+  published_claim: "Causal inference identified key predictors and their Average Treatment Effects (ATEs) such as exercise-induced angina (ATE: 0.36) and ST slope (ATE: 0.33), informing a hybrid ensemble model that achieved 89% accuracy while reducing dimensionality."
+  claim_type: accuracy_level
+reproduction:
+  fidelity: ""
+  note: "to be filled in after the pipeline is written"

@@ -1,0 +1,86 @@
+study_id: N0110
+doi: 10.3389/fbinf.2026.1794098
+pmid: 42137503
+pmcid: PMC13168082
+title: Machine learning-based determination of sex-related bladder cancer biomarkers
+year: 2026
+journal: Frontiers in Bioinformatics
+field: transcriptomics
+data:
+  accession: TCGA-BLCA; GTEx V10 bladder; GSE133624; GSE236932; GSE188715
+  source: https://portal.gdc.cancer.gov/projects/TCGA-BLCA ; https://gtexportal.org/home/downloads/adult-gtex/bulk_tissue_expression ; https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE133624 ; https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE236932 ; https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE188715
+  files: >-
+    431 TCGA-BLCA augmented_star_gene_counts.tsv files from the GDC open-access API, addressed by the
+    tumor_sample_sheet.tsv and control_sample_sheet.tsv in the authors' repository; GTEx v10
+    gene_reads_bladder.gct and GTEx_Analysis_v10_Annotations_SubjectPhenotypesDS.txt; GEO supplementary count
+    matrices for GSE133624, GSE236932 and GSE188715 plus their series matrices; the authors' sex and
+    tumour-status keys GSE133624_gender_key.txt, GSE133624_sample_key.txt, GSE188715_key.txt and
+    GSE236932_sample_key.txt; TCGA clinical.tsv
+  n_samples: 573 training (TCGA-BLCA 431, GTEx bladder 77, GSE133624 65) and 128 external (GSE236932 58, GSE188715 70)
+  n_features: 59033 GTEx genes and 62894 GSE133624 genes before merging on common Ensembl IDs
+  target: >-
+    bladder tumour versus non-tumour tissue within each sex, and male tumour versus female tumour; sex and
+    tumour status come from TCGA clinical.tsv, the GTEx subject phenotype file and the per-dataset keys in the
+    authors' repository, because none of the three GEO series carries a sex annotation
+code:
+  url: https://github.com/rit-cui-lab/Machine-learning-based-determination-of-sex-related-bladder-cancer-biomarkers
+  note: >-
+    Python scripts (preprocessing.py, gene_selection.py, eval.py, execution.py) plus biomart.R; the repository
+    also ships the GEO count matrices, the GTEx bladder gct, the TCGA sample sheets and clinical table and the
+    sex keys used for the three GEO cohorts
+leakage:
+  classes: [L1, L2, L6]
+  evidence_level: E1
+  quotes:
+    - section: Gene panel evaluation
+      text: "Ideally, the mean and standard deviation from the training set would be applied to the test data, but this was not possible due to standardization being done independently for each of the three training datasets prior to merging."
+    - section: Data stratification and cross-validation scheme
+      text: "TCGA-BLCA, GTEx, and GSE133624 were independently processed and z-scored before being concatenated together on common genes in the GRCh38.p13 reference genome."
+    - section: Dataset merging and differential gene expression analysis
+      text: "Thus, DGEA for the GTEx data was done outside of the cross-validation scheme to identify DEGs differentiating non-tumor males and females."
+    - section: External validation
+      text: "Such a detailed evaluation of each top 300 gene panel identified the selection method and subset with the best classification performance for each task."
+  paths:
+    L1: >-
+      the differentially expressed genes that separate non-tumour males from non-tumour females were obtained
+      from all GTEx samples outside the cross-validation, and those same GTEx samples are the non-tumour class
+      of the evaluated tumour-versus-non-tumour task, so their labels entered the gene filter
+    L2: >-
+      each cohort was z-scored over all of its own samples, training cohorts and both external cohorts alike,
+      before any split, so the per-gene mean and standard deviation applied to a held-out sample are computed
+      partly from that sample
+    L6: >-
+      the panel size reported in the abstract (50 genes or fewer) and the evaluation model were chosen by
+      comparing performance across panels and models on the same two external datasets whose AUROC is reported
+  not_leakage:
+    - TPM conversion and the log2(x+1) transform are per-sample and stay in place in every condition
+    - >-
+      standardisation inside SVM-RFE and the L1 logistic regression selector was applied per training fold, and
+      the inner grid searches were run on the training folds only, as the paper states
+pipeline:
+  preprocessing: >-
+    raw counts to TPM with GRCh38.p13 lengths, log2(x+1), then per-dataset z-scoring across all samples of that
+    dataset before concatenation on common Ensembl IDs; a parallel arm merges with ComBat-seq instead
+  feature_selection: >-
+    DESeq2 differential expression with batch as a covariate (adjusted p < 0.05, |log2 fold change| > 1), genes
+    restricted to those unique to each stratified subset, then four selectors (DGEA adjusted p-value, optimised
+    random forest importance summed over 1000 seeds, SVM-RFE with a linear kernel, L1 logistic regression), top
+    300 each, combined across 5 folds and 4 methods by robust rank aggregation
+  dimension_reduction: none
+  model: random forest for the reported male and female panels; SVM, KNN and XGBoost also evaluated
+  cv: >-
+    stratified 5-fold cross-validation for panel construction; the reported value is an external hold-out, the
+    classifier retrained on the whole merged cohort and applied to GSE236932 and GSE188715
+primary:
+  task: male bladder tumour versus male non-tumour, aggregated top-50 panel, averaged over the two external datasets
+  model: random forest
+  metric: AUROC
+  published_value: 0.932
+  published_claim: "When applied to unseen datasets and limited to 50 genes or less, male and female-specific panels achieved areas under the receiver operating characteristic curve of 0.932 and 0.914, respectively, in distinguishing bladder cancer samples from non-tumor controls."
+  claim_type: accuracy_level
+  note: >-
+    the abstract gives 0.932 for the male panel while Table 2 gives 0.923 for the same aggregated top-50 random
+    forest; the abstract value is recorded per analysis_plan section 5 and the discrepancy is left as found
+reproduction:
+  fidelity: ""
+  note: "to be filled in after the pipeline is written"

@@ -1,0 +1,50 @@
+{
+ "all": {
+  "n_rows": 1667,
+  "n_features": 152,
+  "n_sites": 16,
+  "sdx_counts": {
+   "HC": 706,
+   "other_epilepsy": 452,
+   "GGE": 173,
+   "TLE_HS_L": 187,
+   "TLE_HS_R": 149
+  },
+  "first_feature": "L_LatVent",
+  "last_feature": "R_insula_surfavg"
+ },
+ "FA": {
+  "n_rows": 2486,
+  "n_features": 41,
+  "n_sites": 23,
+  "sdx_counts": {
+   "HC": 1069,
+   "GGE": 147,
+   "TLE_HS_L": 320,
+   "TLE_HS_R": 280,
+   "TLE_NS_L": 162,
+   "TLE_NS_R": 113,
+   "other_7": 180,
+   "other_8": 215
+  },
+  "first_feature": "ACR_L",
+  "last_feature": "UNC_R"
+ },
+ "RD": {
+  "n_rows": 2303,
+  "n_features": 41,
+  "n_sites": 22,
+  "sdx_counts": {
+   "HC": 976,
+   "GGE": 120,
+   "TLE_HS_L": 295,
+   "TLE_HS_R": 242,
+   "TLE_NS_L": 162,
+   "TLE_NS_R": 113,
+   "other_7": 180,
+   "other_8": 215
+  },
+  "first_feature": "ACR_L",
+  "last_feature": "UNC_R"
+ }
+}

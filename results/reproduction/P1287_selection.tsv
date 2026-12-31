@@ -1,0 +1,10 @@
+condition	n_median	n_min	n_max	jaccard_to_full	jaccard_between_folds
+A0	269	269	269	1	1
+A	269	269	269	1	1
+B	268	254	280	0.9465	0.9183
+C_select	268	254	280	0.9465	0.9183
+C_feat	269	269	269	1	1
+C_tuning	269	269	269	1	1
+K_select	269	269	269	1	1
+K_feat	268	254	280	0.9465	0.9183
+K_tuning	268	254	280	0.9465	0.9183

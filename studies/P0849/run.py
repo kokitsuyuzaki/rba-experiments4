@@ -2,7 +2,7 @@
 
 usage: PYTHONPATH=scripts python studies/P0849/run.py [dataset ...]   (default: pima diab2019 dpd)
 """
-import json, sys, time
+import json, os, sys, time
 from pathlib import Path
 import numpy as np, pandas as pd
 
@@ -19,13 +19,34 @@ MODEL = "Gradient Boosting + SMOTE-ENN"
 PUB = {"pima": dict(accuracy=0.9725, precision=0.9661, sensitivity=0.9828, f1=0.9744, auroc=0.9986),
        "diab2019": dict(accuracy=0.9881, precision=0.9909, sensitivity=0.9820, f1=0.9864, auroc=0.9998),
        "dpd": dict(accuracy=0.9903, precision=0.9990, sensitivity=0.9815, f1=0.9902, auroc=0.9990)}
-SEEDS = {"pima": 20, "diab2019": 20, "dpd": 5}
+SEEDS = {"pima": 20, "diab2019": 20, "dpd": 5}     # holdout: 20 repetitions; 5 for the 100,000-row table (runtime)
+if os.environ.get("RBA4_SEEDS"):                   # smoke tests only
+    SEEDS = {k: int(os.environ["RBA4_SEEDS"]) for k in SEEDS}
 
 
 def build(imp):
     st = ([Stage("impute", ColMean(imp), leak="L2")] if len(imp) else []) + \
          [Stage("balance", Smote(), kind="resample", leak="L5")]
     return Pipe(st, EnnFit(GradientBoostingClassifier()))
+
+
+def a0_sweep(X, y, imp):
+    """A0 under the readings the text leaves open. Reported as provenance, never used to pick the main figure.
+
+    The paper's own numbers imply, for PIMA, a balanced table of ~543 rows and a test part of 109
+    (precision 0.9661 = 57/59, recall 0.9828 = 57/58, accuracy 0.9725 = 106/109).
+    """
+    out = []
+    for zim in (False, True):
+        for k in (None, 5):
+            for st in ("all", "auto"):
+                r = paper_split(X, y, imp, GradientBoostingClassifier(), seed=42, k=k, enn_strategy=st, zero_in_mean=zim)
+                m = evaluate(r["y"], r["score"], r["pred"])
+                out.append(dict(column_mean="with zeros" if zim else "of valid values",
+                                smote_k=k or "paper rule", enn_sampling_strategy=st,
+                                n_balanced=r["n_balanced"], n_test=r["n_test"],
+                                **{a: round(float(m[a]), 4) for a in ("accuracy", "precision", "sensitivity", "f1", "auroc")}))
+    return out
 
 
 def one(name, append):
@@ -56,6 +77,7 @@ def one(name, append):
                                    evaluate(a0[0]["y"], a0[0]["score"], a0[0]["pred"]).items()},
                a0_balanced_rows=a0[0]["n_balanced"], a0_real_rows_in_balanced=a0[0]["n_real_balanced"],
                a0_test_rows=a0[0]["n_test"], a0_real_test_rows=int(len(a0_real[0]["y"])),
+               a0_sweep=a0_sweep(X, y, imp),
                delta_A_minus_B={m: list(map(float, paired_ci(runs, m))) for m in ("f1", "accuracy", "auroc")},
                delta_P_minus_A0={m: round(float(delta(m, PUB[name][m], piv.loc[m, "A0"])), 4)
                                  for m in PUB[name] if m in piv.index})

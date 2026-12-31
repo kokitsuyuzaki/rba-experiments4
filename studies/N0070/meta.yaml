@@ -1,0 +1,51 @@
+study_id: N0070
+doi: 10.1186/s13036-024-00437-0
+pmid: 39061076
+pmcid: PMC11282767
+title: Unraveling pathogenesis, biomarkers and potential therapeutic agents for endometriosis associated with disulfidptosis based on bioinformatics analysis, machine learning and experiment validation
+year: 2024
+journal: Journal of Biological Engineering
+field: transcriptomics
+data:
+  accession: GSE25628, GSE51981, GSE7305 (training); GSE141549, GSE58178 (independent validation)
+  source: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE25628
+  files: GSE25628_RAW.tar (22 CEL), GSE51981_RAW.tar (148 CEL), GSE7305_RAW.tar (20 CEL) plus the three series matrices
+  n_samples: 125
+  n_features: 10
+  target: endometriosis eutopic endometrium (85) vs normal control (40); labels from the disease state characteristic of GSE25628 and the endometriosis/no endometriosis plus uterine-pelvic-pathology characteristics of GSE51981
+code:
+  url: ""
+  note: no code or repository is given; the paper names affy, WGCNA, limma, rms, glmnet, kernlab/e1071/caret and xgboost in R
+leakage:
+  classes: [L1, L2]
+  evidence_level: E2
+  quotes:
+    - section: Materials and methods - Construction of disulfidptosis-related diagnosis model based on machine learning
+      text: "In addition, the datasets were divided into a derivation set and a testing set according to the ratio of 80% and 20%. Model training and hyperparameter tuning were conducted on the derivation set (80%)."
+    - section: Materials and methods - Identification of DEGs
+      text: "Specifically, DEGs in EMs patients were screened by the R"
+    - section: Materials and methods - Data collection, pre-processing and normalization
+      text: "background correction, complete log2 transformation, quantile normalization, and median polish algorithm summarization."
+  paths:
+    L1: the disulfidptosis-related differentially expressed genes that become the models' candidate features, and the correlation filter applied to them, are computed on every training-cohort sample and label before the 80/20 split whose test half is reported in Table 2
+    L2: RMA quantile normalisation and median-polish summarisation are fitted across all arrays of the training cohorts at once, so each held-out array contributes to the normalisation applied to it
+  not_leakage:
+    - the log2 transformation is per-value and is left in place in every condition
+    - WGCNA module detection feeds the enrichment narrative, not the classifier's features
+pipeline:
+  preprocessing: affy RMA background correction, log2 transformation, quantile normalisation and median-polish summarisation over all arrays
+  feature_selection: limma differential expression (P < 0.05, |log2FC| > 1) on all training samples, intersected with disulfidptosis-related genes, then a caret correlation filter removing members of pairs with r > 0.7, leaving 10 eutopic candidates
+  dimension_reduction: none
+  model: binary logistic regression, LASSO, SVM-RFE and XGBoost, with the intersection of their selections combined into a nomogram
+  cv: holdout 80/20, with 10-fold cross-validation for tuning inside the derivation set
+primary:
+  task: endometriosis versus normal control in eutopic endometrial tissue (GSE25628 + GSE51981 training cohort)
+  model: LASSO (highest testing-set AUC in Table 2, tied with XGBoost)
+  metric: AUC
+  published_value: 0.846
+  published_claim: "Model training and hyperparameter tuning were implemented on 80% of the data using a ten-fold cross-validation method, and tested in the testing sets which determined the excellent diagnostic performance of these models by six indicators (Sensitivity, Specificity, Positive Predictive Value, Negative Predictive Value, Accuracy, and Area Under Curve)."
+  claim_type: discrimination_level
+  note: the abstract gives no number; Table 2 reports four models for eutopic tissue (BLR 0.809, LASSO 0.846, SVM-RFE 0.816, XGBoost 0.846) and the paper singles out none as best, so the highest eutopic AUC is taken as the representative value
+reproduction:
+  fidelity: ""
+  note: "to be filled in after the pipeline is written"

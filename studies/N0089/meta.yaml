@@ -1,0 +1,68 @@
+study_id: N0089
+doi: 10.1371/journal.pone.0359656
+pmid: 42832525
+pmcid: PMC13637919
+title: "Rigorous validation of graph-based network analysis reappraises biologically coherent ADHD-associated transcriptomic modules in peripheral blood"
+year: 2026
+journal: PLOS One
+field: transcriptomics
+data:
+  accession: GSE159104
+  source: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE159104
+  files: "GSE159104_DGE_raw_154samples.txt.gz (UCSC transcript-level raw counts), GSE159104_samples.txt.gz (ADHD_Status, twin status, pair grouping), GSE159104_series_matrix.txt.gz"
+  n_samples: 76
+  n_features: 300
+  target: "ADHD versus control, from the ADHD_Status column of GSE159104_samples.txt.gz (39 ADHD, 37 CTRL)"
+  note: >-
+    the counts file holds 195178 UCSC transcript rows x 154 libraries; the sample table collapses the technical
+    replicates to exactly 76 participants, 39 ADHD and 37 CTRL, including 16 discordant monozygotic twin pairs
+    identified by the Pair grouping column, matching the paper
+code:
+  url: https://doi.org/10.6084/m9.figshare.33191529
+  note: >-
+    the Data Availability statement places the minimal dataset and the analysis code on Figshare; the paper
+    names STRING v11.5 for the knowledge-driven edges and reports seeds and software versions in S1 Table
+leakage:
+  classes: [L2, L6]
+  evidence_level: E1
+  quotes:
+    - section: Methods - Analysis pipeline overview
+      text: "it applies the same fixed rule to every participant regardless of diagnostic label or eventual fold assignment, and is therefore computed exactly once on the full 76-participant cohort before any cross-validation split exists"
+    - section: Methods - Analysis pipeline overview
+      text: "Technical replicates were averaged per participant, low-expression genes were removed (expression > 1.0 in at least 20% of samples), and log2 normalization with a pseudocount of 1 was applied."
+    - section: Methods - Model architectures and training
+      text: "retaining the best-performing epoch by validation AUC on that fold’s own held-out validation partition; this same partition was used both for epoch selection and for the fold’s reported performance, without a separate inner validation split reserved exclusively for epoch selection, a point discussed further under Limitations"
+  paths:
+    L2: >-
+      the low-expression gene filter keeps a transcript when its expression exceeds 1.0 in at least 20% of
+      samples; that criterion is evaluated once on all 76 participants, so the expression values of the
+      held-out participants decide which features exist in every fold
+    L6: >-
+      the training epoch is chosen by AUC on the same held-out validation partition whose AUC is then reported
+      for that fold, so the reported performance is the maximum over epochs on the evaluation data; the
+      authors state this explicitly and discuss it under Limitations
+  not_leakage:
+    - transcript-to-gene aggregation sums the isoforms of one gene within a sample and uses nothing from other samples
+    - log2 with a pseudocount of 1 is a per-value transform
+    - averaging technical replicates stays within one participant
+    - gene selection, z-score scaling and co-expression graph construction are stated to be refitted inside each fold on its training participants only, and the twin-aware group-stratified folds keep both twins of a pair on the same side of the boundary
+pipeline:
+  preprocessing: >-
+    transcript-to-gene aggregation by gene symbol, averaging of technical replicates per participant,
+    low-expression filter (expression > 1.0 in at least 20% of samples) computed once on all 76 participants,
+    log2 with pseudocount 1; then, inside each fold, gene selection to 300 nodes, z-score scaling fitted on the
+    fold's training participants, and construction of the co-expression plus STRING graph
+  feature_selection: fold-wise, 300 gene nodes per fold
+  dimension_reduction: none
+  model: graph attention network (a graph convolutional network and five classical baselines - L2 logistic regression, RBF SVM, random forest, gradient boosting, XGBoost - are compared)
+  cv: twin-aware group-stratified 5-fold, 20 repeated splits, Adam, 150 epochs per fold
+primary:
+  task: ADHD versus control from whole-blood RNA-seq in GSE159104
+  model: graph attention network
+  metric: mean AUC over the 20 repeated cross-validation splits
+  published_value: 0.624
+  published_claim: "Across 20 repeated cross-validation splits, GAT achieved a slightly higher mean AUC than a graph convolutional network (mean AUC 0.624 vs. 0.599) and outperformed five classical machine-learning models on a prespecified split."
+  claim_type: ranking
+reproduction:
+  fidelity: ""
+  note: "to be filled in after the pipeline is written"

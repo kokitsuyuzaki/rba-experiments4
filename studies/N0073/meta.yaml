@@ -1,0 +1,52 @@
+study_id: N0073
+doi: 10.1016/j.jgeb.2026.100715
+pmid: 42749396
+pmcid: PMC13262148
+title: Integrative dual-track transcriptomics reveals stage-specific coordination, regulatory divergence, and HSP90AA1-associated remodeling in human folliculogenesis
+year: 2026
+journal: Journal of Genetic Engineering & Biotechnology
+field: transcriptomics
+data:
+  accession: GSE107746
+  source: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE107746
+  files: GSE107746_Folliculogenesis_FPKM.log2.txt.gz (log2 FPKM, 26365 genes x 151 libraries) and GSE107746_series_matrix.txt.gz (sample titles and developmental-stage characteristics)
+  n_samples: 148
+  n_features: 24684
+  target: developmental stage of the follicle, read from the sample title and the series-matrix developmental-stage field; oocyte track primordial/primary/secondary/antral, granulosa track with preovulatory in addition
+code:
+  url: ""
+  note: no code or repository is given; the paper names fastp, Salmon with a decoy-aware index, tximport, edgeR, limma-voom, WGCNA and Elastic Net multinomial logistic regression
+leakage:
+  classes: [L1, L2, L3, L4, L6]
+  evidence_level: E1
+  quotes:
+    - section: 3.12 Machine-learning validation of compartment-specific developmental programs
+      text: "This analysis was intended as an internal validation layer for the developmental structure already established by PCA, differential expression, enrichment analysis, WGCNA, and cross-layer integration, rather than as an external predictive benchmark."
+    - section: 2.7 Gene-level filtering, normalization, and quality control
+      text: "After filtering, library composition bias was adjusted using trimmed mean of M values (TMM) normalization as implemented in edgeR."
+    - section: 2.9 Track-aware differential expression analysis
+      text: "Differential expression analysis was carried out on the filtered TMM-normalized dataset comprising 24,684 retained genes."
+  paths:
+    L1: the DE-derived feature panel comes from limma-voom stage contrasts fitted to the whole cohort using every sample's stage label
+    L2: low-expression filtering and TMM normalisation were computed across all 148 libraries before any evaluation split
+    L3: the WGCNA module eigengenes used as the classifier's features were computed from the full compartment-wise expression matrix
+    L4: the three prioritized modules carrying the best feature space were chosen by correlating module eigengenes with ordered stage, that is, with the labels
+    L6: the feature space that is reported for each compartment is the one that scored best on the same repeated stratified 5-fold cross-validation that is reported
+  not_leakage:
+    - the log2 transformation of each library's expression values is a per-sample operation and is left in place in every condition
+pipeline:
+  preprocessing: edgeR low-expression filtering in the track-by-stage group structure, then TMM normalisation to log-CPM, computed over all 148 libraries
+  feature_selection: limma-voom stage contrasts (DE panel) and combined-evidence hub-gene ranking within the selected WGCNA modules
+  dimension_reduction: WGCNA module eigengenes, computed per compartment; the classifier uses either all eigengenes or the three prioritized ones
+  model: Elastic Net multinomial logistic regression
+  cv: repeated stratified 5-fold
+primary:
+  task: oocyte developmental stage (primordial, primary, secondary, antral) from the selected-eigengene feature space
+  model: Elastic Net multinomial logistic regression on the three prioritized WGCNA module eigengenes
+  metric: balanced accuracy
+  published_value: 0.914
+  published_claim: "In the oocyte compartment, the strongest performance was obtained from the compact selected-eigengene feature space defined by the three biologically prioritized WGCNA modules."
+  claim_type: accuracy_level
+reproduction:
+  fidelity: ""
+  note: "to be filled in after the pipeline is written"

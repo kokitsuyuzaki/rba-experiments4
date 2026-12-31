@@ -1,0 +1,142 @@
+study_id: P0172
+doi: 10.3390/brainsci16020181
+pmid: 41750182
+pmcid: PMC12938527
+title: Multi-Site Classification of Autism Spectrum Disorder Using Spatially Constrained ICA on Resting-State fMRI Networks
+year: 2026
+journal: Brain Sciences
+field: neuroimaging
+data:
+  accession: ABIDE I and ABIDE II
+  source: http://fcon_1000.projects.nitrc.org/indi/abide/
+  public_mirror: s3://fcp-indi/data/Projects/ABIDE/ and s3://fcp-indi/data/Projects/ABIDE2/ (open, no login)
+  files: raw rs-fMRI only; no feature matrix, no ICA output and no intermediate file is released
+  n_samples: 996
+  n_features: "28 component-level means in the multi-site analysis; ~6000 voxel-wise z-scores in the per-site analysis"
+  target: ASD (451) versus healthy control (545), 11 sites
+code:
+  url: https://github.com/TalhaImtiaz/SVC-and-ComBat-Scripts
+  clone: /data/rba4/src/P0172/repo (Scripts.zip extracted to /data/rba4/src/P0172/scripts_unzipped)
+  note: >-
+    MATLAB ComBat (Combat_code/) and five Python SVM scripts (SVC_code/). The repository README states
+    "Data files are not included due to privacy / size / ethical restrictions."
+supplementary:
+  file: /data/rba4/raw/P0172/Supplementary_Materials.pdf
+  source: https://zenodo.org/records/18440864
+  sha256: see studies/P0172/downloads.tsv
+leakage:
+  classes: [L1, L2, L3, L6, L7]
+  evidence_level: E1
+  evidence_level_note: >-
+    E1 for the harmonisation path, which the paper states in plain words. E3 for the supervised ComBat design,
+    the global PCA/LDA and the maximisation over repetitions, which only the released code shows; the paper's
+    text asserts the opposite for the PCA. Both are recorded, as docs/analysis_plan.md section 13 requires.
+  quotes_text:
+    - section: "2.5. Harmonization of fMRI Datasets"
+      text: "The whole dataset (n = 996) was subjected to ComBat harmonization following ICA feature extraction but before cross-validation."
+      path: L2
+    - section: "2.5. Harmonization of fMRI Datasets"
+      text: "The parameters obtained from all the sites were used to harmonize the reserved test site for leave-one-site-out cross-validation. Although the test site is included in parameter estimations, this does not constitute information leakage in the traditional sense because the harmonization is only informed by site-level technical factors instead of individual subject data."
+      path: L2
+    - section: "2.5. Harmonization of fMRI Datasets"
+      text: "Specifically, ComBat harmonization [56] was performed using site as the batch variable, while age and sex were included as covariates to preserve biologically meaningful variance."
+      path: "L1 (the released code contradicts this sentence: the diagnosis label is a third covariate)"
+    - section: "2.3. Spatial Constraint ICA"
+      text: "The sICA procedure followed the standard multi-stage pipeline described previously [45,46]: (1) subject-level principal component analysis (PCA) was first applied individually to each participant's data; (2) group-level PCA was then performed after temporal concatenation of subject-level data; (3) the spatially constrained ICA algorithm was applied to estimate ICNs; and (4) artifactual group-level components were identified and removed using established criteria [47]."
+      path: L3
+    - section: "2.3. Spatial Constraint ICA"
+      text: "The analysis was performed independently across 11 sites and on the harmonized dataset, yielding consistent extraction of the same 28 components."
+      path: L3
+    - section: "2.6. Feature Extraction and Selection"
+      text: "PCA was only applied to training folds (not to test data) to avoid data leakage. PCA-transformed data was used as an input to LDA."
+      path: "claim of no leak, contradicted by the released code"
+    - section: "2.7. SVM as a Classification Model"
+      text: "Model parameters were optimized through grid-search tuning and the best parameter pairs (b*, y*) were selected based on the average cross-validation area under the curve (AUC)."
+      path: L6
+    - section: "2.7. SVM as a Classification Model"
+      text: "Dimensionality reduction steps were repeated independently for each site and network, confirming that no data leakage occurred."
+      path: "claim of no leak, contradicted by the released code"
+    - section: "Supplementary Materials S1. Harmonization of fMRI Datasets"
+      text: "In the first step, the least squares estimate of a_u is the baseline of features across all individuals and sites whenever other variables are zero and beta_u represents the covariate effects on measurements and also shows whether ASD and HC have any effects on brain measurements."
+      path: "L1 (the paper's own supplementary says the ComBat design carries the ASD/HC contrast)"
+  quotes_code:
+    - file: Combat_code/doCombat.m
+      lines: "5-6"
+      text: "% The official website did not include the subject's label information,\n% but we found that adding this information had a better effect"
+      path: L1
+    - file: Combat_code/doCombat.m
+      lines: "253, 273"
+      text: "mod = [age_all gender_all label];\n[gamma_star, delta_star, combat_combat] = combat(data', batch, mod, 1);"
+      path: >-
+        L1: `label` is the ASD/HC diagnosis of every subject, including the held-out ones. ComBat subtracts the
+        covariate term y^T beta before rescaling and adds it back afterwards, so the harmonised value of a
+        held-out subject retains its own class term with coefficient beta_v (1 - 1/delta*_iv), and beta_v itself
+        is a least-squares fit over all 996 labels. The paper's Methods names only age and sex as covariates.
+    - file: SVC_code/svc3_PL_code_iterations.py
+      lines: "23, 51-58, 68"
+      text: "X2_1 = data2['combat_result']\n    lda = LDA(n_components=None)\n    X_lda = lda.fit_transform(X_noisy, y)\n    X_scaled = Sc.fit_transform(X_lda)\n    X_combined = pca.fit_transform(X_scaled)\n    for train_index, test_index in loo.split(X_combined):"
+      path: "L1+L2+L3: linear discriminant analysis is fitted on all 996 rows with all 996 labels, then standardised and reduced by a PCA fitted on all rows, and only then is leave-one-out cross-validation started"
+    - file: SVC_code/svc2_code_iterations.py
+      lines: "62-77"
+      text: "for n in np.arange(0.01, 0.99 + elipson, 0.01):\n    pc = PCA(n_components=n)\n    X_transformed = pc.fit_transform(X)\n    X_scaled = scaler.fit_transform(X_transformed)\n    ...\n    for train_index, test_index in loo.split(X_scaled):"
+      path: "L2+L3+L6: a PCA and a standard scaler fitted on all rows before leave-one-out, swept over 99 retained-variance settings whose results are all written out"
+    - file: SVC_code/svc3_PL_code_iterations.py
+      lines: "134"
+      text: "print('Max Accuracy: %.2f%% (Iteration %d)' % (np.max(accuracies) * 100, max_accuracy_iteration + 1))"
+      path: "L6: the maximum over 100 repetitions of the same leave-one-out evaluation is reported, not the mean"
+  paths:
+    L1: >-
+      the ComBat design matrix includes the diagnosis label of all 996 subjects (doCombat.m:253), and the
+      LDA projection used as the classifier input is fitted on all 996 rows with all 996 labels
+      (svc3_PL_code_iterations.py:52), both before the leave-one-out loop
+    L2: >-
+      ComBat location and scale parameters, and the StandardScaler, are estimated from every subject including
+      the held-out one; the paper states this for ComBat and argues it is not leakage
+    L3: >-
+      the group-level PCA inside the spatially constrained ICA is fitted on the temporally concatenated data of
+      all subjects, and the released scripts fit a further PCA on all rows before cross-validation
+    L6: >-
+      the retained-variance setting of the PCA is swept and the best kept, the SVM C and gamma are chosen on the
+      average cross-validation AUC, and the maximum over 100 noise repetitions is printed
+    L7: four paths coexist
+  split_integrity_note: >-
+    The text describes leave-one-site-out cross-validation; every released script uses `LeaveOneOut()` over
+    pooled subjects instead, so subjects of the same site appear in training and test. Recorded separately from
+    the preprocessing leak, as the instructions require.
+  not_leakage:
+    - the NeuroMark spatial templates are an external, independently estimated reference and are not refitted here
+    - voxel-wise z-score normalisation within a component's spatial map is a per-subject transform
+pipeline:
+  preprocessing: DPARSFA (MATLAB/SPM) slice timing, realignment, co-registration, DARTEL segmentation, MNI normalisation, smoothing
+  feature_extraction: spatially constrained ICA (GIFT 4.0.4.11, NeuroMark template, 28 components)
+  harmonisation: ComBat, site as batch, age and sex (and, in the released code, diagnosis) as covariates
+  dimension_reduction: PCA then LDA
+  model: support vector machine, RBF kernel
+  cv: "leave-one-site-out according to the text; LeaveOneOut over pooled subjects in the released code"
+primary:
+  task: ASD versus healthy control, multi-site combined (first performance value of the abstract)
+  model: SVM on ComBat-harmonised Visual Sensory Network features
+  metric: accuracy
+  published_value: 0.8323
+  published_claim: "the VSN achieving the highest performance (83.23% accuracy, 87.90% AUC)"
+  claim_type: accuracy_level
+reproduction:
+  attempted: false
+  verdict: no_published_value_comparison_possible
+  reason_code: RAW_MISSING
+  secondary_reason_codes: [ENV_FAIL, COMPUTE]
+  fidelity: not_attempted
+  evidence: studies/P0172/availability.json
+  note: >-
+    The matrix that goes into the step under test - the per-subject spatially constrained ICA feature vector,
+    before ComBat - is not published, and the released scripts read files whose variable is already
+    `combat_result`, i.e. the output of that step. Regenerating the input needs DPARSFA and the GIFT toolbox in
+    MATLAB on 996 subjects; neither MATLAB nor Octave is installed and GIFT has no substitute implementation.
+    Raw ABIDE I and ABIDE II imaging is openly downloadable (verified against the public fcp-indi S3 listing,
+    no login), and preprocessed derivatives exist for ABIDE I, but no public derivative is the input to ComBat,
+    and no other cohort may be substituted. Conditions A, A0, B, C and K were therefore not run.
+  released_code_caveat: >-
+    doCombat.m harmonises 26 site blocks whose sizes (55, 37, 40, 38, 172, 74, 24, 88, 26, 49, 26, 52, 36, 31,
+    43, 30, 84, 29, 17, 16, 16, 16, 104, 14, 78, 22) do not match the 11 sites and 996 subjects of the paper,
+    so the released script is a different configuration from the published analysis. Both are recorded; which
+    version produced Table 3 cannot be established from the public material.

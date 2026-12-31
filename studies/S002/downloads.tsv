@@ -1,0 +1,4 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+S002	all.csv	https://raw.githubusercontent.com/brent-munsell/enigma_roi/e97e10b6731e3a177f3bdc1ce8ea898591ca97fc/all.csv	2312718	8e4d9fd85f98bc0eeb40ca0930b83c1128b8cba0262b429749af69aeecefcb9e	2026-12-31T00:39:11+00:00	ok
+S002	FA.csv	https://raw.githubusercontent.com/brent-munsell/enigma_roi/e97e10b6731e3a177f3bdc1ce8ea898591ca97fc/FA.csv	1028818	88906371120c0c40a896654fc2043dfcaf22051e7cf6d23db877d98d6d7229f7	2026-12-31T00:39:11+00:00	ok
+S002	RD.csv	https://raw.githubusercontent.com/brent-munsell/enigma_roi/e97e10b6731e3a177f3bdc1ce8ea898591ca97fc/RD.csv	1233629	421bc1006ab495ea484322745ea75c7211819b089413e496db0f2c81131acb34	2026-12-31T00:39:11+00:00	ok

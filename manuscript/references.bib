@@ -1,0 +1,461 @@
+% references.bib -- prior work for the RBA4 manuscript.
+%
+% Every entry below was verified at first hand on 2026-12-31: the DOI was resolved
+% through the Crossref works API (api.crossref.org/works/<DOI>) and the title,
+% author list, journal, volume, issue and pages/article number returned by Crossref
+% were compared with the entry. Where a claim about content is made in
+% docs/prior_work.md, the abstract or full text was read through Europe PMC
+% (europepmc.org REST), NCBI efetch (db=pmc), arXiv or the publisher's page.
+% Entries whose bibliographic details could not be fully verified are marked
+% with a NOTE comment; none are omitted silently.
+
+% ---------------------------------------------------------------------------
+% 1. The classics on selection bias, circular analysis and leakage
+% ---------------------------------------------------------------------------
+
+@article{ambroise2002,
+  author  = {Ambroise, Christophe and McLachlan, Geoffrey J.},
+  title   = {Selection bias in gene extraction on the basis of microarray gene-expression data},
+  journal = {Proceedings of the National Academy of Sciences},
+  year    = {2002},
+  volume  = {99},
+  number  = {10},
+  pages   = {6562--6566},
+  doi     = {10.1073/pnas.102102699},
+  note    = {PMID 11983868; PMC124442}
+}
+
+@article{varma2006,
+  author  = {Varma, Sudhir and Simon, Richard},
+  title   = {Bias in error estimation when using cross-validation for model selection},
+  journal = {BMC Bioinformatics},
+  year    = {2006},
+  volume  = {7},
+  number  = {1},
+  pages   = {91},
+  doi     = {10.1186/1471-2105-7-91},
+  note    = {Article number 91; PMID 16504092; PMC1397873}
+}
+
+@article{kriegeskorte2009,
+  author  = {Kriegeskorte, Nikolaus and Simmons, W. Kyle and Bellgowan, Patrick S. F. and Baker, Chris I.},
+  title   = {Circular analysis in systems neuroscience: the dangers of double dipping},
+  journal = {Nature Neuroscience},
+  year    = {2009},
+  volume  = {12},
+  number  = {5},
+  pages   = {535--540},
+  doi     = {10.1038/nn.2303},
+  note    = {PMID 19396166; PMC2841687}
+}
+
+@article{moscovich2022,
+  author  = {Moscovich, Amit and Rosset, Saharon},
+  title   = {On the cross-validation bias due to unsupervised preprocessing},
+  journal = {Journal of the Royal Statistical Society Series B: Statistical Methodology},
+  year    = {2022},
+  volume  = {84},
+  number  = {4},
+  pages   = {1474--1502},
+  doi     = {10.1111/rssb.12537},
+  note    = {Preprint arXiv:1901.08974, which carries this DOI and journal reference}
+}
+
+@article{kapoor2023,
+  author  = {Kapoor, Sayash and Narayanan, Arvind},
+  title   = {Leakage and the reproducibility crisis in machine-learning-based science},
+  journal = {Patterns},
+  year    = {2023},
+  volume  = {4},
+  number  = {9},
+  pages   = {100804},
+  doi     = {10.1016/j.patter.2023.100804},
+  note    = {Peer-reviewed version of arXiv:2207.07048; PMID 37720327; PMC10499856}
+}
+
+@misc{kapoor2022preprint,
+  author       = {Kapoor, Sayash and Narayanan, Arvind},
+  title        = {Leakage and the Reproducibility Crisis in {ML}-based Science},
+  year         = {2022},
+  howpublished = {arXiv preprint arXiv:2207.07048},
+  eprint       = {2207.07048},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
+  note         = {Posted 14 July 2022; no DOI. Superseded by \cite{kapoor2023}; the preprint
+                  reports 329 affected papers where the published version reports 294}
+}
+
+% ---------------------------------------------------------------------------
+% 2. Early microarray meta-research
+% ---------------------------------------------------------------------------
+
+@article{simon2003,
+  author  = {Simon, Richard and Radmacher, Michael D. and Dobbin, Kevin and McShane, Lisa M.},
+  title   = {Pitfalls in the use of {DNA} microarray data for diagnostic and prognostic classification},
+  journal = {Journal of the National Cancer Institute},
+  year    = {2003},
+  volume  = {95},
+  number  = {1},
+  pages   = {14--18},
+  doi     = {10.1093/jnci/95.1.14}
+}
+
+@article{michiels2005,
+  author  = {Michiels, Stefan and Koscielny, Serge and Hill, Catherine},
+  title   = {Prediction of cancer outcome with microarrays: a multiple random validation strategy},
+  journal = {The Lancet},
+  year    = {2005},
+  volume  = {365},
+  number  = {9458},
+  pages   = {488--492},
+  doi     = {10.1016/S0140-6736(05)17866-0}
+}
+
+@article{dupuy2007,
+  author  = {Dupuy, Alain and Simon, Richard M.},
+  title   = {Critical review of published microarray studies for cancer outcome and guidelines on statistical analysis and reporting},
+  journal = {Journal of the National Cancer Institute},
+  year    = {2007},
+  volume  = {99},
+  number  = {2},
+  pages   = {147--157},
+  doi     = {10.1093/jnci/djk018}
+}
+
+% ---------------------------------------------------------------------------
+% 3. Preprocessing refitted inside cross-validation
+% ---------------------------------------------------------------------------
+
+@article{hornung2015,
+  author  = {Hornung, Roman and Bernau, Christoph and Truntzer, Caroline and Wilson, Rory and Stadler, Thomas and Boulesteix, Anne-Laure},
+  title   = {A measure of the impact of {CV} incompleteness on prediction error estimation with application to {PCA} and normalization},
+  journal = {BMC Medical Research Methodology},
+  year    = {2015},
+  volume  = {15},
+  number  = {1},
+  pages   = {95},
+  doi     = {10.1186/s12874-015-0088-9},
+  note    = {Article number 95; PMC4634762}
+}
+
+@article{garciahidalgo2026,
+  author  = {Garc{\'i}a-Hidalgo, Clemente and Consentino Hern{\'a}ndez, Jos{\'e} Antonio and Cayuela Esp{\'i}, Jos{\'e} Vicente},
+  title   = {Lifting the radiomics performance ceiling: how preprocessing leakage amplifies model multiplicity},
+  journal = {European Radiology},
+  year    = {2026},
+  doi     = {10.1007/s00330-026-12932-7},
+  note    = {Advance online publication; no volume or page numbers assigned at the time of writing. PMID 42844394}
+}
+
+@article{demircioglu2021,
+  author  = {Demircio{\u g}lu, Aydin},
+  title   = {Measuring the bias of incorrect application of feature selection when using cross-validation in radiomics},
+  journal = {Insights into Imaging},
+  year    = {2021},
+  volume  = {12},
+  number  = {1},
+  pages   = {172},
+  doi     = {10.1186/s13244-021-01115-1},
+  note    = {Article number 172; PMC8613324}
+}
+
+@article{idrees2026,
+  author  = {Idrees, Muhammad},
+  title   = {{SMOTE} placement in cross-validation pipelines: Quantifying performance inflation across tabular medical datasets},
+  journal = {PLOS One},
+  year    = {2026},
+  volume  = {21},
+  number  = {12},
+  pages   = {e0353226},
+  doi     = {10.1371/journal.pone.0353226},
+  note    = {PMC13838181}
+}
+
+@article{vandewiele2021,
+  author  = {Vandewiele, Gilles and Dehaene, Isabelle and Kov{\'a}cs, Gy{\"o}rgy and Sterckx, Lucas and Janssens, Olivier and Ongenae, Femke and De Backere, Femke and De Turck, Filip and Roelens, Kristien and Decruyenaere, Johan and Van Hoecke, Sofie and Demeester, Thomas},
+  title   = {Overly optimistic prediction results on imbalanced data: a case study of flaws and benefits when applying over-sampling},
+  journal = {Artificial Intelligence in Medicine},
+  year    = {2021},
+  volume  = {111},
+  pages   = {101987},
+  doi     = {10.1016/j.artmed.2020.101987},
+  note    = {Article number 101987}
+}
+
+% ---------------------------------------------------------------------------
+% 4. Neuroimaging
+% ---------------------------------------------------------------------------
+
+@article{wen2020,
+  author  = {Wen, Junhao and Thibeau-Sutre, Elina and Diaz-Melo, Mauricio and Samper-Gonz{\'a}lez, Jorge and Routier, Alexandre and Bottani, Simona and Dormont, Didier and Durrleman, Stanley and Burgos, Ninon and Colliot, Olivier},
+  title   = {Convolutional neural networks for classification of {A}lzheimer's disease: Overview and reproducible evaluation},
+  journal = {Medical Image Analysis},
+  year    = {2020},
+  volume  = {63},
+  pages   = {101694},
+  doi     = {10.1016/j.media.2020.101694},
+  note    = {Article number 101694; PMID 32417716. Full text consulted via arXiv:1904.07773v6}
+}
+
+@article{rosenblatt2024,
+  author  = {Rosenblatt, Matthew and Tejavibulya, Link and Jiang, Rongtao and Noble, Stephanie and Scheinost, Dustin},
+  title   = {Data leakage inflates prediction performance in connectome-based machine learning models},
+  journal = {Nature Communications},
+  year    = {2024},
+  volume  = {15},
+  number  = {1},
+  pages   = {1829},
+  doi     = {10.1038/s41467-024-46150-w},
+  note    = {Article number 1829; PMID 38418819; PMC10901797. Preprint: \cite{rosenblatt2023preprint}}
+}
+
+@misc{rosenblatt2023preprint,
+  author       = {Rosenblatt, Matthew and Tejavibulya, Link and Jiang, Rongtao and Noble, Stephanie and Scheinost, Dustin},
+  title        = {The effects of data leakage on connectome-based machine learning models},
+  year         = {2023},
+  howpublished = {bioRxiv},
+  doi          = {10.1101/2023.06.09.544383},
+  note         = {Preprint title differs from the published title in \cite{rosenblatt2024}}
+}
+
+@article{mendelson2017,
+  author  = {Mendelson, Alex F. and Zuluaga, Maria A. and Lorenzi, Marco and Hutton, Brian F. and Ourselin, S{\'e}bastien},
+  title   = {Selection bias in the reported performances of {AD} classification pipelines},
+  journal = {NeuroImage: Clinical},
+  year    = {2017},
+  volume  = {14},
+  pages   = {400--416},
+  doi     = {10.1016/j.nicl.2016.12.018},
+  note    = {PMID 28271040; PMC5322215. Concerns selection bias from choosing among pipelines, not data leakage}
+}
+
+@article{yagis2021,
+  author  = {Yagis, Ekin and Atnafu, Selamawet Workalemahu and Garc{\'i}a Seco de Herrera, Alba and Marzi, Chiara and Scheda, Riccardo and Giannelli, Marco and Tessa, Carlo and Citi, Luca and Diciotti, Stefano},
+  title   = {Effect of data leakage in brain {MRI} classification using {2D} convolutional neural networks},
+  journal = {Scientific Reports},
+  year    = {2021},
+  volume  = {11},
+  number  = {1},
+  pages   = {22544},
+  doi     = {10.1038/s41598-021-01681-w},
+  note    = {Article number 22544; PMID 34799630; PMC8604922}
+}
+
+@article{pulini2019,
+  author  = {Pulini, Alfredo A. and Kerr, Wesley T. and Loo, Sandra K. and Lenartowicz, Agatha},
+  title   = {Classification accuracy of neuroimaging biomarkers in attention-deficit/hyperactivity disorder: Effects of sample size and circular analysis},
+  journal = {Biological Psychiatry: Cognitive Neuroscience and Neuroimaging},
+  year    = {2019},
+  volume  = {4},
+  number  = {2},
+  pages   = {108--120},
+  doi     = {10.1016/j.bpsc.2018.06.003},
+  note    = {PMID 30064848; PMC6310118}
+}
+
+@article{young2025,
+  author  = {Young, Vanessa M. and Gates, Samantha and Garcia, Layla Y. and Salardini, Arash},
+  title   = {Data leakage in deep learning for {A}lzheimer's disease diagnosis: A scoping review of methodological rigor and performance inflation},
+  journal = {Diagnostics},
+  year    = {2025},
+  volume  = {15},
+  number  = {18},
+  pages   = {2348},
+  doi     = {10.3390/diagnostics15182348},
+  note    = {PMID 41008719; PMC12468286}
+}
+
+@article{varoquaux2022,
+  author  = {Varoquaux, Ga{\"e}l and Cheplygina, Veronika},
+  title   = {Machine learning for medical imaging: methodological failures and recommendations for the future},
+  journal = {npj Digital Medicine},
+  year    = {2022},
+  volume  = {5},
+  number  = {1},
+  pages   = {48},
+  doi     = {10.1038/s41746-022-00592-y},
+  note    = {Article number 48; PMC9005663}
+}
+
+@article{roberts2021,
+  author  = {Roberts, Michael and Driggs, Derek and Thorpe, Matthew and Gilbey, Julian and Yeung, Michael and Ursprung, Stephan and Aviles-Rivero, Angelica I. and Etmann, Christian and McCague, Cathal and Beer, Lucian and Weir-McCall, Jonathan R. and Teng, Zhongzhao and Gkrania-Klotsas, Effrossyni and Rudd, James H. F. and Sala, Evis and Sch{\"o}nlieb, Carola-Bibiane},
+  title   = {Common pitfalls and recommendations for using machine learning to detect and prognosticate for {COVID-19} using chest radiographs and {CT} scans},
+  journal = {Nature Machine Intelligence},
+  year    = {2021},
+  volume  = {3},
+  number  = {3},
+  pages   = {199--217},
+  doi     = {10.1038/s42256-021-00307-0},
+  note    = {By-line also credits the AIX-COVNET collaboration}
+}
+
+@article{racz2026,
+  author  = {R{\'a}cz, Frigyes Samuel and Csukly, G{\'a}bor},
+  title   = {Information leakage and performance overestimation in {EEG}-based schizophrenia detection: evidence from literature and empirical analyses},
+  journal = {Translational Psychiatry},
+  year    = {2026},
+  volume  = {16},
+  number  = {1},
+  pages   = {613},
+  doi     = {10.1038/s41398-026-04315-9},
+  note    = {Article number 613; PMC13737103}
+}
+
+@article{shim2021,
+  author  = {Shim, Miseon and Lee, Seung-Hwan and Hwang, Han-Jeong},
+  title   = {Inflated prediction accuracy of neuropsychiatric biomarkers caused by data leakage in feature selection},
+  journal = {Scientific Reports},
+  year    = {2021},
+  volume  = {11},
+  number  = {1},
+  pages   = {7980},
+  doi     = {10.1038/s41598-021-87157-3},
+  note    = {Article number 7980; PMC8042090}
+}
+
+@article{tegenaw2026,
+  author  = {Tegenaw, Geletaw Sahle and Song, Hailin and Ward, Tomas},
+  title   = {Generalization or mirage? {D}ata leakage and reported performance in neonatal {EEG} seizure detection models: a systematic review},
+  journal = {BioData Mining},
+  year    = {2026},
+  volume  = {19},
+  number  = {1},
+  pages   = {52},
+  doi     = {10.1186/s13040-025-00516-y},
+  note    = {Article number 52; PMID 41508117; PMC13339558}
+}
+
+% ---------------------------------------------------------------------------
+% 5. Genomics, cheminformatics, ecology
+% ---------------------------------------------------------------------------
+
+@article{whalen2022,
+  author  = {Whalen, Sean and Schreiber, Jacob and Noble, William S. and Pollard, Katherine S.},
+  title   = {Navigating the pitfalls of applying machine learning in genomics},
+  journal = {Nature Reviews Genetics},
+  year    = {2022},
+  volume  = {23},
+  number  = {3},
+  pages   = {169--181},
+  doi     = {10.1038/s41576-021-00434-9},
+  note    = {Published online 2021; appears in the March 2022 issue}
+}
+
+@article{bernett2024ppi,
+  author  = {Bernett, Judith and Blumenthal, David B. and List, Markus},
+  title   = {Cracking the black box of deep sequence-based protein--protein interaction prediction},
+  journal = {Briefings in Bioinformatics},
+  year    = {2024},
+  volume  = {25},
+  number  = {2},
+  pages   = {bbae076},
+  doi     = {10.1093/bib/bbae076},
+  note    = {Article number bbae076; PMC10939362}
+}
+
+@article{bernett2024guiding,
+  author  = {Bernett, Judith and Blumenthal, David B. and Grimm, Dominik G. and Haselbeck, Florian and Joeres, Roman and Kalinina, Olga V. and List, Markus},
+  title   = {Guiding questions to avoid data leakage in biological machine learning applications},
+  journal = {Nature Methods},
+  year    = {2024},
+  volume  = {21},
+  number  = {8},
+  pages   = {1444--1453},
+  doi     = {10.1038/s41592-024-02362-y}
+}
+
+@article{wallach2018,
+  author  = {Wallach, Izhar and Heifets, Abraham},
+  title   = {Most ligand-based classification benchmarks reward memorization rather than generalization},
+  journal = {Journal of Chemical Information and Modeling},
+  year    = {2018},
+  volume  = {58},
+  number  = {5},
+  pages   = {916--932},
+  doi     = {10.1021/acs.jcim.7b00403}
+}
+
+@article{koleiev2026,
+  author  = {Koleiev, Ihor and Stratiichuk, Roman and Shevchuk, Nazar and Melnychenko, Mykola and Nyporko, Alex and Todoryshyn, Daniil and Husak, Vladyslav and Starosyla, Sergii and Yesylevskyy, Semen and Nafiiev, Anton},
+  title   = {An end-user audit of reproducibility, data leakage, and overfitting of the top-ranked {ADMET} prediction models in {TDC} leaderboards},
+  journal = {Journal of Chemical Information and Modeling},
+  year    = {2026},
+  volume  = {66},
+  number  = {14},
+  pages   = {8045--8058},
+  doi     = {10.1021/acs.jcim.6c00819},
+  note    = {PMC13417885}
+}
+
+@article{zhang2026nmr,
+  author  = {Zhang, Zihan and Chen, Mengxi and Zhao, Xuezhou and Guo, Yutao and Wu, Dan},
+  title   = {Public database leakage distorts model rankings in real-spectra {NMR} structure elucidation},
+  journal = {Journal of Chemical Information and Modeling},
+  year    = {2026},
+  volume  = {66},
+  number  = {19},
+  pages   = {12637--12644},
+  doi     = {10.1021/acs.jcim.6c02552}
+}
+
+@article{ploton2020,
+  author  = {Ploton, Pierre and Mortier, Fr{\'e}d{\'e}ric and R{\'e}jou-M{\'e}chain, Maxime and Barbier, Nicolas and Picard, Nicolas and Rossi, Vivien and Dormann, Carsten and Cornu, Guillaume and Viennois, Ga{\"e}lle and Bayol, Nicolas and Lyapustin, Alexei and Gourlet-Fleury, Sylvie and P{\'e}lissier, Rapha{\"e}l},
+  title   = {Spatial validation reveals poor predictive performance of large-scale ecological mapping models},
+  journal = {Nature Communications},
+  year    = {2020},
+  volume  = {11},
+  number  = {1},
+  pages   = {4540},
+  doi     = {10.1038/s41467-020-18321-y},
+  note    = {Article number 4540; PMC7486894}
+}
+
+@article{wang2022doppel,
+  author  = {Wang, Li Rong and Choy, Xin Yun and Goh, Wilson Wen Bin},
+  title   = {Doppelg{\"a}nger spotting in biomedical gene expression data},
+  journal = {iScience},
+  year    = {2022},
+  volume  = {25},
+  number  = {8},
+  pages   = {104788},
+  doi     = {10.1016/j.isci.2022.104788},
+  note    = {Article number 104788; PMC9382272}
+}
+
+@article{khang2026,
+  author  = {Khang, Tsung Fei and Ho, Joshua W. K. and Hou, Lin and Song, Jiangning and Wong, Limsoon},
+  title   = {The evaluation crisis in artificial intelligence-driven computational biology: Pitfalls and solutions},
+  journal = {Quantitative Biology},
+  year    = {2026},
+  volume  = {14},
+  number  = {4},
+  pages   = {e70058},
+  doi     = {10.1002/qub2.70058},
+  note    = {Article number e70058; PMC13642056}
+}
+
+% ---------------------------------------------------------------------------
+% 6. Out-of-field precedent for rerunning released code at scale
+% ---------------------------------------------------------------------------
+
+@inproceedings{dacrema2019,
+  author    = {Ferrari Dacrema, Maurizio and Cremonesi, Paolo and Jannach, Dietmar},
+  title     = {Are we really making much progress? {A} worrying analysis of recent neural recommendation approaches},
+  booktitle = {Proceedings of the 13th ACM Conference on Recommender Systems},
+  year      = {2019},
+  pages     = {101--109},
+  doi       = {10.1145/3298689.3347058},
+  note      = {Preprint arXiv:1907.06902}
+}
+
+@article{dacrema2021,
+  author  = {Ferrari Dacrema, Maurizio and Boglio, Simone and Cremonesi, Paolo and Jannach, Dietmar},
+  title   = {A troubling analysis of reproducibility and progress in recommender systems research},
+  journal = {ACM Transactions on Information Systems},
+  year    = {2021},
+  volume  = {39},
+  number  = {2},
+  pages   = {1--49},
+  doi     = {10.1145/3434185},
+  note    = {Extended version of \cite{dacrema2019}; preprint arXiv:1911.07698}
+}

@@ -1,0 +1,51 @@
+study_id: N0080
+doi: 10.3390/ijms272210482
+pmid: 43092101
+pmcid: PMC13802349
+title: An Exploratory Seven-Gene Expression Signature Obtained from Vasculogenic Mimicry-Related Genes Stratifies Prognosis in Cervical Cancer
+year: 2026
+journal: International Journal of Molecular Sciences
+field: transcriptomics
+data:
+  accession: TCGA-CESC (UCSC Xena HiSeqV2)
+  source: https://tcga.xenahubs.net/download/TCGA.CESC.sampleMap/HiSeqV2.gz
+  files: HiSeqV2.gz (20530 genes x 308 samples, log2 RSEM), CESC_clinicalMatrix, CESC_survival.txt, and ijms-27-10482-s001.zip which holds Supplementary Table S1 (the 190 VM-related gene symbols) and Supplementary_Code.zip
+  n_samples: 290
+  n_features: 187
+  target: overall survival (time and death indicator) of TCGA-CESC patients; covariates age, clinical stage and radiotherapy status come from the clinical matrix
+code:
+  url: https://www.mdpi.com/article/10.3390/ijms272210482/s1
+  note: Supplementary_Code.zip inside the supplementary archive holds the derivation, nested cross-validation and bootstrap scripts (Python, lifelines 0.30.3, fixed seed 20261011); the input data are not redistributed with it
+leakage:
+  classes: [L1, L2, L6]
+  evidence_level: E1
+  quotes:
+    - section: 3.2. Construction of the VM-Related Prognostic Signature
+      text: "All expression values were standardised within each cohort by converting each gene to a z-score across samples."
+    - section: 3.2. Construction of the VM-Related Prognostic Signature
+      text: "In the TCGA-CESC cohort, univariate Cox proportional hazards regression was applied to each of the 187 VMRGs"
+    - section: 2.3. The Signature Stratifies Overall Survival and Is Internally Validated
+      text: "Because this value is estimated on the same patients used to select the genes and to fit the coefficients, we separated the two sources of optimism."
+  paths:
+    L1: the univariate Cox screen that cut 187 candidate genes to 28 used the survival outcome of every patient on whom the apparent C-index is then computed
+    L2: the gene-wise z-score was computed across all samples of the cohort before the score was evaluated
+    L6: the penalty was selected by ten-fold cross-validation in the full cohort by the one-standard-error rule and then held fixed at 0.070 in the bootstrap correction
+  not_leakage:
+    - the 190-gene vasculogenic-mimicry candidate list is a fixed external reference taken from a previous multi-omics study and is not learned from these samples
+    - dichotomisation at the median risk score is used only for the Kaplan-Meier display; the continuous score is used in the regressions
+pipeline:
+  preprocessing: gene-wise z-score across the cohort
+  feature_selection: univariate Cox p < 0.05 (28 of 187 genes), then LASSO-penalised Cox at lambda.1se, leaving seven genes
+  dimension_reduction: none; the features enter a single linear risk score
+  model: multivariable Cox proportional hazards on the seven selected genes
+  cv: apparent (whole-cohort) C-index as the headline value, with ten-fold cross-validation, a fully nested scheme of ten outer folds repeated five times, and 200-resample bootstrap optimism reported alongside
+primary:
+  task: overall survival in the 290 TCGA-CESC patients
+  model: seven-gene vasculogenic-mimicry risk score (ITGA5, WNT3A, VEGFA, BCL2, CD177, ROCK2, NFATC3) in a multivariable Cox model
+  metric: C-index
+  published_value: 0.752
+  published_claim: "Its apparent C-index of 0.752 fell to 0.655 under fully nested cross-validation and 0.671 after bootstrap correction"
+  claim_type: discrimination_level
+reproduction:
+  fidelity: ""
+  note: "to be filled in after the pipeline is written"

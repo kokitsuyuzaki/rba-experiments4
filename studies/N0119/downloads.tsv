@@ -1,0 +1,3 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0119	GSE149440_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE149nnn/GSE149440/matrix/GSE149440_series_matrix.txt.gz	127950863	06bfe0284570de2323ac7cdf7a827a3314b37864a7cd6e90975d52121a489d1e	2026-12-31T00:45:26Z	ok
+N0119	GSE149440_RAW.tar	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE149nnn/GSE149440/suppl/GSE149440_RAW.tar	18611322880	ef7bac9886886121da81efb4a4e6573c7712abca09515ca337c97eb708ade875	2026-12-31T00:45:26Z	ok

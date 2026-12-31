@@ -1,0 +1,127 @@
+{
+ "released_code_files": [
+  "repo/LICENSE",
+  "repo/README.md",
+  "repo/Scripts.zip",
+  "scripts_unzipped/Combat_code/aprior.m",
+  "scripts_unzipped/Combat_code/bprior.m",
+  "scripts_unzipped/Combat_code/combat.m",
+  "scripts_unzipped/Combat_code/doCombat.asv",
+  "scripts_unzipped/Combat_code/doCombat.m",
+  "scripts_unzipped/Combat_code/inteprior.m",
+  "scripts_unzipped/Combat_code/itSol.m",
+  "scripts_unzipped/Combat_code/postmean.m",
+  "scripts_unzipped/Combat_code/postvar.m",
+  "scripts_unzipped/SVC_code/svc1.py",
+  "scripts_unzipped/SVC_code/svc2_code_iterations.py",
+  "scripts_unzipped/SVC_code/svc3_PL.py",
+  "scripts_unzipped/SVC_code/svc3_PL_code_iterations.py",
+  "scripts_unzipped/SVC_code/svc_no_PCA.py"
+ ],
+ "Scripts.zip_contents": [
+  "Combat_code/",
+  "Combat_code/aprior.m",
+  "Combat_code/bprior.m",
+  "Combat_code/combat.m",
+  "Combat_code/doCombat.asv",
+  "Combat_code/doCombat.m",
+  "Combat_code/inteprior.m",
+  "Combat_code/itSol.m",
+  "Combat_code/postmean.m",
+  "Combat_code/postvar.m",
+  "SVC_code/",
+  "SVC_code/svc1.py",
+  "SVC_code/svc2_code_iterations.py",
+  "SVC_code/svc3_PL.py",
+  "SVC_code/svc3_PL_code_iterations.py",
+  "SVC_code/svc_no_PCA.py"
+ ],
+ "released_code_contains_any_data_file": [],
+ "inputs_the_released_scripts_expect": {
+  "SVC_code/svc2_code_iterations.py": "D:/Talha_Imtiaz_Baig/New_Analysis/Combat_Combined_Sites_Result/New_High_accuracy_components/Reduced_features_8/Combat_DMN.mat, variable `combat_result` (already ComBat-harmonised)",
+  "SVC_code/svc3_PL_code_iterations.py": "D:/Talha_Imtiaz_Baig/New_Analysis_2/Combat_VSN/Combat_Component_13/10_Features_3500/Combat_VSN_Comp_13.mat, variable `combat_result` (already ComBat-harmonised)",
+  "Combat_code/doCombat.m": "<SITE>_Comp_<NN>.mat, variable `icomponent` = [diagnosis label | ICA spatial features] per site, and <SITE>_Variables.mat = [age gender] per site. These are the pre-ComBat matrices and none is released."
+ },
+ "public_abide": {
+  "ABIDE_I": [
+   "data/Projects/ABIDE/",
+   "data/Projects/ABIDE/Derivatives/",
+   "data/Projects/ABIDE/Outputs/",
+   "data/Projects/ABIDE/PhenotypicData/",
+   "data/Projects/ABIDE/RawData/",
+   "data/Projects/ABIDE/RawDataBIDS/",
+   "data/Projects/ABIDE/Resources/"
+  ],
+  "ABIDE_I_Outputs": [
+   "data/Projects/ABIDE/Outputs/",
+   "data/Projects/ABIDE/Outputs/ants/",
+   "data/Projects/ABIDE/Outputs/ccs/",
+   "data/Projects/ABIDE/Outputs/civet/",
+   "data/Projects/ABIDE/Outputs/cpac/",
+   "data/Projects/ABIDE/Outputs/denoise/",
+   "data/Projects/ABIDE/Outputs/dparsf/",
+   "data/Projects/ABIDE/Outputs/fmriprep/",
+   "data/Projects/ABIDE/Outputs/freesurfer/",
+   "data/Projects/ABIDE/Outputs/mindboggle_swf/",
+   "data/Projects/ABIDE/Outputs/mriqc/",
+   "data/Projects/ABIDE/Outputs/niak/",
+   "data/Projects/ABIDE/Outputs/qap/",
+   "data/Projects/ABIDE/Outputs/testing/"
+  ],
+  "ABIDE_II": [
+   "data/Projects/ABIDE2/",
+   "data/Projects/ABIDE2/ABIDEII-GU_1/",
+   "data/Projects/ABIDE2/Derivatives/",
+   "data/Projects/ABIDE2/Outputs/",
+   "data/Projects/ABIDE2/RawData/"
+  ],
+  "ABIDE_II_Outputs": [
+   "data/Projects/ABIDE2/Outputs/",
+   "data/Projects/ABIDE2/Outputs/denoise/",
+   "data/Projects/ABIDE2/Outputs/fmriprep/",
+   "data/Projects/ABIDE2/Outputs/mindboggle_swf/",
+   "data/Projects/ABIDE2/Outputs/mriqc/"
+  ],
+  "ABIDE_II_RawData_sites": [
+   "data/Projects/ABIDE2/RawData/",
+   "data/Projects/ABIDE2/RawData/ABIDEII-BNI_1/",
+   "data/Projects/ABIDE2/RawData/ABIDEII-EMC_1/",
+   "data/Projects/ABIDE2/RawData/ABIDEII-ETHZ_1/",
+   "data/Projects/ABIDE2/RawData/ABIDEII-GU_1/",
+   "data/Projects/ABIDE2/RawData/ABIDEII-IP_1/",
+   "data/Projects/ABIDE2/RawData/ABIDEII-IU_1/",
+   "data/Projects/ABIDE2/RawData/ABIDEII-KKI_1/",
+   "data/Projects/ABIDE2/RawData/ABIDEII-KUL_3/",
+   "data/Projects/ABIDE2/RawData/ABIDEII-NYU_1/",
+   "data/Projects/ABIDE2/RawData/ABIDEII-NYU_2/",
+   "data/Projects/ABIDE2/RawData/ABIDEII-OHSU_1/",
+   "data/Projects/ABIDE2/RawData/ABIDEII-ONRC_2/",
+   "data/Projects/ABIDE2/RawData/ABIDEII-SDSU_1/",
+   "data/Projects/ABIDE2/RawData/ABIDEII-TCD_1/",
+   "data/Projects/ABIDE2/RawData/ABIDEII-UCD_1/",
+   "data/Projects/ABIDE2/RawData/ABIDEII-UCLA_1/",
+   "data/Projects/ABIDE2/RawData/ABIDEII-UCLA_Long/",
+   "data/Projects/ABIDE2/RawData/ABIDEII-UPSM_Long/",
+   "data/Projects/ABIDE2/RawData/ABIDEII-USM_1/",
+   "data/Projects/ABIDE2/RawData/sidecards/"
+  ]
+ },
+ "toolchain": {
+  "matlab": null,
+  "octave": null,
+  "mlab": null,
+  "spm": null
+ },
+ "verdict": {
+  "reason_code": "RAW_MISSING",
+  "input_to_the_step_under_test": "per-subject spatially constrained ICA features, before ComBat",
+  "public": false,
+  "why": [
+   "The data availability statement releases only the raw ABIDE I/II imaging and the SVM/ComBat scripts; no feature matrix, no component time courses and no intermediate file is published.",
+   "The released ComBat script reads per-site <SITE>_Comp_<NN>.mat files that the repository states are not included; the released SVM scripts read files whose variable is already `combat_result`, i.e. the output of the step under test, so they cannot be used to test it.",
+   "Regenerating the input would require the authors' DPARSFA (SPM/MATLAB) preprocessing and the GIFT toolbox's spatially constrained ICA with the NeuroMark template; neither MATLAB nor Octave is installed here and GIFT has no equivalent implementation, so the ICA feature extraction cannot be rerun on 996 subjects.",
+   "Even the published derivatives do not close the gap: the Preprocessed Connectomes outputs exist for ABIDE I only (cpac, dparsf, ccs, niak), while ABIDE II publishes RawData plus fmriprep/mriqc/denoise outputs, and the cohort spans both releases (sites BNI, GU, NYU1, OHSU, SDSU, TCD-type ABIDE II sites alongside ABIDE I sites).",
+   "No alternative cohort may be substituted (docs/subagent_brief.md step 3)."
+  ]
+ }
+}

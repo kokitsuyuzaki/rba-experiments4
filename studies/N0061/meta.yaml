@@ -1,0 +1,50 @@
+study_id: N0061
+doi: 10.1002/1878-0261.70046
+pmid: 40788820
+pmcid: PMC12688183
+title: Data-driven discovery of gene expression markers distinguishing pediatric acute lymphoblastic leukemia subtypes
+year: 2025
+journal: Molecular Oncology
+field: transcriptomics
+data:
+  accession: TARGET-ALL-P2 (dbGaP sub-study phs000464; open-access RNA-seq at the Genomic Data Commons)
+  source: https://portal.gdc.cancer.gov/projects/TARGET-ALL-P2
+  files: 387 open-access rna_seq.augmented_star_gene_counts.tsv files for the primary bone-marrow samples (378 unique cases after keeping one replicate per patient), plus the open TARGET ALL clinical supplements that carry the Cell of Origin column
+  n_samples: 378
+  n_features: 42271
+  target: B-cell precursor ALL (133) vs T-cell ALL (245)
+code:
+  url: https://github.com/ELELAB/ALL_markers
+  note: additional repositories given are https://github.com/ELELAB/RNA_DE_pipeline and https://osf.io/kgfpv/; the paper names TCGAbiolinks, limma, edgeR, DESeq2, glmnet, varSelRF and randomForest in R
+leakage:
+  classes: [L2]
+  evidence_level: E1
+  quotes:
+    - section: Methods - Feature selection using elastic net logistic regression
+      text: "We used this batch‐corrected data as input for elastic net logistic regression."
+    - section: Methods - Feature selection using elastic net logistic regression
+      text: "We used a quarter of the B‐ALL samples and a quarter of the T‐ALL samples as a test dataset (96 samples), while the remaining samples constituted the training data (282 samples)."
+    - section: Results - Definition of a minimal subset of subtype-related markers
+      text: "From elastic net logistic regression, performed on batch‐corrected data of the whole dataset (42 271 ENSEMBL gene IDs and 378 samples), we found 31 ENSEMBL gene IDs that were selected as features in all 10 runs"
+  paths:
+    L2: the ComBat-style TCGABatch_Correction for year of diagnosis, and the GC-content/library-size normalisation and 25th-quantile expression filter before it, are fitted on all 378 samples, and the 282/96 train/test split is taken only afterwards
+  not_leakage:
+    - the elastic net's own coefficient shrinkage and feature selection run on the training half only, so the supervised selection itself is honest
+    - the voom transformation and the differential expression analyses feed the marker narrative, not the reported test-set prediction error
+pipeline:
+  preprocessing: TCGAanalyze_Preprocessing outlier removal; GC-content and library-size normalisation; 25th-quantile filtering of lowly expressed genes; TCGABatch_Correction for year of diagnosis
+  feature_selection: none before the split; the elastic net selects within the training half, and the 31-gene intersected set is the genes retained in all 10 seed runs
+  dimension_reduction: none in the primary model (PCA on the same batch-corrected matrix is used separately for marker discovery)
+  model: elastic net binomial logistic regression (cv.glmnet, alpha = 0.5, misclassification loss)
+  cv: holdout 282/96 stratified by subtype, repeated over 10 random seeds, with inner 5-fold cross-validation for lambda
+primary:
+  task: B-ALL versus T-ALL in the TARGET-ALL-P2 bone-marrow cohort
+  model: elastic net binomial logistic regression
+  metric: prediction error (misclassification rate on the 96-sample test set)
+  published_value: 0.0
+  published_claim: "Elastic net regression yielded an average prediction error of 0% (no errors) across the 10 runs when predicting the 96‐sample test dataset."
+  claim_type: accuracy_level
+  note: the abstract gives no performance number, so the representative task and value are taken from the first performance figure in Results; the error is already 0%, so only a drop in the corrected conditions can be observed
+reproduction:
+  fidelity: ""
+  note: "to be filled in after the pipeline is written"
