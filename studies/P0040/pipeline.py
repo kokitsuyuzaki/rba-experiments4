@@ -27,11 +27,10 @@ def _null_beta(Z, time, event, n_iter=50, tol=1e-9):
     b = np.zeros(Z.shape[1])
     for _ in range(n_iter):
         th = np.exp(np.clip(Z @ b, -50, 50))
-        c0 = np.concatenate([np.cumsum(th[::-1])[::-1], [0.0]])
-        c1 = np.concatenate([np.cumsum((th[:, None] * Z)[::-1], 0)[::-1], np.zeros((1, Z.shape[1]))])
-        ZZ = (th[:, None, None] * Z[:, :, None] * Z[:, None, :])
-        c2 = np.concatenate([np.cumsum(ZZ[::-1], 0)[::-1], np.zeros((1, Z.shape[1], Z.shape[1]))])
-        S0, S1, S2 = c0[start], c1[start], c2[start]
+        rs = lambda A: np.cumsum(np.add.reduceat(A, start, axis=0)[::-1], 0)[::-1]
+        S0 = rs(th[:, None])[:, 0]
+        S1 = rs(th[:, None] * Z)
+        S2 = rs(th[:, None, None] * Z[:, :, None] * Z[:, None, :])
         m = S1 / S0[:, None]
         U = (Z[d == 1].sum(0)) - (dk[:, None] * m).sum(0)
         I = (dk[:, None, None] * (S2 / S0[:, None, None] - m[:, :, None] * m[:, None, :])).sum(0)
@@ -56,11 +55,14 @@ def cox_score_p(G, Z, time, event):
     te = np.unique(t[d == 1]); start = np.searchsorted(t, te, side="left")
     dk = np.array([(d[(t == x)] == 1).sum() for x in te], float)
 
-    def rsum(A):                      # reverse cumulative sums evaluated at the risk sets
-        return np.concatenate([np.cumsum(A[::-1], 0)[::-1], np.zeros((1,) + A.shape[1:])])[start]
+    def rsum(A):
+        """Risk-set sums sum_{T_i >= t_k} A_i for every distinct event time, in one pass over the rows."""
+        B = np.add.reduceat(A, start, axis=0)                       # sums of the blocks between the break points
+        return np.cumsum(B[::-1], 0)[::-1]
 
+    thG = th[:, None] * G
     S0 = rsum(th[:, None])[:, 0]
-    S1g = rsum(th[:, None] * G); S2gg = rsum(th[:, None] * G * G)
+    S1g = rsum(thG); S2gg = rsum(thG * G)
     S1z = rsum(th[:, None] * Z)
     mg = S1g / S0[:, None]; mz = S1z / S0[:, None]
     U = (G[d == 1].sum(0)) - (dk[:, None] * mg).sum(0)
@@ -68,10 +70,10 @@ def cox_score_p(G, Z, time, event):
     q = Z.shape[1]
     Igz = np.empty((len(U), q))
     for j in range(q):
-        S2 = rsum(th[:, None] * G * Z[:, j:j + 1])
+        S2 = rsum(thG * Z[:, j:j + 1])
         Igz[:, j] = (dk[:, None] * (S2 / S0[:, None] - mg * mz[:, j:j + 1])).sum(0)
     ZZ = th[:, None, None] * Z[:, :, None] * Z[:, None, :]
-    S2zz = np.concatenate([np.cumsum(ZZ[::-1], 0)[::-1], np.zeros((1, q, q))])[start]
+    S2zz = np.cumsum(np.add.reduceat(ZZ, start, axis=0)[::-1], 0)[::-1]
     Izz = (dk[:, None, None] * (S2zz / S0[:, None, None] - mz[:, :, None] * mz[:, None, :])).sum(0)
     W = np.linalg.solve(Izz + 1e-10 * np.eye(q), Igz.T).T
     V = Igg - (Igz * W).sum(1)
