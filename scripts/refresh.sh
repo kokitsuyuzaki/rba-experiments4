@@ -32,5 +32,8 @@ echo "--- documents"
 bash scripts/manuscript/build_manuscript.sh > /dev/null
 bash scripts/manuscript/build_manuscript_jp.sh > /dev/null
 
+echo "--- final report"
+$PY scripts/manuscript/final_report.py
+
 echo "--- consistency"
 $PY scripts/manuscript/check_numbers.py
