@@ -29,12 +29,12 @@ N0187	10.3390/cimb48101039	2026	Current Issues in Molecular Biology	AUC	0.98
 N0203	10.3390/genes15030312	2024	Genes	accuracy	1.0			
 N0205	10.1186/s12920-024-01916-5	2024	BMC medical genomics	AUC	0.633			
 N0208	10.1007/s12672-026-04505-3	2026	Discover oncology	auroc	1.0			
-N0209	10.1016/j.isci.2023.108042	2023	iScience	auroc	0.979	F3	0.971413	0.974689
+N0209	10.1016/j.isci.2023.108042	2023	iScience	auroc	0.979	F3	0.969829	0.974729
 N0211	10.3390/s25247503	2025	Sensors (Basel, Switzerland)	accuracy	0.89			
 N0212	10.1016/j.crmeth.2025.101140	2025	Cell reports methods	accuracy	0.97			
 N0218	10.1038/s41591-022-01789-0	2022	Nature medicine	AUC	0.74			
 N0223	10.1186/s12935-022-02722-8	2022	Cancer cell international	AUC	0.813			
-N0229	10.1016/j.celrep.2018.03.046	2018	Cell reports	AUROC	>0.84			
+N0229	10.1016/j.celrep.2018.03.046	2018	Cell reports	AUROC	>0.84		0.669509	0.665859
 N0234	10.3389/fgene.2022.994208	2022	Frontiers in genetics	AUC	0.731			
 N0239	10.1038/s41598-020-73942-z	2020	Scientific reports	auroc	0.99	F2		
 N0252	10.1016/j.xcrm.2021.100369	2021	Cell reports. Medicine	auroc	0.72	F1	0.718398	0.740705
@@ -48,7 +48,7 @@ P0085	10.3390/diagnostics16203413	2026	Diagnostics	f1_macro	0.7364	F2
 P0172	10.3390/brainsci16020181	2026	Brain Sciences	accuracy	0.8323	not_attempted		
 P0417	10.1186/s12859-019-2942-y	2019	BMC Bioinformatics	cindex		F1		
 P0503	10.1177/25424823261449503	2026	Journal of Alzheimer's Disease Reports	rmse	0.89	F2	0.788491	0.793804
-P0783	10.1038/s41746-026-02413-y	2026	npj Digital Medicine	auroc	0.784	F2	0.760287	0.754487
+P0783	10.1038/s41746-026-02413-y	2026	npj Digital Medicine	auroc	0.784	F2	0.761889	0.750933
 P0798	10.17179/excli2022-5602	2023	EXCLI journal	mcc	0.963413	F1	0.895704	0.706003
 P0849	10.1038/s41598-025-26583-z	2025	Scientific Reports	f1	0.9744	F3	0.692132	0.6771
 P1221	10.1016/j.acax.2019.100005	2019	Analytica Chimica Acta: X	auroc_micro		F2		

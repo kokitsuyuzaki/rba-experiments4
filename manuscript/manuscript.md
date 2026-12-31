@@ -13,17 +13,17 @@ tensor factorisation, synthetic over-sampling — are often fitted on an entire 
 so that every held-out sample has already shaped the features and the coordinate system in which it is later
 predicted. How far this moves the numbers in the published life-science literature is not known. We searched the
 open full text of 18,509 papers, read 17,329 of them by machine, triaged 280 by hand and
-rebuilt 19 benchmarks from their own deposited data, comparing the authors' order of operations with
+rebuilt 20 benchmarks from their own deposited data, comparing the authors' order of operations with
 an otherwise identical analysis in which every fitted step is confined to the training part of each outer fold.
 The two runs share samples, folds, seeds, algorithms, hyperparameter grids, search budgets and metrics, so the
 only thing that differs between them is which samples each fitted step saw, and — for a paper that chose a
 feature count, a rank or a model on the folds it reported — where that choice was made. A paper whose two runs
 cannot be scored on the same samples is reported on its own and kept out of every pooled statistic. Single-step conditions separate the contribution of each step. Across the papers rebuilt so far the correction moves the headline accuracy-type result by a median
 of 0.0 points (interquartile range 0.0 to 0.9) and the area under the ROC
-curve by a median of 0.2 points (-0.5 to 1.5), with the largest change in either family 19.6 points. Of the 17 papers whose two
+curve by a median of 0.3 points (-0.5 to 1.4), with the largest change in either family 19.6 points. Of the 18 papers whose two
 runs are scored on the same samples,
-59% move by less than two points, 29% fall by more and
-12% improve by more. Only 3 papers so far put several methods on one
+61% move by less than two points, 28% fall by more and
+11% improve by more. Only 3 papers so far put several methods on one
 dataset and metric; across them 7 of 14 method pairs change order and the best
 method changes for 1, but 12 of those pairs come from a single paper,
 so this is an observation and not yet an estimate. The effect is therefore neither universal nor negligible, and its size is a
@@ -87,9 +87,9 @@ all. The full breakdown is in Supplementary Table S9.
 
 The study ledger holds 59 papers with their evidence recorded — the eligible papers from the triage
 together with the seed candidates and the special cases carried from the start of the project — and
-19 of them have been rebuilt and evaluated end to end, across 10 fields. Of
-those, 4 were rebuilt from the authors' own code and data, 5 reimplemented from the
-text on the authors' data, and 8 reimplemented with an assumption about a setting the paper does
+20 of them have been rebuilt and evaluated end to end, across 10 fields. Of
+those, 4 were rebuilt from the authors' own code and data, 6 reimplemented from the
+text on the authors' data, and 9 reimplemented with an assumption about a setting the paper does
 not state. The fidelity code records how a paper was rebuilt, not how closely its number was matched; the
 published value beside the reproduced one is in Supplementary Table S5. 2 rebuilt papers are kept
 out of every pooled statistic because their two runs cannot be scored on the same samples, and the reason is
@@ -105,21 +105,21 @@ Figure 2 shows every rebuilt paper as a pair: the value under the authors' order
 the same analysis confines each fitted step to the training folds. Differences are reported so that a positive
 value means the corrected run performed worse, and metric families are never pooled. For accuracy-type metrics the
 median difference is 0.0 points over 7 papers (interquartile range 0.0 to
-0.9, largest 2.0); for the area under the ROC curve it is 0.2 points
-over 7 papers (-0.5 to 1.5, largest 19.6).
+0.9, largest 2.0); for the area under the ROC curve it is 0.3 points
+over 8 papers (-0.5 to 1.4, largest 19.6).
 
-Pooling only the direction of the change, over the 17 papers with a representative comparison,
-29% fell by more than two points, 59% stayed within two points and
-12% improved by more than two points.
-Widening the band to five points leaves 18% dropped and 82% unchanged;
-narrowing it to one point leaves 35% dropped and 53% unchanged. The
+Pooling only the direction of the change, over the 18 papers with a representative comparison,
+28% fell by more than two points, 61% stayed within two points and
+11% improved by more than two points.
+Widening the band to five points leaves 17% dropped and 83% unchanged;
+narrowing it to one point leaves 39% dropped and 50% unchanged. The
 distribution is strongly right-skewed: most corrections change little, and a minority change a great deal.
 
 ### Which step is responsible
 
 <!-- FIGURE 3 -->
 
-60 single-step conditions, covering 42 named steps that fall into
+64 single-step conditions, covering 44 named steps that fall into
 10 families, separate the contribution of each fitted step from their joint effect
 (Figure 3). Steps are grouped by what they are allowed to see. The largest single-step effects we have measured
 come from batch correction and from scaling or normalisation fitted across the whole cohort, rather than from
@@ -133,7 +133,7 @@ reported alongside the joint difference and never summed.
 <!-- FIGURE 4 -->
 
 Figure 4 relates each paper's difference to the number of samples, the number of features per sample, the
-fraction of features kept by the selection step, and the number of coexisting leakage paths. The plan requires
+fraction of features kept by the selection step, and the number of coexisting leakage paths. The analysis plan, fixed before any paper was rebuilt and deposited with this report, requires
 at least ten papers before an association is estimated at all; panels that clear it carry a rank correlation and
 panels that do not state the count instead, and one panel is empty because no rebuilt paper has yet recorded the
 number of features its selection step kept. At this size every one of these estimates is provisional, and none
