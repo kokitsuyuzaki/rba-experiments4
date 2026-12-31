@@ -11,7 +11,11 @@ FAMILY = {"auroc": "auroc", "auprc": "auroc", "accuracy": "accuracy", "balanced_
 
 def studies():
     for f in sorted(ROOT.glob("studies/*/meta.yaml")):
-        m = yaml.safe_load(open(f)); m["dir"] = f.parent; yield m
+        try: m = yaml.safe_load(open(f))
+        except yaml.YAMLError as e:
+            print(f"skipped {f}: {type(e).__name__}"); continue
+        if not isinstance(m, dict): print(f"skipped {f}: not a mapping"); continue
+        m["dir"] = f.parent; yield m
 
 def main():
     meta_rows, prim, abl = [], [], []

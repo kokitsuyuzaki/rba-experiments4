@@ -1,10 +1,10 @@
 study_id	dataset	model	condition	seed	metric	value	task
-P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	A	0	cindex	0.745779	survival
-P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	B	0	cindex	0.640076	survival
-P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	C_scale	0	cindex	0.745825	survival
-P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	K_scale	0	cindex	0.641648	survival
-P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	C_screen	0	cindex	0.641648	survival
-P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	K_screen	0	cindex	0.745825	survival
-P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	A_fdrchoice	0	cindex	0.746394	survival
-P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	B_fdrchoice	0	cindex	0.658988	survival
-P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	D	0	cindex	0.661517	survival
+P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	A	0	cindex	0.743295	survival
+P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	B	0	cindex	0.628614	survival
+P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	C_scale	0	cindex	0.741564	survival
+P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	K_scale	0	cindex	0.629685	survival
+P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	C_screen	0	cindex	0.629685	survival
+P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	K_screen	0	cindex	0.741564	survival
+P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	A_fdrchoice	0	cindex	0.747192	survival
+P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	B_fdrchoice	0	cindex	0.649965	survival
+P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	D	0	cindex	0.652027	survival

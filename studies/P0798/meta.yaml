@@ -59,8 +59,8 @@ pipeline:
   cv: 5-fold (sklearn cross_validate, cv=5, i.e. StratifiedKFold without shuffling) on the oversampled internal set
 primary:
   task: PARP-1 inhibitor active versus inactive, 1614 internal compounds of the 2018-compound ChEMBL set
-  model: RandomForestClassifier on PubChem fingerprints with random over-sampling
-  metric: MCC
+  model: RandomForestClassifier(random_state=42) on the deposited PubChem matrix
+  metric: mcc
   published_value: 0.963413
   published_value_rounded_in_text: 0.96
   published_value_source: "Model_evaluation.zip results/oversampling_results.csv, row Fingerprint=PubChem, Algorithm=RandomForestClassifier, column MCC_cv; quoted in the text as 0.96"

@@ -63,8 +63,9 @@ pipeline:
   cv: "5-times-repeated fivefold nested cross-validation: outer KFold(5, shuffle=True, random_state=42..46), inner KFold(4, shuffle=True, random_state=i); 25 test folds"
 primary:
   task: "human steady-state volume of distribution (VDss) for the 1249 annotated compounds of the 1283-compound human dataset"
-  model: "Random Forest on Morgan fingerprints + Mordred descriptors + predicted animal PK (the released PKSmart model)"
-  metric: R2
+  model: "RandomForestRegressor, nested 5x5 CV, paper's grid"
+  model_description: "Random Forest on Morgan fingerprints + Mordred descriptors + predicted animal PK, the released PKSmart model"
+  metric: r2
   published_value: 0.53
   published_value_source: "Table 2, row 'Volume of distribution (VDss)', method 'Median from Repeated Nested-Cross-validation', column R2; also quoted in Results as 'R2 = 0.53 for VDss' and in Table 3 as 0.53 for 1249 compounds"
   published_claim: "We found that models using all three of Morgan fingerprints, Mordred descriptors and predicted animal PK properties achieved a higher median R2 (R2 = 0.53 for VDss, ...) compared to models using only Morgan fingerprints"

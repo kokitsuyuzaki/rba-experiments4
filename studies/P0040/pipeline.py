@@ -41,14 +41,18 @@ def _null_beta(Z, time, event, n_iter=50, tol=1e-9):
     return b
 
 
-def cox_score_p(G, Z, time, event):
+def cox_score_p(G, Z, time, event, chunk=4000):
     """Rao score test p-value for adding each column of G to a Cox model already containing Z (Breslow ties).
 
-    Equivalent to the score test of coxph(Surv(time, event) ~ Z + g) against coxph(~ Z), computed for all
-    columns of G at once; the nuisance coefficients are profiled out through the inverse information.
+    Equivalent to the score test of coxph(Surv(time, event) ~ Z + g) against coxph(~ Z), computed for blocks of
+    `chunk` columns of G at a time; the nuisance coefficients are profiled out through the inverse information.
     """
     G = np.asarray(G, float); Z = np.asarray(Z, float)
     b = _null_beta(Z, np.asarray(time, float), np.asarray(event, float))
+    return np.concatenate([_score_block(G[:, i:i + chunk], Z, time, event, b) for i in range(0, G.shape[1], chunk)])
+
+
+def _score_block(G, Z, time, event, b):
     o = np.argsort(np.asarray(time, float), kind="stable")
     G, Z, t, d = G[o], Z[o], np.asarray(time, float)[o], np.asarray(event, float)[o]
     th = np.exp(np.clip(Z @ b, -50, 50))

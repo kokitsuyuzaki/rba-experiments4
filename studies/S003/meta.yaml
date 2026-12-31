@@ -44,7 +44,7 @@ leakage:
     held-out patient, and the held-out patient enters by a genuine out-of-sample projection onto the
     training-only location vectors. Component count and every hyperparameter are fixed, not tuned inside the
     loop, and no feature filtering of any kind is applied. This is a negative control.
-  text_evidence:
+  quotes:
     - section: "STAR Methods / Classification cross-validation"
       text: "Leave-one-out cross-validation was used to verify the robustness of the classification. For each of the 21 patients in the full tensor dataset, the tensor scaling and HOSVD were applied to the subtensor with that patient's data removed. The SVM or STM classifier was then trained using the projections from the HOSVD with the 20 remaining patients. After training, the classifier was tested on the patient that was removed and the additional leiomyoma datasets not included in the full training tensor."
     - section: "STAR Methods / Projection of additional samples"

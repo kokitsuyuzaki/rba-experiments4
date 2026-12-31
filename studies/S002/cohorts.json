@@ -11,7 +11,25 @@
    "TLE_HS_R": 149
   },
   "first_feature": "L_LatVent",
-  "last_feature": "R_insula_surfavg"
+  "last_feature": "R_insula_surfavg",
+  "site_codes": {
+   "1": "1",
+   "2": "2",
+   "3": "3",
+   "4": "4",
+   "5": "5",
+   "6": "6",
+   "7": "7",
+   "8": "8",
+   "9": "9",
+   "10": "10",
+   "11": "11",
+   "12": "12",
+   "13": "13",
+   "14": "14",
+   "15": "15",
+   "16": "16"
+  }
  },
  "FA": {
   "n_rows": 2486,
@@ -28,7 +46,32 @@
    "other_8": 215
   },
   "first_feature": "ACR_L",
-  "last_feature": "UNC_R"
+  "last_feature": "UNC_R",
+  "site_codes": {
+   "1": "Bonn",
+   "2": "CUBRIC",
+   "3": "EKUT",
+   "4": "EPICZ",
+   "5": "EPIGEN_Ireland",
+   "6": "Florence",
+   "7": "Genova",
+   "8": "HFHS_2.6mm",
+   "9": "HFHS_3mm",
+   "10": "IDIBAPS_31Dir",
+   "11": "IDIBAPS_39Dir",
+   "12": "IDIBAPS_88Dir",
+   "13": "KCL",
+   "14": "LiverpoolWalton",
+   "15": "Melbourne",
+   "16": "MNI",
+   "17": "MUSC",
+   "18": "NYU",
+   "19": "UCL",
+   "20": "UCSD",
+   "21": "UMG",
+   "22": "UNAM",
+   "23": "UNICAMP"
+  }
  },
  "RD": {
   "n_rows": 2303,
@@ -45,6 +88,30 @@
    "other_8": 215
   },
   "first_feature": "ACR_L",
-  "last_feature": "UNC_R"
+  "last_feature": "UNC_R",
+  "site_codes": {
+   "1": "Bonn",
+   "2": "CUBRIC",
+   "3": "EKUT",
+   "4": "EPICZ",
+   "5": "EPIGEN_Ireland",
+   "6": "Florence",
+   "7": "Genova",
+   "8": "HFHS_2.6mm",
+   "9": "HFHS_3mm",
+   "10": "IDIBAPS_31DIR",
+   "11": "IDIBAPS_39DIR",
+   "12": "IDIBAPS_88DIR",
+   "13": "LiverpoolWalton",
+   "14": "Melbourne",
+   "15": "MNI",
+   "16": "MUSC",
+   "17": "NYU",
+   "18": "UCL",
+   "19": "UCSD",
+   "20": "UMG",
+   "21": "UNAM",
+   "22": "UNICAMP"
+  }
  }
 }

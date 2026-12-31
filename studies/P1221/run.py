@@ -36,7 +36,19 @@ def metrics(y, S, classes):
                 pr_max_class=max(average_precision_score(Y[:, k], P[:, k]) for k in range(len(classes))),
                 accuracy=float((np.asarray(classes)[P.argmax(1)] == y).mean()))
 
+RUNS = Path("/data/rba4/runs/P1221"); RUNS.mkdir(parents=True, exist_ok=True)
+
 def one_segment(k, a, b):
+    """One segment, cached, so an interrupted run resumes instead of starting again."""
+    import pickle
+    f = RUNS / f"seg{k:03d}.pkl"
+    if f.exists():
+        try: return pickle.loads(f.read_bytes())
+        except Exception: f.unlink()
+    out = _one_segment(k, a, b)
+    f.write_bytes(pickle.dumps(out)); return out
+
+def _one_segment(k, a, b):
     ar3d = np.load(D / "ar3d.npy", mmap_mode="r")
     T = sscp(ar3d, a, b)
     cls = np.load(D / "wine.npz", allow_pickle=True)["classes"]
@@ -57,7 +69,7 @@ def main():
     z = np.load(D / "wine.npz", allow_pickle=True); cuts = z["cuts"]
     segs = [(k, cuts[k], cuts[k + 1]) for k in range(len(cuts) - 1)]
     if SEGMENTS: segs = segs[:SEGMENTS]
-    res = Parallel(16, verbose=5)(delayed(one_segment)(*s) for s in segs)
+    res = Parallel(int(os.environ.get("P1221_JOBS", "8")), verbose=5)(delayed(one_segment)(*s) for s in segs)
     runs = [r for o, _ in res for r in o]
     tab = pd.DataFrame([d for _, d in res]).sort_values("A_auroc_micro", ascending=False)
     tab.to_csv(ROOT / "results/reproduction/P1221_segments.tsv", sep="\t", index=False, float_format="%.5g")

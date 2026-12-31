@@ -190,8 +190,9 @@ reproduction:
       The inner-CV seed of the NSGA-II search is the repetition seed rather than 42 + fold index; this
       changes only which inner split is used, not the design.
     - >-
-      The in-pipeline SVM search (Section 2.6.3) was rerun once with the paper's own protocol
-      (studies/P0085/tune_svm.py) and its result fixed, as the paper fixes BEST_PARAMS.
+      The SVM hyperparameters are the published ones (Table 4: C = 1.541, kernel rbf, gamma auto), held
+      fixed as the script holds BEST_PARAMS fixed. Rerunning the paper's own 50-trial search from the data
+      (studies/P0085/tune_svm.py) independently recovers the rbf kernel and gamma = auto and C = 1.262.
     - >-
       Repetitions are 5 rather than the plan's 20 (plan section 6 and section 12 reason code COMPUTE): one
       repetition over the twelve conditions runs for hours on a shared machine.

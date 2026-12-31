@@ -33,9 +33,13 @@ from pipeline import Select, Scale
 D = Path("/data/rba4/processed/P1365")
 ZEN = Path("/data/rba4/raw/P1365/zenodo/PKSmart_local_implementation/data")
 ENDPOINT = "human_VDss_L_kg"          # analysis_plan.md section 5: the first task with a value in the abstract
-SEEDS = list(range(42, 47))           # the paper's own 5 repeats
+# The paper repeats its fivefold cross-validation 5 times with random_state 42..46. Three of those repeats
+# are used here (15 of the 25 test folds): one condition at one seed is 2165 Random Forest fits of the
+# paper's 108-configuration grid, and five conditions at five seeds does not fit the runtime budget on this
+# shared machine. Recorded as a deviation from analysis_plan.md section 6.
+SEEDS = [int(s) for s in (sys.argv[2].split(",") if len(sys.argv) > 2 else ["42", "43", "44"])]
 K = 5
-N_JOBS = int(sys.argv[1]) if len(sys.argv) > 1 else 10
+N_JOBS = int(sys.argv[1]) if len(sys.argv) > 1 else 15
 
 GRID = {"est__n_estimators": [100, 200, 300], "est__max_features": ["sqrt", "log2"],
         "est__min_samples_split": [2, 4, 8], "est__max_depth": [5, 10, 15], "est__bootstrap": [True, False]}
@@ -86,16 +90,33 @@ CONDS = {
     "B":        (pipe(),         ()),
 }
 
-runs, timing = [], {}
-for name, (p, leaky) in CONDS.items():
+from joblib import Parallel, delayed
+import pickle
+
+CKPT = Path("/data/rba4/tmp/P1365_runs"); CKPT.mkdir(parents=True, exist_ok=True)
+
+
+def job(name, seed):
+    """One condition at one outer seed. Checkpointed, so a run can be extended with more seeds."""
+    f = CKPT / f"{ENDPOINT}_{name}_{seed}.pkl"
+    if f.exists():
+        return pickle.loads(f.read_bytes())
+    p, leaky = CONDS[name]
     t0 = time.time()
-    for seed in SEEDS:
-        r = oof(p, X, y, splits(y, "kfold", K, seed), leaky, seed=seed, nested=True, n_jobs=N_JOBS)
-        r.update(condition=name, seed=seed); runs.append(r)
-    timing[name] = round(time.time() - t0, 1)
+    r = oof(p, X, y, splits(y, "kfold", K, seed), leaky, seed=seed, nested=True, n_jobs=1)
+    r.update(condition=name, seed=seed, seconds=round(time.time() - t0, 1))
+    f.write_bytes(pickle.dumps(r))
+    return r
+
+
+t_all = time.time()
+runs = Parallel(N_JOBS, verbose=10)(delayed(job)(c, s) for c in CONDS for s in SEEDS)
+timing = {c: round(sum(r["seconds"] for r in runs if r["condition"] == c), 1) for c in CONDS}
+timing["_wall_total"] = round(time.time() - t_all, 1)
+for name in CONDS:
     sub = [r for r in runs if r["condition"] == name]
     print(name, "pooled R2", round(float(np.mean([evaluate(r["y"], r["score"], r["pred"], "regression")["r2"]
-                                                  for r in sub])), 4), f"({timing[name]}s)")
+                                                  for r in sub])), 4), f"({timing[name]}s cpu)")
 
 record("P1365", runs, "regression", dataset=f"PKSmart human PK ({ENDPOINT})",
        model="RandomForestRegressor, nested 5x5 CV, paper's grid", ids=ids)

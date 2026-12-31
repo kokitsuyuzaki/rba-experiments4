@@ -23,9 +23,16 @@ nested cross-validation), in order:
 imputation-free behaviour; the nine predicted-animal-PK columns sit at the end of the matrix, are not part of
 the selection (the notebook appends them to the selected list) and are standardised with everything else.
 """
+import hashlib
 import numpy as np
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.preprocessing import StandardScaler
+
+# The selection does not depend on the model's hyperparameters, but the inner grid search refits every stage
+# for each of the 108 configurations. This memoises the mask on the exact bytes of the fitting block, so the
+# result is identical and the 108 repeats cost one fit. Per-process, and bounded.
+_CACHE = {}
+_CACHE_MAX = 64
 
 MORDRED_THRESHOLD = 0.05
 MORGAN_THRESHOLD = 0.05
@@ -79,7 +86,13 @@ class Select(BaseEstimator, TransformerMixin):
         self.min_k = min_k
 
     def fit(self, X, y=None):
-        X = np.asarray(X, float); p = X.shape[1]; a, b = self.n_mordred, p - self.n_pass
+        X = np.asarray(X, float)
+        key = (hashlib.sha1(np.ascontiguousarray(X).view(np.uint8)).hexdigest(), X.shape, self.n_mordred,
+               self.n_pass, self.mordred_threshold, self.morgan_threshold, self.corr_cutoff, self.min_k)
+        if key in _CACHE:
+            self.mask_ = _CACHE[key]
+            return self
+        p = X.shape[1]; a, b = self.n_mordred, p - self.n_pass
         m = np.zeros(p, bool)
         m[:a] = _corr_prune(X[:, :a], _variance_keep(X[:, :a], self.mordred_threshold), self.corr_cutoff)
         m[a:b] = _variance_keep(X[:, a:b], self.morgan_threshold)
@@ -87,6 +100,8 @@ class Select(BaseEstimator, TransformerMixin):
         if m[:b].sum() < self.min_k:                                 # never hand the model only the 9 columns
             v = np.nanvar(X[:, :b], axis=0); m[np.argsort(-v)[: self.min_k]] = True
         self.mask_ = m
+        if len(_CACHE) >= _CACHE_MAX: _CACHE.clear()
+        _CACHE[key] = m
         return self
 
     def get_support(self):

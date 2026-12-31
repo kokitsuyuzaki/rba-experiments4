@@ -1,5 +1,29 @@
 study_id	dataset	model	metric	family	A	B	delta	n_seeds	is_primary
-P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	cindex	cindex	0.745779	0.640076	0.105703	1	0
+N0031	actual	stacking (LR, CB, XGB, RF, ET)	accuracy	accuracy	0.901923	0.901923	0	20	0
+N0031	actual	stacking (LR, CB, XGB, RF, ET)	auprc	auroc	0.988709	0.988721	-1.185e-05	20	0
+N0031	actual	stacking (LR, CB, XGB, RF, ET)	auroc	auroc	0.927059	0.927132	-7.355e-05	20	0
+N0031	actual	stacking (LR, CB, XGB, RF, ET)	balanced_accuracy	accuracy	0.715588	0.715588	0	20	0
+N0031	actual	stacking (LR, CB, XGB, RF, ET)	brier	error	0.0754861	0.0754861	2e-08	20	0
+N0031	actual	stacking (LR, CB, XGB, RF, ET)	f1	accuracy	0.945007	0.945007	0	20	0
+N0031	actual	stacking (LR, CB, XGB, RF, ET)	f1_macro	accuracy	0.740305	0.740305	0	20	0
+N0031	actual	stacking (LR, CB, XGB, RF, ET)	logloss	error	0.257107	0.257139	3.18e-05	20	0
+N0031	actual	stacking (LR, CB, XGB, RF, ET)	mcc	accuracy	0.50374	0.50374	0	20	0
+N0031	actual	stacking (LR, CB, XGB, RF, ET)	precision	other	0.925292	0.925292	0	20	0
+N0031	actual	stacking (LR, CB, XGB, RF, ET)	sensitivity	accuracy	0.966176	0.966176	0	20	0
+N0031	actual	stacking (LR, CB, XGB, RF, ET)	specificity	accuracy	0.465	0.465	0	20	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the P<0.01 / 1.5-fold set	accuracy	accuracy	0.928571	0.857143	0.071428	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the P<0.01 / 1.5-fold set	auprc	auroc	0.975	0.959375	0.015625	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the P<0.01 / 1.5-fold set	auroc	auroc	0.979167	0.947917	0.03125	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the P<0.01 / 1.5-fold set	balanced_accuracy	accuracy	0.9375	0.854167	0.083333	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the P<0.01 / 1.5-fold set	brier	error	0.0542857	0.0942857	0.04	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the P<0.01 / 1.5-fold set	f1	accuracy	0.933333	0.875	0.058333	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the P<0.01 / 1.5-fold set	f1_macro	accuracy	0.928205	0.854167	0.074038	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the P<0.01 / 1.5-fold set	logloss	error	0.162777	0.253385	0.090608	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the P<0.01 / 1.5-fold set	mcc	accuracy	0.866025	0.708333	0.157692	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the P<0.01 / 1.5-fold set	precision	other	1	0.875	0.125	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the P<0.01 / 1.5-fold set	sensitivity	accuracy	0.875	0.875	0	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the P<0.01 / 1.5-fold set	specificity	accuracy	1	0.833333	0.166667	1	0
+P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	cindex	cindex	0.743295	0.628614	0.114681	1	0
 P0798	deposited_409bit	RandomForestClassifier(random_state=42)	accuracy	accuracy	0.970043	0.928872	0.0411709	20	0
 P0798	deposited_409bit	RandomForestClassifier(random_state=42)	auprc	auroc	0.999248	0.983744	0.0155044	20	0
 P0798	deposited_409bit	RandomForestClassifier(random_state=42)	auroc	auroc	0.99667	0.936229	0.0604411	20	0
@@ -48,3 +72,13 @@ P1291	E-MEXP-3260	LDA on PC2 loading	mcc	accuracy	0.898933	0.898933	0	1	0
 P1291	E-MEXP-3260	LDA on PC2 loading	precision	other	1	1	0	1	0
 P1291	E-MEXP-3260	LDA on PC2 loading	sensitivity	accuracy	0.888889	0.888889	0	1	0
 P1291	E-MEXP-3260	LDA on PC2 loading	specificity	accuracy	1	1	0	1	0
+S002	all:TLE_HS_vs_HC	LinearSVC	accuracy	accuracy	0.660741	0.702963	-0.0422223	20	1
+S002	all:TLE_HS_vs_HC	LinearSVC	auprc	auroc	0.729914	0.77319	-0.0432759	20	0
+S002	all:TLE_HS_vs_HC	LinearSVC	auroc	auroc	0.732243	0.777952	-0.0457089	20	0
+S002	all:TLE_HS_vs_HC	LinearSVC	balanced_accuracy	accuracy	0.660601	0.70287	-0.0422685	20	0
+S002	all:TLE_HS_vs_HC	LinearSVC	f1	accuracy	0.662086	0.702408	-0.0403212	20	0
+S002	all:TLE_HS_vs_HC	LinearSVC	f1_macro	accuracy	0.660206	0.702436	-0.0422299	20	0
+S002	all:TLE_HS_vs_HC	LinearSVC	mcc	accuracy	0.322257	0.407061	-0.084804	20	0
+S002	all:TLE_HS_vs_HC	LinearSVC	precision	other	0.661464	0.705379	-0.0439146	20	0
+S002	all:TLE_HS_vs_HC	LinearSVC	sensitivity	accuracy	0.664596	0.701657	-0.037061	20	0
+S002	all:TLE_HS_vs_HC	LinearSVC	specificity	accuracy	0.656607	0.704082	-0.0474758	20	0

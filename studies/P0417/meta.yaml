@@ -125,10 +125,52 @@ primary:
   claim_type: ranking
 reproduction:
   fidelity: F1
+  verdict: reproduced
   note: >
-    condition A0 recomputes the published statistics from the authors' own released held-out predictions with the
-    authors' own aggregation rule, so no model is refitted and no setting is assumed. Conditions A and B for the
+    Condition A0 recomputes the published statistics from the authors' own released held-out predictions with the
+    authors' own aggregation rule (C index per fold, mean over the five folds and five repetitions, iterations with
+    missing results dropped), so no model is refitted and no unstated setting is assumed. Conditions A and B for the
     L1 and L2 steps are not computable; see data.availability.
+  checks:
+    - "sample sizes per cohort in the released predictions equal Table 1 exactly for all 20 analysed cohorts (310 BLCA, 863 BRCA, 206 CESC, 350 COAD, 121 ESCA, 154 GBM, 411 HNSC, 322 KIRC, 249 KIRP, 454 LGG, 298 LIHC, 424 LUAD, 365 LUSC, 261 OV, 142 PAAD, 138 READ, 183 SARC, 264 SKCM, 284 STAD, 503 UCEC); PRAD has 408 of its 425 patients because some of its iterations errored"
+    - "multi-omics mean ranks: ours 3.00 BlockForest, 3.50 RandomBlock, 5.25 RSF, 5.45 IPF-LASSO, 5.90 BlockVarSel, 6.05 Boost, 6.10 VarProb, 6.30 Lasso, 6.55 SplitWeights, 6.90 priority-Lasso against published 2.95, 3.55, 5.45, 5.45, 5.85, 5.60, 6.10, 6.45, 6.55, 7.05 (largest difference 0.45, order identical apart from Boost and BlockVarSel swapping)"
+    - "multi-omics Bonferroni-Holm adjusted p-values against RSF: ours 0.031 BlockForest, 0.058 RandomBlock, 1.000 for the other three; published 0.027, 0.056, 1.000, 1.000, 1.000"
+    - "multi-omics median rank of BlockForest 2.5 (published 2.5); BlockForest and RandomBlock each better than RSF on 14 of the 20 cohorts (published 14 and 14)"
+    - "clinical + RNA mean ranks: ours 2.60, 4.10, 4.35, 4.75, 5.50, 6.05, 6.20, 6.60, 6.80, 8.05 against published 2.65, 4.10, 4.35, 4.70, 5.40, 6.05, 6.20, 6.75, 6.65, 8.15; adjusted p-values ours 0.011 BlockForest, 0.022 VarProb, 0.022 RandomBlock, 0.029 BlockVarSel, 0.267 SplitWeights against published 0.01, 0.019, 0.019, 0.026, 0.238; median rank of BlockForest 2.0 (published 2.0); BlockForest better than RSF on 17 of 20 and VarProb on 14 of 20, both exactly as published"
+    - "clinical + mutation adjusted p-value for BlockForest 0.002 (published 0.003)"
+    - "the only loose check is the excluded cohort PRAD, where our mean C index values differ from the nine published ones by up to 0.09 (RSF 0.675 against 0.584, VarProb 0.502 against 0.467, BlockForest 0.540 against 0.522, Boost 0.500 exactly). PRAD has seven observed events among 425 patients, several iterations are missing from the appendix, and the paper itself calls its estimates \"extremely unstable\"."
+    - "residual differences are consistent with the C index implementation: the authors used survcomp::concordance.index, this audit lifelines.concordance_index"
+result:
+  tested_condition: >
+    A = the paper's order, in which PRAD is dropped from the comparison after its results have been seen;
+    B = the same statistics with all 21 cohorts. Same predictions, same folds, same models, same metric; only the
+    set of cohorts entering the aggregation differs.
+  multiomics:
+    holm_p_BlockForest_vs_RSF: {A: 0.031, B: 0.330, published_A: 0.027}
+    mean_cindex_difference_BlockForest_minus_RSF: {A: 0.0266, B: 0.0188}
+    paired_bootstrap_over_datasets_95ci: {A: [0.0266, 0.0093, 0.0457], B: [0.0188, -0.0050, 0.0415]}
+    delta_A_minus_B: 0.0078
+    conclusion: Reversed
+    conclusion_note: >
+      the metric itself barely moves (0.8 pp, below the 2 pp "no change" threshold of the plan), but the paper's
+      headline claim is a significance claim, and it does not survive: with PRAD restored the Bonferroni-Holm
+      adjusted p-value for BlockForest against RSF is 0.33 and the 95% interval of the mean C index difference
+      includes zero. RandomBlock's weakly significant 0.056 becomes 0.33 as well. BlockForest still has the best
+      mean and median rank with all 21 cohorts (2.95 and 2.5), so the ordering claim stands; only its statistical
+      support does not.
+  twoblocks:
+    holm_p_BlockForest_vs_RSF: {A: 0.011, B: 0.028, published_A: 0.01}
+    mean_cindex_difference_BlockForest_minus_RSF: {A: 0.0292, B: 0.0258}
+    paired_bootstrap_over_datasets_95ci: {A: [0.0292, 0.0132, 0.0471], B: [0.0258, 0.0087, 0.0442]}
+    conclusion: Maintained
+  twoblocks_mutation:
+    holm_p_BlockForest_vs_RSF: {A: 0.002, B: 0.005, published_A: 0.003}
+    mean_cindex_difference_BlockForest_minus_RSF: {A: 0.0477, B: 0.0436}
+    conclusion: Maintained
+  pooled_out_of_fold_check: >
+    Aggregating the held-out predictions of all five folds before computing the C index (plan section 6), instead of
+    averaging five fold-wise values, leaves BlockForest first on mean rank in every setting (2.60 multi-omics,
+    2.55 clinical + RNA, 3.21 clinical + mutation), so the paper's conclusion is not an artefact of its aggregation.
 stopping:
   reason_codes: [LEAK_ABSENT, DATA_NONPUBLIC]
   explanation: >

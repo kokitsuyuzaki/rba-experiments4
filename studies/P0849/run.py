@@ -70,7 +70,7 @@ def one(name, append):
                            for a, b in r.items()}, "condition": "A0_real_only", "seed": s})
     runs += a0 + a0_real
 
-    tab = record("P0849", runs, "binary", dataset=name, model=MODEL, suffix=f"_{name}", append=append)
+    tab = record("P0849", runs, "binary", dataset=name, model=MODEL, suffix="" if name == "pima" else f"_{name}", append=append)
     piv = tab.pivot_table(index="metric", columns="condition", values="value")
     out = dict(dataset=name, n=int(len(y)), n_pos=int(y.sum()), n_features=int(X.shape[1]),
                smote_k_neighbors=dyn_k(y), n_seeds=SEEDS[name], seconds=round(secs, 1),

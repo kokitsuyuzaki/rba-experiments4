@@ -16,7 +16,7 @@ Two feature matrices:
   recomputed the 881-bit PaDEL PubChem fingerprint recomputed here, which *is* the input to the variance
              filter but does not reproduce the deposited values cell for cell (see prepare_check.json).
 """
-import json, sys
+import json, pickle, sys
 from pathlib import Path
 import numpy as np, pandas as pd
 ROOT = Path(__file__).resolve().parents[2]; sys.path[:0] = [str(ROOT / "scripts"), str(Path(__file__).parent)]
@@ -79,11 +79,19 @@ print("A0:", json.dumps(out, indent=1))
 # --------------------------------------------------------------- A / B / C / K on the real internal compounds
 MATS = {"deposited_409bit": FP_dep.values[internal].astype(float),
         "recomputed_881bit": FP_raw.values[internal].astype(float)}
+MODEL = {"deposited_409bit": "RandomForestClassifier(random_state=42) on the deposited PubChem matrix",
+         "recomputed_881bit": "RandomForestClassifier(random_state=42) on recomputed PubChem fingerprints"}
+CKPT = Path("/data/rba4/tmp/P0798_runs"); CKPT.mkdir(parents=True, exist_ok=True)
 all_runs = {}
 for tag, X in MATS.items():
-    runs = run_conditions(pipe(), X, y, "stratified", k=K, seeds=SEEDS, n_jobs=16)
+    f = CKPT / f"{tag}_{len(SEEDS)}seeds.pkl"
+    if f.exists():
+        runs = pickle.loads(f.read_bytes())
+    else:
+        runs = run_conditions(pipe(), X, y, "stratified", k=K, seeds=SEEDS, n_jobs=16)
+        f.write_bytes(pickle.dumps(runs))
     all_runs[tag] = runs
-    record("P0798", runs, "binary", dataset=tag, model="RandomForestClassifier(random_state=42)",
+    record("P0798", runs, "binary", dataset=tag, model=MODEL[tag],
            ids=ids, suffix="" if tag.startswith("deposited") else "_recomputed", append=True)
     print(tag, "done")
 

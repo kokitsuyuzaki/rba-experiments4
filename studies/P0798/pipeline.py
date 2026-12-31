@@ -22,16 +22,22 @@ from sklearn.feature_selection import VarianceThreshold
 
 
 class VarThresh(BaseEstimator, TransformerMixin):
-    """`remove_low_variance(input_data, threshold)` of the released notebook (cell 112), as a fittable stage."""
+    """`remove_low_variance(input_data, threshold)` of the released notebook (cell 112), as a fittable stage.
+
+    The rule is sklearn's VarianceThreshold for a positive threshold -- keep columns whose variance is
+    strictly greater than it -- computed directly, because sklearn raises when a fold leaves no column above
+    the threshold and a condition must still produce a prediction; `min_k` then keeps the most variable
+    columns. On the data of this study the fallback never fires (see studies/P0798/results.json)."""
     def __init__(self, threshold=0.01, min_k=2):
         self.threshold, self.min_k = threshold, min_k
 
     def fit(self, X, y=None):
         X = np.asarray(X, float)
-        s = VarianceThreshold(self.threshold).fit(X)
-        m = s.get_support()
-        if m.sum() < self.min_k:                       # never leave the model without features
-            m = np.zeros(X.shape[1], bool); m[np.argsort(-X.var(0))[: self.min_k]] = True
+        v = np.nanvar(X, axis=0)
+        m = v > self.threshold
+        self.fallback_ = m.sum() < self.min_k
+        if self.fallback_:                             # never leave the model without features
+            m = np.zeros(X.shape[1], bool); m[np.argsort(-v)[: self.min_k]] = True
         self.mask_ = m
         return self
 

@@ -30,8 +30,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "scripts"), str(Path(__file__).parent)]
 from rba4 import Pipe, Stage, oof, splits, evaluate, record, paired_ci, summarise   # noqa: E402
 from rba4.steps import Oversample                                                   # noqa: E402
-from pipeline import (RANDOM_STATE, SMOTE_K, Impute, ComBatKeep, VarTop, DropBatch, ShapSelect,
-                      FixedGenes, HeteroEnsemble)                                   # noqa: E402
+from pipeline import (RANDOM_STATE, SMOTE_K, SVM_PARAMS, Impute, ComBatKeep, VarTop, DropBatch,
+                      ShapSelect, FixedGenes, HeteroEnsemble)                       # noqa: E402
 
 D = Path("/data/rba4/processed/P0085")
 CACHE = D / "runs"
@@ -119,7 +119,7 @@ def published_genes(M, y, n_jobs=16):
 
 def compute(seeds, names, mode):
     X, meta, M, y, _ = load_data()
-    svm = json.loads((ROOT / "studies/P0085/svm_params.json").read_text())["params"]
+    svm = dict(SVM_PARAMS)                 # Table 4; see pipeline.SVM_PARAMS
     idx0 = published_genes(M, y)
     conds = {"A0": (pipe(mode, Stage("shap0", FixedGenes(idx0, 2000)), svm),
                     {"impute", "combat1", "vartop", "combat2"}),
@@ -149,16 +149,17 @@ def summarise_mode(mode):
     if not runs:
         return
     _, meta, _, y, classes = load_data()
+    # append=True always: the file keys on dataset|model, so writing one mode replaces only its own rows
     record("P0085", runs, "multiclass", dataset=DATASET, model=MODEL_NAME[mode],
-           ids=np.array(meta.index), suffix="" if mode == "pareto" else f"_{mode}",
-           append=(mode != "pareto"))
+           ids=np.array(meta.index), suffix="" if mode == "pareto" else f"_{mode}", append=True)
     t = summarise(runs, "multiclass")
     have = {r["condition"] for r in runs}
     out = dict(
         dataset=DATASET, model=MODEL_NAME[mode], n_samples=len(y), n_genes_in=16156,
         classes={c: int((y == i).sum()) for i, c in enumerate(classes)},
         seeds=sorted({r["seed"] for r in runs}), groups=GROUPS, condition_labels=LABELS,
-        svm_params=json.loads((ROOT / "studies/P0085/svm_params.json").read_text()),
+        svm_params=dict(SVM_PARAMS),
+        svm_search_rerun=json.loads((ROOT / "studies/P0085/svm_params.json").read_text()),
         published=PUBLISHED,
         runtime_seconds={f"{r['condition']}|{r['seed']}": r["seconds"] for r in runs},
         pooled={c: {m: round(float(g.value.mean()), 4) for m, g in t[t.condition == c].groupby("metric")}

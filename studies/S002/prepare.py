@@ -33,24 +33,31 @@ SDX["RD"] = SDX["FA"]
 
 
 def parse(opt):
-    """enigma_data.parse(): drop columns, then drop rows with a null or non-positive feature."""
+    """enigma_data.parse(): drop columns, drop rows with a null or non-positive feature, recode the sites.
+
+    The site recoding is the released loop at enigma_data.py lines 141-146 - sites numbered 1..n in order of
+    first appearance - and is needed because FA.csv and RD.csv carry site *names* ("Bonn") where all.csv
+    carries integers.
+    """
     d = pd.read_csv(RAW / f"{opt}.csv").drop(columns=DROP[opt])
     assert list(d.columns[:4]) == ["Site", "SDx", "Age", "Sex"], list(d.columns[:4])
     for i in range(4, len(d.columns)):                      # the released loop starts at the first feature
         d = d.drop(d[d.iloc[:, i].isnull()].index, axis=0)
         d = d.drop(d[d.iloc[:, i] <= 0].index, axis=0)
-    return d.reset_index(drop=True)
+    names = list(dict.fromkeys(d["Site"]))
+    d["Site"] = d["Site"].map({s: i + 1 for i, s in enumerate(names)}).astype(int)
+    return d.reset_index(drop=True), [str(s) for s in names]
 
 
 def main():
     report = {}
     for opt in ("all", "FA", "RD"):
-        d = parse(opt)
+        d, names = parse(opt)
         feats = list(d.columns[4:])
         d.to_pickle(OUT / f"{opt}.pkl")
         report[opt] = dict(n_rows=int(len(d)), n_features=len(feats), n_sites=int(d.Site.nunique()),
                            sdx_counts={SDX[opt].get(int(k), str(k)): int(v) for k, v in d.SDx.value_counts().sort_index().items()},
-                           first_feature=feats[0], last_feature=feats[-1])
+                           first_feature=feats[0], last_feature=feats[-1], site_codes=dict(enumerate(names, start=1)))
     Path(__file__).with_name("cohorts.json").write_text(json.dumps(report, indent=1))
     print(json.dumps(report, indent=1))
 

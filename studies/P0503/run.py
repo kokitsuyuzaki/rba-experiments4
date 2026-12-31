@@ -128,14 +128,14 @@ def step_tuning():
     p = Pipe([Stage("impute", Median(), leak=""), Stage("rfe", RFEXGB(params=BEST), leak="L1")],
              XGBCfg(), grid={"est__cfg": cands},
              scorer=lambda yt, s: -float(np.sqrt(np.mean((np.asarray(s) - yt) ** 2))), inner=INNER_K)
-    runs = []
-    for s in SEEDS_TUNE:
-        f = splits(y, "kfold", 5, s)
-        for name, leaky, nested in (("A_tune", {"rfe", "tuning"}, False),
-                                    ("C_tuning", {"rfe"}, True)):
-            r = oof(p, X, y, f, leaky, s, nested=nested, n_jobs=1)
-            r.update(condition=name, seed=s); runs.append(r)
-            print(name, s, "done", round(time.time() - t0, 1), flush=True)
+    jobs = [(name, leaky, nested, s) for s in SEEDS_TUNE
+            for name, leaky, nested in (("A_tune", {"rfe", "tuning"}, False),
+                                        ("C_tuning", {"rfe"}, True))]
+    def one(name, leaky, nested, s):
+        r = oof(p, X, y, splits(y, "kfold", 5, s), leaky, s, nested=nested, n_jobs=1)
+        r.update(condition=name, seed=s); return r
+    from joblib import Parallel, delayed
+    runs = Parallel(NJOBS)(delayed(one)(*j) for j in jobs)
     save(runs, "tuning", f"XGBoost ({N_CAND}-candidate search)", d, t0, feats, X, y, a="A_tune", b="C_tuning")
 
 
@@ -144,13 +144,13 @@ def step_spatial():
     d, X, y, feats = load()
     g = d.State.to_numpy()
     t0 = time.time()
-    runs = []
-    for s in SEEDS_SPATIAL:
-        f = splits(y, "group", 5, s, groups=g)
-        for name, leaky in (("A_state", {"rfe"}), ("B_state", set())):
-            r = oof(main_pipe(), X, y, f, leaky, s, nested=False, n_jobs=1)
-            r.update(condition=name, seed=s); runs.append(r)
-            print(name, s, "done", round(time.time() - t0, 1), flush=True)
+    jobs = [(name, leaky, s) for s in SEEDS_SPATIAL
+            for name, leaky in (("A_state", {"rfe"}), ("B_state", set()))]
+    def one(name, leaky, s):
+        r = oof(main_pipe(), X, y, splits(y, "group", 5, s, groups=g), leaky, s, nested=False, n_jobs=1)
+        r.update(condition=name, seed=s); return r
+    from joblib import Parallel, delayed
+    runs = Parallel(NJOBS)(delayed(one)(*j) for j in jobs)
     save(runs, "spatial", "XGBoost, folds grouped by state", d, t0, feats, X, y, a="A_state", b="B_state")
 
 

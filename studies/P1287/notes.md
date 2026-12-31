@@ -76,10 +76,11 @@ t test on all 49 labels). That those lists change by only a few probes when one 
 evidence about their stability, not about the pairs being real.
 
 ## What could not be done
-- Only the primary profile (GSE45114) was analysed; the other eleven rows of Table 1 were not. Three of
-  the accessions the paper prints cannot be used as printed: Table 1 gives GSE19337 and GSE84318 where
-  Section 3.1 gives GSE13937 and GSE64318, and the fourth block of Table 3 is labelled "Pancreatic
-  cancer" although Table 1 and Section 3.1 have prostate cancer there. These are recorded, not resolved.
+- Only the primary profile (GSE45114) was analysed; the other eleven rows of Table 1 were not. Several of
+  the accessions the paper prints disagree between Table 1 and Section 3.1: GSE19337 against GSE13937
+  (ESCC miRNA), GSE84318 against GSE64318 (prostate miRNA), GSE28884 against GSE29173 (breast miRNA), and
+  the fourth block of Table 3 is headed "Pancreatic cancer" although Table 1 and Section 3.1.4 have
+  prostate cancer there. These are recorded, not resolved.
 - No code was released, so there is no condition A0 in the F1 sense; A0 here is the published procedure
   reimplemented from the text, with the published L.
 - The supplementary tables (the miRNA-mRNA pairs themselves) were not checked against the selection; the

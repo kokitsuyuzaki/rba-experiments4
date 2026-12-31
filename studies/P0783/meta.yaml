@@ -1,0 +1,151 @@
+study_id: P0783
+doi: 10.1038/s41746-026-02413-y
+pmid: 41652142
+pmcid: PMC12987969
+title: Multidisciplinary prediction of running-related injuries using machine learning
+year: 2026
+journal: npj Digital Medicine
+field: sports medicine / injury prognosis (multidisciplinary tabular data)
+data:
+  accession: ""
+  source: |
+    "Data availability: Processed data is shared within the supplementary materials. Raw data is available upon
+    contact, however some metrics (e.g. past performance records) need to remain normalized to ensure
+    participant anonymity." Supplementary Data1 and Supplementary Data2 are the two released matrices; they
+    were taken from the publisher's own ESM host (PMC's copy is behind an interstitial). See downloads.tsv.
+  files:
+    - name: 41746_2026_2413_MOESM2_ESM.xlsx (Supplementary Data1, "class1_dataset.xlsx")
+      verified: 6181 rows x 40 columns = the 39 class 1 features plus RRI; 564 positive
+    - name: 41746_2026_2413_MOESM3_ESM.xlsx (Supplementary Data2, "class123_dataset.xlsx")
+      verified: 6181 rows x 258 columns = the 257 class 1-3 features plus RRI; 564 positive
+    - name: 41746_2026_2413_MOESM1_ESM.pdf (Supplementary Material Sections 1-5)
+      use: holds the Relief feature order the authors obtained (Supplementary Tables 15 and 16), their
+        Relief-AUC per algorithm, and the hyperparameters each algorithm ended on
+  n_samples: 6181 participant-weeks from 142 runners
+  n_features: 257 (class 1-3, primary); 39 (class 1)
+  target: a running-related injury in that week (RRI), 564 of 6181 weeks (9.1%)
+code:
+  url: https://github.com/henrywu0709/TSNN-TSGNN-for-prognostic-modelling
+  note: |
+    "Code is available via GitHub page: henrywu0709/TSNN-TSGNN-for-prognostic-modelling." The repository is
+    named for the two novel architectures (TSNN, TSGNN) of the authors' companion preprint, not for the
+    comparison pipeline whose random forest result this audit reproduces; no code for the Relief ranking or
+    the feature-count sweep is cited. Nothing in it was needed: the text fixes the order of operations and
+    the supplementary tables record the ranking it produced.
+leakage:
+  classes: [L1, L6]
+  evidence_level: E1
+  quotes:
+    - section: 'Methods / Model evaluation'
+      text: "Relief was first applied to the entire dataset to rank features by importance. An algorithm was
+        subsequently trained and tested via stratified 10-fold cross-validation using scikit-learn default
+        hyperparameters and the top-ranked feature, the top 1 + 2 features, the top 1 + 2 + 3 features, and so
+        on. Consequently, the number of feature subsets tested equals the total number of features within the
+        feature pool. The feature subset with the highest average AUC was selected for each algorithm."
+    - section: 'Methods / Model evaluation'
+      text: "For LASSO, 40 equally spaced alpha values (0.1-0.00001) were employed to rank features separately,
+        followed by iterative testing as performed in relief. [...] For cases where relief and LASSO yielded two
+        subsets that performed similarly, both feature subsets went through hyperparameter tuning."
+    - section: 'Methods / Model evaluation'
+      text: "Hyperparameter tuning also used average AUC from stratified 10-fold cross-validation as the
+        evaluation metric. Grid search was employed for all commonly used hyperparameters (SMS5) to enhance
+        robustness. Oversampling strategies and sampling rates were concurrently tuned to address class
+        imbalance."
+    - section: 'Discussion (limitations)'
+      text: "Finally, feature ranking was performed on the entire dataset prior to cross-validation to ensure a
+        consistent feature set across folds. While pragmatic, this approach introduces a risk of data leakage
+        and potential overfitting."
+    - section: 'Methods / Data preprocessing'
+      text: "All data was normalized to 0-1 for ML training. [...] Missing SNP results were imputed using the mean
+        of all available participants' values to reflect the average genotypic expectancy of the target cohort.
+        Missing nutritional values were imputed using the median of all available participants' calculated daily
+        intake."
+  quotes_code: []
+  paths:
+    L1: |
+      The Relief importance of a feature is computed from the nearest same-class and other-class neighbours of
+      every sample, so a ranking fitted on all 6181 weeks uses the labels of the weeks that each fold later
+      holds out. Every fold of the reported cross-validation is then trained on a feature set chosen with the
+      held-out labels in hand.
+    L6: |
+      The number of features is not a fixed setting but is chosen as the value that maximises the average AUC
+      of the very cross-validation that is then reported ("The feature subset with the highest average AUC was
+      selected"), with as many candidates as there are features (257 for the primary pool). The hyperparameter
+      grid search and the choice between the Relief and the LASSO subset are scored the same way, with no outer
+      loop, so the reported figure is the maximum of a large number of cross-validation estimates.
+  not_leakage:
+    - the oversampling is a tuned step of an imbalanced-learn pipeline ("sampler: ADASYN()", "sampler:
+      RandomOverSampler()" in Supplementary Material Section 5), i.e. fitted inside each training fold, so the
+      resampling is not a leaking step in this paper
+    - scaling each value to 0-1 and the fixed fills (vertical-loading-rate features set to 0 for non-rearfoot
+      strikers) use nothing from other samples
+  additional_caveats:
+    - |
+      Not one of L1-L6: a sample is a participant-week and the 6181 weeks come from 142 runners, but the
+      reported evaluation is a plain stratified 10-fold split of the weeks, so about 97% of each test week's
+      participant's other weeks are in the training part. No participant identifier is released, so a
+      participant-grouped split cannot be built from the public data and this path is not measured here.
+    - |
+      The imputation (mean of all participants for SNPs, median of all participants for nutrition and for the
+      one missing biomechanics record) and the 0-1 normalisation were applied to the whole dataset before
+      release. The released matrices are post-imputation and post-normalisation, so those two steps cannot be
+      moved inside a fold with the public data (reason code RAW_MISSING, scoped to them). They are not the
+      steps this study measures.
+pipeline:
+  preprocessing: 0-1 normalisation and cohort-level imputation (both already applied in the released matrices)
+  feature_selection: Relief on the entire dataset, then the prefix length with the highest average
+    cross-validated AUC; a LASSO path ranking in parallel
+  dimension_reduction: none
+  model: random forest, scikit-learn defaults for the selection stage, then a grid search
+  cv: stratified 10-fold ("Each fold divides the dataset into a 90% training set and a 10% testing set with the
+    same injured-to-uninjured ratio")
+primary:
+  task: weekly running-related-injury prediction on the full feature pool (class 1-3, 257 features)
+  model: random forest
+  metric: auroc
+  published_value: 0.784
+  published_value_default_hyperparameters: 0.7733
+  published_claim: "Model performance (AUC = 0.784 +/- 0.014) showed moderate improvement compared to previous
+    RRI prediction modeling. Random forest achieved the best performance (AUC = 0.781 +/- 0.016, 0.784 +/- 0.014),
+    which was significantly higher (q < 0.05) than most other algorithms."
+  claim_type: ranking_and_accuracy_level
+  choice_rule: |
+    Plan section 5: the first performance figure in the abstract is "Model performance (AUC = 0.784 +/- 0.014)",
+    which is the random forest on the full feature pool; the first metric given for that model is AUC. 0.784 is
+    the figure after the hyperparameter grid search, whose grid the paper does not print; the directly
+    comparable figure for the stage that is fully specified - Relief on all rows, scikit-learn default random
+    forest, best prefix by average cross-validated AUC - is the Relief-AUC of 0.7733 in Supplementary Table 16,
+    obtained with 209 of the 257 features. Both are recorded; 0.784 is the published value P.
+  secondary_values:
+    class1_tuned: 0.781
+    class1_relief_default: 0.765169092
+    class1_n_selected: 39
+    class123_n_selected: 209
+cv_type: stratified_10fold
+reproduction:
+  fidelity: F2
+  note: |
+    Reimplemented from the text. The Relief variant is not named beyond "Relief" (its reference 60), but
+    skrebate's ReliefF with default settings (n_neighbors=100, discrete_threshold=10) on float64 input
+    reproduces the authors' published feature order exactly: all 39 ranks of the class 1 table (Supplementary
+    Table 15) and the first 209 ranks of the class 1-3 table (Supplementary Table 16, the longest list the PDF
+    preserves). That fixes the step this audit measures. Two settings are this audit's own, applied identically
+    to every condition: the inner cross-validation that condition B uses to choose the feature count is 3-fold,
+    and the repeated conditions search a coarse grid of feature counts instead of all 257 (the single A0 sweep
+    uses a fine grid). The hyperparameter grid of the published 0.784 is not printed anywhere, so the tuned
+    figure itself is not reproduced; the default-hyperparameter figure is.
+reason_codes:
+  - code: RAW_MISSING
+    scope: the imputation and the 0-1 normalisation (L2)
+    note: the released matrices are already imputed and scaled, so those two whole-dataset steps cannot be
+      refitted inside a fold; the feature-ranking step, which is the one measured, has its input intact
+  - code: METHOD_UNDERSPECIFIED
+    scope: the hyperparameter grid behind the published 0.784, and the LASSO ranking path
+    note: '"Grid search was employed for all commonly used hyperparameters (SMS5)" - SMS5 prints the winning
+      values but not the ranges searched, so the tuned figure cannot be recomputed; the parallel LASSO ranking
+      and the choice between the two subsets are likewise not reproduced'
+  - code: COMPUTE
+    scope: number of repetitions of the 10-fold cross-validation
+    note: fewer than the 20 repetitions of plan section 6; the Relief ranking costs about 9 CPU-minutes per
+      fit on the 257-feature table and condition B needs one per outer and per inner training set. Recorded
+      in results.json as n_seeds.

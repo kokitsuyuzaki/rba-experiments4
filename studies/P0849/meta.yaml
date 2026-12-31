@@ -1,0 +1,148 @@
+study_id: P0849
+doi: 10.1038/s41598-025-26583-z
+pmid: 41339377
+pmcid: PMC12678829
+title: "SMENN-hybrid: an efficient technique combining the synthetic minority oversampling technique with ensemble learning for diabetes prediction"
+year: 2025
+journal: Scientific Reports
+field: clinical tabular data (diabetes classification)
+data:
+  accession: ""
+  source: |
+    The paper's "Data availability" says: "The data sets provided during the current study are available in
+    [40,41,42]", which are its references 38-40: the PIMA Indians Diabetes Database
+    (kaggle.com/datasets/uciml/pima-indians-diabetes-database), the Diabetes Prediction Dataset
+    (kaggle.com/datasets/iammustafatz/diabetes-prediction-dataset) and Diabetes Dataset 2019
+    (kaggle.com/datasets/tigganeha4/diabetes-dataset-2019). Kaggle requires an account, which this audit does
+    not open, so each table was taken from a public mirror and checked against the record and class counts the
+    paper prints in Table 2. See downloads.tsv for the URLs, byte counts and SHA256 of what was used.
+  files:
+    - name: PIMA Indians Diabetes (primary)
+      mirror: raw.githubusercontent.com/plotly/datasets/master/diabetes.csv
+      crosscheck: raw.githubusercontent.com/jbrownlee/Datasets/master/pima-indians-diabetes.data.csv (bit-identical)
+      verified: 768 records, 268 positive (34.9%), 500 negative (65.1%) -- Table 2 exactly; the five features
+        the paper names as carrying implausible zeros do carry them (Glucose 5, BloodPressure 35,
+        SkinThickness 227, Insulin 374, BMI 11)
+    - name: Diabetes Prediction Dataset (DPD)
+      mirror: huggingface.co/datasets/GB2024/diabetes/resolve/main/diabetes_prediction_dataset.csv
+      verified: 100,000 records, 8,500 positive (8.5%); columns gender, age, hypertension, heart_disease,
+        smoking_history, bmi, HbA1c_level, blood_glucose_level, diabetes -- Table 2 exactly
+    - name: Diabetes Dataset 2019
+      mirror: openml.org/data/v1/download/22102166/Diabetes-Dataset-2019.arff (OpenML id 43341)
+      verified: 952 rows, the 17 predictors Table 2 lists, including the misspelling "Pregancies" that the
+        paper says it corrected; 266 positive. One row has no usable target and is dropped, leaving 951;
+        the paper reports 950 (266 positive, 684 negative), so one further negative row is unaccounted for.
+    - name: Raw Merged Dataset (RMD) and Cleaned Merged Dataset (CMD)
+      status: not reconstructed; see reason_codes
+  n_samples: 768 (PIMA, primary); 951 (Diabetes 2019); 100,000 (DPD)
+  n_features: 8 (PIMA); 27 after encoding (Diabetes 2019); 13 after encoding (DPD)
+  target: diabetes (Outcome / Diabetic / diabetes column of each table)
+code:
+  url: ""
+  note: no code, repository or supplementary code is offered anywhere in the article
+leakage:
+  classes: [L5, L2]
+  evidence_level: E1
+  quotes:
+    - section: 'Materials and methods / Preprocessing / Class balancing and final preparation'
+      text: "Both versions, along with the original datasets, are used in two experimental stages: before class
+        balancing and after class balancing. To mitigate class imbalance, a hybrid SMOTE-ENN resampling
+        technique is applied. [...] After resampling, the datasets are split into training and testing subsets
+        to support consistent evaluation across 19 ML models and 10 DL architectures."
+    - section: 'Materials and methods / Preprocessing / Class balancing strategy (Class balancing Pipeline Execution)'
+      text: "The class balancing process is applied to all five datasets (DPD, PIMA, Diabetes 2019, RMD, and CMD)
+        after preprocessing and before model training. The steps include: Separating features (X) and labels (y);
+        Applying SMOTE-ENN (or SMOTE fallback); Verifying the new class distribution; Splitting the balanced
+        dataset into training and testing sets (80/20 split)"
+    - section: 'Discussion / Limitations'
+      text: "Class balancing using the SMOTE-ENN technique was applied to the entire dataset before the train-test
+        split. This may have introduced potential information leakage between the training and testing sets, as
+        synthetic samples could overlap across partitions."
+    - section: 'Materials and methods / Preprocessing / Dataset-specific preprocessing (PIMA)'
+      text: "The PIMA dataset (768 samples, 34.9% positive class) contained physiologically implausible zero values
+        representing missing measurements in five clinical features: Glucose, BloodPressure, SkinThickness,
+        Insulin, and BMI. These values were replaced with respective column means to preserve statistical
+        distributions. The preprocessed dataset was partitioned using random sampling (80% training: 614 samples;
+        20% testing: 154 samples)"
+    - section: 'Conclusion and future work / Suggestions for future improvements'
+      text: "Additionally, class balancing techniques should be applied exclusively to the training data after
+        splitting, to avoid potential information leakage between training and testing sets observed in this study."
+  quotes_code: []
+  paths:
+    L5: |
+      SMOTE-ENN was run on the whole table before the 80/20 split, so (i) every synthetic minority sample is an
+      interpolation between two real records that may lie on opposite sides of the later split, (ii) a synthetic
+      sample can itself land in the test part and be scored, and (iii) ENN decides which records to delete -
+      including records of the test part - using the whole table as its neighbourhood, which removes exactly the
+      ambiguous samples that a classifier would get wrong.
+    L2: |
+      For PIMA the column means that replace the implausible zeros are taken over all 768 records, so a test
+      record's imputed Glucose, BloodPressure, SkinThickness, Insulin or BMI carries information from the
+      training records and vice versa. For Diabetes 2019 the same applies to the column mean of BMI. The DPD
+      table has no missing entry, so this path does not exist there.
+  not_leakage:
+    - the fixed fills the paper names (Pregnancies -> 0, Pdiabetes/gender/smoking_history -> "Unknown"),
+      the whitespace and case normalisation of category labels, and one-hot encoding with drop_first: each
+      uses nothing from other samples and is applied identically in every condition
+    - the paper's sentence "The test set was used exclusively for final evaluation and never involved in
+      parameter tuning, thereby eliminating any risk of data leakage or inflated performance estimates"
+      (Dataset-specific preprocessing) concerns hyperparameters only and is contradicted by its own
+      limitation paragraph quoted above
+pipeline:
+  preprocessing: |
+    per table: category standardisation and one-hot encoding (drop_first), fixed fills, then replacement of the
+    missing clinical measurements by the column mean of the whole table
+  feature_selection: none for the proposed framework (RFECV appears only in one comparison model)
+  dimension_reduction: none
+  resampling: SMOTE-ENN over the whole table, k_neighbors = max(1, min(2, min_class_count - 1)), ENN editing
+    both classes; fallback to plain SMOTE if SMOTE-ENN fails
+  model: Gradient Boosting (scikit-learn), hyperparameters "selected manually" but not reported
+  cv: 80/20 random split of the balanced table (Tables 5-21, 23-31); additionally a 5-fold stratified
+    cross-validation of the balanced table for the proposed framework only (Table 22)
+primary:
+  task: diabetes versus non-diabetes in the PIMA Indians Diabetes Database
+  model: Gradient Boosting with SMOTE-ENN ("SMENN-Hybrid")
+  metric: f1
+  published_value: 0.9744
+  published_claim: "A comprehensive multi-metric assessment considering F1-Score, ROC-AUC, and Accuracy
+    demonstrated exceptional generalizability, with Gradient Boosting achieving a composite score of 99.93/100
+    and maintaining coefficients of variation below 2% across all metrics (mean F1=0.9860, ROC-AUC=0.9990,
+    Accuracy=0.9860)"
+  claim_type: accuracy_level
+  choice_rule: |
+    Plan section 5: the first performance figure in the abstract is the five-dataset mean for Gradient Boosting,
+    and PIMA is the first of the five datasets the abstract names; the first metric given for that model is the
+    F1-score. The PIMA Gradient Boosting F1 after balancing is 0.9744 in Table 18, Table 21 and Table 23 alike.
+    (Table 28 reports 0.9725 for the same cell, one of several internal inconsistencies in the paper.)
+  secondary_values:
+    diab2019_f1: 0.9864
+    dpd_f1: 0.9902
+    five_dataset_mean_f1: 0.9860
+    cv5_pima_f1: 0.9706
+cv_type: holdout
+reproduction:
+  fidelity: F3
+  note: |
+    Reimplemented from the text; the model's hyperparameters are not reported ("all hyperparameters were
+    selected manually based on established values from prior literature and preliminary experiments") so
+    scikit-learn defaults are used and recorded as an assumption. Two further readings had to be fixed:
+    (a) ENN edits both classes (sampling_strategy="all"), which is imblearn's own default inside SMOTEENN and
+    is what the paper states ("ENN ... removes samples (from both classes)"); (b) the column mean that replaces
+    the implausible zeros is the mean of the valid values. results.json reports all eight combinations of these
+    two readings with the paper's stated k and with imblearn's default k, as provenance. Under the paper's own
+    stated rule for k the balanced PIMA table has 578 rows and the test part 116; the counts implied by the
+    published PIMA figures (precision 0.9661 = 57/59, recall 0.9828 = 57/58, accuracy 0.9725 = 106/109) are
+    543 and 109, which the k=5 reading reproduces exactly. The stated rule is kept for the main figure.
+reason_codes:
+  - code: METHOD_UNDERSPECIFIED
+    scope: the two merged tables RMD and CMD
+    note: |
+      RMD and CMD are described both as "horizontal merging" / "vertical stacking" and are said to hold 24 and
+      9 features after encoding; the three source tables share only four columns (Age, BMI, BloodPressure,
+      Diabetes) and the row total 101,720 = 100,000 + 952 + 768 shows plain row concatenation. Which columns
+      survive, in which order, and how the KNN-then-Iterative imputation is configured cannot be recovered
+      from the text, so neither table is reconstructed. They contribute 2 of the paper's 5 datasets; the three
+      source tables, which are the ones with a public accession, are all audited.
+  - code: COMPUTE
+    scope: the Diabetes Prediction Dataset (100,000 rows)
+    note: 5 repetitions of the 80/20 split instead of 20, recorded per plan section 6

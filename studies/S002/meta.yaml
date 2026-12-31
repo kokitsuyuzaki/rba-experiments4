@@ -1,0 +1,199 @@
+study_id: S002
+doi: 10.1016/j.nicl.2021.102765
+pmid: 34339947
+pmcid: PMC8346685
+title: "Artificial intelligence for classification of temporal lobe epilepsy with ROI-level MRI data: A worldwide ENIGMA-Epilepsy study"
+year: 2021
+journal: NeuroImage. Clinical
+field: neuroimaging (structural and diffusion MRI, ROI level)
+data:
+  accession: ""
+  source: >-
+    The ENIGMA-Epilepsy ROI tables are committed to the authors' own analysis repository,
+    https://github.com/brent-munsell/enigma_roi (commit e97e10b6731e3a177f3bdc1ce8ea898591ca97fc, 2020-11-18):
+    all.csv (structural), FA.csv and RD.csv (diffusion). They are downloaded from the raw.githubusercontent URL
+    with no login and no access request; sizes and SHA256 are in downloads.tsv.
+  files: all.csv 2,312,718 B; FA.csv 1,028,818 B; RD.csv 1,233,629 B
+  n_samples: >-
+    structural 1667 rows after the released filter (706 HC, 452 other epilepsy, 173 GGE, 187 TLE-HS-L,
+    149 TLE-HS-R); FA 2486 rows (1069 HC); RD 2303 rows (976 HC). See cohorts.json.
+  n_features: 152 structural (68 thickness, 68 surface area, 16 subcortical volumes); 41 diffusion (JHU atlas)
+  target: SDx; HC = 0, TLE-HS-L = 3, TLE-HS-R = 4, TLE-NS-L = 5, TLE-NS-R = 6 (coding fixed by the count match below)
+  is_the_input_to_the_step: >-
+    Yes. The median per-feature one-way ANOVA F for site in all.csv is 8.41 raw and 0.49 after ComBat
+    (fidelity.json), so the committed tables are the unharmonised matrices the harmonisation consumes, not an
+    already-corrected product.
+  count_match: >-
+    The released cohort filter (enigma_data.parse: drop the listed columns, then drop every row with a null or
+    non-positive feature) reproduces the paper's own counts exactly for four of six: 187 TLE-HS-L and 149
+    TLE-HS-R structural (section 2.2: "336 patients with TLE (187 TLE-HS-L and 149 TLE-HS-R)"), 1069 FA controls
+    and 976 RD controls (section 2.3: "1,069 with available fractional anisotropy (FA) data, 976 with available
+    radial diffusivity (RD) data"). Two do not: the paper's 631 structural controls against 706 here, and the
+    paper's 268 TLE-HS-R for diffusion against 280 here. Recorded, not reconciled.
+code:
+  url: https://github.com/brent-munsell/enigma_roi
+  commit: e97e10b6731e3a177f3bdc1ce8ea898591ca97fc
+  committed: 2020-11-18, single commit, author "Kyuyeon Kim" - the graduate research assistant thanked in the paper's acknowledgements
+  clone: /data/rba4/src/S002/enigma_roi
+  statement: >-
+    Section 2.6: "the configurable pipeline was developed using well-known and well-tested publicly available
+    Python software libraries (https://github.com/brent-munsell/enigma_roi)". There is no separate data- or
+    code-availability statement in the article.
+leakage:
+  classes: [L2]
+  evidence_level: E1
+  evidence_level_note: >-
+    E1 for the leak itself, which the paper states three times in plain words, including once as a volunteered
+    limitation. The released code contradicts those sentences; that contradiction is recorded separately below
+    and is NOT resolved - see attribution.
+  quotes:
+    - section: "2.4 Multi-site data harmonization"
+      text: "The batch-effect correction tool \u201cComBat\u201d was employed to harmonize between-site and between-protocol variations in structural and diffusion metrics ... Prior to pipeline construction (Section 2.6), multi-site ROI, age, and sex differences were minimized using the ComBat technique."
+    - section: "2.7 Pipeline performance evaluation"
+      text: "More specifically, given an M \u00d7 N ComBat-harmonized and imbalance corrected ROI data matrix, where M (row) is the total number of participants and N (column) is the number of ROI variables ... the following steps were sequentially applied: 1) The rows of the data and group label matrices were randomly shuffled together ... A 80/20 percent stratified (based on group label) partition split was then applied to the matrices"
+      note: the harmonised matrix is the thing that is then split, so harmonisation precedes the split
+    - section: "4.6 Model features / Limitations (run-in heading)"
+      text: "First, because ComBat is applied to the entire data set, and then split into a train, validation, and test dataset, a bias is likely introduced into the classification pipeline. More specifically, because the harmonization parameters learned by ComBat included the test data, the test data is not completely unseen which may slightly enhance classification performance."
+      note: the authors' own statement of the leak and of its expected direction
+    - section: "4.6 Model features / Limitations (run-in heading)"
+      text: "However, since ComBat was applied to the entire dataset prior to pipeline construction, multi-site differences were minimized (as best as possible) and classification performance enhancements due to site bias were likely mitigated."
+    - section: "2.7 Pipeline performance evaluation"
+      text: "It is important to note that test data were not used to learn the ROI variable scaling parameters or the optimal group classification model parameters (found by the grid search outlined below)."
+      note: >-
+        the min-max scaler and the C grid search are explicitly inside the split; only ComBat is outside it.
+        This sentence is why condition A here fits ComBat on all participants but the scaler inside the fold.
+    - section: "2.6.1 ROI variable scaling"
+      text: "for each column (ROI) in the input matrix, 1) the minimum value across all participants was computed, 2) the minimum value was subtracted from each participant\u2019s ROI value, 3) the maximum value was computed across all participants, and 4) each participant\u2019s value was then divided by the maximum value."
+      note: >-
+        read literally this says the scaler too is fitted on everyone, contradicting 2.7 step 1. Quantified
+        separately as conditions K_scale and K_both rather than folded into A.
+  code_evidence:
+    - file: run_enigma.ipynb
+      cell: 16
+      text: "pipeline = Pipeline( [('scaler', column_trans ), ('neurocombat', neurocombat_model), ('classifier', cls_model ) ], memory=None )\n\ngrid = GridSearchCV( estimator=pipeline, param_grid=cls_model.get_grid_dict(), cv=kfold, scoring=scoring, refit=\"Accuracy\", verbose=10 )\n\ngrid_result = grid.fit( ttv_dict['X_train'],ttv_dict['Y_train'])"
+      note: >-
+        ComBat is a step of the estimator passed to GridSearchCV, so sklearn refits it on each inner training
+        fold. This is the OPPOSITE of what sections 2.4, 2.7 and the Limitations say was done.
+    - file: run_enigma.ipynb
+      cell: 27
+      text: "pipeline = Pipeline( [ ('scaler', column_trans ),('neurocombat',neurocombat_model ),('classifier', cls_model ) ], memory=None )\n\ncv_result = cross_validate( pipeline, ttv_dict['X_train'], ttv_dict['Y_train'], cv=kfold, scoring=scoring, return_estimator=True, verbose=2 )"
+      note: same for the reported cross-validation; also note the step order is scaler then ComBat, the reverse of 2.4 -> 2.6.1
+    - file: NeuroCombatModel.py
+      lines: "28-44"
+      text: "def fit(self,X,y):\n        i = X[:,-1].astype(int)\n        self.sites_new = self.sites.iloc[i]\n        self.discrete_covariates_new = self.discrete_covariates.iloc[i]\n        self.continuous_covariates_new = self.continuous_covariates.iloc[i]\n        self.dropped_index_X = np.delete(X, -1, 1)\n        return self.model.fit(self.dropped_index_X,self.sites_new,...)"
+      note: >-
+        the last column of X is a row index, carried through the pipeline so that ComBat can look up the site
+        and covariates of whichever subset of rows sklearn hands it. The only purpose of that machinery is to
+        let ComBat be fitted on a subset - i.e. inside a fold.
+    - file: enigma_data.py
+      lines: "109-120"
+      text: "self.data['Covars_train'] = train[[\"Site\",\"Sex\",\"Age\"]]\n ... self.data[\"X_train\"][\"index\"]=range(0,len(self.data['X_train']))\n ... self.data[\"X_test\"][\"index\"]=range(0,len(self.data['X_test']))"
+      note: >-
+        X_train and X_test each get an index running from 0, and only Covars_train exists. Together with
+        run_enigma.ipynb cell 8 (covars_Site = pd.DataFrame(ttv_dict["Covars_train"]["Site"])) and
+        cross_validation.py line 20 (self.cv_result['estimator'][idx].predict(self.ttv_dict['X_test'])), every
+        test participant is harmonised using a TRAINING participant's site, sex and age. This is a defect, not a
+        design: a pipeline with it cannot produce correct test-set metrics under either ComBat scope.
+    - file: enigma_data.py
+      lines: "98-99"
+      text: "vc = self.X[\"combined\"].value_counts().loc[lambda x: x>9].index.tolist()\n\t\tself.X = self.X.loc[self.X[\"combined\"].isin(vc)]"
+      note: an undocumented cohort filter (drop every label-by-site group of ten or fewer) that the paper does not mention
+    - file: SVCModel.py
+      lines: "15"
+      text: "self.grid_dict = { 'classifier__C': [ 0.1, 0.25, 0.5, 0.7, 0.9, 1.0, 1.1, 1.5, 2.0  ] }"
+      note: nine C values, against section 2.6.3's "the C values went from 0.1 to 2.0 at 0.05 increments" (thirty-nine)
+    - file: enigma_data.py
+      lines: "91"
+      text: "def partition( self, train_validation_percent=0.75, perm_train_labels=False ):"
+      note: a 75/25 split by default, against section 2.7's "A 80/20 percent stratified ... partition split"
+    - file: Model_Factory.py / run_enigma.ipynb
+      cell: 10
+      text: "imbalance_model = factory.build( model_type=constants.MODELS.IMBALANCE )"
+      note: >-
+        builds an SVMSMOTE over-sampler that is never inserted into the pipeline; the balancing actually used is
+        the random under-sample of enigma_data.parse(balance=True), which does match section 2.5.
+  attribution:
+    question: which ComBat scope produced the published performance values
+    verdict: NOT_ESTABLISHED
+    reasoning: >-
+      The text is unambiguous and says ComBat saw every participant, including the test rows, and says so in a
+      limitation the authors volunteered. The released code is equally unambiguous and puts ComBat inside the
+      cross-validated pipeline. They cannot both describe the published runs. The released code cannot be shown
+      to be the version behind the published numbers, and in four checkable respects it is not: its split
+      fraction (75/25) and its C grid (nine values) contradict sections 2.7 and 2.6.3, its step order is the
+      reverse of sections 2.4 and 2.6.1, and it contains no driver for the 1000 repetitions that every published
+      mean +/- SD is computed over. It is also a single snapshot commit from 2020-11-18, before publication, and
+      its ComBat transform mis-indexes the test rows' covariates. On the other side, nothing in the text hints
+      at the index-column machinery of NeuroCombatModel, which exists only to fit ComBat on a subset of rows. So
+      the most that can be said is: the paper reports that ComBat was fitted on everything, and the released
+      snapshot would not have done that. The attribution is held, as docs/analysis_plan.md section 11 requires;
+      the A/B pair below is still well defined, because both candidate scopes are, and is run on the released
+      data.
+    held: true
+  information_that_crossed: >-
+    The ComBat location and scale parameters for each site, and the grand mean and pooled variance of every ROI,
+    are estimated from a sample that includes the held-out 20%. No outcome label enters ComBat (site is the
+    batch; sex and age are preserved covariates), so by docs/analysis_plan.md section 13 this is a deviation
+    from the conditions of inductive evaluation, not a supervised leak.
+  note_on_covariates: >-
+    Section 2.4 says "multi-site ROI, age, and sex differences were minimized using the ComBat technique", which
+    describes removing age and sex effects. The released code passes Sex as a discrete covariate and Age as a
+    continuous covariate to CombatModel, which PRESERVES them in the design matrix. This audit follows the code,
+    because that is the standard use of the cited Fortin et al. 2017 method and the only one the released
+    estimator implements.
+  not_leakage:
+    - the min-max ROI scaler, fitted inside the fold per section 2.7 step 1 and per the released pipeline
+    - the C grid search, run on the training-and-validation split only per section 2.7 step 2
+    - the random under-sampling of controls, which is drawn once per repetition before the split and is shared by every condition here
+pipeline:
+  preprocessing: ComBat (site as batch, sex and age as preserved covariates), then per-ROI min-max scaling
+  feature_selection: none
+  model: >-
+    LinearSVC (l2 penalty, hinge-squared dual form, max_iter 10000), C chosen by a 10-fold grid search inside the
+    training and validation split. The paper also reports a fully connected two-hidden-layer network; the
+    Discussion names the support vector classifier as the more consistently accurate of the two, so that is the
+    model audited here.
+  cv: >-
+    stratified 80/20 split, 10-fold grid search inside the 80%, the 20% scored once; repeated 1000 times in the
+    paper and 20 times here (docs/analysis_plan.md section 6, cv_type=holdout)
+primary:
+  task: all patients with TLE-HS versus healthy controls, structural ROIs (section 3.1, the first performance value of the Results; the Highlights carry no number)
+  model: LinearSVC
+  metric: accuracy
+  published_value: 0.75
+  published_value_note: >-
+    Section 3.1: "There was a 73 +/- 2.9% (DL) to 75 +/- 3.4% (SVM) accuracy to correctly distinguish all
+    patients with TLE from HC based on GM volumes/thickness". Secondary targets audited alongside it:
+    lateralisation TLE-HS-L vs TLE-HS-R, SVM 83 +/- 3.6% (section 3.1); FA TLE-HS vs HC, SVM 76 +/- 5.4%
+    (section 3.2.1).
+  published_claim: >-
+    "Artificial intelligence might allow for the classification and lateralizing of TLE using ROI-level data,
+    with moderate accuracy."
+  claim_type: accuracy_level
+reproduction:
+  fidelity: F3
+  assumptions:
+    - >-
+      The released code is not run as the authors ran it (it needs stdin prompts, a local CSV path and an absent
+      1000-repetition driver, and its ComBat transform mis-indexes the test covariates), so the pipeline is
+      reimplemented from the text with rba4: ComBat, then min-max scaling, then LinearSVC.
+    - >-
+      The C grid is the nine values of the released SVCModel.py rather than the thirty-nine of section 2.6.3, to
+      keep one condition inside the runtime budget. Recorded as a deviation; the chosen C is reported per
+      condition in results.json.
+    - >-
+      Section 2.7 step 3 keeps the best of the ten fold-pipelines and applies that one to the test set; rba4
+      instead refits the chosen C on the whole 80%. The standard choice is used and recorded here.
+    - 20 repetitions rather than 1000, per docs/analysis_plan.md section 6.
+    - >-
+      "All patients with TLE" in the structural cohort is taken as SDx in {3,4}, which gives the paper's own
+      187 + 149 = 336; the released parse() only ever selects one SDx value at a time.
+  combat_implementation_check: >-
+    rba4.steps.ComBat and the authors' neurocombat_sklearn.CombatModel, fitted on the same structural cohort
+    with the same batch and covariates, differ by at most 5.3e-7 of a standard deviation (fidelity.json).
+stopping:
+  reason_codes: [LEAK_UNCERTAIN]
+  explanation: >-
+    LEAK_UNCERTAIN applies to the attribution only - which version produced the published values - and is
+    recorded as leakage.attribution.held = true. The leak's existence is E1 from the paper's own text, the input
+    matrices are public, and both candidate fit scopes are well defined, so conditions A and B were run.

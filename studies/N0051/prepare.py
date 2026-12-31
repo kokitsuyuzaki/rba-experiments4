@@ -115,7 +115,7 @@ Ln = N.loc[:, genes.gene_id.values[sel]]; Ln.columns = L.columns
 prg_mask = genes.gene_name.isin(PRG).values & genes.gene_type.eq("protein_coding").values
 P = T.loc[:, genes.gene_id.values[prg_mask]]
 P.columns = pd.Index(genes.gene_name.values[prg_mask], name="gene_name")
-P = P.groupby(level=0, axis=1).mean() if P.columns.duplicated().any() else P
+if P.columns.duplicated().any(): P = P.T.groupby(level=0).mean().T
 print("pyroptosis genes matched:", P.shape[1], "of", len(PRG), "missing:", sorted(set(PRG) - set(P.columns)))
 
 for name in ["MKLN1-AS", "HPN-AS1", "MED8-AS1", "ZNF232-AS1", "SREBF2-AS1"]:

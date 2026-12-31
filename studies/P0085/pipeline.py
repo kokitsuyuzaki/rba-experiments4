@@ -51,9 +51,10 @@ BEST_PARAMS = {
                      border_count=183, bagging_temperature=0.98639),
 }
 # SVM is tuned inside the pipeline by a 50-trial Optuna run on outer fold 1's training partition
-# (Section 2.6.3). studies/P0085/tune_svm.py reruns that search once; the result is fixed here, as the
-# published script fixes BEST_PARAMS, so that A and B share one model and one search budget.
-SVM_PARAMS = dict(C=None, kernel=None, gamma=None)        # filled from svm_params.json by run.py
+# (Section 2.6.3); the result is printed in Table 4 and is used here, as the script uses BEST_PARAMS, so
+# that A and B share one model and one search budget. studies/P0085/tune_svm.py reruns that search from
+# the data and independently recovers the kernel and gamma and C = 1.262 against the published 1.541.
+SVM_PARAMS = dict(C=1.541, kernel="rbf", gamma="auto")    # Table 4, "SVM | Bayesian (TPE)"
 
 
 def build_model(name, n_jobs=1, params=None, random_state=RANDOM_STATE):

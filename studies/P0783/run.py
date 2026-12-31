@@ -19,6 +19,7 @@ from rba4.metrics import delta
 from pipeline import ReliefRank
 
 D = Path("/data/rba4/processed/P0783")
+RUNS = Path(os.environ.get("RBA4_P0783_RUNS", "/data/rba4/tmp/P0783_runs"))
 JOBS = int(os.environ.get("RBA4_JOBS", 6))
 MODEL = "random forest (scikit-learn defaults)"
 # Abstract: "Model performance (AUC = 0.784 +/- 0.014)"; "Random forest achieved the best performance
@@ -27,10 +28,13 @@ MODEL = "random forest (scikit-learn defaults)"
 # hyperparameters, which is what this study can reproduce exactly.
 PUB = {"class1": dict(auroc_tuned=0.781, auroc_relief_default=0.765169092, n_selected=39),
        "class123": dict(auroc_tuned=0.784, auroc_relief_default=0.7733, n_selected=209)}
-# The paper tried every feature count; a coarser grid is used for the repeated conditions (see notes.md).
-GRID = {"class1": list(range(1, 40)),
-        "class123": [1, 2, 3, 5, 8, 12, 18, 26, 38, 55, 78, 110, 150, 180, 209, 230, 257]}
-SEEDS = {"class1": 5, "class123": 3}
+# The paper tried every feature count ("the number of feature subsets tested equals the total number of
+# features"); a coarser grid is used for the repeated conditions, and a fine one for the single A0 sweep.
+GRID = {"class1": [1, 2, 3, 5, 8, 12, 16, 20, 25, 30, 34, 39],
+        "class123": [1, 2, 3, 5, 8, 12, 18, 26, 38, 55, 78, 110, 150, 209, 257]}
+KS_CURVE = {"class1": list(range(1, 40)),
+            "class123": sorted(set(range(1, 41)) | set(range(45, 105, 5)) | set(range(110, 258, 10)) | {209, 257})}
+SEEDS = {"class1": int(os.environ.get("RBA4_SEEDS", 3)), "class123": int(os.environ.get("RBA4_SEEDS", 3))}
 # A: the paper's order. B: ranking and feature count both inside the fold. C_relief: only the ranking moved
 # inside. C_tuning: only the feature count moved to an inner cross-validation.
 CONDS = {"A": ("relief", "tuning"), "B": (), "C_relief": ("tuning",), "C_tuning": ("relief",)}
@@ -57,7 +61,7 @@ def curve(name, seed=0):
     """Condition A0: Relief on every row, then one stratified 10-fold run per feature count, as the paper did."""
     X, y, _ = load(name)
     folds = splits(y, "stratified", 10, seed)
-    ks = list(range(1, X.shape[1] + 1))
+    ks = KS_CURVE[name]
 
     def one(k):
         q = Pipe([Stage("relief", ReliefRank(k=k), leak="L1")], RandomForestClassifier())
@@ -69,6 +73,28 @@ def curve(name, seed=0):
     pd.DataFrame(rows).to_csv(ROOT / f"results/reproduction/P0783_{name}_curve.tsv", sep="\t", index=False,
                               float_format="%.6g")
     return rows
+
+
+def cell(name, cond, seed):
+    return RUNS / f"{name}_{cond}_{seed}_{'-'.join(map(str, GRID[name]))}.pkl"
+
+
+def cached_oof(name, cond, seed):
+    """One (condition, seed) cell, kept on disk so that seeds can be added without recomputing."""
+    import pickle
+    X, y, _ = load(name)
+    f = cell(name, cond, seed)
+    if f.exists():
+        try:
+            return pickle.loads(f.read_bytes())
+        except Exception:
+            pass
+    r = oof(pipe(name), X, y, splits(y, "stratified", 10, seed), CONDS[cond], seed, True)
+    RUNS.mkdir(parents=True, exist_ok=True)
+    t = f.with_suffix(".tmp")
+    t.write_bytes(pickle.dumps(r))
+    os.replace(t, f)
+    return r
 
 
 def published_order_check(name):
@@ -90,20 +116,19 @@ def published_order_check(name):
 
 def main(name, do_curve):
     X, y, cols = load(name)
-    runs = []
     t0 = time.time()
-    jobs = [(c, s) for s in range(SEEDS[name]) for c in CONDS]
-    out = Parallel(JOBS)(delayed(oof)(pipe(name), X, y, splits(y, "stratified", 10, s), CONDS[c], s, True)
-                         for c, s in jobs)
-    for (c, s), r in zip(jobs, out):
-        r.update(condition=c, seed=s)
-        runs.append(r)
+    done = [s for s in range(SEEDS[name]) if all(cell(name, c, s).exists() for c in CONDS)]
+    assert done, "no seed has all four conditions cached yet"
+    jobs = [(c, s) for s in done for c in CONDS]        # only whole seeds, so A and B always share their folds
+    out = ([cached_oof(name, c, s) for c, s in jobs] if JOBS == 1 else
+           Parallel(JOBS)(delayed(cached_oof)(name, c, s) for c, s in jobs))
+    runs = [{**r, "condition": c, "seed": s} for (c, s), r in zip(jobs, out)]
     secs = time.time() - t0
 
-    tab = record("P0783", runs, "binary", dataset=name, model=MODEL, suffix=f"_{name}", append=True)
+    tab = record("P0783", runs, "binary", dataset=name, model=MODEL, suffix="" if name == "class123" else f"_{name}", append=True)
     piv = tab.pivot_table(index="metric", columns="condition", values="value")
     res = dict(dataset=name, n=int(len(y)), n_pos=int(y.sum()), n_features=int(X.shape[1]),
-               n_seeds=SEEDS[name], inner_folds=3, k_grid=GRID[name], seconds=round(secs, 1),
+               n_seeds=len(done), seeds=done, inner_folds=3, k_grid=GRID[name], seconds=round(secs, 1),
                published=PUB[name], relief_order_vs_published=published_order_check(name),
                auroc_pooled={c: round(float(piv.loc["auroc", c]), 4) for c in piv.columns},
                auroc_fold_mean={c: [round(fold_mean_auc(r)[0], 4) for r in runs if r["condition"] == c]
@@ -136,5 +161,16 @@ def main(name, do_curve):
 
 if __name__ == "__main__":
     a = [x for x in sys.argv[1:] if not x.startswith("--")] or ["class123", "class1"]
-    for n in a:
-        main(n, "--curve" in sys.argv)
+    spec = os.environ.get("RBA4_CELL")          # "condition:seed": fill one cache cell and stop
+    if spec:
+        c, _, sd = spec.partition(":")
+        for n in a:
+            t = time.time()
+            if c == "curve":
+                curve(n)
+            else:
+                cached_oof(n, c, int(sd))
+            print(n, spec, round(time.time() - t, 1), flush=True)
+    else:
+        for n in a:
+            main(n, "--curve" in sys.argv)
