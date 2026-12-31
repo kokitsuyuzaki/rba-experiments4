@@ -51,14 +51,14 @@ def test_zscore_uses_the_training_mean_and_deviation():
     tr, te = np.arange(30), np.arange(30, N)
     z = ZScore().fit(X[tr])
     out = z.transform(X[te])
-    assert np.allclose(out, (X[te] - X[tr].mean(0)) / X[tr].std(0))
+    assert np.allclose(out, (X[te] - X[tr].mean(0)) / X[tr].std(0, ddof=1))
     assert abs(z.transform(X[tr]).mean()) < 1e-8
 
 
 def test_graph_is_symmetric_and_mixes_coexpression_with_string():
     X, genes = table()
     Z = np.log2(X + 1)
-    pairs = {(genes[0], genes[1]): 0.9, (genes[2], genes[3]): 0.5}
+    pairs = [(genes[0], genes[1], 0.9), (genes[2], genes[3], 0.5)]
     ei, ew = build_graph(Z, genes, pairs, coexpr_cut=0.6)
     assert ei.shape[0] == 2 and len(ew) == ei.shape[1]
     have = {(int(a), int(b)) for a, b in zip(*ei)}
@@ -71,10 +71,10 @@ def test_graph_is_built_from_the_training_rows_only():
     X, genes = table()
     Z = np.log2(X + 1)
     tr = np.arange(30)
-    a = build_graph(Z[tr], genes, {}, 0.6)
+    a = build_graph(Z[tr], genes, [], 0.6)
     Y = Z.copy()
     Y[30:] = 0.0
-    b = build_graph(Y[tr], genes, {}, 0.6)
+    b = build_graph(Y[tr], genes, [], 0.6)
     assert np.array_equal(a[0], b[0]) and np.allclose(a[1], b[1])
 
 

@@ -1,0 +1,143 @@
+{
+ "dataset": "GSE31210+GSE13213+GSE72094",
+ "model": "ParetoVoting",
+ "n_samples": 774,
+ "n_genes_in": 16156,
+ "classes": {
+  "EGFR": 219,
+  "KRAS": 189,
+  "TN": 366
+ },
+ "seeds": [
+  42
+ ],
+ "groups": {
+  "impute": [
+   "impute"
+  ],
+  "combat": [
+   "combat1",
+   "combat2"
+  ],
+  "vartop": [
+   "vartop"
+  ],
+  "shap": [
+   "shap"
+  ]
+ },
+ "condition_labels": {
+  "A0": "published: all four steps on 774 samples, the 500 genes from fold 1's training rows",
+  "A": "all four steps, the SHAP selection included, on all 774 samples",
+  "B": "all four steps inside the fold",
+  "C_impute": "only the median imputation inside the fold",
+  "C_combat": "only the two ComBat corrections inside the fold",
+  "C_vartop": "only the top-2000-variance filter inside the fold",
+  "C_shap": "only the SHAP selection inside the fold",
+  "K_impute": "only the median imputation on all samples",
+  "K_combat": "only the two ComBat corrections on all samples",
+  "K_vartop": "only the top-2000-variance filter on all samples",
+  "K_shap": "only the SHAP selection on all samples"
+ },
+ "svm_params": {
+  "C": 1.541,
+  "kernel": "rbf",
+  "gamma": "auto"
+ },
+ "svm_search_rerun": {
+  "params": {
+   "C": 1.2620854689897716,
+   "kernel": "rbf",
+   "gamma": "auto"
+  },
+  "inner_cv_f1_macro": 0.714415754288618,
+  "n_trials": 50,
+  "fold": "outer fold 1 of StratifiedKFold(5, shuffle=True, random_state=42)",
+  "n_train": 619,
+  "n_genes": 500
+ },
+ "published": {
+  "f1_macro_ParetoVoting": 0.7364,
+  "f1_macro_SoftVoting": 0.735,
+  "accuracy_ParetoVoting": 0.7365,
+  "mcc_ParetoVoting": 0.5826,
+  "auroc_ParetoVoting": 0.8772,
+  "accuracy_SoftVoting": 0.7352,
+  "mcc_SoftVoting": 0.5805,
+  "auroc_SoftVoting": 0.8773,
+  "leak_free_single_fold_check": "F1-macro 0.707 vs 0.726 on fold 2/5, dF1 = -0.019 (Section 2.4); -0.051 without the ComBat part (Section 4)"
+ },
+ "runtime_seconds": {
+  "A0|42": 3698.0,
+  "A|42": 2667.0,
+  "B|42": 2049.3
+ },
+ "pooled": {
+  "A": {
+   "accuracy": 0.7196,
+   "auroc": 0.8806,
+   "balanced_accuracy": 0.7074,
+   "f1_macro": 0.7168,
+   "mcc": 0.5543
+  },
+  "A0": {
+   "accuracy": 0.73,
+   "auroc": 0.8783,
+   "balanced_accuracy": 0.7151,
+   "f1_macro": 0.7251,
+   "mcc": 0.5705
+  },
+  "B": {
+   "accuracy": 0.7003,
+   "auroc": 0.8644,
+   "balanced_accuracy": 0.6824,
+   "f1_macro": 0.6951,
+   "mcc": 0.5215
+  }
+ },
+ "fold_mean_f1_macro": {
+  "A": 0.7158,
+  "A0": 0.7244,
+  "B": 0.6942
+ },
+ "fold_mean_f1_macro_per_seed": {
+  "A0|42": 0.7244,
+  "A|42": 0.7158,
+  "B|42": 0.6942
+ },
+ "n_seeds_per_condition": {
+  "A": 1,
+  "A0": 1,
+  "B": 1
+ },
+ "ci_A_vs_B": {
+  "f1_macro": [
+   0.02176,
+   0.00025,
+   0.0413
+  ],
+  "accuracy": [
+   0.01938,
+   -0.00129,
+   0.03747
+  ],
+  "mcc": [
+   0.03278,
+   -0.00112,
+   0.06277
+  ],
+  "auroc": [
+   0.0162,
+   0.00927,
+   0.02321
+  ]
+ },
+ "delta_A_minus_B_pp": {
+  "accuracy": 1.93,
+  "auroc": 1.62,
+  "balanced_accuracy": 2.5,
+  "f1_macro": 2.17,
+  "mcc": 3.28
+ },
+ "delta_A_minus_C_pp_f1_macro": {}
+}

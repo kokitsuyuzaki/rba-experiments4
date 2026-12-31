@@ -292,6 +292,11 @@ N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	sensit
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	specificity	accuracy	0.730894	0.673984	0.0569103	20	0
 P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	cindex	cindex	0.734614	0.623752	0.110862	5	1
 P0040	nodisease	ElasticNet-Cox (6% FDR screen)	cindex	cindex	0.757122	0.630792	0.126329	5	0
+P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	accuracy	accuracy	0.719638	0.700258	0.01938	1	0
+P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	auroc	auroc	0.880644	0.86444	0.016204	1	0
+P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	balanced_accuracy	accuracy	0.707448	0.682443	0.025005	1	0
+P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	f1_macro	accuracy	0.716823	0.695061	0.021762	1	1
+P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	mcc	mcc	0.554268	0.521493	0.032775	1	0
 P0417	multiomics:aggregate	BlockForest	mean_cindex_across_datasets	cindex	0.6425	0.6376	0.0049	1	1
 P0417	multiomics:aggregate	BlockVarSel	mean_cindex_across_datasets	cindex	0.6201	0.6154	0.0047	1	0
 P0417	multiomics:aggregate	Boost	mean_cindex_across_datasets	cindex	0.5991	0.5944	0.0047	1	0

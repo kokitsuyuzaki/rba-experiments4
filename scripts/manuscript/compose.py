@@ -87,6 +87,29 @@ def collect() -> dict:
         d.update(big_study=str(big.study_id), big_field=str(big.field),
                  big_metric=WORDS.get(str(big.family), str(big.metric).replace("_", " ")),
                  big_a=f"{big.A:.2f}", big_b=f"{big.B:.2f}")
+    # One per-paper fact the text names: a reporting choice that moves the headline further than either leak.
+    # Read from that study's own results file so it cannot drift from what was computed.
+    n208 = R / "studies/N0208/results.json"
+    if n208.exists():
+        try:
+            a0 = json.loads(n208.read_text())["A0"]
+            best = max(a0, key=lambda k: a0[k]["mean_auc"])
+            d["agg_mean"] = f"{a0[best]['mean_auc']:.3f}"
+            d["agg_pooled"] = f"{a0[best]['pooled_validation_auc']:.3f}"
+            d["agg_gap"] = f"{100 * (a0[best]['mean_auc'] - a0[best]['pooled_validation_auc']):.1f}"
+        except Exception as e:
+            print(f"N0208 aggregation fact not read: {type(e).__name__}")
+    # One paper was also evaluated with spatially honest folds. Its two intervals are the clearest evidence
+    # we have that the size of a preprocessing leak depends on whether the split itself is honest, so both are
+    # read from that study's own result files rather than written out by hand.
+    try:
+        rnd = json.loads((R / "studies/P0503/results_main.json").read_text())["ci"]["rmse"]
+        spt = json.loads((R / "studies/P0503/results_spatial.json").read_text())["ci"]["rmse"]
+        d.update(split_random_delta=f"{rnd[0]:.3f}", split_random_lo=f"{rnd[1]:.3f}", split_random_hi=f"{rnd[2]:.3f}",
+                 split_spatial_delta=f"{spt[0]:.3f}", split_spatial_lo=f"{spt[1]:.3f}", split_spatial_hi=f"{spt[2]:.3f}",
+                 split_ratio=f"{spt[0] / rnd[0]:.0f}")
+    except Exception as e:
+        print(f"P0503 split facts not read: {type(e).__name__}")
     ca = s.get("conclusion_audit") or {}
     if ca.get("n_recorded"):
         d.update(verdict_recorded=ints(ca["n_recorded"]), verdict_checked=ints(ca["n_checked"]),

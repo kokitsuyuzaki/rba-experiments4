@@ -13,17 +13,17 @@ tensor factorisation, synthetic over-sampling — are often fitted on an entire 
 so that every held-out sample has already shaped the features and the coordinate system in which it is later
 predicted. How far this moves the numbers in the published life-science literature is not known. We searched the
 open full text of 18,509 papers, read 17,329 of them by machine, triaged 360 by hand and
-rebuilt 28 benchmarks from their own deposited data, comparing the authors' order of operations with
+rebuilt 29 benchmarks from their own deposited data, comparing the authors' order of operations with
 an otherwise identical analysis in which every fitted step is confined to the training part of each outer fold.
 The two runs share samples, folds, seeds, algorithms, hyperparameter grids, search budgets and metrics, so the
 only thing that differs between them is which samples each fitted step saw, and — for a paper that chose a
 feature count, a rank or a model on the folds it reported — where that choice was made. A paper whose two runs
 cannot be scored on the same samples is reported on its own and kept out of every pooled statistic. Single-step conditions separate the contribution of each step. Across the papers rebuilt so far the correction moves the headline accuracy-type result by a median
-of 1.5 points (interquartile range 0.0 to 2.6) and the area under the ROC
-curve by a median of 0.2 points (-0.5 to 1.1), with the largest change in either family 19.6 points. Papers whose own metric has a different scale are not covered by either median: the largest such difference is a published Matthews correlation of 0.90 for a cheminformatics / QSAR classifier falling to 0.71, which is close to the value that paper's own external test set had already reported. Of the 26 papers whose two
+of 1.8 points (interquartile range 0.0 to 2.5) and the area under the ROC
+curve by a median of 0.2 points (-0.5 to 1.1), with the largest change in either family 19.6 points. Papers whose own metric has a different scale are not covered by either median: the largest such difference is a published Matthews correlation of 0.90 for a cheminformatics / QSAR classifier falling to 0.71, which is close to the value that paper's own external test set had already reported. Of the 27 papers whose two
 runs are scored on the same samples,
-54% move by less than two points, 38% fall by more and
-8% improve by more. Only 4 papers so far put several methods on one
+52% move by less than two points, 41% fall by more and
+7% improve by more. Only 4 papers so far put several methods on one
 dataset and metric; across them 7 of 15 method pairs change order and the best
 method changes for 1, but 12 of those pairs come from a single paper,
 so this is an observation and not yet an estimate. The effect is therefore neither universal nor negligible, and its size is a
@@ -92,8 +92,8 @@ all. The full breakdown is in Supplementary Table S9.
 
 The study ledger holds 59 papers with their evidence recorded — the eligible papers from the triage
 together with the seed candidates and the special cases carried from the start of the project — and
-28 of them have been rebuilt and evaluated end to end, across 12 fields. Of
-those, 7 were rebuilt from the authors' own code and data, 8 reimplemented from the
+29 of them have been rebuilt and evaluated end to end, across 12 fields. Of
+those, 7 were rebuilt from the authors' own code and data, 9 reimplemented from the
 text on the authors' data, and 12 reimplemented with an assumption about a setting the paper does
 not state. The fidelity code records how a paper was rebuilt, not how closely its number was matched; the
 published value beside the reproduced one is in Supplementary Table S5. 2 rebuilt papers are kept
@@ -109,15 +109,15 @@ rebuild, and not an estimate of how common leakage is in the literature.
 Figure 2 shows every rebuilt paper as a pair: the value under the authors' order of operations and the value when
 the same analysis confines each fitted step to the training folds. Differences are reported so that a positive
 value means the corrected run performed worse, and metric families are never pooled. For accuracy-type metrics the
-median difference is 1.5 points over 11 papers (interquartile range 0.0 to
-2.6, largest 15.8); for the area under the ROC curve it is 0.2 points
+median difference is 1.8 points over 12 papers (interquartile range 0.0 to
+2.5, largest 15.8); for the area under the ROC curve it is 0.2 points
 over 9 papers (-0.5 to 1.1, largest 19.6).
 
-Pooling only the direction of the change, over the 26 papers with a representative comparison,
-38% fell by more than two points, 54% stayed within two points and
-8% improved by more than two points.
+Pooling only the direction of the change, over the 27 papers with a representative comparison,
+41% fell by more than two points, 52% stayed within two points and
+7% improved by more than two points.
 Widening the band to five points leaves 15% dropped and 85% unchanged;
-narrowing it to one point leaves 50% dropped and 42% unchanged. The
+narrowing it to one point leaves 52% dropped and 41% unchanged. The
 distribution is strongly right-skewed: most corrections change little, and a minority change a great deal.
 
 ### Which step is responsible
@@ -170,6 +170,17 @@ in the measurement-group direction and are exactly invariant under exchanging th
 as a structural result rather than substituting a different method, and it is excluded from the quantitative
 summary above.
 
+One case shows that the size of a preprocessing leak depends on whether the evaluation split is otherwise
+honest. In a county-level epidemiological regression, feature elimination is run on all 3,141 counties before
+the folds are cut. Under the random folds the paper reports, correcting that changes the error by
+0.006 (-0.006 to 0.025) — nothing. Under folds that hold out whole
+states, so that no county is predicted from its own neighbours, the same correction costs
+0.062 (0.037 to 0.087), about 11 times as much and
+an interval clear of zero. The two leaks are not additive but substitutive: where the split already lets
+neighbouring counties inform each other, confining the elimination step removes information the model can still
+obtain another way, and the correction appears free. Repairing one leak can therefore reveal another rather
+than reduce the total, which is a reason to report the evaluation split alongside the fit scope.
+
 A second case runs the other way. In a multi-site neuroimaging benchmark, harmonisation fitted across all sites
 before the split is stated by the authors themselves as a limitation, and correcting it raises accuracy rather
 than lowering it: the scanning site alone predicts diagnosis at 0.72 in that cohort, so the more completely the
@@ -191,7 +202,7 @@ recording is the mechanism rather than the rate: a method can lose its place in 
 accuracy of every method in it moves very little, because what the correction removes is shared across methods
 unevenly. Every metric of every such paper is in Supplementary Table S8. Figure 5a and 5b show where each method lands and what happens to the margin at the
 top. The verdict on each paper's own stated conclusion is adjudicated separately, by criteria fixed before the
-results were seen and applied in the order the plan sets. 17 of the 26 papers
+results were seen and applied in the order the plan sets. 17 of the 27 papers
 with a representative comparison have been adjudicated so far: 10 Maintained,
 5 Inconclusive and 1 Attenuated, with Figure 5d showing the
 distribution. Reapplying the rule mechanically to the aggregated tables contradicts
@@ -208,6 +219,14 @@ results close to where they were and moves a minority a long way, and in a few c
 higher than the leaky one, which is what should be expected when a step fitted on the whole dataset dilutes a
 training-set-specific advantage rather than manufacturing one. Reporting only the cases that fell would
 misrepresent the distribution, and we report all three directions by the same standard.
+
+The correction is also not the only reason a published number can be optimistic, and in at least one rebuilt
+paper it is not the main one. That paper reports the mean of its per-dataset areas under the ROC curve across
+eight validation series, four of which are either the training series itself or series of ten to fourteen
+arrays that every candidate model classifies perfectly. Rebuilt faithfully, its best model reaches
+0.997 by that statistic and 0.943 when the same samples are pooled into one curve: a gap of
+5.4 points, produced by the choice of how to aggregate and larger than either of the two leaks we then
+measured in it. An audit of fit scope alone would have passed over it.
 
 Three consequences follow for practice. First, the order of operations belongs in the Methods section as
 explicitly as the model and the metric: a large part of the ambiguity we met was not disagreement about what is

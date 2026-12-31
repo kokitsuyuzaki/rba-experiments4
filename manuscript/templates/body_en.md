@@ -170,6 +170,17 @@ in the measurement-group direction and are exactly invariant under exchanging th
 as a structural result rather than substituting a different method, and it is excluded from the quantitative
 summary above.
 
+One case shows that the size of a preprocessing leak depends on whether the evaluation split is otherwise
+honest. In a county-level epidemiological regression, feature elimination is run on all 3,141 counties before
+the folds are cut. Under the random folds the paper reports, correcting that changes the error by
+{{split_random_delta}} ({{split_random_lo}} to {{split_random_hi}}) — nothing. Under folds that hold out whole
+states, so that no county is predicted from its own neighbours, the same correction costs
+{{split_spatial_delta}} ({{split_spatial_lo}} to {{split_spatial_hi}}), about {{split_ratio}} times as much and
+an interval clear of zero. The two leaks are not additive but substitutive: where the split already lets
+neighbouring counties inform each other, confining the elimination step removes information the model can still
+obtain another way, and the correction appears free. Repairing one leak can therefore reveal another rather
+than reduce the total, which is a reason to report the evaluation split alongside the fit scope.
+
 A second case runs the other way. In a multi-site neuroimaging benchmark, harmonisation fitted across all sites
 before the split is stated by the authors themselves as a limitation, and correcting it raises accuracy rather
 than lowering it: the scanning site alone predicts diagnosis at 0.72 in that cohort, so the more completely the
@@ -208,6 +219,14 @@ results close to where they were and moves a minority a long way, and in a few c
 higher than the leaky one, which is what should be expected when a step fitted on the whole dataset dilutes a
 training-set-specific advantage rather than manufacturing one. Reporting only the cases that fell would
 misrepresent the distribution, and we report all three directions by the same standard.
+
+The correction is also not the only reason a published number can be optimistic, and in at least one rebuilt
+paper it is not the main one. That paper reports the mean of its per-dataset areas under the ROC curve across
+eight validation series, four of which are either the training series itself or series of ten to fourteen
+arrays that every candidate model classifies perfectly. Rebuilt faithfully, its best model reaches
+{{agg_mean}} by that statistic and {{agg_pooled}} when the same samples are pooled into one curve: a gap of
+{{agg_gap}} points, produced by the choice of how to aggregate and larger than either of the two leaks we then
+measured in it. An audit of fit scope alone would have passed over it.
 
 Three consequences follow for practice. First, the order of operations belongs in the Methods section as
 explicitly as the model and the metric: a large part of the ambiguity we met was not disagreement about what is
