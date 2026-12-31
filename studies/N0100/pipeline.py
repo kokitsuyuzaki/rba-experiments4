@@ -21,10 +21,13 @@ Two fitted steps precede the behavioural clock.
 
    a non-negative least-squares problem in 45 unknowns against the 14,400-row Khatri-Rao product of the two
    fixed factors. The authors' decomposition is non-negative, so the loadings are solved by non-negative
-   least squares, not by ordinary least squares: `rba4.steps.CP` would return the unconstrained solution, whose
-   negative loadings are outside the model's own parameter space. The solver is the same HALS coordinate
-   descent that tensortools uses for this factor update, invoked through `tensortools.ncp_hals` with
-   `skip_modes=[1, 2]`, so the held-out and the fitted samples get their loadings from identical code.
+   least squares, not by ordinary least squares: `rba4.steps.CP` extends a decomposition with
+   `np.linalg.lstsq`, which here would return the unconstrained solution, whose negative loadings are outside
+   the model's own parameter space (`tests/test_N0100.py` builds a case where it does). `_hals_loadings` is the
+   same HALS coordinate-descent update that `tensortools.ncp_hals` applies to this factor while the other two
+   are held fixed; it was checked against `scipy.optimize.nnls` on random problems of this shape and agrees to
+   within 7e-3 in the loadings and 2e-6 in relative residual, while being fast enough to run on all 17,747
+   fish-days.
 
    The fitted samples are re-solved the same way, so that the only difference between a training row and a
    held-out row is whether it was in the fit at all.

@@ -71,7 +71,8 @@ pipeline:
 primary:
   task: estimating the age in days of a killifish from one day's 45 TCA age factors
   model: random forest regressor (the behavioural clock)
-  metric: Pearson correlation between estimated and true age
+  metric: pearson
+  metric_as_reported: Pearson correlation coefficient (R) between estimated and true age
   published_value: 0.94
   published_claim: "The age estimated by this model was found to correlate strongly with true age [Pearson correlation coefficient (R) = 0.94; Fig. 4B], with a median absolute error (MAE) of only 12 days across ages."
   claim_type: accuracy_level

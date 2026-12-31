@@ -1,0 +1,9 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0424	TCGA-STAD.star_tpm.tsv.gz	https://gdc.xenahubs.net/download/TCGA-STAD.star_tpm.tsv.gz	0		2026-12-31T04:40:11+00:00	FAILED
+N0424	TCGA-STAD.survival.tsv	https://gdc.xenahubs.net/download/TCGA-STAD.survival.tsv	0		2026-12-31T04:40:11+00:00	FAILED
+N0424	TCGA-ESCA.star_tpm.tsv.gz	https://gdc.xenahubs.net/download/TCGA-ESCA.star_tpm.tsv.gz	0		2026-12-31T04:40:11+00:00	FAILED
+N0424	TCGA-ESCA.survival.tsv	https://gdc.xenahubs.net/download/TCGA-ESCA.survival.tsv	0		2026-12-31T04:40:27+00:00	FAILED
+N0424	TCGA-COAD.star_tpm.tsv.gz	https://gdc.xenahubs.net/download/TCGA-COAD.star_tpm.tsv.gz	0		2026-12-31T04:40:27+00:00	FAILED
+N0424	TCGA-COAD.survival.tsv	https://gdc.xenahubs.net/download/TCGA-COAD.survival.tsv	0		2026-12-31T04:40:27+00:00	FAILED
+N0424	TCGA-READ.star_tpm.tsv.gz	https://gdc.xenahubs.net/download/TCGA-READ.star_tpm.tsv.gz	0		2026-12-31T04:40:43+00:00	FAILED
+N0424	TCGA-READ.survival.tsv	https://gdc.xenahubs.net/download/TCGA-READ.survival.tsv	0		2026-12-31T04:40:43+00:00	FAILED

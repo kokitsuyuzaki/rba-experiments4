@@ -218,7 +218,7 @@ recording is the mechanism rather than the rate: a method can lose its place in 
 accuracy of every method in it moves very little, because what the correction removes is shared across methods
 unevenly. Every metric of every such paper is in Supplementary Table S8. Figure 5a and 5b show where each method lands and what happens to the margin at the
 top. The verdict on each paper's own stated conclusion is adjudicated separately, by criteria fixed before the
-results were seen and applied in the order the plan sets. 18 of the 27 papers
+results were seen and applied in the order the plan sets. 19 of the 27 papers
 with a representative comparison have been adjudicated so far: 10 Maintained,
 5 Inconclusive and 1 Attenuated, with Figure 5d showing the
 distribution. Reapplying the rule mechanically to the aggregated tables contradicts
@@ -227,6 +227,19 @@ paired interval, which the tables do not carry and which the rule applies before
 paper's own record gives that interval. The remaining papers are not yet adjudicated, and a Maintained verdict
 concerns predictive performance alone, not the whole of a paper's biological finding. Figure 6 shows the full ladder of conditions for representative papers, one per kind of leaking step
 together with the largest and the smallest change observed.
+
+Two reversals are worth stating in full, because they show the two different ways a conclusion can fail. In a
+paediatric brain-tumour survival study, the claim is that a gene-expression signature improves on a clinical
+baseline. The gene screen is run on the whole cohort, which the authors disclose. In their order the signature
+reaches a concordance index of 0.735 against the baseline's 0.658, an advantage of +0.076
+(+0.009 to +0.143); with the screen confined to each training fold it reaches 0.624, which is
+-0.034 (-0.107 to +0.029) against the same baseline — nominally worse, with an interval
+covering zero, and the integrated Brier score agrees. The whole of the claimed advantage over routine clinical
+variables is the screen. In a multi-omics benchmarking study the failure is of a different kind: the authors
+exclude one cohort after seeing its results, saying so themselves and calling it a delicate thing to do.
+Restoring it leaves the method ordering intact — their method still ranks first — but the adjusted p-value
+supporting its advantage moves from 0.031 to 0.330 and the interval of the mean difference comes to include
+zero. The ranking survives; the evidence for it does not.
 
 ## Discussion
 

@@ -1,0 +1,5 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0417	README.txt.txt	https://zenodo.org/api/records/21415059/files/README.txt.txt/content	12732	afed3e82c6f36a31eac233faada8bcccf8453ed4553f1b78c964cb027ec5dfc3	2026-12-31T04:36:23+00:00	ok
+N0417	preprocess_data.m	https://zenodo.org/api/records/21415059/files/preprocess_data.m/content	7759	851440866d576097a600cde867364b35ac21e0d5e8c37fdc97fdcbedd75d4e2a	2026-12-31T04:36:23+00:00	ok
+N0417	S2.mat	https://zenodo.org/api/records/21415059/files/S2.mat/content	299650950	4d941a549e5630726a5e055cea6b586b60df9634c7361133091b623b6147362b	2026-12-31T04:40:05+00:00	ok
+N0417	S1.mat	https://zenodo.org/api/records/21415059/files/S1.mat/content	299223858	9b9e2e2e7da112b1d0a3991b65aeec8f2b198817e235f19dd4c580500b24570a	2026-12-31T04:41:08+00:00	ok

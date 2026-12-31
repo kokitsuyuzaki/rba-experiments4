@@ -27,6 +27,13 @@ def text_of(path: Path) -> str:
     return path.read_text()
 
 
+def normalise(text: str) -> str:
+    """Typesetting turns a hyphen into a minus sign or a dash, so compare on one spelling of each."""
+    for ch in "\u2212\u2010\u2011\u2012\u2013\u2014":
+        text = text.replace(ch, "-")
+    return text.replace("\u00a0", " ")
+
+
 def recompute() -> dict:
     """Derive the headline values straight from the per-study result files.
 
@@ -73,7 +80,7 @@ def main() -> int:
     if stale:
         print(f"numbers.json is older than {len(stale)} table(s): {', '.join(stale[:6])}")
         return 1
-    targets = {p.name: text_of(p) for p in [M / "manuscript.md", M / "manuscript_jp.md",
+    targets = {p.name: normalise(text_of(p)) for p in [M / "manuscript.md", M / "manuscript_jp.md",
                                             M / "manuscript.docx", M / "manuscript_jp.docx",
                                             M / "manuscript.pdf", M / "manuscript_jp.pdf"] if p.exists()}
     if not targets:

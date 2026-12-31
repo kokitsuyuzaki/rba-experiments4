@@ -1,0 +1,5 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0389	TCGA-THCA.star_counts.tsv.gz	https://gdc.xenahubs.net/download/TCGA-THCA.star_counts.tsv.gz	0		2026-12-31T04:38:59+00:00	FAILED
+N0389	TCGA-THCA.survival.tsv	https://gdc.xenahubs.net/download/TCGA-THCA.survival.tsv	0		2026-12-31T04:38:59+00:00	FAILED
+N0389	TCGA-THCA.clinical.tsv.gz	https://gdc.xenahubs.net/download/TCGA-THCA.clinical.tsv.gz	0		2026-12-31T04:38:59+00:00	FAILED
+N0389	GSE60542_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE60nnn/GSE60542/matrix/GSE60542_series_matrix.txt.gz	27530495	2d7496200a412c7b5358b4b65296d531de8f73cfad17a86fc9b04ac1174e9846	2026-12-31T04:39:00+00:00	ok

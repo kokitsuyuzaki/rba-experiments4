@@ -5,7 +5,7 @@
  "papers_held_out": [
   {
    "study_id": "P0417",
-   "reason": "no A and B predictions to compare"
+   "reason": "the leaking step here is the exclusion of a whole cohort after its results were seen, so condition A covers 20 cohorts and condition B covers 21. The two arms are therefore not scored on the same patients, by construction rather than by any defect of the comparison, and this paper is reported on its own instead of entering the pooled per-paper statistics."
   },
   {
    "study_id": "P1221",
@@ -265,7 +265,7 @@
   {
    "subset": "reproduced only",
    "note": "papers whose published value was reproduced",
-   "n": 13,
+   "n": 14,
    "by_family": [
     {
      "family": "accuracy",
@@ -279,8 +279,8 @@
     },
     {
      "family": "cindex",
-     "n": 1,
-     "median": 0.0146736
+     "n": 2,
+     "median": 0.0627678
     }
    ]
   }
@@ -613,7 +613,7 @@
     "winner_changes": false
    }
   ],
-  "n_recorded": 18
+  "n_recorded": 19
  },
  "reproduction": {
   "n_with_results": 29,
