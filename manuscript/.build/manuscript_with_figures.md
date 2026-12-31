@@ -29,7 +29,10 @@ method changes for 2, but every reversal comes from 2 of those papers,
 so this is an observation and not yet an estimate. The effect is therefore neither universal nor negligible, and its size is a
 property of the individual analysis rather than of the leakage path alone — which is the reason it cannot be
 anticipated, and why the finding that most numbers moved little is not an argument for leaving the steps
-outside the folds. What moves is more often a conclusion than a number. This is an interim report: the audit
+outside the folds. What moves is more often a conclusion than a number. What decided the size of the movement
+was not how many samples a fitted step saw but **whether it was allowed to see the outcome**: the largest
+single-step effect, 41.5 points, belongs to a batch correction given the labels in its design
+matrix, while the largest effect of any step fitted on the inputs alone is 4.2 points. This is an interim report: the audit
 continues, and every number here is regenerated from the deposited tables.
 
 ## Background
@@ -384,7 +387,7 @@ assumed that every correction lowers a number would have drawn the wrong conclus
 
 ### Whether the conclusions survive
 
-![Whether the comparisons survive. (a) The rank of each method under the published order against its rank when corrected, for the papers that put several methods on the same data and metric; points are jittered. (b) The margin between the best method and the runner-up before and after correction, with papers whose winner changes drawn in red. (c) The share of method pairs whose order swaps, and the share of papers whose best method changes. (d) The verdict on each paper's own stated conclusion, by criteria fixed before the results were seen; the panel is empty until that adjudication is complete.](/home/ubuntu/rba-experiments4/manuscript/figures/fig5.png){width=100%}
+![Whether the comparisons survive. (a) The rank of each method under the published order against its rank when corrected, for the papers that put several methods on the same data and metric; points are jittered. (b) The margin between the best method and the runner-up before and after correction, with papers whose winner changes drawn in red. (c) The share of method pairs whose order swaps, and the share of papers whose best method changes. (d) The verdict on each paper's own stated conclusion, by criteria fixed before the results were seen, over the papers whose two arms are scored on the same samples. The five categories are: Maintained, the paper's stated conclusion survives the correction; Attenuated, it survives but the advantage it rests on is at least halved or falls by five points or more; Reversed, it does not survive — a comparator overtakes the proposed method, or the published arm was above chance and the corrected arm's interval is not; Inconclusive, the comparison cannot settle it, because the reproduction of the published analysis failed or the interval is wider than twenty points and contains zero; Not assessable, the paper's claim is not a prediction measurement these conditions can score. The categories are applied in that order, and each paper's verdict names the clause it was reached by. A verdict of Maintained is a verdict on predictive performance, not on the paper's biological findings as a whole.](/home/ubuntu/rba-experiments4/manuscript/figures/fig5.png){width=100%}
 
 ![Representative papers in full. Each panel shows one paper's whole ladder of conditions for its primary comparison: the published order, the conditions that correct exactly one step (C), the conditions that leave exactly one step leaking (K), and the fully corrected analysis. The first panels are chosen by the kind of leaking step and not by how far the number moved; the last two are the largest and the smallest change observed. Papers are named by the identifier this audit assigns them; Supplementary Table S4 gives the digital object identifier, title and journal of each.](/home/ubuntu/rba-experiments4/manuscript/figures/fig6.png){width=100%}
 

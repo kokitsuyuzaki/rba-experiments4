@@ -11,8 +11,8 @@ aggregated tables can be built without per-paper special cases.
 | A0 | the authors' analysis reproduced as closely as their code, environment and split allow, including evaluation on synthetic samples where they did so |
 | A | the authors' order of operations, on the outer folds, seeds and evaluation samples shared with B |
 | B | every step that learns from data fitted inside the training part of each outer fold |
-| C_\<step\> | exactly one step leaks; the rest are corrected |
-| K_\<step\> | exactly one step is corrected; the rest leak |
+| C_\<step\> | exactly one step is **corrected**; every other leaking step is left as published ("C" for corrected) |
+| K_\<step\> | exactly one step is **left leaking**; every other step is corrected ("K" for kept) |
 | D | a simple baseline, added where the paper's claim rests on a comparison |
 
 A and B are generated from one specification of the pipeline, so that they cannot drift apart: the evaluation

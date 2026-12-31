@@ -29,7 +29,10 @@ method changes for {{rank_winner_changes}}, but every reversal comes from {{rank
 so this is an observation and not yet an estimate. The effect is therefore neither universal nor negligible, and its size is a
 property of the individual analysis rather than of the leakage path alone — which is the reason it cannot be
 anticipated, and why the finding that most numbers moved little is not an argument for leaving the steps
-outside the folds. What moves is more often a conclusion than a number. This is an interim report: the audit
+outside the folds. What moves is more often a conclusion than a number. What decided the size of the movement
+was not how many samples a fitted step saw but **whether it was allowed to see the outcome**: the largest
+single-step effect, {{sees_labels_max}} points, belongs to a batch correction given the labels in its design
+matrix, while the largest effect of any step fitted on the inputs alone is {{sees_inputs_max}} points. This is an interim report: the audit
 continues, and every number here is regenerated from the deposited tables.
 
 ## Background

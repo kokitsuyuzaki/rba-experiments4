@@ -5,9 +5,7 @@ import numpy as np, pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import matplotlib.pyplot as plt
 from style import setup, save, PALETTE
-from common import ablation, performance, studies, FIG, MULTI, pp, annotate_n
-
-SUPERVISED = {"supervised selection", "model selection"}
+from common import ablation, performance, primary, studies, FIG, MULTI, pp, annotate_n, sees_labels
 
 
 def main():
@@ -23,7 +21,14 @@ def main():
     # to B is that step's own contribution; conditions that move several steps are left out here
     c = a[(a.kind == "one step leaking") & (~a.family.isin(MULTI))].dropna(subset=["delta_to_B"])
     c = c[c.metric_family.isin(["accuracy", "auroc", "cindex", "correlation"])]   # bounded, higher is better
-    c = c.assign(points=c.delta_to_B * 100)
+    # The same population the per-step numbers in the text are taken from: one comparison per paper, at the
+    # paper's own primary metric, with the "other" family excluded. Plotting every metric instead would show a
+    # much wider spread than the maxima the text quotes, and the panel would appear to refute its own section.
+    c = c[c.family != "other"]
+    prim = primary()[["study_id", "dataset", "metric"]].drop_duplicates()
+    c = c.merge(prim, on=["study_id", "dataset", "metric"], how="inner")
+    c = c.assign(points=c.delta_to_B * 100,
+                 step=c.condition.str.replace("^K_", "", regex=True))
     fig, ax = plt.subplot_mosaic([["step", "sup"], ["heat", "count"]], figsize=(7.2, 6.4))
 
     # (a) the effect of each leaking step on its own
@@ -48,7 +53,12 @@ def main():
     annotate_n(ax["step"], c.study_id.nunique(), where=(0.02, 0.02))
 
     # (b) steps that see the labels against steps that see only the inputs
-    c = c.assign(uses_labels=np.where(c.family.isin(SUPERVISED), "uses the labels", "inputs only"))
+    # The split is by whether the fitted step was allowed to see the OUTCOME of the samples it was fitted on,
+    # which is not the same as its step family: a batch correction given the labels in its design matrix sees
+    # them, and the two largest effects in this audit are of exactly that kind. sees_labels() carries the
+    # evidence for each such pair, and this panel must use it or it contradicts the section it illustrates.
+    c = c.assign(uses_labels=["uses the labels" if sees_labels(r.study_id, r.step, r.family) else "inputs only"
+                              for r in c.itertuples()])
     for i, (lab, g) in enumerate(c.groupby("uses_labels")):
         v = list(g.points)
         ax["sup"].scatter(v, np.full(len(v), i) + np.random.default_rng(2).normal(0, 0.06, len(v)), s=14, alpha=0.8)

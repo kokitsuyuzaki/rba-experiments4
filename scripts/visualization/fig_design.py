@@ -14,7 +14,7 @@ LIT = ROOT / "literature"
 def flow(ax):
     """The selection cascade, with the count that survives each stage."""
     nums = json.loads((ROOT / "manuscript/numbers_all.json").read_text())
-    stages = [("records retrieved", nums["n_hits"]), ("unique, after type filter", nums["n_search"]),
+    stages = [("hits reported by the searches", nums["n_hits"]), ("unique, after type filter", nums["n_search"]),
               ("full text obtained", nums["n_fulltext"]), ("flagged by the screen", nums["n_screened_flagged"]),
               ("read in full", nums["n_triaged"]), ("eligible", nums["n_eligible"]),
               ("rebuilt and evaluated", nums["n_reanalysed"])]

@@ -48,7 +48,15 @@ rank when corrected, for the papers that put several methods on the same data an
 (b) The margin between the best method and the runner-up before and after correction, with papers whose winner
 changes drawn in red. (c) The share of method pairs whose order swaps, and the share of papers whose best
 method changes. (d) The verdict on each paper's own stated conclusion, by criteria fixed before the results
-were seen; the panel is empty until that adjudication is complete.
+were seen, over the papers whose two arms are scored on the same samples. The five categories are:
+**Maintained**, the paper's stated conclusion survives the correction; **Attenuated**, it survives but the
+advantage it rests on is at least halved or falls by five points or more; **Reversed**, it does not survive —
+a comparator overtakes the proposed method, or the published arm was above chance and the corrected arm's
+interval is not; **Inconclusive**, the comparison cannot settle it, because the reproduction of the published
+analysis failed or the interval is wider than twenty points and contains zero; **Not assessable**, the paper's
+claim is not a prediction measurement these conditions can score. The categories are applied in that order,
+and each paper's verdict names the clause it was reached by. A verdict of Maintained is a verdict on predictive
+performance, not on the paper's biological findings as a whole.
 
 ---
 

@@ -80,6 +80,12 @@ def main():
 
     # (d) the verdict on each paper's own conclusion, by the criteria fixed before the results
     meta = studies()
+    # the same papers the text counts: those whose two arms are scored on the same samples and are therefore
+    # in the pooled summary. A paper held out of the summary has a verdict but no place in this denominator.
+    if "in_summary" in meta:
+        meta = meta[meta.in_summary.astype(str).str.lower() != "false"]
+    if "has_results" in meta:      # a verdict recorded before the runs finish is not yet a counted paper
+        meta = meta[meta.has_results.astype(str).str.lower() == "true"]
     col = "conclusion_verdict"
     if col in meta and meta[col].notna().any():
         counts = meta[col].str.lower().value_counts()
