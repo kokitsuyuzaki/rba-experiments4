@@ -98,9 +98,19 @@ class EnsembleChoice(BaseEstimator, ClassifierMixin):
         return self.classes_[self.est_.predict(np.asarray(X, float))]
 
     def predict_proba(self, X):
-        if not hasattr(self.est_, "predict_proba"):
-            raise AttributeError("hard voting has no probability")
-        return self.est_.predict_proba(np.asarray(X, float))
+        """A class score for every estimator, so that one metrics contract covers all six.
+
+        Hard voting has no probability of its own; its score here is the share of the three base classifiers
+        that voted for each class, which is the only ranking that estimator defines. Accuracy, which is the
+        paper's metric, does not depend on it; the AUROC recorded beside accuracy for hard voting is
+        therefore coarser than for the others and `notes.md` says so.
+        """
+        X = np.asarray(X, float)
+        if hasattr(self.est_, "predict_proba"):
+            return self.est_.predict_proba(X)
+        votes = np.asarray(self.est_.transform(X))          # (n_samples, n_base) of predicted class indices
+        k = len(self.classes_)
+        return np.stack([(votes == j).mean(1) for j in range(k)], axis=1)
 
 
 class OverSampler(BaseEstimator):

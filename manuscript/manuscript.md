@@ -117,6 +117,17 @@ Supplementary Table S4 and the paper is reported on its own below. Availability 
 set is therefore purposive: it supports statements about how much the numbers move in the analyses we could
 rebuild, and not an estimate of how common leakage is in the literature.
 
+One further criterion shaped the set and is stated here because an unrecorded exclusion is indistinguishable
+from a convenient one. Where an eligible paper would have been one more instance of the combination that already
+dominates the queue — batch correction, a univariate screen and a penalised Cox model on bulk transcriptomics from
+TCGA or GEO, which is what most of the queue already holds — it was held back in favour of a paper bringing a
+field or a mechanism the audit had not yet covered. Three eligible papers are currently held on that ground
+and are listed as such; none was held on the size of the effect we expected, which is never a selection
+criterion anywhere in this work, and each remains available if that cell needs filling. The effect of the
+criterion is to make the set broader than a purely opportunistic one and, for the same reason, less
+representative of what the literature's most common analysis looks like — bulk transcriptomics is over half of
+the eligible records and under half of what was rebuilt.
+
 ### How far the headline numbers move
 
 <!-- FIGURE 2 -->

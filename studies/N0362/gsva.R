@@ -91,20 +91,23 @@ if (mode == "all") {
   # 1. with every column in the fit, the pipeline must equal gsva() exactly
   a <- gsva_fit_on(Ms, gsc2, colnames(Ms))
   b <- as.matrix(gsva(gsvaParam(Ms, gsc2, minSize = 5, kcdf = "Gaussian"), verbose = FALSE))
-  cat(sprintf("fit on all columns reproduces gsva(): max |diff| = %.3g over %d x %d\n",
-              max(abs(a - b[rownames(a), colnames(a)])), nrow(a), ncol(a)))
+  p1 <- intersect(rownames(a), rownames(b))
+  cat(sprintf("fit on all columns reproduces gsva(): max |diff| = %.3g over %d pathways x %d samples\n",
+              max(abs(a[p1, ] - b[p1, colnames(a)])), length(p1), ncol(a)))
   # 2. the out-of-sample extension must return the training samples' own scores
   c_ <- gsva_fit_on(Ms, gsc2, tr)
   d_ <- as.matrix(gsva(gsvaParam(Ms[, tr], gsc2, minSize = 5, kcdf = "Gaussian"), verbose = FALSE))
-  cat(sprintf("training samples recovered through the training-fitted CDF: max |diff| = %.3g\n",
-              max(abs(c_[rownames(d_), tr] - d_))))
+  p2 <- intersect(rownames(c_), rownames(d_))
+  cat(sprintf("training samples recovered through the training-fitted CDF: max |diff| = %.3g over %d pathways x %d training samples\n",
+              max(abs(c_[p2, tr] - d_[p2, tr])), length(p2), length(tr)))
   # 3. a held-out cell line's score must not depend on the other held-out cell lines
   te <- setdiff(colnames(Ms), tr)
   Mp <- Ms; Mp[, te[-1]] <- Mp[, te[-1]] + 5.0
   e_ <- gsva_fit_on(Mp, gsc2, tr)
-  cat(sprintf("perturbing the other held-out cell lines moves the first one's scores by: %.3g (A moves by %.3g)\n",
-              max(abs(e_[, te[1]] - c_[, te[1]])),
-              max(abs(as.matrix(gsva(gsvaParam(Mp, gsc2, minSize = 5, kcdf = "Gaussian"), verbose = FALSE))[, te[1]] - b[, te[1]]))))
+  bp <- as.matrix(gsva(gsvaParam(Mp, gsc2, minSize = 5, kcdf = "Gaussian"), verbose = FALSE))
+  p3 <- intersect(rownames(bp), rownames(a))
+  cat(sprintf("perturbing the other held-out cell lines moves the first one's scores by %.3g under B, %.3g under A\n",
+              max(abs(e_[p3, te[1]] - c_[p3, te[1]])), max(abs(bp[p3, te[1]] - b[p3, te[1]]))))
 } else {
   stop("mode must be all, train or check")
 }

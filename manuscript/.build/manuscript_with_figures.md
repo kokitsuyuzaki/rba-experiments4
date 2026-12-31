@@ -117,6 +117,17 @@ Supplementary Table S4 and the paper is reported on its own below. Availability 
 set is therefore purposive: it supports statements about how much the numbers move in the analyses we could
 rebuild, and not an estimate of how common leakage is in the literature.
 
+One further criterion shaped the set and is stated here because an unrecorded exclusion is indistinguishable
+from a convenient one. Where an eligible paper would have been one more instance of the combination that already
+dominates the queue — batch correction, a univariate screen and a penalised Cox model on bulk transcriptomics from
+TCGA or GEO, which is what most of the queue already holds — it was held back in favour of a paper bringing a
+field or a mechanism the audit had not yet covered. Three eligible papers are currently held on that ground
+and are listed as such; none was held on the size of the effect we expected, which is never a selection
+criterion anywhere in this work, and each remains available if that cell needs filling. The effect of the
+criterion is to make the set broader than a purely opportunistic one and, for the same reason, less
+representative of what the literature's most common analysis looks like — bulk transcriptomics is over half of
+the eligible records and under half of what was rebuilt.
+
 ### How far the headline numbers move
 
 ![What correcting the leakage does. (a) Each paper's primary comparison, with the value under the published order of operations on the horizontal axis and the value when every fitted step is confined to the training folds on the vertical axis; the dashed line is equality, and the colour gives the metric family. (b) The difference A − B, separately for each metric family; the vertical tick is the median. Positive means the corrected run performed worse. (c) The same papers as segments running from the leaky value to the corrected value, coloured by direction. (d) The share of papers that dropped, held or improved, at the pre-specified unchanged band of two percentage points and at the one- and five-point sensitivity analyses.](/home/ubuntu/rba-experiments4/manuscript/figures/fig2.png){width=100%}
