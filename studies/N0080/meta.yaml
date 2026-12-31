@@ -48,5 +48,39 @@ primary:
   published_claim: "Its apparent C-index of 0.752 fell to 0.655 under fully nested cross-validation and 0.671 after bootstrap correction"
   claim_type: discrimination_level
 reproduction:
-  fidelity: ""
-  note: "to be filled in after the pipeline is written"
+  fidelity: F1
+  verdict: reproduced
+  a0_value: 0.7522927449378007
+  a0_note: >-
+    A0 is the apparent estimate: no split at all, every step fitted on all 290 patients and scored on
+    them. It reproduces the authors' released value 0.7522927449378007 to all sixteen digits and the
+    published 0.752 exactly. Condition A - the paper's order of operations with the penalised fit
+    refitted in each training fold - reproduces their Arm P, 0.6639817880077683, also to sixteen digits;
+    the paper reports that scheme as 0.665 +- 0.098 in section 2.3. Condition B reproduces their fully
+    nested Arm N1 (0.6552) to within 0.28 pp, the residual being this audit's nine-point lambda grid in
+    place of glmnet's own data-dependent path. Independent anchors: the univariate Cox screen matches
+    Supplementary Table S10 for all 187 genes (largest hazard-ratio difference 5.1e-5, largest log10 P
+    difference 2.6e-4, 187/187 selection agreement, 28 selected in both), and the LASSO at lambda 0.070
+    selects exactly the published seven-gene signature, with 13 genes at 0.045 and 2 at 0.10 as stated.
+  note: >-
+    Run as a positive control on the audit machinery, not as a contributed finding. The condition set
+    maps onto the authors' own arms as A0 = apparent, A = their Arm P (the "simpler scheme" of section
+    2.3), B = their Arm N1 (fully nested); condition A is therefore not expected to equal the apparent
+    value, because the plan always refits the estimator inside the fold. Two deviations: the released
+    scripts carry absolute Windows paths and are transcribed into pipeline.py rather than executed, and
+    the candidate gene list is taken from Supplementary Table S1 because VMRGs_genecards.csv is not
+    redistributed in the archive. Five repeats of ten-fold cross validation rather than twenty, under
+    plan section 6: one inner-lambda condition takes about 2000 s a seed.
+  a_value: 0.6601
+  b_value: 0.6454
+  delta: 0.0147
+  delta_ci: [-0.0436, 0.0709]
+  conclusion: maintained
+  positive_control: true
+  step_attribution: >-
+    of the 1.47 pp between A and B, the L1 univariate Cox screen carries 1.21 pp (C_screen 0.6480,
+    K_screen 0.6534; screening inside the fold also widens the candidate set from a fixed 28 to a median
+    of 30), the L6 penalty choice 0.64 pp (C_lam 0.6537, K_lam 0.6479, and inner selection cuts the
+    spread of the fold means across seeds from 0.0247 to 0.0085), and the L2 gene-wise z-score 0.04 pp
+    (C_zscore 0.6597, K_zscore 0.6457). The optimism of this analysis is almost all in A0 - A = 8.8 pp,
+    which the authors measured and published themselves.

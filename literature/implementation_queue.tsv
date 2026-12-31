@@ -19,3 +19,18 @@ N0163	queued		univariate Cox and LASSO on all cases; no performance value outsid
 N0212	queued		per-cancer centring, scaling and power transform before the split; data not yet fetched
 N0218	queued		variance-stabilising transform and variance filter outside the nested CV; needs requantification
 N0229	queued		variance filter over all 9,075 tumours
+N0286	queued		rebuild ComBat, limma and the three selectors inside the 7:3 training half; four GEO series fetched
+N0297	queued		ComBat, limma and WGCNA refitted per LOOCV fold on the 74 merged IPAH samples; GSE130391 as the external anchor
+N0300	queued		irlncRNA co-expression pairing rebuilt from the 225-sample training half only
+N0312	queued		MICE imputation moved inside the outer loop of the 5x5 nested CV; Zenodo deposit needs numbers-parser
+N0315	queued		z-score scaler and PCA fitted per outer fold, plus subject-wise instead of record-wise windows
+N0334	queued		sva batch correction and the univariate Cox screen refitted per fold; model chosen on training folds only
+N0335	queued		consensus DEG set rederived inside each stratified 5-fold training split
+N0338	queued		report the whole accuracy-versus-feature-count curve instead of its maximum; isolates L6 alone
+N0341	queued		drift/age/sex residualisation and the five imputations refitted inside each leave-one-out fold
+N0342	queued		elastic-net selection and feature count chosen inside the LOOCV; feature table may need rebuilding from the MAF
+N0344	queued		ComBat, DEG and WGCNA refitted per fold; winner of the 113 combinations chosen on training folds
+N0346	queued		probe 'reliably detected' filter recomputed from the training datasets only
+N0348	queued		per-platform quantile normalisation and XPN harmonisation refitted per fold; 8 of 10 series fetched
+N0350	queued		compare the published 1-level 91% against its own nested 88% and refit the ANOVA filter per fold
+N0354	queued		edgeR and the univariate Cox screen rerun inside the 271-sample training split

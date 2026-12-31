@@ -49,12 +49,15 @@ pipeline:
   model: "Lasso, logistic regression, Random Forest, SVM"
   cv: "holdout 80/20"
 primary:
-  task: "endocrine hypertension vs primary hypertension"
-  model: "Lasso, logistic regression, Random Forest, SVM"
-  metric: "balanced accuracy"
+  task: "endocrine hypertension (CS, PA or PPGL) versus primary hypertension"
+  model: "logistic regression"
+  metric: "balanced_accuracy"
   published_value: 0.74
-  published_claim: "balanced accuracy of 0.74 for logistic regression"
+  published_claim: "balanced accuracy against PHT reached 0.95 for CS using SVM, 0.88 for PA using Lasso, 0.83 for PPGL using RF, and 0.74 for EHT using LR"
   claim_type: metric_value
+  cv_type: holdout
+  published_value_note: "the abstract gives the range over the four classifiers for EHT as 0.55 to 0.74, so 0.74 is the best of four on a single 20 percent validation set; logistic regression is the method the text attributes it to and is therefore the one reproduced here"
+  baseline: "age and sex, the only other variables Table S5 provides (condition D)"
 reproduction:
   fidelity: ""
   note: "not yet reproduced; triage only"

@@ -63,7 +63,12 @@ Two recent studies come close. One applied a global-versus-nested comparison acr
 found that over-sampling before the split inflated the area under the ROC curve substantially [@garciahidalgo2026];
 another inspected the code of thirty-two drug-response methods and found leakage in most of them [@asiaee2026].
 Neither rebuilt the original analyses from the original deposited data to ask what the published claims become.
-That is what we do here. The contribution is the design — reproduce first, then correct one step at a time, on
+A third kind of precedent exists and should be named: authors who correct their own earlier analysis. One
+rectal-cancer transcriptomic study states that its prior version contained exactly this leakage and presents
+itself as a corrective reanalysis, though it does not report the uncorrected arm beside the corrected one
+[@mirghayed2026]. Its corrected pooled out-of-fold area under the ROC curve is 0.987, which is a reminder that
+removing leakage does not always lower a number much. That is what we do here, across papers rather than within
+one. The contribution is the design — reproduce first, then correct one step at a time, on
 each paper's own data with its own metric — rather than the number of papers, and nothing in this report should
 be read as the first demonstration that the mechanism exists.
 

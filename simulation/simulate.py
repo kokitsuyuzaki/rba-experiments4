@@ -96,7 +96,7 @@ def main():
     reps = int(os.environ.get("SIM_REPS", "100"))
     jobs = settings(reps)
     print("settings:", len({j[:-1] for j in jobs}), "runs:", len(jobs), flush=True)
-    res = Parallel(30, verbose=2, batch_size=8)(delayed(one)(*j) for j in jobs)
+    res = Parallel(int(os.environ.get("SIM_JOBS", "30")), verbose=2, batch_size=8)(delayed(one)(*j) for j in jobs)
     df = pd.DataFrame([r for g in res for r in g])
     out = ROOT / "results/tables"; out.mkdir(parents=True, exist_ok=True)
     df.to_csv(out / "simulation_runs.tsv.gz", sep="\t", index=False, float_format="%.6g")

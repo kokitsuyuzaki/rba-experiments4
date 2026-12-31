@@ -1,0 +1,10 @@
+{
+ "n_genes": 187,
+ "max_abs_hr_difference": 5.0668091833960816e-05,
+ "max_abs_log10_p_difference": 0.0002646749618822053,
+ "selection_agreement": "187/187",
+ "n_selected_here": 28,
+ "n_selected_table_s10": 28,
+ "worst_gene": "FGF2",
+ "note": "Table S10 reports the hazard ratio and P value of the univariate Cox model of each vasculogenic-mimicry gene on the z-scored TCGA-CESC expression matrix"
+}

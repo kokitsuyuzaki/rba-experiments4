@@ -179,6 +179,18 @@ N0051	TCGA-LIHC (n=344)	five-PR-lncRNA Cox risk score	auroc_1y	auroc	0.677424	0.
 N0051	TCGA-LIHC (n=344)	five-PR-lncRNA Cox risk score	auroc_3y	auroc	0.62607	0.628554	-0.0024845	20	0
 N0051	TCGA-LIHC (n=344)	five-PR-lncRNA Cox risk score	auroc_5y	auroc	0.599641	0.571817	0.027824	20	0
 N0051	TCGA-LIHC (n=344)	five-PR-lncRNA Cox risk score	cindex	cindex	0.628559	0.637231	-0.0086712	20	0
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	accuracy	accuracy	1	0.841667	0.158333	10	1
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	auprc	auroc	1	0.972982	0.0270175	10	0
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	auroc	auroc	1	0.953748	0.0462524	10	0
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	balanced_accuracy	accuracy	1	0.785768	0.214232	10	0
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	brier	error	0.0955282	0.105646	0.0101179	10	0
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	f1	accuracy	1	0.888757	0.111243	10	0
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	f1_macro	accuracy	1	0.806601	0.193399	10	0
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	logloss	error	0.358306	0.352078	-0.0062277	10	0
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	mcc	mcc	1	0.655453	0.344547	10	0
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	precision	accuracy	1	0.815424	0.184576	10	0
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	sensitivity	accuracy	1	0.977419	0.0225806	10	0
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	specificity	accuracy	1	0.594118	0.405882	10	0
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	accuracy	accuracy	0.854891	0.852446	0.00244565	20	1
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	auprc	auroc	0.921849	0.918625	0.0032235	20	0
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	auroc	auroc	0.917778	0.916822	0.00095625	20	0
@@ -191,6 +203,7 @@ N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble 
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	precision	accuracy	0.859021	0.858423	0.0005981	20	0
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	sensitivity	accuracy	0.884314	0.880392	0.0039216	20	0
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	specificity	accuracy	0.818293	0.817683	0.0006097	20	0
+N0080	TCGA-CESC	seven-gene VM LASSO-Cox score	cindex	cindex	0.660056	0.645383	0.0146736	6	1
 N0089	GSE159104	GAT on 300 gene nodes	accuracy	accuracy	0.486842	0.5	-0.013158	1	1
 N0089	GSE159104	GAT on 300 gene nodes	auprc	auroc	0.549211	0.476719	0.072492	1	0
 N0089	GSE159104	GAT on 300 gene nodes	auroc	auroc	0.5149	0.467082	0.047818	1	0
@@ -227,6 +240,18 @@ N0097	GSE7123 CA patients	chained decision tree over six time points	mcc	mcc	1	0
 N0097	GSE7123 CA patients	chained decision tree over six time points	precision	accuracy	1	0.590909	0.409091	1	0
 N0097	GSE7123 CA patients	chained decision tree over six time points	sensitivity	accuracy	1	1	0	1	0
 N0097	GSE7123 CA patients	chained decision tree over six time points	specificity	accuracy	1	0.470588	0.529412	1	0
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	accuracy	accuracy	0.930716	0.930023	0.000693	5	0
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	auprc	auroc	0.99006	0.987052	0.0030084	5	0
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	auroc	auroc	0.967913	0.961637	0.006276	5	1
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	balanced_accuracy	accuracy	0.893781	0.901933	-0.0081518	5	0
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	brier	error	0.0532353	0.0564487	0.00321338	5	0
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	f1	accuracy	0.955985	0.95526	0.0007254	5	0
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	f1_macro	accuracy	0.896601	0.897321	-0.00072	5	0
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	logloss	error	0.197032	0.222734	0.0257018	5	0
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	mcc	mcc	0.793621	0.795127	-0.0015066	5	0
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	precision	accuracy	0.953521	0.959447	-0.005926	5	0
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	sensitivity	accuracy	0.958529	0.951177	0.0073524	5	0
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	specificity	accuracy	0.829032	0.852688	-0.023656	5	0
 N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	accuracy	accuracy	0.925972	0.924558	0.0014135	20	0
 N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	auprc	auroc	0.992347	0.993742	-0.00139505	20	0
 N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	auroc	auroc	0.969829	0.974729	-0.00490045	20	1
@@ -410,6 +435,11 @@ P1291	E-MEXP-3260	LDA on PC2 loading	mcc	mcc	0.898933	0.898933	0	1	0
 P1291	E-MEXP-3260	LDA on PC2 loading	precision	accuracy	1	1	0	1	0
 P1291	E-MEXP-3260	LDA on PC2 loading	sensitivity	accuracy	0.888889	0.888889	0	1	0
 P1291	E-MEXP-3260	LDA on PC2 loading	specificity	accuracy	1	1	0	1	0
+P1365	PKSmart human PK (human_VDss_L_kg)	RandomForestRegressor, nested 5x5 CV, paper's grid	mae	error	0.328445	0.328021	-0.000423667	3	0
+P1365	PKSmart human PK (human_VDss_L_kg)	RandomForestRegressor, nested 5x5 CV, paper's grid	pearson	correlation	0.731736	0.730981	0.000755333	3	0
+P1365	PKSmart human PK (human_VDss_L_kg)	RandomForestRegressor, nested 5x5 CV, paper's grid	r2	correlation	0.529771	0.528919	0.000851333	3	1
+P1365	PKSmart human PK (human_VDss_L_kg)	RandomForestRegressor, nested 5x5 CV, paper's grid	rmse	error	0.438768	0.439161	0.000393667	3	0
+P1365	PKSmart human PK (human_VDss_L_kg)	RandomForestRegressor, nested 5x5 CV, paper's grid	spearman	correlation	0.737393	0.73705	0.000342667	3	0
 S002	all_TLE_HS_vs_HC	LinearSVC	accuracy	accuracy	0.660741	0.702963	-0.0422223	20	1
 S002	all_TLE_HS_vs_HC	LinearSVC	auprc	auroc	0.729914	0.77319	-0.0432759	20	0
 S002	all_TLE_HS_vs_HC	LinearSVC	auroc	auroc	0.732243	0.777952	-0.0457089	20	0

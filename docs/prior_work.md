@@ -441,3 +441,25 @@ Recorded because each was wrong in a form that would have survived into the manu
 - @wallach2018: the journal author order is Wallach then Heifets (the arXiv PDF prints Heifets first).
   Most content figures were read from arXiv:1706.06619v2 because the publisher's page is gated; they are
   not verified against the typeset pages.
+
+## Addition, 2026-12-31 — a self-correction precedent
+
+**Mirghayed et al. 2026**, *Biochem Biophys Rep* 48:102824 (PMC13720817), came out of the triage of candidates
+281-360 marked as prior work rather than as a target, and the mark is right. The paper says of itself:
+
+> "The prior version of this analysis contained precisely this form of leakage, which inflated apparent
+> classification accuracy to near-perfect levels. The present manuscript constitutes a corrective reanalysis
+> designed to eliminate leakage entirely, provide transparent and reproducible methodology, and frame all
+> findings explicitly as hypothesis-generating pilot results."
+
+It is therefore the closest thing in this corpus to what this audit does — except that the authors correct their
+own earlier work rather than someone else's, and they do not report the two arms side by side. Checked against
+the full text, the words "leaky", "naive pipeline" and "leakage-prone" do not occur anywhere in it, and no table
+or figure gives the uncorrected estimate, so there is no A versus B contrast to read off. What it does give is a
+useful datum in the same direction as several of the papers rebuilt here: after the leakage is removed, the
+pooled out-of-fold AUC is still 0.987 for Gaussian naive Bayes (percentile bootstrap interval 0.949-1.000) on 46
+rectal-cancer samples. Removing the leakage did not collapse the result.
+
+It does not affect the novelty position recorded above. It is a single prospective analysis of one dataset by the
+authors of that analysis, not a retrospective reproduce-then-correct comparison across published papers, and it
+postdates the design of this audit. It is cited in the manuscript as a precedent for self-correction.

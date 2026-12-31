@@ -12,7 +12,7 @@ Preprocessing steps that learn from data — scaling, imputation, batch correcti
 tensor factorisation, synthetic over-sampling — are often fitted on an entire dataset before cross-validation,
 so that every held-out sample has already shaped the features and the coordinate system in which it is later
 predicted. How far this moves the numbers in the published life-science literature is not known. We searched the
-open full text of 18,509 papers, read 17,329 of them by machine, triaged 280 by hand and
+open full text of 18,509 papers, read 17,329 of them by machine, triaged 360 by hand and
 rebuilt 23 benchmarks from their own deposited data, comparing the authors' order of operations with
 an otherwise identical analysis in which every fitted step is confined to the training part of each outer fold.
 The two runs share samples, folds, seeds, algorithms, hyperparameter grids, search budgets and metrics, so the
@@ -63,7 +63,12 @@ Two recent studies come close. One applied a global-versus-nested comparison acr
 found that over-sampling before the split inflated the area under the ROC curve substantially [@garciahidalgo2026];
 another inspected the code of thirty-two drug-response methods and found leakage in most of them [@asiaee2026].
 Neither rebuilt the original analyses from the original deposited data to ask what the published claims become.
-That is what we do here. The contribution is the design — reproduce first, then correct one step at a time, on
+A third kind of precedent exists and should be named: authors who correct their own earlier analysis. One
+rectal-cancer transcriptomic study states that its prior version contained exactly this leakage and presents
+itself as a corrective reanalysis, though it does not report the uncorrected arm beside the corrected one
+[@mirghayed2026]. Its corrected pooled out-of-fold area under the ROC curve is 0.987, which is a reminder that
+removing leakage does not always lower a number much. That is what we do here, across papers rather than within
+one. The contribution is the design — reproduce first, then correct one step at a time, on
 each paper's own data with its own metric — rather than the number of papers, and nothing in this report should
 be read as the first demonstration that the mechanism exists.
 
@@ -74,13 +79,13 @@ be read as the first demonstration that the mechanism exists.
 Twelve full-text queries over six publication periods returned 36,619 records, 18,509 after merging on
 identifier and normalised title and removing reviews, editorials, letters, comments, errata and retractions. Full
 text was retrieved for 17,329 of them. A sentence-level screen for a fitted step placed before, or applied
-across, the evaluation split flagged 3,271 papers for reading. Of the 280 read in full
-so far, 42 were eligible, 226 were excluded and 12 could not be decided. Access was not the main obstacle. The
-largest single group, 70 papers, were method, tool or benchmark papers rather than applied
-analyses; 37 reported no out-of-sample estimate at all, because every performance figure
+across, the evaluation split flagged 3,271 papers for reading. Of the 360 read in full
+so far, 59 were eligible, 285 were excluded and 16 could not be decided. Access was not the main obstacle. The
+largest single group, 89 papers, were method, tool or benchmark papers rather than applied
+analyses; 46 reported no out-of-sample estimate at all, because every performance figure
 was computed on the same samples used to select the features, leaving nothing to correct;
-34 turned out to handle the step correctly. Access accounted for 46
-papers whose data require an application we did not make and 24 with no public data at
+40 turned out to handle the step correctly. Access accounted for 62
+papers whose data require an application we did not make and 29 with no public data at
 all. The full breakdown is in Supplementary Table S9.
 
 <!-- FIGURE 1 -->
