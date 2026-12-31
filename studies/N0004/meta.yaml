@@ -1,0 +1,65 @@
+study_id: N0004
+doi: 10.1016/j.csbj.2022.07.022
+pmid: 35891786
+pmcid: PMC9304602
+title: "MSPJ: Discovering potential biomarkers in small gene expression datasets via ensemble learning"
+year: 2022
+journal: Computational and structural biotechnology journal
+field: transcriptomics
+data:
+  accession: GSE10072
+  source: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE10nnn/GSE10072/matrix/GSE10072_series_matrix.txt.gz
+  files: GSE10072_series_matrix.txt.gz (the large real microarray dataset) and GSE16515_series_matrix.txt.gz (the small real microarray dataset)
+  n_samples: 107
+  n_features: 22283
+  target: lung adenocarcinoma (58) vs normal lung tissue (49), from the series matrix Sample_source_name_ch1 field
+  verification: |
+    GSE10072 parses as a 22283-probe x 107-sample matrix and the tumour/normal labels are present, matching
+    Table 1 of the paper (107 samples, 12937 genes after collapsing probes to genes, 58:49 per class).
+    GSE16515 is deposited in GEO with 52 samples whereas Table 1 of the paper states 20 (10:10); the paper does
+    not say which 20 were used, so the small-dataset task cannot be reconstructed exactly and GSE10072 is the
+    task whose data verify.
+code:
+  url: https://github.com/libcell/MSPJ
+  note: |
+    R scripts Chunk01-Chunk09. Chunk07 ("MSP method to identify the potential biomarkers and performance
+    evaluation") contains the evaluation loop used below as E3 evidence.
+leakage:
+  classes: [L1]
+  evidence_level: E3
+  quotes:
+    - section: "2.5 Application of a classification algorithm for method assessment"
+      text: "The top ten biomarkers were selected to construct the SVM classifier. The nested 5-fold cross-validation strategy was applied to partitioning the training-test datasets and calculating the evaluating indexes."
+    - section: "released code: Chunk07-MSP method to identify the potential biomarkers and performance evaluation.R"
+      text: "### Step-03. Constructing the SVM models and validation with nested k-fold CV."
+  paths:
+    L1: |
+      Each gene-selection method (including MSPJ, which intersects a meta-analysis list, an SVM-RFE list and a
+      permutation-test list) is run on the whole dataset with all labels; the top ten genes of the resulting list
+      are then fixed and only the SVM is refitted inside each cross-validation fold. In the released Chunk07
+      script the feature matrix handed to the fold loop is built from the whole-dataset intersection before the
+      fold assignment is drawn, so the held-out samples contributed their labels to the choice of features.
+  not_leakage:
+    - the simulated datasets (94 of them) are generated data and are never evaluated as real samples
+    - the per-dataset probe-to-gene collapsing is a fixed mapping and carries no information between samples
+pipeline:
+  preprocessing: probe-to-gene collapsing of the GEO expression matrix; no fitted scaling is described
+  feature_selection: MSPJ (multiple random sampling with meta-analysis, SVM-RFE, permutation test; intersection of the three lists), compared with ten classical methods; top ten genes retained
+  dimension_reduction: none
+  model: support vector machine with a radial kernel (R package e1071)
+  cv: nested 5-fold in the text; the released Chunk07 script uses 10 outer folds and aggregates out-of-fold probabilities before computing one ROC
+primary:
+  task: lung adenocarcinoma versus normal lung tissue in GSE10072, with the ten genes selected by each method
+  model: SVM with radial kernel on the top ten genes selected by MSPJ
+  metric: AUC
+  published_value: ""
+  published_claim: "The results showed that, among these methods MSPJ had the best performance in most small gene expression datasets, especially those with sample size below 30."
+  claim_type: ranking
+  note: |
+    The abstract gives no numeric performance value, and the AUC, specificity, sensitivity and accuracy of the
+    eleven methods are shown only as figure panels (Fig. 5G-H, Fig. 6C-F, Fig. 7F-I), so no printed number can be
+    quoted as the published value. The claim to be tested is therefore the ranking claim, in line with
+    analysis_plan section 9.
+reproduction:
+  fidelity: ""
+  note: to be filled in later; not yet attempted

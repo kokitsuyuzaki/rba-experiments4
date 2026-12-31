@@ -1,0 +1,84 @@
+study_id: N0034
+doi: 10.1186/gb-2009-10-11-r127
+pmid: ""
+pmcid: PMC3091321
+title: Genomic transcriptional profiling identifies a candidate blood biomarker signature for the diagnosis of septicemic melioidosis
+year: 2009
+journal: Genome Biology
+field: transcriptomics
+data:
+  accession: GSE13015
+  source: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE13nnn/GSE13015/
+  files: >-
+    GSE13015-GPL6106_series_matrix.txt.gz (67 arrays, Illumina Sentrix Human-6 V2),
+    GSE13015-GPL6947_series_matrix.txt.gz (39 arrays, Illumina HumanHT-12 V3),
+    GSE13015_RAW.tar (106 per-sample BeadStudio .xls.gz files plus the HT-12 V3 .bgx manifest), filelist.txt
+  n_samples: 67
+  n_features: 48687
+  target: >-
+    septicemic melioidosis versus sepsis caused by other organisms, from the GEO
+    "Illness:" characteristic ("Sepsis/Melioidosis", "Sepsis/Other infections",
+    "Control/Recovery", "Control/type 2 diabetes", "Control/healthy"); the primary
+    task uses the 14 R5 training-set septic patients (8 melioidosis, 6 other organisms)
+  note: >-
+    the paper enrolled 92 subjects (32 septicemic melioidosis, 31 sepsis from other
+    pathogens, 29 uninfected controls) split into a 34-sample training set, a 33-sample
+    test set 1 (both on Human-6 V2, 67 arrays total) and a 25-sample test set 2 on
+    HumanHT-12 V3, which with 14 technical reruns gives the 39 arrays of the second platform
+code:
+  url: ""
+  note: >-
+    no code or repository is given; the paper names Illumina BeadStudio 2.0 and
+    GeneSpring GX 7.3 (data file filter, Welch t-test, k-nearest-neighbour class
+    prediction with leave-one-out cross-validation)
+leakage:
+  classes: [L1, L2]
+  evidence_level: E2
+  quotes:
+    - section: Discovery and validation of a candidate biomarker signature for the diagnosis of septicemic melioidosis
+      text: "Class prediction identified a set of 37 classifiers that separated samples from the training set (R5; n = 14) with 100% accuracy in a leave-one-out cross-validation scheme"
+    - section: Figure 6 legend
+      text: "This algorithm identified 37 classifiers that discriminated samples with 100% accuracy in the training set."
+    - section: Normalization
+      text: "In addition, per-gene normalization was applied by dividing each probe intensity by the median intensity value for all samples."
+    - section: Unsupervised analysis
+      text: "they must vary by at least two-fold from the median intensity calculated across all samples with a minimum difference"
+  paths:
+    L1: >-
+      the 37 classifiers were chosen by GeneSpring class prediction from the same 14
+      R5 training samples whose leave-one-out cross-validation accuracy (100%) is the
+      reported figure, so every held-out sample's label contributed to the selection
+      of the features used to classify it
+    L2: >-
+      per-gene normalisation divides each probe by the median of that probe across all
+      arrays, and the variability filter keeps probes by their fold change against the
+      all-sample median, so both scaling and filtering carry the held-out arrays' values
+  not_leakage:
+    - >-
+      the two independent test sets (test set 1, n = 33 arrays; test set 2, n = 15 samples
+      on a different BeadChip) are evaluated with the signature fixed, and the 78% and 80%
+      accuracies reported there are not affected by the L1 path
+pipeline:
+  preprocessing: >-
+    BeadStudio background subtraction and average normalisation to the median average
+    intensity across arrays; intensity values below 10 set to 10; per-gene normalisation
+    by the median intensity across all samples; detection p < 0.01 in at least two samples
+    and >=2-fold / >=200 difference from the all-sample median as a variability filter
+  feature_selection: GeneSpring k-nearest-neighbour class prediction, which returned 37 classifiers from the 14 R5 training samples
+  dimension_reduction: none in the reported classifier (PCA on the 2,785 filtered transcripts is descriptive only)
+  model: k-nearest neighbours, P-value ratio cutoff 0.9, k = 5
+  cv: leave-one-out cross-validation on the 14 R5 training samples
+primary:
+  task: septicemic melioidosis versus sepsis caused by other organisms among the 14 R5 septic patients of the training set
+  model: k-nearest neighbours on the 37 selected classifiers
+  metric: accuracy
+  published_value: 1.00
+  published_claim: "class prediction analysis identified a 37 transcript candidate diagnostic signature that distinguished melioidosis from sepsis caused by other organisms with 100% accuracy in a training set"
+  claim_type: accuracy_level
+reproduction:
+  fidelity: ""
+  note: >-
+    to be filled in later; triage only. No pipeline has been written and no condition has
+    been run. Open question recorded at triage: region R5 is defined by unsupervised
+    hierarchical clustering of the training set, so reconstructing the exact 14-sample
+    subset will have to be redone from the clustering before any condition is run.

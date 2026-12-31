@@ -1,0 +1,56 @@
+study_id: N0028
+doi: 10.3389/fimmu.2024.1472354
+pmid: 39351238
+pmcid: PMC11439653
+title: Screening of genes co-associated with osteoporosis and chronic HBV infection based on bioinformatics analysis and machine learning
+year: 2024
+journal: Frontiers in Immunology
+field: transcriptomics
+data:
+  accession: GSE56815, GSE56814 (discovery/combined dataset); GSE83148 (CBI side); GSE7429, GSE7158 (external validation)
+  source: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE56815
+  files: GEO series matrices for GSE56814, GSE56815, GSE7429, GSE7158, GSE83148 (downloaded 2026-12-31, 43301764 bytes total)
+  n_samples: 153 in the combined discovery dataset (GSE56815 40 low BMD + 40 high BMD; GSE56814 31 low BMD + 42 high BMD)
+  n_features: ""   # merged probe count not stated in the paper; GSE56815 matrix has 22284 rows, GSE56814 has 22012
+  target: osteoporosis (low bone mineral density) vs control (high bone mineral density), from the GEO characteristics field "bone mineral density"
+  verified:
+    sample_counts_match_paper: yes
+    note: Table 1 of the paper lists 40/40, 31/42, 10/10, 12/14 and 122/6; each downloaded series matrix carries exactly those counts and the BMD or monocyte-high/low label
+code:
+  url: ""
+  note: no repository is given; the paper names R with limma, sva, glmnet, caret, DALEX, pROC, rms, VRPM, NMF, GSVA, clusterProfiler
+leakage:
+  classes: [L1, L2]
+  evidence_level: E2
+  quotes:
+    - section: Data collection and processing
+      text: "The “sva” and “limma” packages in R software were used for data normalization and batch effect elimination"
+    - section: Gene differential expression analysis
+      text: "The R package “limma” was used to perform gene differential expression analysis on the combined datasets of GSE56815 and GSE56814, and separately on GSE83148."
+    - section: Screening genes by least absolute shrinkage selection operator analysis and machine learning
+      text: "Within the combined dataset, the “caret” package was utilized to compare the effects of recursive feature elimination (RFE) between models such as Random Forest (RF), Support Vector Machine (SVM), and Gradient Boosting Machine (GBM), to determine the final HRGs."
+    - section: Screening genes by least absolute shrinkage selection operator analysis and machine learning
+      text: "The combined dataset was divided into a training set and an internal validation set in an 0.8:0.2 ratio, followed by the construction of an SVM model through ten-fold cross-validation."
+  paths:
+    L1: the limma differential expression screen, the LASSO step and the caret RFE step that fixed the 18 HRGs were all run on the whole 153-sample combined dataset and used every sample's label; only afterwards was that same dataset split 0.8:0.2 and the SVM evaluated on the held-out 20 per cent
+    L2: normalisation and batch-effect elimination with sva were applied to the combined dataset as a whole, so the held-out samples contributed to the correction fitted to the training samples
+  not_leakage:
+    - the external cohorts GSE7429 and GSE7158 are separate series and were not part of the combined dataset
+    - the NMF clustering of OP patients and the ssGSEA immune-infiltration analysis are downstream descriptive analyses and are not part of the reported classifier
+pipeline:
+  preprocessing: normalisation and batch-effect elimination (sva/limma) on the merged GSE56815+GSE56814 matrix
+  feature_selection: limma differential expression on the combined dataset, intersected with the GSE83148 DEG list, then LASSO (glmnet, lambda at minimum binomial deviance), then caret recursive feature elimination compared across RF, SVM and GBM, giving 18 HBV-related genes
+  dimension_reduction: none in the classifier (NMF is used only to cluster patients afterwards)
+  model: support vector machine (caret), selected over RF and GBM on accuracy and Kappa
+  cv: 0.8:0.2 split of the combined dataset into training and internal validation; ten-fold cross-validation inside caret for model fitting; GSE7429 and GSE7158 as external validation
+primary:
+  task: osteoporosis versus control in the combined GSE56815 + GSE56814 dataset
+  model: support vector machine on the 18 HBV-related genes
+  metric: AUROC
+  published_value: 0.83
+  published_claim: "The AUC values in the training set, validation set, GSE7429, and GSE7158 were 0.92, 0.83, 0.74, and 0.7, respectively."
+  claim_type: accuracy_level
+  note: the abstract lists the training-set AUC (0.92) first; 0.83 is the internal validation (held-out) value and is the figure the audit can recompute under conditions A and B
+reproduction:
+  fidelity: ""
+  note: to be filled in later; prepare.py, run.py and notes.md not yet written

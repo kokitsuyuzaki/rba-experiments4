@@ -1,0 +1,91 @@
+study_id: N0006
+doi: 10.3389/fimmu.2023.1251067
+pmid: 38077337
+pmcid: PMC10699200
+title: "The two-stage molecular scenery of SARS-CoV-2 infection with implications to disease severity: An in-silico quest"
+year: 2023
+journal: Frontiers in immunology
+field: transcriptomics
+data:
+  accession: GSE156063
+  source: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE156nnn/GSE156063/suppl/GSE156063_swab_gene_counts.csv.gz
+  files: |
+    GSE156063_swab_gene_counts.csv.gz (gene-level counts) and GSE156063_series_matrix.txt.gz (sample
+    characteristics carrying the labels). Fifteen GEO series are used in the paper in total; GSE156063 is the
+    dataset of the primary task. The other diagnostic datasets are GSE188678 and GSE163151, the prognostic ones
+    GSE152418, GSE178967, GSE172114 and GSE177477, and the fingerprint-deriving ones GSE151513, GSE158930,
+    GSE148729, GSE152075, GSE166190 and GSE161731.
+  n_samples: 234
+  n_features: 15979
+  target: |
+    SARS-CoV-2 acute respiratory illness (POS) versus other viral or non-viral acute respiratory illness (NEG),
+    taken from the series-matrix characteristic "disease state: SC2 / other virus / no virus".
+  verification: |
+    The counts file parses as 15979 genes x 234 samples and the series matrix supplies the disease state,
+    SARS-CoV-2 PCR value and POS/NEG call for each of the same 234 GSM accessions. No login or application was
+    needed. The raw counts are the matrix that goes into the discretisation and the SMOTE step, so both the
+    binning and the resampling can be moved inside the folds.
+code:
+  url: ""
+  note: |
+    No repository is given. The paper names the Weka machine-learning environment, random forests, SMOTE and an
+    equal-width binning discretisation; the DEG and clustering steps name limma-style differential expression,
+    STRING and MCL.
+leakage:
+  classes: [L1, L2, L5]
+  evidence_level: E1
+  quotes:
+    - section: "Diagnostic classifiers"
+      text: "SMOTE (Synthetic Minority Oversampling Technique) (147) was applied on each dataset in order to overcome the class imbalance between POS and NEG samples."
+    - section: "Diagnostic classifiers"
+      text: "The gene-expression values were discretized separately for each dataset in three intervals that reflect the low, medium and high expression state of each gene; an equal width binning discretization process was followed8."
+    - section: "Diagnostic classifiers"
+      text: "Each classifier was assessed according to the different cross-validation procedures followed in the respective studies (i.e., 5-fold, 70% vs. 30% or 80% vs. 20% random splitting), and taking the average over 100 iterations of 5-fold or random-splitting runs."
+    - section: "Fingerprint genes as classifier descriptors"
+      text: "the low SCOV2 viral-load molecular profile, i.e., 26 and 19 fingerprint genes (down-regulated for the low viral-load class) from the experiments with GSE152075 and GSE156063 datasets, respectively (section 4.1)"
+  paths:
+    L5: |
+      SMOTE is applied to the whole dataset and the cross-validation is run afterwards, so synthetic minority
+      samples interpolated from held-out records appear in the training folds and near-duplicates of held-out
+      records can appear on both sides of a fold boundary.
+    L2: |
+      The equal-width three-interval binning of each gene is computed over all samples of the dataset, so the two
+      cut points applied to a held-out sample were fixed using that sample's own expression value.
+    L1: |
+      For GSE156063 only: 19 of the 52 descriptor genes were selected as down-regulated in the low-viral-load
+      class of GSE156063 itself. Viral load is derived from the SARS-CoV-2 status that the diagnostic classifier
+      predicts, so the labels of the samples later held out took part in choosing the features.
+  not_leakage:
+    - |
+      The remaining 33 descriptor genes come from differential expression on GSE151513, GSE158930, GSE148729,
+      GSE152075, GSE166190 and GSE161731, which are different cohorts from the evaluation datasets; for the other
+      six evaluation datasets the gene set is an externally fixed panel and is not a leak.
+    - The MCL clustering and STRING enrichment of the 52 genes are descriptive and are not used by the classifiers.
+pipeline:
+  preprocessing: |
+    gene filtering by maximum expression or CPM across all samples at the fingerprint-derivation stage; then,
+    for the classifier datasets, equal-width three-interval discretisation of each gene computed over all samples
+  feature_selection: |
+    the union of seven fingerprint gene sets gives 52 genes, fixed before any classifier is built; for GSE156063
+    19 of them were derived from that same dataset
+  dimension_reduction: none; the 52 fingerprint genes are the descriptors
+  resampling: SMOTE over the whole dataset, before the folds are drawn
+  model: random forest (Weka)
+  cv: |
+    5-fold cross-validation for GSE156063, averaged over 100 iterations; 70/30 random splits for GSE188678 and
+    80/20 random splits for GSE163151, each averaged over 100 iterations, chosen to match the comparison studies
+primary:
+  task: SARS-CoV-2 acute respiratory illness versus other acute respiratory illness in GSE156063
+  model: random forest on the 52 fingerprint genes
+  metric: AUC
+  published_value: 0.984
+  published_claim: "The results are summarized in Table 3, and showcase that the proposed classifiers outperform in most of the cases the figures reported in the respective studies, achieving robust performance, mainly indicated by the AUC figures across the majority of performance metrics"
+  claim_type: ranking
+  note: |
+    The abstract reports no number ("with quite encouraging results"), so by analysis_plan section 5 the primary
+    target is the first task in Results that carries a value: the GSE156063 diagnostic classifier in Table 3,
+    where the proposed random forest is given an AUC of 0.984 against 0.981 for the original study's model.
+    Because the claim is a comparison with the published figures of the source studies, it is a ranking claim.
+reproduction:
+  fidelity: ""
+  note: to be filled in later; not yet attempted

@@ -1,0 +1,50 @@
+study_id: N0031
+doi: 10.1371/journal.pone.0357291
+pmid: ""
+pmcid: PMC13541198
+title: Lung cancer risk prediction using interpretable ensemble models on lifestyle and clinical data
+year: 2026
+journal: PLoS One
+field: clinical
+data:
+  accession: kaggle:mysarahmadbhat/lung-cancer
+  source: https://www.kaggle.com/datasets/mysarahmadbhat/lung-cancer
+  files: survey lung cancer.csv (inside archive.zip served by the Kaggle public download API; no login required)
+  n_samples: 309
+  n_features: 15
+  target: LUNG_CANCER (YES 270 / NO 39), the last column of the CSV
+code:
+  url: ""
+  note: no repository is given; the paper names scikit-learn-style estimators, the imbalanced-learn SMOTE implementation (sampling_strategy='auto', k_neighbors=5), SHAP and LIME
+leakage:
+  classes: [L5]
+  evidence_level: E1
+  quotes:
+    - section: 5.3.1 K-fold cross validation.
+      text: "Because the original dataset contained only 309 instances, including 39 non-cancer cases, the balanced and upsampled datasets were generated prior to cross-validation to enable meaningful model training and comparative evaluation under different class-distribution settings."
+    - section: 4. Dataset description and manipulation
+      text: "Because the original dataset was extremely small and highly imbalanced, the balanced and upsampled datasets were generated prior to cross-validation."
+    - section: 5.3.1 K-fold cross validation.
+      text: "We acknowledge that this design choice may introduce optimistic bias and therefore the results obtained on the balanced and upsampled datasets should be interpreted primarily as comparative analyses rather than definitive estimates of real-world performance."
+  paths:
+    L5: SMOTE and upsampling were applied to the whole 309-row dataset before the 75/25 partition and the stratified 10-fold cross-validation, so synthetic rows interpolated from test rows enter training and oversampling with replacement can place the same row on both sides of a fold boundary
+  not_leakage:
+    - min-max feature scaling, which section 5.3.1 states was fitted only on the training partition of each fold ("Within each fold, data preprocessing and feature scaling were fitted exclusively on the training partition and subsequently applied to the corresponding validation partition"); note that section 4 describes normalisation of the whole dataset instead, so the scaling step alone is only E4
+pipeline:
+  preprocessing: min-max scaling to [0,1]; no imputation or outlier removal was needed ("no outliers or missing values were detected")
+  feature_selection: none (all 15 survey variables retained; SHAP/LIME used post hoc only)
+  dimension_reduction: none
+  resampling: SMOTE to a balanced 528-row dataset and synthetic enlargement to a 2,387-row upsampled dataset, both generated before partitioning
+  model: stacking ensemble with base learners LR, CatBoost, XGBoost, random forest and extra trees
+  cv: 75/25 stratified train-test split, with stratified 10-fold cross-validation inside the training partition for hyperparameter tuning; reported metrics are from the 25% test set
+primary:
+  task: lung cancer (yes/no) from 15 lifestyle and clinical survey items
+  model: stacking ensemble (LR, CB, XGB, RF, ET)
+  metric: accuracy
+  published_value: 0.9353
+  published_claim: "On the original dataset, which provides a more realistic representation of practical deployment conditions, it attained an accuracy of 93.53%."
+  claim_type: accuracy_level
+  note: the 93.53% headline is the original (unaugmented) dataset, where no resampling leak applies. The audit target is the same stacking model on the balanced and upsampled datasets, whose accuracies the paper reports only in Fig 4, Fig 6 and Fig 13 and not as text.
+reproduction:
+  fidelity: ""
+  note: to be filled in later; triage only. No pipeline has been written and no condition has been run.

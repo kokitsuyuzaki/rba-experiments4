@@ -1,0 +1,4 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0089	GSE159104_DGE_raw_154samples.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE159nnn/GSE159104/suppl/GSE159104_DGE_raw_154samples.txt.gz	20773172	a5ecdeabf71d31e8fb513afa0b5d46a8a9384afed7fd592689695c7cde006b29	2026-12-31T00:28:51+00:00	ok
+N0089	GSE159104_samples.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE159nnn/GSE159104/suppl/GSE159104_samples.txt.gz	2220	4ff8a3717541dea351b57f749f8fd221ededcdff73d5d3863a55306773c4f615	2026-12-31T00:28:49+00:00	ok
+N0089	GSE159104_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE159nnn/GSE159104/matrix/GSE159104_series_matrix.txt.gz	8261	e4321f9c6d2dc22bd106e719a338bd825ef31bd6f14a69951ef9a914ddfe10ca	2026-12-31T00:28:49+00:00	ok

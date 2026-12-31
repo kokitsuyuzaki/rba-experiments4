@@ -1,3 +1,4 @@
 study_id	file	url	bytes	sha256	retrieved_utc	status
-P0040	GSE85217_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE85nnn/GSE85217/matrix/GSE85217_series_matrix.txt.gz	89152734	5524643fb8c77661bb04b43bf24522ea1869e89e62184b3db992eae9554dbd91	2026-12-31T00:10:55+00:00	ok
-P0040	GSE85217_M_exp_763_MB_SubtypeStudy_TaylorLab.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE85nnn/GSE85217/suppl/GSE85217_M_exp_763_MB_SubtypeStudy_TaylorLab.txt.gz	131326765	b3ec00113d6215bbe0cd61a2cfe4459b7314faf70fb2ae05e7f930b285eec10b	2026-12-31T00:10:55+00:00	ok
+P0040	GSE85217_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE85nnn/GSE85217/matrix/GSE85217_series_matrix.txt.gz	89152734	5524643fb8c77661bb04b43bf24522ea1869e89e62184b3db992eae9554dbd91	2026-12-31T00:31:24+00:00	ok
+P0040	GSE85217_M_exp_763_MB_SubtypeStudy_TaylorLab.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE85nnn/GSE85217/suppl/GSE85217_M_exp_763_MB_SubtypeStudy_TaylorLab.txt.gz	131326765	b3ec00113d6215bbe0cd61a2cfe4459b7314faf70fb2ae05e7f930b285eec10b	2026-12-31T00:31:24+00:00	ok
+P0040	cavalli_suppl/1-s2.0-S1535610817302015-mmc2.xlsx	https://ars.els-cdn.com/content/image/1-s2.0-S1535610817302015-mmc2.xlsx	217742	08e7e473f5707fc51e3c8407f42a429fdb08c2d5ba62c304bb371646bf107fae	2026-12-31T00:31:23+00:00	ok

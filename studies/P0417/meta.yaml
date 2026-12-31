@@ -1,0 +1,138 @@
+study_id: P0417
+doi: 10.1186/s12859-019-2942-y
+pmid: 31248362
+pmcid: PMC6598279
+title: "Block Forests: random forests for blocks of clinical and omics covariate data"
+year: 2019
+journal: BMC Bioinformatics
+field: multi-omics / survival prediction
+data:
+  accession: TCGA (21 cohorts, TCGA-[BLCA, BRCA, CESC, COAD, ESCA, GBM, HNSC, KIRC, KIRP, LGG, LIHC, LUAD, LUSC, OV, PAAD, PRAD, READ, SARC, SKCM, STAD, UCEC])
+  source: https://portal.gdc.cancer.gov/
+  blocks: clinical, miRNA, mutation, copy number variation, RNA
+  n_samples: 4425 patients in the 20 analysed cohorts (Table 1); 425 more in the excluded cohort PRAD
+  target: overall survival (time, censoring indicator)
+  availability: >
+    The matrices that the analysis actually consumed are not public. README.txt of Additional file 2:
+    "due to their sizes the pre-processed data sets (downloaded from The Cancer Genome Atlas (TCGA) database)
+    cannot be provided in the Electronic Appendix. Therefore, the results cannot be reproduced without downloading
+    and pre-processing the data sets. Alternatively, the pre-processed data sets are available from the corresponding
+    author upon request." Writing to the authors is out of scope for this audit, and the 2018-vintage TCGA legacy
+    releases that Download.R queries through TCGAbiolinks 2.10 are no longer served in that form.
+  what_is_available: >
+    Additional file 2 ships the raw results of the comparison study: for every data set x method x repetition x fold
+    the held-out survival times, censoring indicators and predicted risk scores (22,806 Rda files, 1,470,981
+    held-out patient predictions). These make condition A0 reproducible at fidelity F1 without any model refitting.
+code:
+  url: https://github.com/bips-hb/blockForest
+  appendix: "Additional file 2 (Electronic Appendix), https://static-content.springer.com/esm/art%3A10.1186%2Fs12859-019-2942-y/MediaObjects/12859_2019_2942_MOESM2_ESM.zip"
+  appendix_sha256_note: see downloads.tsv
+leakage:
+  suspected:
+    class: L1
+    description: a variable pre-filtering step applied to the whole data set before cross-validation of the survival models
+    verdict: absent
+    reason_code: LEAK_ABSENT
+    evidence_level: E1
+    text_evidence:
+      - section: "Methods / Comparison study / Study design"
+        text: "In the case of blocks with more than 2500 variables, we conducted supervised variable selection on the training data sets within cross-validation, selecting the 2500 variables that featured the smallest p-values in univariate Cox regression."
+      - section: "Discussion"
+        text: "As described in \u201cMethods\u201d section, in the analysis of the multi-omics data, for blocks with more than 2500 variables, we pre-selected the 2500 variables with smallest p-values from univariate Cox regressions."
+    code_evidence:
+      - file: Additional_file_2_HornungWright/Functions/Functions_AnalysisCluster.R
+        lines: "76-83"
+        text: "Xtrain <- X[cvdiv!=cvfoldind,] ... Xtest <- X[cvdiv==cvfoldind,]   # the fold split happens before any selection"
+      - file: Additional_file_2_HornungWright/Functions/Functions_AnalysisCluster.R
+        lines: "733-743"
+        text: "pvals <- apply(Xtrain[,varinds], 2, function(y2) { ptemp <- try(summary(coxph(Surv(ytrain[,1], ytrain[,2]) ~ y2))$coef[,\"Pr(>|z|)\"][1]) ... }) ... indsel <- c(indsel, varinds[order(pvals)[1:2500]])"
+        note: >
+          the univariate Cox p-values are computed on Xtrain/ytrain, the training rows of the fold; the identical
+          block is repeated in every wrapper: randomsurvivalforestwrap (line 715), lassowrap (813), boostwrap (903),
+          blockforestwrap (998), ipflassowrap (1088), prioritylassowrap (1199).
+  present:
+    - class: L2
+      step: kNN imputation of the clinical block
+      scope: all patients of a cohort, before the cross-validation
+      evidence_level: E1
+      text_evidence:
+        - section: "Methods / Comparison study / Data"
+          text: "We used k nearest neighbors imputation to impute missing values in the clinical block in data sets with more than two clinical covariates. We used the function knnImputation from the R package DMwR [32]. In cases with only two variables this was not possible because knnImputation is only applicable for a minimum of three variables. Here, we used univariate logistic regression for imputation. Note that by performing the imputation before the cross-validation used for performance estimation, we performed incomplete cross-validation, which, depending on the analysis step performed outside of the cross-validation, can lead to overoptimism in the resulting prediction performance estimates [33]. However, performing incomplete cross-validation with respect to imputation has been found to not affect the performance estimates to any relevant degree [33]."
+      code_evidence:
+        - file: Additional_file_2_HornungWright/Data/PreprocessingForAnalysis/BLCA_preparation.R
+          lines: "375-376"
+          text: "library(\"DMwR\")\nclin <- knnImputation(clin, k = 10)"
+          note: the same two lines appear in all 20 per-cohort preparation scripts; OV_preparation.R line 398 instead fits glm(race ~ age) on the non-missing rows of the whole cohort
+      information_that_crossed: the covariate values (not the outcome) of the held-out patients enter the imputed values of the training patients and vice versa
+      tested: false
+    - class: L2
+      step: expression filter and voom/TMM normalisation of the RNA and miRNA blocks
+      scope: all patients of a cohort, before the cross-validation
+      evidence_level: E2
+      text_evidence:
+        - section: ""
+          text: "not described in the paper; it is in the released pre-processing code only"
+      code_evidence:
+        - file: Additional_file_2_HornungWright/Data/Download_FirstPreprocessing/Build_RNA_Matrices.R
+          lines: "26-33"
+          text: "dge <- DGEList(counts=mat.rna)\ncc <- cpm(dge)\nkeep <- which(rowSums(cc>=0.5)>=0.05*ncol(cc))             # remove underexpressed RNAs \nrna <- mat.rna[keep, ]\n\ndge <- DGEList(counts=rna)\ndge <- calcNormFactors(dge)\nv <- voom(dge)"
+        - file: Additional_file_2_HornungWright/Data/Download_FirstPreprocessing/Build_miRNA_Matrices.R
+          lines: "34-37"
+          text: "keep <- which(rowSums(mirna.matrix>=0.5)>=0.05*ncol(mirna.matrix))       # remove underexpressed miRNAs \nmirna.matrix <- mirna.matrix[keep, ]\n\nv <- voom(mirna.matrix)"
+        - file: Additional_file_2_HornungWright/Data/Download_FirstPreprocessing/Build_CNV_Matrices.R
+          lines: "70"
+          text: "ind.in <- which(rowSums(abs(mat.cnv))!=0) # remove rows with no detected CNV"
+      information_that_crossed: >
+        which features exist, and the TMM reference library and mean-variance trend used to scale them, are decided
+        from the whole cohort including the held-out patients. No outcome is used, so this is a deviation from the
+        conditions of inductive evaluation, not a supervised leak.
+      tested: false
+    - class: L6
+      step: the data set PRAD was excluded from the reported comparison after its results had been seen
+      scope: the 21-cohort comparison that produces every headline number
+      evidence_level: E1
+      text_evidence:
+        - section: "Results / Multi-omics data"
+          text: "We excluded the data set PRAD a posteriori from the results. The survival times in this data set were censored for more than 98% of the patients, leaving merely seven observed events as opposed to 418 censored events. This resulted in extremely unstable performance estimates, since the C index cannot compare pairs of observations for which the shorter time is censored. Note, however, that it is a very delicate issue to exclude a data set from a study after having observed the results for this data set. Doing so offers potential for mechanisms related to fishing for significance [23, 24]. ... Note that the variant BlockForest that performed best overall, performed worst in comparison to RSF for this data set among all data sets."
+      information_that_crossed: the performance of the compared methods on PRAD decided whether PRAD contributes to the reported test
+      tested: true
+      note: >
+        The authors disclose the exclusion, give its reason (the censoring rate, which is a property of the data and
+        not of the results), and print PRAD's mean C index values for every method. This is the one leaking choice in
+        the paper that the released material lets us undo exactly, so it is the tested condition.
+  not_leakage:
+    - the 2500-variable supervised selection (fitted inside every fold, see above)
+    - the per-sample library-size part of cpm/voom (a within-sample transform)
+    - mutation matrices (binary indicators, no filter applied)
+    - "the choice among the five random forest variants: the paper reports all five and states the resulting optimism explicitly (Discussion: \"Note that when trying out several approaches and choosing the one with the optimal cross-validated prediction performance estimate, this estimate is optimistically biased [26, 27].\")"
+pipeline:
+  preprocessing: per-cohort kNN imputation of the clinical block; cpm filter + TMM + voom for RNA and miRNA; non-zero filter for CNV
+  feature_selection: inside each training fold, the 2500 variables with smallest univariate Cox p-values per block with more than 2500 variables
+  model: block forest (blockForest 0.2.0), 2000 trees, log-rank split criterion, extremely randomized split points; block-specific tuning parameters optimised over Nsets=300 random sets by out-of-bag 1 - C index with 1500 trees; RSF with mtry tuned over 5 values as the reference
+  cv: 5-fold cross-validation repeated five times, per cohort
+primary:
+  task: multi-omics survival prediction across the 20 TCGA cohorts (the first task of the Results section)
+  model: BlockForest
+  metric: Harrell's C index (mean over the 25 cross-validation iterations, per cohort)
+  published_value: null
+  published_value_note: >
+    the paper gives no single numeric C index for BlockForest; Fig. 1 is a boxplot. The checkable published
+    numbers are the mean ranks of the ten methods (2.95 BlockForest ... 7.05 priority-Lasso), the Bonferroni-Holm
+    adjusted p-values of the one-sided paired t-tests against RSF (0.027 BlockForest, 0.056 RandomBlock, 1.000 for
+    the other three), the median rank of BlockForest (2.5), the count of cohorts on which BlockForest beats RSF
+    (14 of 20) and the nine mean C index values reported for the excluded cohort PRAD.
+  published_claim: "We identify one variant termed \u201cblock forest\u201d that outperformed all other approaches in the comparison study. In particular, it performed significantly better than standard random survival forest (adjusted p-value: 0.027)."
+  claim_type: ranking
+reproduction:
+  fidelity: F1
+  note: >
+    condition A0 recomputes the published statistics from the authors' own released held-out predictions with the
+    authors' own aggregation rule, so no model is refitted and no setting is assumed. Conditions A and B for the
+    L1 and L2 steps are not computable; see data.availability.
+stopping:
+  reason_codes: [LEAK_ABSENT, DATA_NONPUBLIC]
+  explanation: >
+    LEAK_ABSENT for the suspected supervised pre-filtering. DATA_NONPUBLIC for the two L2 steps that are real:
+    the matrices that enter them are only available from the corresponding author on request, which this audit may
+    not do, and the TCGA legacy releases they were built from in 2018 are no longer served, so no A/B pair with
+    identical samples, folds, model and metric can be constructed for them.

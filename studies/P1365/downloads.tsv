@@ -1,0 +1,5 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+P1365	PKSmart_local_implementation.zip	https://zenodo.org/api/records/14212662/files/PKSmart_local_implementation.zip/content	45704237	174c01e5b2f167d71dff9e37a1136d0567399b4fdc21e9d86ec252534d60842e	2026-12-31T00:28:16+00:00	ok
+P1365	Human_PK_data.csv	https://raw.githubusercontent.com/srijitseal/PKSmart/main/data/Human_PK_data.csv	174375	2e4140dbd0a34970a91643feb13b9ddfb469bf5934e3c6f2b44f2500bd1840de	2026-12-31T00:26:52+00:00	ok
+P1365	Animal_PK_data.csv	https://raw.githubusercontent.com/srijitseal/PKSmart/main/data/Animal_PK_data.csv	119707	07cabff1591c31de8bf325da3a2dde003c83fb40e78b29dc9af826b68da4a823	2026-12-31T00:26:52+00:00	ok
+P1365	External_test_315.csv	https://raw.githubusercontent.com/srijitseal/PKSmart/main/data/External_test_315.csv	21666	03775a10ca3dda8722e7f4c8aa958f14670a74a79b5ec76503416c9df895cd2d	2026-12-31T00:26:52+00:00	ok
