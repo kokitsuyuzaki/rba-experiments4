@@ -1,8 +1,8 @@
 condition	n_median	n_min	n_max	jaccard_to_full	jaccard_between_folds
-published	101	101	101	1	1
-global	101	101	101	1	1
-global_select	101	101	101	1	1
-train_fixed	103	85	115	0.8889	0.8295
-train_select	103	85	115	0.8889	0.8295
-train_both	103	85	115	0.8889	0.8295
+A0	101	101	101	1	1
+A	101	101	101	1	1
+K_select	101	101	101	1	1
 K_feat	103	85	115	0.8889	0.8295
+C_choice	103	85	115	0.8889	0.8295
+C_select2	103	85	115	0.8889	0.8295
+B	103	85	115	0.8889	0.8295

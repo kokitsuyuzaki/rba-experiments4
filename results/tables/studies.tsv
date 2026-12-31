@@ -1,0 +1,2 @@
+study_id	doi	year	field	journal	leak_classes	evidence	n_samples	n_features	cv	model	metric	published	claim_type	fidelity	has_results
+P1291	10.3390/genes8100243	2017	transcriptomics	Genes	L3+L4	E1	19	22283	leave-one-out	LDA on PC2 loading	accuracy	0.947	accuracy_level	F2	True

@@ -5,7 +5,7 @@ import numpy as np, pandas as pd
 from scipy import stats
 from sklearn import metrics as M
 
-__all__ = ["evaluate", "HIGHER", "delta", "paired_ci", "save_predictions", "summarise", "ROOT"]
+__all__ = ["evaluate", "HIGHER", "delta", "paired_ci", "save_predictions", "summarise", "record", "ROOT"]
 ROOT = Path(__file__).resolve().parents[2]
 LOWER = {"rmse", "mae", "logloss", "brier", "ibs"}
 def HIGHER(m): return m not in LOWER
@@ -64,3 +64,16 @@ def save_predictions(study, runs, ids=None, suffix=""):
         fs.append(pd.DataFrame(dict(sample=np.asarray(ids)[r["index"]] if ids is not None else r["index"], index=r["index"], condition=r["condition"], seed=r["seed"], fold=r["fold"], y=y, score=sc, pred=r["pred"])))
     p = ROOT / "results/predictions" / f"{study}{suffix}.tsv.gz"; p.parent.mkdir(parents=True, exist_ok=True)
     pd.concat(fs).to_csv(p, sep="\t", index=False, float_format="%.6g"); return p
+
+
+def record(study_id, runs, task="binary", dataset="", model="", ids=None, suffix="", append=False):
+    """Write the per-condition metrics and the per-sample out-of-fold predictions of one study."""
+    t = summarise(runs, task)
+    t.insert(0, "study_id", study_id); t.insert(1, "dataset", dataset); t.insert(2, "model", model); t["task"] = task
+    f = ROOT / "results/reproduction" / f"{study_id}_metrics.tsv"; f.parent.mkdir(parents=True, exist_ok=True)
+    if append and f.exists():
+        old = pd.read_csv(f, sep="\t")
+        t = pd.concat([old[~(old.dataset.astype(str) + "|" + old.model.astype(str)).isin({dataset + "|" + model})], t])
+    t.to_csv(f, sep="\t", index=False, float_format="%.6g")
+    save_predictions(study_id, runs, ids, suffix)
+    return t

@@ -1,0 +1,56 @@
+# Brief for a study agent (RBA4)
+
+You audit **one published paper**. Everything you write must be checkable by someone who has only the paper,
+the public data and this repository. Read `docs/analysis_plan.md` first; it fixes the conditions, the metrics
+and the stopping rules, and it must not be changed to fit a result.
+
+## What you deliver
+```
+studies/<ID>/meta.yaml        paper, data, leakage classification with quoted evidence, primary target, reproduction fidelity
+studies/<ID>/prepare.py       download/parse -> a matrix (or tensor) plus labels under /data/rba4/processed/<ID>/
+studies/<ID>/run.py           the conditions, via scripts/rba4; writes results/reproduction/<ID>_metrics.tsv and predictions
+studies/<ID>/notes.md         prose: what reproduced, what the correction changed, what could not be done
+studies/<ID>/downloads.tsv    written by scripts/download/fetch.py (url, bytes, sha256, time)
+```
+Large files live in `/data/rba4/{raw,processed}/<ID>/`, never in the repository.
+
+## Order of work
+1. **Read the paper.** Full text is usually at `/data/rba4/raw/fulltext/<PMCID>.xml.gz`; otherwise fetch it.
+   Quote, in `meta.yaml`, the sentences that fix the order of operations, with their section titles. If the text
+   is ambiguous and released code settles it, record both and mark the evidence level E3.
+2. **Classify the leak** (L1 supervised selection, L2 unsupervised preprocessing, L3 representation learning,
+   L4 component selection, L5 resampling, L6 selection on the reporting CV) and the evidence level E1-E6.
+   A per-sample transform that uses nothing from other samples is **not** a leak: per-sample scaling,
+   log transforms, fixed external references, visualisation-only projections. Say which information crossed from
+   the held-out samples to the fitted steps. If the answer is "none", record E5 and stop; that is a result.
+3. **Get the data.** Use `scripts/download/fetch.py <ID> <manifest.tsv>`. Success means the file parses, the
+   sample count and the labels match the paper, and the matrix is the one that goes **into** the step in question.
+   A matrix that is already feature-selected cannot test selection leakage: record `RAW_MISSING` and stop.
+   Never apply for access, never write to authors, never log in anywhere, never use a different cohort.
+4. **Write the pipeline** with `rba4.Pipe` and `rba4.Stage`. Each fitted step is one `Stage` with a `leak` label;
+   per-sample transforms get `leak=""`. Then `run_conditions(...)` gives A (every labelled stage fitted on all
+   samples, i.e. the paper's order), B (all of them fitted inside the fold), and one C and K condition per stage.
+   Use the paper's cross-validation scheme, its model, its hyperparameters and its metric.
+5. **Check A against the paper** (condition A0 if the authors' own code and split can be rerun). Record the
+   published value and the reproduction verdict by the rule in the plan. Do not tune anything to close a gap;
+   an unexplained gap is reported, not fixed.
+6. **Run `python -m pytest -q tests`** and add a study-specific test if the pipeline has a custom step.
+
+## Rules that decide whether the work counts
+- A and B must evaluate **the same real samples** with the same folds, seeds, model and search budget. Synthetic
+  samples are never evaluated; if the paper evaluated them, that is condition A0 and is reported separately.
+- When the paper chooses a feature count, a rank or a model, condition B selects it by an inner cross-validation
+  inside each outer training set. If the paper fixed them, do not add an inner loop.
+- For a decomposition, state how a held-out sample enters the training space: fixed factors for the other modes
+  and least squares, or non-negative least squares, for its own coordinates. `rba4.steps` has these for PCA, NMF,
+  CP and Tucker. If no honest out-of-sample extension exists, record `NO_OOS_EXTENSION` and report the structure
+  as the finding instead of inventing a substitute.
+- 20 seeds for k-fold or hold-out, 1 for leave-one-out (10 if the model is stochastic). Keep runtime per condition
+  under about an hour; if it will not fit, reduce seeds and record it.
+- Report improvements and null results exactly as you report drops. Nothing here is expected to get worse.
+- Never invent a number, a quotation, an accession or a reference. "Not determined, because ..." is a valid entry.
+
+## Worked example
+`studies/P1291/` is the model to copy: a paper whose feature selection, both principal component analyses and the
+choice of component all used every sample and all their labels, reproduced to the reported probe count, p-value
+and confusion table, and whose accuracy does not move when all of that is recomputed inside the folds.

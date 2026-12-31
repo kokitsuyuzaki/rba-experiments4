@@ -12,16 +12,16 @@
  },
  "resubstitution_accuracy": 1.0,
  "correct_of_19": {
-  "published": 18,
-  "global": 18,
-  "global_select": 18,
-  "train_fixed": 18,
-  "train_select": 18,
-  "train_both": 18,
-  "K_feat": 18
+  "A0": 18,
+  "A": 18,
+  "K_select": 18,
+  "K_feat": 18,
+  "C_choice": 18,
+  "C_select2": 18,
+  "B": 18
  },
  "confusion_pred_by_true": {
-  "published": [
+  "A0": [
    [
     10,
     1
@@ -31,7 +31,7 @@
     8
    ]
   ],
-  "global": [
+  "A": [
    [
     10,
     1
@@ -41,37 +41,7 @@
     8
    ]
   ],
-  "global_select": [
-   [
-    10,
-    1
-   ],
-   [
-    0,
-    8
-   ]
-  ],
-  "train_fixed": [
-   [
-    10,
-    1
-   ],
-   [
-    0,
-    8
-   ]
-  ],
-  "train_select": [
-   [
-    10,
-    1
-   ],
-   [
-    0,
-    8
-   ]
-  ],
-  "train_both": [
+  "K_select": [
    [
     10,
     1
@@ -90,16 +60,46 @@
     0,
     8
    ]
+  ],
+  "C_choice": [
+   [
+    10,
+    1
+   ],
+   [
+    0,
+    8
+   ]
+  ],
+  "C_select2": [
+   [
+    10,
+    1
+   ],
+   [
+    0,
+    8
+   ]
+  ],
+  "B": [
+   [
+    10,
+    1
+   ],
+   [
+    0,
+    8
+   ]
   ]
  },
  "auroc": {
-  "published": 1.0,
-  "global": 1.0,
-  "global_select": 1.0,
-  "train_fixed": 1.0,
-  "train_select": 1.0,
-  "train_both": 1.0,
-  "K_feat": 1.0
+  "A0": 1.0,
+  "A": 1.0,
+  "K_select": 1.0,
+  "K_feat": 1.0,
+  "C_choice": 1.0,
+  "C_select2": 1.0,
+  "B": 1.0
  },
  "selected_probes_all_samples": [
   "200650_s_at",
@@ -204,7 +204,16 @@
   "AFFX-r2-P1-cre-3_at",
   "AFFX-r2-P1-cre-5_at"
  ],
- "delta_published_minus_train_both_pp": 0.0,
+ "delta_A0_minus_B_pp": 0.0,
+ "condition_labels": {
+  "A0": "published",
+  "A": "global",
+  "K_select": "global_select",
+  "C_choice": "train_fixed",
+  "C_select2": "train_select",
+  "B": "train_both",
+  "K_feat": "feature PCA on all samples"
+ },
  "ci_A_vs_B": {
   "accuracy": [
    0.0,

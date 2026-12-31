@@ -1,0 +1,13 @@
+study_id	dataset	model	metric	family	A	B	delta	n_seeds	is_primary
+P1291	E-MEXP-3260	LDA on PC2 loading	accuracy	accuracy	0.947368	0.947368	0	1	1
+P1291	E-MEXP-3260	LDA on PC2 loading	auprc	auroc	1	1	0	1	0
+P1291	E-MEXP-3260	LDA on PC2 loading	auroc	auroc	1	1	0	1	0
+P1291	E-MEXP-3260	LDA on PC2 loading	balanced_accuracy	accuracy	0.944444	0.944444	0	1	0
+P1291	E-MEXP-3260	LDA on PC2 loading	brier	error	0.020377	0.0228937	0.0025167	1	0
+P1291	E-MEXP-3260	LDA on PC2 loading	f1	accuracy	0.941176	0.941176	0	1	0
+P1291	E-MEXP-3260	LDA on PC2 loading	f1_macro	accuracy	0.946779	0.946779	0	1	0
+P1291	E-MEXP-3260	LDA on PC2 loading	logloss	error	0.0683285	0.0764674	0.0081389	1	0
+P1291	E-MEXP-3260	LDA on PC2 loading	mcc	accuracy	0.898933	0.898933	0	1	0
+P1291	E-MEXP-3260	LDA on PC2 loading	precision	other	1	1	0	1	0
+P1291	E-MEXP-3260	LDA on PC2 loading	sensitivity	accuracy	0.888889	0.888889	0	1	0
+P1291	E-MEXP-3260	LDA on PC2 loading	specificity	accuracy	1	1	0	1	0

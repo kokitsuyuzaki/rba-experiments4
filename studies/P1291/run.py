@@ -3,7 +3,7 @@ import json, sys
 from pathlib import Path
 import numpy as np, pandas as pd
 ROOT = Path(__file__).resolve().parents[2]; sys.path[:0] = [str(ROOT / "scripts"), str(Path(__file__).parent)]
-from rba4 import Pipe, Stage, oof, splits, evaluate, summarise, save_predictions, paired_ci
+from rba4 import Pipe, Stage, oof, splits, evaluate, record, paired_ci
 from pipeline import SelectProbes, PCLoading, LDA
 D = Path("/data/rba4/processed/P1291")
 
@@ -17,22 +17,27 @@ def pipe(sel_choose=False, feat_choose=False, prior=None):
     return Pipe([Stage("select", SelectProbes(1, 0.01, sel_choose), leak="L1" if sel_choose else "L3"),
                  Stage("feat", PCLoading(1, feat_choose), leak="L3")], LDA(prior))
 
-CONDS = {                                      # name: (pipe, stages fitted on all 19 samples)
-    "published":     (pipe(prior=prior_all), ("select", "feat")),
-    "global":        (pipe(),                ("select", "feat")),
-    "global_select": (pipe(),                ("select",)),
-    "train_fixed":   (pipe(),                ()),
-    "train_select":  (pipe(sel_choose=True), ()),
-    "train_both":    (pipe(True, True),      ()),
-    "K_feat":        (pipe(),                ("feat",)),
+# condition: (pipeline, stages fitted on all 19 samples). The component that carries the selection and the
+# component used as the feature were chosen from all 19 labels in the paper; a condition that recomputes that
+# choice inside the fold is marked accordingly.
+CONDS = {
+    "A0":        (pipe(prior=prior_all), ("select", "feat")),   # the published analysis: class priors also from all 19
+    "A":         (pipe(),                ("select", "feat")),   # same order, priors from the training samples
+    "K_select":  (pipe(),                ("select",)),          # only the probe selection still uses all samples
+    "K_feat":    (pipe(),                ("feat",)),            # only the feature-building PCA still uses all samples
+    "C_choice":  (pipe(),                ()),                   # fitted in the fold, but both components kept at PC2
+    "C_select2": (pipe(sel_choose=True),  ()),                   # selection component rechosen in the fold
+    "B":         (pipe(True, True),      ()),                   # everything, including both choices, inside the fold
 }
+LABELS = {"A0": "published", "A": "global", "K_select": "global_select", "C_choice": "train_fixed",
+          "C_select2": "train_select", "B": "train_both", "K_feat": "feature PCA on all samples"}
 runs = []
 for name, (p, leaky) in CONDS.items():
     r = oof(p, X, y, folds, leaky, seed=0, nested=False)
     r.update(condition=name, seed=0); runs.append(r)
 
 # the published analysis itself, recomputed on all 19 samples without any cross-validation
-p = pipe(prior=prior_all); s = SelectProbes(1, 0.01).fit(X); S = s.transform(X)
+s = SelectProbes(1, 0.01).fit(X); S = s.transform(X)
 f = PCLoading(1).fit(S); F = f.transform(S)
 lda = LDA(prior_all).fit(F, y); resub = (lda.predict(F) == y).mean()
 from scipy import stats as st
@@ -40,10 +45,7 @@ pc_load = (np.linalg.svd(X - X.mean(1, keepdims=True), full_matrices=False)[2]);
 L = (X - X.mean(1, keepdims=True)) @ pc_load.T / dd
 pc_t = {f"PC{k+1}": st.ttest_ind(L[y == 0, k], L[y == 1, k], equal_var=False).pvalue for k in range(5)}
 
-tab = summarise(runs); tab.insert(0, "study_id", "P1291")
-(ROOT / "results/reproduction").mkdir(parents=True, exist_ok=True)
-tab.to_csv(ROOT / "results/reproduction/P1291_metrics.tsv", sep="\t", index=False, float_format="%.6g")
-save_predictions("P1291", runs, ids)
+record("P1291", runs, "binary", dataset="E-MEXP-3260", model="LDA on PC2 loading", ids=ids)
 
 def jac(a, b): return len(set(a) & set(b)) / len(set(a) | set(b))
 sel = {r["condition"]: [x for x in r["selected"] if x is not None] for r in runs}
@@ -63,9 +65,8 @@ out = dict(n_samples=len(y), n_probes=X.shape[1], n_selected_all_samples=int(s.m
            resubstitution_accuracy=float(resub), correct_of_19=acc, confusion_pred_by_true=cm,
            auroc={r["condition"]: float(evaluate(r["y"], r["score"], r["pred"])["auroc"]) for r in runs},
            selected_probes_all_samples=sorted(probes[s.mask_].tolist()),
-           delta_published_minus_train_both_pp=100 * float((acc["published"] - acc["train_both"]) / len(y)),
-           ci_A_vs_B={m: list(map(float, paired_ci(runs + [{**[r for r in runs if r["condition"] == "global"][0], "condition": "A"},
-                                                           {**[r for r in runs if r["condition"] == "train_both"][0], "condition": "B"}], m)))
-                      for m in ("accuracy", "auroc")})
+           delta_A0_minus_B_pp=100 * float((acc["A0"] - acc["B"]) / len(y)),
+           condition_labels=LABELS,
+           ci_A_vs_B={m: list(map(float, paired_ci(runs, m))) for m in ("accuracy", "auroc")})
 (ROOT / "studies/P1291/results.json").write_text(json.dumps(out, indent=1))
 print(json.dumps({k: v for k, v in out.items() if k != "selected_probes_all_samples"}, indent=1))
