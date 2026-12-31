@@ -29,7 +29,9 @@ method changes for {{rank_winner_changes}}, but every reversal comes from {{rank
 so this is an observation and not yet an estimate. The effect is therefore neither universal nor negligible, and its size is a
 property of the individual analysis rather than of the leakage path alone — which is the reason it cannot be
 anticipated, and why the finding that most numbers moved little is not an argument for leaving the steps
-outside the folds. What moves is more often a conclusion than a number. What decided the size of the movement
+outside the folds. A paper's number and a paper's conclusion do not stand or fall together: of {{cross_n}}
+papers, {{cross_disagree}} keep one and lose the other, {{cross_steady_lost}} of them keeping a headline number
+that moves by less than two points while the conclusion built on it does not survive. What decided the size of the movement
 was not how many samples a fitted step saw but **whether it was allowed to see the outcome**: the largest
 single-step effect, {{sees_labels_max}} points, belongs to a batch correction given the labels in its design
 matrix, while the largest effect of any step fitted on the inputs alone is {{sees_inputs_max}} points. This is an interim report: the audit
@@ -107,7 +109,8 @@ together with the seed candidates and the special cases carried from the start o
 {{n_reanalysed}} of them have been rebuilt and evaluated end to end, across {{n_fields_rebuilt}} fields. Of
 those, {{fidelity_f1}} were rebuilt from the authors' own code and data, {{fidelity_f2}} reimplemented from the
 text on the authors' data, and {{fidelity_f3}} reimplemented with an assumption about a setting the paper does
-not state. The fidelity code records how a paper was rebuilt, not how closely its number was matched; the
+not state; the remaining {{fidelity_mixed}} carries a compound code, having been rebuilt from the authors' code
+for the reproduction and reimplemented for the comparison. The fidelity code records how a paper was rebuilt, not how closely its number was matched; the
 published value beside the reproduced one is in Supplementary Table S5. Of the rebuilt papers, {{n_held_out}} is kept out of every
 pooled statistic, because its two runs cannot be scored on the same samples; the reason is recorded in
 Supplementary Table S4 and the paper is reported on its own below. Availability decided which papers reached this stage, and the
@@ -235,6 +238,25 @@ These are not findings about data leakage, and we do not count them as such anyw
 belong here because they bear on how the aggregates should be read. A reader who takes the median correction
 in this paper as the size of the problem with a published number is reading only the part of the problem this
 design was built to measure.
+
+### The papers that do it correctly, and say so
+
+The audit's unit of work is a paper suspected of a leak, so it is worth stating plainly how many of the papers
+read in full turned out not to have one. Of the {{n_triaged}} read so far, **{{reason_leak_absent}} were
+excluded because the steps are handled correctly**, and in each case the ground for that decision is the
+paper's own sentence naming the scope of the fit, recorded verbatim in the triage table alongside the
+quotations that establish the opposite for other papers. Several state it step by step: one says that each
+fold became the internal validation set while the remaining four were used for the differential expression and
+the feature selection; another confines its selection to the training data explicitly and leaves only the
+scaling in doubt. Two candidates the screen had flagged were resolved against the leak on inspection, one
+because a centred log-ratio is a per-sample transform and therefore cannot carry information between samples
+at all.
+
+This is the audit's clean-practice comparison set, and it bears on the take-home message. The correct
+procedure is not an ideal that papers approximate: it is something a substantial number of these authors did,
+described in a sentence a reader can find, with no apparent cost to what they were able to publish. Where the
+rest of this report measures what the wrong order of operations was worth, this count measures something the
+measurements cannot — that the right order was available, and taken.
 
 ### What the authors said about their own leaks
 

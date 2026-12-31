@@ -1,0 +1,5 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0513	Nantes_HAP2_DATA_NORM.xlsx	https://zenodo.org/records/18768243/files/Nantes%20HAP2%20DATA%20NORM.xlsx?download=1	9446098	4dc19e5ca8148f911bc0e643deda750c65bfee163665223fb8da62cc4113e72e	2026-12-31T11:04:04+00:00	ok
+N0513	deidentified_share.zip	https://zenodo.org/records/18768243/files/deidentified_share.zip?download=1	4455671	0d33a6f194a180ecf53674ba805c097de86bdb01ad6dfe9f929e737e7d7b57f4	2026-12-31T11:03:50+00:00	ok
+N0513	fft_risk_train_predict.R	https://zenodo.org/records/18768243/files/fft_risk_train_predict.R?download=1	30777	6a939b17c7cb8754922eff8454e6dfaf5d76375781e1b753daab47796d9e7f4f	2026-12-31T11:03:42+00:00	ok
+N0513	MEFISTO_model_figures.R	https://zenodo.org/records/18768243/files/MEFISTO_model_figures.R?download=1	41575	89b14972a6def96f677e48fe004b6cadaa115a5c551d53663ba7bdf5a5b645cb	2026-12-31T11:03:43+00:00	ok

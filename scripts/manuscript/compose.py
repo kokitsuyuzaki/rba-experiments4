@@ -262,6 +262,23 @@ def collect() -> dict:
                 d[f"verdict_{str(k).lower().replace(' ', '_')}"] = ints(v)
             # one phrase listing every category that actually occurs, so none is silently dropped
             d["verdict_breakdown"] = ", ".join(f"{v} {k}" for k, v in counts.items())
+    # Whether a paper keeps its headline number and whether it keeps its stated conclusion are two questions,
+    # and the audit can say how often they disagree. Counted here rather than asserted in the prose, because
+    # an earlier draft claimed conclusions move further than numbers, which these counts do not support.
+    try:
+        pr = pd.read_csv(R / "results/tables/primary.tsv", sep="\t")
+        pr = pr[(pr.in_summary.astype(str).str.lower() != "false") & pr.conclusion_verdict.notna()]
+        moved = pr.scale.abs() >= 0.02
+        kept = pr.conclusion_verdict.str.lower() == "maintained"
+        d["cross_n"] = ints(len(pr))
+        d["cross_steady_lost"] = ints(int(((~moved) & (~kept)).sum()))
+        d["cross_moved_kept"] = ints(int((moved & kept).sum()))
+        # "keeps one and loses the other" is the agreement of the two flags, not their disagreement: a paper
+        # whose number holds and whose conclusion holds has moved==False and kept==True, which is the two
+        # answers agreeing that the paper survives.
+        d["cross_disagree"] = ints(int((moved == kept).sum()))
+    except Exception as e:
+        print('cross-tab skipped:', e)
     rk = s.get("rankings", {}) or {}
     if rk.get("n_pairs"):
         d.update(rank_papers=ints(rk["n_papers"]),
@@ -283,6 +300,11 @@ def collect() -> dict:
     rp = s.get("reproduction", {}) or {}
     for k, v in (rp.get("by_fidelity") or {}).items():
         d[f"fidelity_{k.lower()}"] = ints(v)
+    # A paper rebuilt one way for the reproduction and another way for the comparison carries a compound
+    # fidelity code, and the three plain codes then do not sum to the rebuilt count. Counting the remainder
+    # lets the text say so instead of leaving a reader to find the gap.
+    byf = rp.get("by_fidelity") or {}
+    d["fidelity_mixed"] = ints(sum(v for k, v in byf.items() if k not in ("F1", "F2", "F3")))
     if s.get("n_papers_held_out") is not None:
         d["n_held_out"] = ints(s["n_papers_held_out"])
     if s.get("n_papers_with_results") is not None:

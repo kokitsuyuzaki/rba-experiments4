@@ -12,7 +12,7 @@ Preprocessing steps that learn from data — scaling, imputation, batch correcti
 tensor factorisation, synthetic over-sampling — are often fitted on an entire dataset before cross-validation,
 so that every held-out sample has already shaped the features and the coordinate system in which it is later
 predicted. How far this moves the numbers in the published life-science literature is not known. We searched the
-open full text of 18,509 papers, read 17,329 of them by machine, triaged 440 by hand and
+open full text of 18,509 papers, read 17,329 of them by machine, triaged 520 by hand and
 rebuilt 50 benchmarks from their own deposited data, comparing the authors' order of operations with
 an otherwise identical analysis in which every fitted step is confined to the training part of each outer fold.
 The two runs share samples, folds, seeds, algorithms, hyperparameter grids, search budgets and metrics, so the
@@ -29,7 +29,9 @@ method changes for 2, but every reversal comes from 2 of those papers,
 so this is an observation and not yet an estimate. The effect is therefore neither universal nor negligible, and its size is a
 property of the individual analysis rather than of the leakage path alone — which is the reason it cannot be
 anticipated, and why the finding that most numbers moved little is not an argument for leaving the steps
-outside the folds. What moves is more often a conclusion than a number. What decided the size of the movement
+outside the folds. A paper's number and a paper's conclusion do not stand or fall together: of 49
+papers, 14 keep one and lose the other, 7 of them keeping a headline number
+that moves by less than two points while the conclusion built on it does not survive. What decided the size of the movement
 was not how many samples a fitted step saw but **whether it was allowed to see the outcome**: the largest
 single-step effect, 41.5 points, belongs to a batch correction given the labels in its design
 matrix, while the largest effect of any step fitted on the inputs alone is 4.2 points. This is an interim report: the audit
@@ -86,18 +88,18 @@ be read as the first demonstration that the mechanism exists.
 Twelve full-text queries over six publication periods reported 36,619 matching records, of which 20,567 were retrieved: 16,052 were left unretrieved by the per-query cap described in the Methods, which is a limit of this search and not a selection on content. 18,509 remain after merging on
 identifier and normalised title and removing reviews, editorials, letters, comments, errata and retractions. Full
 text was retrieved for 17,329 of them. A sentence-level screen for a fitted step placed before, or applied
-across, the evaluation split flagged 3,271 papers for reading. Of the 440 read in full
-so far, 81 were eligible, 338 were excluded and 21 could not be decided.
-Grouping the 338 recorded reasons by the kind of obstacle they describe, rather than setting one
-code against another, access accounts for 124 of them — data behind an application we did not
+across, the evaluation split flagged 3,271 papers for reading. Of the 520 read in full
+so far, 103 were eligible, 393 were excluded and 24 could not be decided.
+Grouping the 393 recorded reasons by the kind of obstacle they describe, rather than setting one
+code against another, access accounts for 144 of them — data behind an application we did not
 make, data that is not public at all, a dead link, a matrix deposited only after the step we would have had to
 refit, or labels that cannot be matched to samples. The design and reporting of the analysis account for
-117: 61 papers carry no out-of-sample estimate that a correction could
-change, 51 turned out to handle the step correctly, and the rest do not specify the
-procedure closely enough to rebuild. A further 92 are outside the scope of an audit of applied
+144: 72 papers carry no out-of-sample estimate that a correction could
+change, 65 turned out to handle the step correctly, and the rest do not specify the
+procedure closely enough to rebuild. A further 96 are outside the scope of an audit of applied
 life-science prediction — method, tool and benchmark papers, reviews and tutorials, and studies in other
 fields that the full-text queries returned — and this is a residual category holding several unrelated
-reasons, so it should not be read as a count of method papers. Compute ruled out 5. The
+reasons, so it should not be read as a count of method papers. Compute ruled out 7. The
 full breakdown by individual code is in Supplementary Table S9.
 
 <!-- FIGURE 1 -->
@@ -107,7 +109,8 @@ together with the seed candidates and the special cases carried from the start o
 50 of them have been rebuilt and evaluated end to end, across 16 fields. Of
 those, 7 were rebuilt from the authors' own code and data, 14 reimplemented from the
 text on the authors' data, and 28 reimplemented with an assumption about a setting the paper does
-not state. The fidelity code records how a paper was rebuilt, not how closely its number was matched; the
+not state; the remaining 1 carries a compound code, having been rebuilt from the authors' code
+for the reproduction and reimplemented for the comparison. The fidelity code records how a paper was rebuilt, not how closely its number was matched; the
 published value beside the reproduced one is in Supplementary Table S5. Of the rebuilt papers, 1 is kept out of every
 pooled statistic, because its two runs cannot be scored on the same samples; the reason is recorded in
 Supplementary Table S4 and the paper is reported on its own below. Availability decided which papers reached this stage, and the
@@ -235,6 +238,25 @@ These are not findings about data leakage, and we do not count them as such anyw
 belong here because they bear on how the aggregates should be read. A reader who takes the median correction
 in this paper as the size of the problem with a published number is reading only the part of the problem this
 design was built to measure.
+
+### The papers that do it correctly, and say so
+
+The audit's unit of work is a paper suspected of a leak, so it is worth stating plainly how many of the papers
+read in full turned out not to have one. Of the 520 read so far, **65 were
+excluded because the steps are handled correctly**, and in each case the ground for that decision is the
+paper's own sentence naming the scope of the fit, recorded verbatim in the triage table alongside the
+quotations that establish the opposite for other papers. Several state it step by step: one says that each
+fold became the internal validation set while the remaining four were used for the differential expression and
+the feature selection; another confines its selection to the training data explicitly and leaves only the
+scaling in doubt. Two candidates the screen had flagged were resolved against the leak on inspection, one
+because a centred log-ratio is a per-sample transform and therefore cannot carry information between samples
+at all.
+
+This is the audit's clean-practice comparison set, and it bears on the take-home message. The correct
+procedure is not an ideal that papers approximate: it is something a substantial number of these authors did,
+described in a sentence a reader can find, with no apparent cost to what they were able to publish. Where the
+rest of this report measures what the wrong order of operations was worth, this count measures something the
+measurements cannot — that the right order was available, and taken.
 
 ### What the authors said about their own leaks
 

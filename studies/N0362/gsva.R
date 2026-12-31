@@ -16,8 +16,8 @@
 # training-fitted CDF must equal running gsva() on the training submatrix alone, which it does to 0.
 #
 # usage:
-#   gsva.R all                      -> gsva_all.rds           (condition A: every cell line in the fit)
-#   gsva.R train <split.tsv> <tag>  -> gsva_<tag>.rds          (condition B: fit on that split's training set)
+#   gsva.R all                      -> gsva_all.tsv.gz        (condition A: every cell line in the fit)
+#   gsva.R train <split.tsv> <tag>  -> gsva_<tag>.tsv.gz       (condition B: fit on that split's training set)
 #   gsva.R check                    -> prints the verification
 suppressMessages({library(GSVA); library(GSEABase); library(matrixStats)})
 
@@ -43,6 +43,12 @@ gsva_fit_on <- function(M, gsc, fit_cols, minSize = 5) {
   as.matrix(gsvaScores(rp, verbose = FALSE))
 }
 
+write_scores <- function(es, path) {
+  gz <- gzfile(path, "w")
+  write.table(es, gz, sep = "\t", quote = FALSE, col.names = NA)
+  close(gz)
+}
+
 load_matrix <- function() {
   M <- as.matrix(read.delim(file.path(PROC, "ccle_log2tpm.tsv.gz"), row.names = 1, check.names = FALSE))
   stopifnot(ncol(M) == 550)
@@ -56,7 +62,7 @@ gsc <- getGmt(GMT)
 if (mode == "all") {
   M <- load_matrix()
   es <- gsva_fit_on(M, gsc, colnames(M))
-  saveRDS(es, file.path(PROC, "gsva_all.rds"))
+  write_scores(es, file.path(PROC, "gsva_all.tsv.gz"))
   ref_file <- "/data/rba4/src/N0362/Data/CCLE_GSVA_SCORES.RData"
   if (file.exists(ref_file)) {
     e <- new.env(); load(ref_file, envir = e); ref <- as.matrix(get("data", e))
@@ -72,7 +78,7 @@ if (mode == "all") {
   tr <- scan(split_file, what = "", quiet = TRUE)
   stopifnot(all(tr %in% colnames(M)))
   es <- gsva_fit_on(M, gsc, tr)
-  saveRDS(es, file.path(PROC, sprintf("gsva_%s.rds", tag)))
+  write_scores(es, file.path(PROC, sprintf("gsva_%s.tsv.gz", tag)))
   cat(sprintf("condition B %s: fitted on %d of %d cell lines -> %d x %d\n",
               tag, length(tr), ncol(M), nrow(es), ncol(es)))
 } else if (mode == "check") {

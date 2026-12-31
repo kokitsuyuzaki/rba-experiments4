@@ -1,0 +1,5 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0495	VDdataset1_matDrugVirus.txt	https://raw.githubusercontent.com/xiangju0208/VDA_GMSBMF/main/VDdataset1/matDrugVirus.txt	1950	89979b3f32de5e21ddd42dc203a46d95ca292f89ae435bd59f1fb3e823f75cce	2026-12-31T11:03:05+00:00	ok
+N0495	VDdataset1_matDrugDrug.txt	https://raw.githubusercontent.com/xiangju0208/VDA_GMSBMF/main/VDdataset1/matDrugDrug.txt	69860	962016d05517d47a5cb1be1f3b26123e0f087c5ac3b85fd765c0245b67dc3387	2026-12-31T11:03:05+00:00	ok
+N0495	VDdataset1_matVirusVirus.txt	https://raw.githubusercontent.com/xiangju0208/VDA_GMSBMF/main/VDdataset1/matVirusVirus.txt	932	dec2ae85d260a756b648033629a2ba49278517d80ba789a8d0844e2b1214c64d	2026-12-31T11:03:05+00:00	ok
+N0495	main.m	https://raw.githubusercontent.com/xiangju0208/VDA_GMSBMF/main/main.m	6204	9a06041db9a76e247124f146fd3a60dca6b14fa2bcbb464bb0d32f6ba403a469	2026-12-31T11:03:05+00:00	ok
