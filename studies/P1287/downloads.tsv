@@ -1,0 +1,2 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+P1287	GSE45114_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE45nnn/GSE45114/matrix/GSE45114_series_matrix.txt.gz	5998245	c620081ccda417307e6ef9824cd174d441dd63a87b2cb13c0f293d9b00a3b36b	2026-12-31T00:13:18+00:00	ok

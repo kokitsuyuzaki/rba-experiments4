@@ -1,0 +1,3 @@
+segment	start	end	explained	A_auroc_micro	A_pr_max_class	A_accuracy	B_auroc_micro	B_pr_max_class	B_accuracy
+0	0	50	1	0.74622	0.93918	0.61538	0.73241	0.89046	0.53846
+1	50	74	1	0.69428	0.59583	0.53846	0.68475	0.62554	0.51282

@@ -1,0 +1,310 @@
+pmcid	doi	year	journal	title	score
+PMC13838181	10.1371/journal.pone.0353226	2026	PloS one	SMOTE placement in cross-validation pipelines: Quantifying performance inflation across tabular medical datasets.	33
+PMC8613324	10.1186/s13244-021-01115-1	2021	Insights into imaging	Measuring the bias of incorrect application of feature selection when using cross-validation in radiomics.	30
+PMC4634762	10.1186/s12874-015-0088-9	2015	BMC medical research methodology	A measure of the impact of CV incompleteness on prediction error estimation with application to PCA and normalization.	29
+PMC13299817		2026	International journal of molecular sciences	An Exploratory Transcriptomic Classification Model for Psoriasis Based on Apoptosis-Associated and Proliferation–Apoptosis-Coupled Genes Using Explainable Machine Learning	19
+PMC13917506			Frontiers in sports and active living	Performance and well-being factors for non-contact lower limb injury risk prediction in male elite football players: development and internal validation of a machine learning model	18
+PMC13585864	10.1007/s12031-026-02598-7	2026	Journal of molecular neuroscience : MN	A Lipoylation-PDH-TCA Transcriptional Deficit in the Alzheimer's Disease Cortex - Donor-level Multi-cohort Evidence with Neuronal-composition, Disease-specificity and Matched-null Controls.	15
+PMC10125905	10.1093/bioadv/vbad048	2023	Bioinformatics advances	nestedcv: an R package for fast implementation of nested cross-validation with embedded feature selection designed for transcriptomics and high-dimensional data.	14
+PMC13781442	10.2196/90677	2026	Online journal of public health informatics	Explainable Machine Learning Models for Predicting Significant Fibrosis in Steatotic Liver Disease: Model Development Study.	14
+PMC13813588	10.1186/s12873-026-01745-y	2026	BMC emergency medicine	Development of an explainable AI model for predicting 3-month functional recovery in middle-to older-age trauma patients visiting emergency department.	14
+PMC8008609	10.1186/s13059-021-02306-1	2021	Genome biology	Microbiome meta-analysis and cross-disease comparison enabled by the SIAMCAT machine learning toolbox.	14
+PMC13510728	10.3390/cancers18162595	2026	Cancers	Nested Cross-Validation Reveals Performance Inflation in MRI Radiomics for Early Mortality Prediction in IDH-Wildtype Glioblastoma.	13
+PMC13400141	10.1016/j.xcrm.2026.102793	2026	Cell reports. Medicine	A predictive corticospinal model for pain perception.	13
+PMC13390875	10.1371/journal.pone.0350044	2026	PloS one	AgriOptNet: A hybrid optimization and lightweight deep learning framework for soil texture classification and crop recommendation based on nutrition.	13
+PMC6310118	10.1016/j.bpsc.2018.06.003	2019	Biological psychiatry. Cognitive neuroscience and neuroimaging	Classification Accuracy of Neuroimaging Biomarkers in Attention-Deficit/Hyperactivity Disorder: Effects of Sample Size and Circular Analysis.	12
+PMC13815209	10.1016/j.nbscr.2026.100152	2026	Neurobiology of sleep and circadian rhythms	Unreplicated by design: pseudoreplication, data leakage and the limits of inference in single-cell transcriptomics of sleep deprivation - a data commentary.	12
+PMC12798198	10.1371/journal.pmen.0000485	2025	PLOS mental health	Predicting depression among men who have sex with men in Ghana using machine learning algorithms.	12
+PMC11311733	10.3390/ijms25158010	2024	International journal of molecular sciences	A Scaled Proteomic Discovery Study for Prostate Cancer Diagnostic Markers Using Proteograph&lt;sup&gt;TM&lt;/sup&gt; and Trapped Ion Mobility Mass Spectrometry.	12
+PMC12234709	10.1038/s42003-025-08334-y	2025	Communications biology	Dynamicasome-a molecular dynamics-guided and AI-driven pathogenicity prediction catalogue for all genetic mutations.	12
+PMC12981638	10.2196/77349	2026	JMIR medical informatics	CT Radiomics-Based Machine Learning Model for Predicting Capsular and Neural Invasion in Thyroid Carcinoma: Diagnostic Accuracy Study.	12
+PMC10257182	10.1038/s41467-023-39120-1	2023	Nature communications	Discovery of senolytics using machine learning.	12
+PMC9885377	10.1148/ryai.220028	2023	Radiology. Artificial intelligence	Generalizability of Machine Learning Models: Quantitative Evaluation of Three Methodological Pitfalls.	11
+PMC6472932	10.1016/j.cell.2018.08.060	2018	Cell	Dynamic Human Environmental Exposome Revealed by Longitudinal Personal Monitoring.	11
+PMC13244157	10.1093/nargab/lqag058	2026	NAR genomics and bioinformatics	Predicting isocitrate dehydrogenase mutation status in acute myeloid leukemia from gene expression profiles by machine learning.	11
+PMC13861369	10.3390/polym18232999	2026	Polymers	Predicting Physical Properties of Medium-Density Fiberboard Using Machine Learning and Industrial Process Data.	11
+PMC13600596	10.2196/102714	2026	JMIR serious games	Two-Stage Gamified Digital Assessment for Autism Spectrum Disorder Screening and the Limits of Differentiating Social Communication Disorder in Children and Adolescents: Cross-Sectional Diagnostic Accuracy Study Using Explainable Machine Learning.	11
+PMC13413492	10.3390/medsci14030353	2026	Medical sciences (Basel, Switzerland)	Risk Phenotyping Before Graft Implantation: FTIR Spectroscopy and Machine Learning for Complementary Risk Stratification in Kidney Transplantation.	11
+PMC11645273	10.1038/s41591-024-03030-6	2024	Nature medicine	Decoding the hallmarks of allograft dysfunction with a comprehensive pan-organ transcriptomic atlas.	10
+PMC13518898	10.1038/s41598-026-57478-2	2026	Scientific reports	Sequence-based prediction of drug-target binding using machine learning, deep learning and ensemble models without 3D structural information.	10
+PMC13763930	10.3390/ijms27219879	2026	International journal of molecular sciences	Genotype-Associated Molecular Phenotypes Across Brain and Gut Compartments in Male 5xFAD Mice: Shared Latent Structure and the Limits of Individual-Level Inference.	10
+PMC12352784	10.1371/journal.pone.0329366	2025	PloS one	Seed quality drives grain yield in Ethiopian and Senegalese sorghum: Insights from machine learning.	10
+PMC13190162	10.21037/jtd-2025-1742	2026	Journal of thoracic disease	Development and validation of a simplified machine learning model based on T-SPOT.TB and routine clinical data for the diagnosis of tuberculous pleural effusion.	10
+PMC13702979	10.3390/children13101328	2026	Children (Basel, Switzerland)	Enhancing Decision-Making in Pediatric Radiotherapy: Internal Validation and Expansion of the M.A.P.-RT Schedule for Sedation Need Prediction and Identification of Psychological Support Needs in a Prospective Cohort of 268 Pediatric Patients.	10
+PMC13558415	10.3389/frai.2026.1861620	2026	Frontiers in artificial intelligence	Domain-informed density extraction for robust mental health classification of long social media posts.	10
+PMC13163415	10.3390/healthcare14091185	2026	Healthcare (Basel, Switzerland)	A Machine Learning Approach for Predicting 30-Day Hospital Readmission in Patients with Diabetes.	10
+PMC11875880	10.1016/j.janxdis.2025.102978	2025	Journal of anxiety disorders	Development of a machine learning-based multivariable prediction model for the naturalistic course of generalized anxiety disorder.	9
+PMC13679523	10.2147/jir.s621483	2026	Journal of inflammation research	Nasal Secretion Multi-Omics Reveals Candidate Signatures for Noninvasive Endotyping of Chronic Rhinosinusitis with Nasal Polyps.	9
+PMC13356832	10.2147/ijwh.s595246	2026	International journal of women's health	Development and Validation of a Predictive Model Using Logistic Regression and Machine Learning for Carotid Artery Atherosclerosis Risk in Postmenopausal Han Women from Northern China: A Retrospective Case-Control Study.	9
+PMC12565214	10.3390/jcm14207327	2025	Journal of clinical medicine	Secondary Prevention of AFAIS: Deploying Traditional Regression, Machine Learning, and Deep Learning Models to Validate and Update CHA2DS2-VASc for 90-Day Recurrence.	9
+PMC13912075	10.3389/fmed.2026.1940389	2026	Frontiers in medicine	Machine learning-based model for postoperative nausea and vomiting after gynecological laparoscopic surgery: a prospective cohort study.	9
+PMC13896050	10.1038/s41598-026-72243-1	2026	Scientific reports	Multi-parametric quantitative ultrasound imaging evaluation of rat sciatic nerve regeneration.	9
+PMC11766547	10.3390/life15010083	2025	Life (Basel, Switzerland)	Machine Learning-Based Radiomics Analysis for Identifying KRAS Mutations in Non-Small-Cell Lung Cancer from CT Images: Challenges, Insights and Implications.	9
+PMC13912889	10.3389/fmed.2026.1954014	2026	Frontiers in medicine	Development and external validation of a machine learning-based 72-hour landmark model for 28-day mortality in patients with acute respiratory distress syndrome and persistent invasive ventilation.	8
+PMC13310357	10.12688/f1000research.181728.2	2026	F1000Research	Sentiment Analysis of Acceptance TVET Online Courses on the Skill Academy App from Google Play: Leveraging Text Mining with Comparison Machine Learning Model.	8
+PMC13799868	10.3390/biomedicines14112586	2026	Biomedicines	TYR as a Candidate Diagnostic Biomarker for Diabetic Foot Ulcer: An Integrated Bioinformatics, Machine-Learning, and Multi-Cohort Study.	8
+PMC13886401	10.1177/20552076261495983	2026	Digital health	Hybrid data balancing and ensemble learning with SHAP-based explainability to predict cardiovascular disease using a unified dataset.	8
+PMC11228030	10.1038/s41598-024-65315-7	2024	Scientific reports	Improving prediction of blood cancer using leukemia microarray gene data and Chi2 features with weighted convolutional neural network.	8
+PMC12897810	10.3390/jcm15031022	2026	Journal of clinical medicine	Machine Learning-Driven Personalized Risk Prediction: Developing an Explainable Sarcopenia Model for Older European Adults with Arthritis.	8
+PMC12117271	10.2196/67506	2025	Journal of medical Internet research	Linguistic Markers of Pain Communication on X (Formerly Twitter) in US States With High and Low Opioid Mortality: Machine Learning and Semantic Network Analysis.	8
+PMC3394775	10.1371/journal.pone.0039932	2012	PloS one	Using rule-based machine learning for candidate disease gene prioritization and sample classification of cancer gene expression data.	8
+PMC11260863	10.1016/j.isci.2024.110173	2024	iScience	Choice-dependent delta-band neural trajectory during semantic category decision making in the human brain.	8
+PMC13041495	10.1186/s12859-026-06404-4	2026	BMC bioinformatics	Robust graph structure learning to improve multi-omics cancer subtype classification.	8
+PMC13858415	10.3390/ani16233862	2026	Animals : an open access journal from MDPI	A Five-Gene Brain Transcriptomic Signature of Divergent Feather-Pecking Lines in Laying Hens.	8
+PMC13811948	10.3389/fendo.2026.1998347	2026	Frontiers in endocrinology	Development and external validation of an interpretable machine learning model for identifying prevalent metabolic dysfunction-associated steatotic liver disease in patients with early-onset type 2 diabetes.	8
+PMC13649120	10.1371/journal.pcbi.1014849	2026	PLoS computational biology	Bioactivity-driven prediction of antibacterial synergy using machine learning models.	8
+PMC13493606	10.3389/frai.2026.1898153	2026	Frontiers in artificial intelligence	Quantifying the imputation paradox and XAI inconsistency in multi-source diabetes prediction: a 353,680-record leakage-free stacking ensemble with dynamic routing architecture.	7
+PMC13572697	10.3389/fradi.2026.1915426	2026	Frontiers in radiology	Slice-level vs. volumetric radiomics for molecular subtyping of breast cancer: impact of patient-level data partitioning on model performance.	7
+PMC13508221	10.1186/s12866-026-05302-2	2026	BMC microbiology	Rapid identification of carbapenem-resistant Acinetobacter baumannii based on MALDI-TOF mass spectrometry and machine learning.	7
+PMC13328730	10.1038/s43856-026-01762-9	2026	Communications medicine	Endomyocardial Gremlin-1 is associated with structural remodeling and adverse clinical outcomes in non-ischemic cardiomyopathy.	7
+PMC11040688	10.3389/fpsyg.2024.1211987	2024	Frontiers in psychology	The semantic structure of accuracy in eyewitness testimony.	7
+PMC8604922	10.1038/s41598-021-01681-w	2021	Scientific reports	Effect of data leakage in brain MRI classification using 2D convolutional neural networks.	7
+PMC4634915	10.1186/s12859-015-0784-9	2015	BMC bioinformatics	Joint use of over- and under-sampling techniques and cross-validation for the development and assessment of prediction models.	7
+PMC13465170	10.3390/ani16152375	2026	Animals : an open access journal from MDPI	Gene Expression-Based Classification of European Seabass Larval Batches According to Saddleback Syndrome Incidence Using Machine Learning.	7
+PMC13396410	10.1038/s41467-026-73784-9	2026	Nature communications	O-SNAP uncovers nanoscale chromatin remodeling in dedifferentiation and stress responses.	7
+PMC9246338	10.1080/14697688.2021.1963825	2022	Quantitative finance	Are missing values important for earnings forecast? a machine learning perspective.	7
+PMC13760841	10.3389/frai.2026.1810551	2026	Frontiers in artificial intelligence	Explainable artificial intelligence identifies circulating microRNA candidate biomarkers for liquid biopsy-based pancreatic cancer detection.	7
+PMC13630677	10.3389/fmed.2026.1929426	2026	Frontiers in medicine	Interpretable admission-stage machine learning for early Sepsis-3 identification in the emergency department.	7
+PMC12563896	10.3390/healthcare13202588	2025	Healthcare (Basel, Switzerland)	Interpretable Machine Learning Framework for Diabetes Prediction: Integrating SMOTE Balancing with SHAP Explainability for Clinical Decision Support.	7
+PMC8770560	10.1038/s41598-022-04835-6	2022	Scientific reports	Blood cancer prediction using leukemia microarray gene data and hybrid logistic vector trees model.	7
+PMC13165155	10.3390/molecules31091390	2026	Molecules (Basel, Switzerland)	Transcriptomic Profiling Combined with Machine Learning and Mendelian Randomization Identifies Diagnostic Biomarkers and Immune Infiltration Patterns in Diabetic Kidney Disease.	7
+PMC13701872	10.3390/biomedicines14102375	2026	Biomedicines	Stage-Stratified Explainable Machine Learning Identifies a Reproducible Transcriptomic Classifier with Stage-Dependent Feature Importance in Colorectal Cancer: A Multi-Cohort Study with Saudi Population Contextualisation.	7
+PMC13802073	10.3390/genes17111372	2026	Genes	Multi-Cohort Transcriptomic and Single-Cell Analyses Identify Six Directionally Concordant Blood-Transcriptomic Signals Associated with Low Bone Mineral Density and Alzheimer's Disease.	6
+PMC546133	10.1093/nar/gki144	2005	Nucleic acids research	Multi-class cancer classification by total principal component regression (TPCR) using microarray gene expression data.	6
+PMC13290805	10.3389/fimmu.2026.1877547	2026	Frontiers in immunology	Early identification of neoadjuvant therapy non-response via multimodal immune-imaging biomarkers in breast cancer.	6
+PMC6410372	10.1158/1940-6207.capr-18-0221	2019	Cancer prevention research (Philadelphia, Pa.)	Simultaneous Measurement of 92 Serum Protein Biomarkers for the Development of a Multiprotein Classifier for Ovarian Cancer Detection.	6
+PMC13350268	10.21037/jgo-2025-1-972	2026	Journal of gastrointestinal oncology	Identification and preliminary examination of prognostic genes linked to calcium metabolism in colorectal cancer.	6
+PMC13842026	10.1002/fsn3.72691	2026	Food science & nutrition	A Dual Regression-Classification Framework for Evaluating Ingredient Effects and Interactions on Wheat Flour-Protein Dough Mechanical Properties Using Euclidean Distance Metrics.	6
+PMC13840535	10.1177/20552076261509240	2026	Digital health	Machine learning for predicting changes of key hemodynamics at first follow-up right heart catheterization in pulmonary arterial hypertension.	6
+PMC13705150	10.3390/ijms27209361	2026	International journal of molecular sciences	Entropy Estimation: From Statistical Physics to Classification.	6
+PMC12948677	10.1038/s43018-026-01116-3	2026	Nature cancer	A pan-cancer compendium of 1,294 plasma cell-free DNA methylomes and fragmentomes enabling multicancer detection.	6
+PMC4101582	10.1186/1755-8794-7-s1-s5	2014	BMC medical genomics	Derivative component analysis for mass spectral serum proteomic profiles.	6
+PMC11935776	10.7717/peerj-cs.2730	2025	PeerJ. Computer science	Data leakage detection in machine learning code: transfer learning, active learning, or low-shot prompting?	6
+PMC11831449	10.1002/hbm.70164	2025	Human brain mapping	Stimulus Selection Influences Prediction of Individual Phenotypes in Naturalistic Conditions.	6
+PMC13803396	10.3390/ijms272210487	2026	International journal of molecular sciences	A Reproducible Transcriptomic Risk Score Refines Prognosis Beyond WHO Molecular Classification in Lower-Grade Glioma: Subtype-Driven Biology of an ATRX-Associated Expression Programme.	6
+PMC13752205	10.3389/fnut.2026.1996149	2026	Frontiers in nutrition	Comparison of three malnutrition assessment criteria for predicting postoperative complications and overall survival in colorectal cancer.	6
+PMC13605450	10.3390/diagnostics16182893	2026	Diagnostics (Basel, Switzerland)	Machine Learning-Based Sex Estimation from Computed Tomography-Derived Pelvic Morphometric Measurements in a Contemporary Turkish Population.	6
+PMC13732613	10.1017/s1092852926100923	2026	CNS spectrums	Machine learning-based differentiation of major depressive disorder and bipolar disorder using entropy-derived EEG biomarkers in drug-naïve patients.	6
+PMC13028305	10.3390/medicina62030500	2026	Medicina (Kaunas, Lithuania)	HbA1c as a Key Metabolic Marker in Predicting Myomectomy Requirement in Women with Uterine Fibroids: A Machine Learning Study.	6
+PMC13509175	10.3390/bioengineering13080951	2026	Bioengineering (Basel, Switzerland)	A Leakage-Free Survival-Modelling Benchmark for Hepatocellular Carcinoma Recurrence After Liver Transplantation: Nested Cross-Validation Against the Milan Criteria.	6
+PMC12955088	10.1186/s12911-026-03341-3	2026	BMC medical informatics and decision making	Interpretable machine learning based decision-making system for lung adenocarcinoma metastasis: a population-based study with exploration of multi-classification models.	6
+PMC13205453	10.3390/diagnostics16101421	2026	Diagnostics (Basel, Switzerland)	Cardio-Dense: Diagnosis of Cardiac Abnormalities Based on Phonocardiogram Using Improved Swin Transformer Through Lightweight Dense Blocks.	6
+PMC13513623	10.3390/ijms27167350	2026	International journal of molecular sciences	Smoking-Stratified Signal Decomposition and Feature Selection for Never-Smoker Cancer Classification in a Combined Lung-Breast Metabolomics Cohort.	6
+PMC12464162	10.1038/s41598-025-18443-7	2025	Scientific reports	Development and validation of a machine learning model for cardiovascular disease risk prediction in type 2 diabetes patients.	6
+PMC12397128	10.1007/s10462-025-11347-y	2025	Artificial intelligence review	Applications of machine learning for computer-aided diagnosis of Parkinson's disease: progress and benchmark case study.	6
+PMC13260845	10.1038/s41598-026-49522-y	2026	Scientific reports	The adaptive engagement framework: enhancing banking customer experience through AI-powered invisible marketing.	6
+PMC6290767	10.1038/s41698-018-0071-0	2018	NPJ precision oncology	Deep sequencing of circulating exosomal microRNA allows non-invasive glioblastoma diagnosis.	6
+PMC8928361	10.3389/fnagi.2022.806828	2022	Frontiers in aging neuroscience	Machine Learning for Detecting Parkinson's Disease by Resting-State Functional Magnetic Resonance Imaging: A Multicenter Radiomics Analysis.	6
+PMC13727961	10.1002/jeq2.70317	2026	Journal of environmental quality	Predicting the occurrence of Salmonella, Escherichia coli, and pathogenic E. coli in agricultural ponds in the Georgia Coastal Plain.	5
+PMC13191159	10.1177/20552076261450858	2026	Digital health	Predicting time to clearance of sport-related concussions using machine learning.	5
+PMC13424668	10.1038/s41467-026-76187-y	2026	Nature communications	Cerebrospinal fluid biomarkers reveal transdiagnostic synaptic dysfunction across major psychiatric disorders.	5
+PMC13235030	10.1186/s12879-026-13279-6	2026	BMC infectious diseases	Machine learning-based precision subtyping and risk prediction in sepsis: a retrospective analysis using MIMIC-IV database.	5
+PMC5775343	10.1038/s41598-018-19635-0	2018	Scientific reports	Robust phenotype prediction from gene expression data using differential shrinkage of co-regulated genes.	5
+PMC13123606	10.1016/j.ibneur.2026.04.005	2026	IBRO neuroscience reports	Persistent white matter disruption underlies apparent functional normalization in intractable temporal lobe epilepsy: Evidence from multimodal MRI.	5
+PMC13701948	10.3390/biomedicines14102151	2026	Biomedicines	Integrative Multi-Omics and Machine Learning Unveil Plakophilin 1 as a Robust Diagnostic Biomarker for Thymoma.	5
+PMC13855044	10.1371/journal.pone.0364367	2026	PloS one	Identification of novel NK cell-associated targets in severe asthma using integrated bioinformatics analysis.	5
+PMC13845847	10.3389/fmicb.2026.2025135	2026	Frontiers in microbiology	Oral microbiome dysbiosis in obese patients with type 2 diabetes mellitus: a case-control study in a Chinese population.	5
+PMC13161695	10.1016/j.patter.2026.101536	2026	Patterns (New York, N.Y.)	Helix 1.0: An open-source framework for reproducible and interpretable machine learning on tabular scientific data.	5
+PMC13842847	10.1186/s12880-026-02775-5	2026	BMC medical imaging	TAME-Q: an open-source preprocessing pipeline for reproducible semi-quantification of florzolotau (18 F) PET.	5
+PMC13284316	10.1038/s41598-026-49443-w	2026	Scientific reports	A new perspective on data leakage prevention and adaptive attention in telecom churn prediction.	5
+PMC13433667	10.1007/s12672-026-05293-6	2026	Discover oncology	Integrating machine learning and spatiotemporal transcriptomics to build a diagnostic model for osteosarcoma metastasis and to decipher the role of necroptosis genes.	5
+PMC13473168	10.3389/fnins.2026.1903252	2026	Frontiers in neuroscience	An EEG-based fatigue detection framework integrating interpretable feature selection and efficient temporal modeling.	5
+PMC13023855	10.3390/bioengineering13030322	2026	Bioengineering (Basel, Switzerland)	Engineering the Image Representation for Deep Learning in Contrast-Enhanced Mammography: A Systematic Analysis of Preprocessing and Anatomical Masking.	5
+PMC13183809	10.3389/fpsyg.2026.1767614	2026	Frontiers in psychology	Exploring cognitive load in anatomy education: a study of 3D virtual reality and 2D learning environments using fNIRS.	5
+PMC13230967	10.1038/s41598-026-47399-5	2026	Scientific reports	An optimized gradient boosting framework for IoT intrusion detection: a comprehensive evaluation on the CICIoT2023 dataset.	5
+PMC13860976	10.3390/jcm15239314	2026	Journal of clinical medicine	Reinforcement Learning for Dynamic Loop Diuretic Dosing in Heart Failure: A Model Development and Validation Study.	5
+PMC12924860	10.1007/s10822-026-00773-x	2026	Journal of computer-aided molecular design	Single-nucleus and machine-learning integration identifies HLA-DRA and FTL as immune-metabolic axes and traditional Chinese medicine-targetable hubs in calcific aortic valve disease.	5
+PMC12804678	10.1038/s41598-025-31499-9	2025	Scientific reports	Age-stratified analysis of therapeutic, immune, and glycosylation gene expression in colorectal cancer using machine learning.	5
+PMC13652213	10.1371/journal.pone.0360052	2026	PloS one	Benchmarking ensemble and deep learning models for drought-responsive gene prioritisation in rice using multi-omics data.	5
+PMC13682983	10.3389/fcvm.2026.1965670	2026	Frontiers in cardiovascular medicine	Genetic-risk-informed integration of bulk and single-cell transcriptomes prioritizes &lt;i&gt;ANPEP&lt;/i&gt; as a monocyte-associated candidate in aortic dissection.	5
+PMC10728159	10.1038/s41467-023-44087-0	2023	Nature communications	Personalized functional brain network topography is associated with individual differences in youth cognition.	5
+PMC13764422	10.3390/jcm15218618	2026	Journal of clinical medicine	Machine Learning-Based Prediction of Functional Deficit from Anthropometric and Cardiometabolic Biomarkers in Middle-Aged and Older People.	5
+PMC13188565	10.1186/s12886-026-04798-6	2026	BMC ophthalmology	Machine learning-based individualized prediction: risk assessment of retinopathy in preterm infants at high altitude.	5
+PMC13893089	10.1371/journal.pone.0364808	2026	PloS one	A peroxisome-related prognostic signature is associated with reduced lymphocytic infiltration in hepatocellular carcinoma.	5
+PMC13337873	10.3389/fnagi.2026.1855864	2026	Frontiers in aging neuroscience	Interpretable machine learning models for identifying cognitive impairment in middle-aged and older adults with mild and severe insomnia: development, temporal validation, and clinical external validation.	5
+PMC11265146	10.1186/s12859-024-05759-w	2024	BMC bioinformatics	Feature-specific quantile normalization and feature-specific mean-variance normalization deliver robust bi-directional classification and feature selection performance between microarray and RNAseq data.	5
+PMC13315625	10.1038/s41598-026-50348-x	2026	Scientific reports	An interpretable machine learning model predicts frailty risk in middle-aged and older adults with gastrointestinal disease: a longitudinal study.	5
+PMC13793637	10.34133/csbj.0288	2026	Computational and structural biotechnology journal	Interpretable Blood Transcriptomic Classification of Ebola Survivors: A Machine Learning Framework for Post-Recovery Immune Profiling.	5
+PMC13550484	10.1038/s41598-026-68952-2	2026	Scientific reports	Machine learning identifies plasma-derived exosomal miRNAs associated with low muscle mass in Tibetan patients with rheumatoid arthritis.	5
+PMC13324379	10.1038/s41597-026-07206-2	2026	Scientific data	FAIR4prep: FAIR clinical informatics data preprocessing in artificial intelligence applications.	5
+PMC12157145	10.3390/s25113363	2025	Sensors (Basel, Switzerland)	Validity of a Single Inertial Measurement Unit to Measure Hip Range of Motion During Gait in Patients Undergoing Total Hip Arthroplasty.	5
+PMC13477989	10.3389/fendo.2026.1890881	2026	Frontiers in endocrinology	Machine learning-based diagnostic models for prevalent metabolic syndrome among patients with disuse muscle atrophy: a comparative study of seven algorithms.	5
+PMC13323674	10.1177/20552076261466149	2026	Digital health	NeurALLNet: An attention-based spiking neural network for energy-efficient multi-class classification of acute lymphoblastic leukemia.	5
+PMC13100383	10.1177/15330338261444986	2026	Technology in cancer research & treatment	A Clinical-Radiomics Nomogram Predicts Early Tumor Necrosis After Transarterial Chemoembolization for Hepatocellular Carcinoma.	5
+PMC13405985	10.3390/biomedicines14071459	2026	Biomedicines	Toward Explainable Precision Nephrology: Machine Learning-Based Chronic Kidney Disease Prediction.	4
+PMC12737082	10.3390/s25247691	2025	Sensors (Basel, Switzerland)	Machine Learning-Enhanced NDIR Methane Sensing Solution for Robust Outdoor Continuous Monitoring Applications.	4
+PMC12838521	10.1210/jendso/bvaf177	2026	Journal of the Endocrine Society	Interpretable Machine Learning Model for Survival Prediction in Pediatric Adrenocortical Tumors.	4
+PMC13377511	10.1021/acsenvironau.6c00025	2026	ACS environmental Au	A Tutorial on Best Practices and Pitfalls in Applying Machine Learning to Environmental Research.	4
+PMC13817794	10.1016/j.tranon.2026.103125	2027	Translational oncology	Machine learning-derived prognostic signature highlights ABCB9 as a key lysosome-associated driver in bladder cancer.	4
+PMC13578255	10.1038/s41598-026-67069-w	2026	Scientific reports	Sequential boundary tracking via reinforcement learning for overlapping cell resolution in sickle cell imaging.	4
+PMC12469613	10.3390/ijms26188973	2025	International journal of molecular sciences	ReduXis: A Comprehensive Framework for Robust Event-Based Modeling and Profiling of High-Dimensional Biomedical Data.	4
+PMC5327533	10.1186/s12859-017-1553-8	2017	BMC bioinformatics	MINT: a multivariate integrative method to identify reproducible molecular signatures across independent experiments and platforms.	4
+PMC13114458	10.3390/cancers18081293	2026	Cancers	Radiomic Features of MRI Subcompartments Associate with Angiogenic and Inflammatory Transcriptomic Programs in Glioblastoma: An IvyGAP Exploratory Analysis.	4
+PMC13881575	10.3389/fonc.2026.2003626	2026	Frontiers in oncology	Cross-model identification of &lt;i&gt;SYTL2&lt;/i&gt; and &lt;i&gt;TNFRSF19&lt;/i&gt; associated with intrinsic radiosensitivity and radiation-induced skin injury.	4
+PMC13465779	10.3390/biology15151287	2026	Biology	A Bioinformatics Analysis Based on Omics and Clinical Data for Graph-Based Patient Stratification in Hepatocellular Carcinoma.	4
+PMC13608314	10.3390/jimaging12090446	2026	Journal of imaging	Morphology Predicts Grade, Transcriptomics Predicts Nodal Status: Task-Dependent Modality Contributions in Multimodal Prostate Cancer Classification.	4
+PMC13466738	10.3390/jcm15156073	2026	Journal of clinical medicine	Development of an Intelligent Clinical Decision Support System for Predicting One-Year CPAP Adherence in Patients with Obstructive Sleep Apnea: A Pilot Study.	4
+PMC13467591	10.3390/nu18152449	2026	Nutrients	A Confidence-Aware Hybrid Vision-Language Framework for Food Recognition and Nutritional Monitoring.	4
+PMC13145026	10.1177/11795735261448278	2026	Journal of central nervous system disease	Machine Learning-Based Detection of Parkinson's Disease From Arabic Speech: A Cross-Linguistic Validation Study.	4
+PMC13844044	10.3389/fgene.2026.1976197	2026	Frontiers in genetics	A fixed-feature perturbation benchmark of unsupervised multi-omics integration in gastric cancer.	4
+PMC13722171	10.1371/journal.pone.0361147	2026	PloS one	Using archaeometabolomics to characterise tobacco-usage in human cortical bone from 17th to 19th century Dutch communities.	4
+PMC3994246	10.1186/1758-2946-6-10	2014	Journal of cheminformatics	Cross-validation pitfalls when selecting and assessing regression and classification models.	4
+PMC13671544		2026	PloS one	Predicting lymph node metastasis in non-small cell lung cancer using clinical and PET/CT-derived morphological features: An interpretable machine-learning study	4
+PMC11409063	10.1093/nargab/lqae125	2024	NAR genomics and bioinformatics	Evaluation of machine learning models that predict lncRNA subcellular localization.	4
+PMC13704858	10.1371/journal.pone.0360171	2026	PloS one	Comparative analysis of CNN, Transformer, and Mamba-based models for automated eye disease classification from fundus images.	4
+PMC11880402	10.1038/s42003-025-07795-5	2025	Communications biology	Metabolite-driven mechanisms reveal chemical ecology of Lehmann Lovegrass (Eragrostis lehmanniana) invasion in North American semi-arid ecosystems.	4
+PMC4313078	10.1007/s00401-012-1077-2	2013	Acta neuropathologica	DNA methylation profiling of medulloblastoma allows robust subclassification and improved outcome prediction using formalin-fixed biopsies.	4
+PMC6067827	10.1162/cpsy_a_00007	2017	Computational psychiatry (Cambridge, Mass.)	Can Peripheral Blood-Derived Gene Expressions Characterize Individuals at Ultra-high Risk for Psychosis?	4
+PMC13599116	10.1186/s12880-026-02774-6	2026	BMC medical imaging	Deep learning radiomics based on preoperative multiparametric MRI in predicting breast cancer recurrence risk.	4
+PMC12977650	10.1186/s12967-026-07778-y	2026	Journal of translational medicine	Multi-omics dynamic profiling reveals predictive biomarkers for first-line immunochemotherapy in extensive-stage small-cell lung cancer.	4
+PMC13830270	10.3389/fmed.2026.1889261	2026	Frontiers in medicine	Development and validation of machine learning models to predict mortality in elderly patients with chronic critical illness: a multi-cohort study using MIMIC, eICU, and a Chinese dataset.	4
+PMC13638360	10.3389/fnagi.2026.1870056	2026	Frontiers in aging neuroscience	Multi-omics identification of novel biomarkers and therapeutic targets for Parkinson's disease: from transcriptome to drug interaction.	4
+PMC13889338	10.1016/j.ynirp.2026.100444	2027	Neuroimage. Reports	A machine learning-based pipeline to decode typical and dyslexic adult readers using fMRI data.	4
+PMC13912711	10.3389/fpls.2026.2016938	2026	Frontiers in plant science	Weighted feature fusion based deep learning models for multiclass detection of pests and beneficial insects in smart agriculture.	4
+PMC13736907	10.1038/s41467-026-77614-w	2026	Nature communications	Systematic screen of RNA binding proteins that enhance circular RNA translation.	4
+PMC12488910	10.1038/s41598-025-15215-1	2025	Scientific reports	A hybrid deep learning model for detection and mitigation of DDoS attacks in VANETs.	4
+PMC13456307	10.2196/93680	2026	JMIR medical informatics	Network Analysis-Driven Machine Learning Model for Identifying High-Cost Stroke Inpatients Using Hospital Discharge Data: Retrospective Study.	4
+PMC12446257	10.3389/fnagi.2025.1672971	2025	Frontiers in aging neuroscience	Explainable machine learning for early detection of Parkinson's disease in aging populations using vocal biomarkers.	4
+PMC13819995	10.3389/fmed.2026.1986834	2026	Frontiers in medicine	Multi-model XAI framework for prediabetes and diabetes risk stratification using population-level health indicators.	4
+PMC5322215	10.1016/j.nicl.2016.12.018	2017	NeuroImage. Clinical	Selection bias in the reported performances of AD classification pipelines.	4
+PMC13404703	10.3390/antibiotics15070712	2026	Antibiotics (Basel, Switzerland)	Skin Infection Pathogenicity Associated with a Canine Microbiome Resident: Polygenic Architecture of Virulence Factors in &lt;i&gt;Staphylococcus pseudintermedius&lt;/i&gt;.	4
+PMC6698965	10.1111/cns.13196	2019	CNS neuroscience & therapeutics	Identification of the gene signature reflecting schizophrenia's etiology by constructing artificial intelligence-based method of enhanced reproducibility.	4
+PMC10681668	10.1002/hbm.26509	2023	Human brain mapping	Bayesian longitudinal tensor response regression for modeling neuroplasticity.	4
+PMC13418718	10.3390/s26144619	2026	Sensors (Basel, Switzerland)	Machine Learning for Radiomics in Oncology: Challenges, Limitations, and Future Directions.	4
+PMC2965664	10.1371/journal.pone.0013715	2010	PloS one	Identification and optimization of classifier genes from multi-class earthworm microarray dataset.	4
+PMC12606340	10.1038/s41597-025-05879-9	2025	Scientific data	A Photomicrographic Dataset of Rocks for the Accurate Classification of Minerals.	4
+PMC8924477	10.3389/fmicb.2022.835463	2022	Frontiers in microbiology	Modification of Early Response of <i>Vitis vinifera</i> to Pathogens Relating to Esca Disease and Biocontrol Agent Vintec<sup>®</sup> Revealed By Untargeted Metabolomics on Woody Tissues.	4
+PMC13229874	10.3389/frai.2026.1828950	2026	Frontiers in artificial intelligence	A novel lightweight deep learning model for early prediction of cardiovascular disease.	4
+PMC10499856	10.1016/j.patter.2023.100804	2023	Patterns (New York, N.Y.)	Leakage and the reproducibility crisis in machine-learning-based science.	4
+PMC12193428	10.7717/peerj-cs.2949	2025	PeerJ. Computer science	Optimized customer churn prediction using tabular generative adversarial network (GAN)-based hybrid sampling method and cost-sensitive learning.	4
+PMC13762013	10.3390/diagnostics16213503	2026	Diagnostics (Basel, Switzerland)	Design of a PSO-Optimized VGG19 Convolutional Neural Network for Automatic Breast Cancer Image Classification.	4
+PMC12715259	10.1038/s42003-025-09205-2	2025	Communications biology	Differential engagement of thalamic nuclei orchestrates consciousness states across anesthesia, sleep, and disorders of consciousness.	4
+PMC13548655	10.1186/s12880-026-02509-7	2026	BMC medical imaging	Advancing precision risk stratification in adult diffuse gliomas through DSC-MRI-based habitat analysis.	4
+PMC13346421	10.1038/s41467-026-75176-5	2026	Nature communications	Gut microbiota associates with frailty in older women.	4
+PMC5937695	10.1007/978-3-319-59050-9_26	2017	Information processing in medical imaging : proceedings of the ... conference	Hierarchical Region-Network Sparsity for High-Dimensional Inference in Brain Imaging.	4
+PMC13819998	10.3389/fmed.2026.1944558	2026	Frontiers in medicine	Clinical characteristics of invasive infection in &lt;i&gt;Klebsiella pneumoniae&lt;/i&gt; liver abscess and development of a simplified risk classification model: a single-center retrospective study.	4
+PMC13857991	10.3390/diagnostics16234156	2026	Diagnostics (Basel, Switzerland)	Optimizing and Explaining a Stacking Ensemble for Classifying Self-Reported Depression Status in Students: A Nested Cross-Validation Study with Grey Wolf Optimization.	4
+PMC12698535	10.3389/fmedt.2025.1685088	2025	Frontiers in medical technology	Explainable multi-modal machine learning for predicting occult pulmonary metastases in differentiated thyroid cancer: a SHAP-based approach prior to radioactive iodine scans.	4
+PMC10423927	10.1016/j.ynstr.2023.100555	2023	Neurobiology of stress	Integrative bioinformatics and artificial intelligence analyses of transcriptomics data identified genes associated with major depressive disorders including <i>NRG1</i>.	4
+PMC13841940	10.1038/s41746-026-03171-7	2026	NPJ digital medicine	Deriving reproducible sepsis clinical subphenotypes through multimodal data integration framework.	4
+PMC13510637	10.3390/bios16080452	2026	Biosensors	DMG-GCN: A Dynamic Microstate-Guided Graph Convolutional Network for EEG Cognitive Workload Decoding in Air Traffic Control.	4
+PMC7059727	10.1186/s12911-020-1063-x	2020	BMC medical informatics and decision making	An evaluation of time series summary statistics as features for clinical prediction tasks.	4
+PMC12929532	10.3389/frai.2026.1748799	2026	Frontiers in artificial intelligence	Explainable AI-driven customer churn prediction: a multi-model ensemble approach with SHAP-based feature analysis.	4
+PMC12786039	10.3390/diagnostics16010085	2025	Diagnostics (Basel, Switzerland)	Biomarker-Based Precision Prediction of Immunotherapy Response in Hepatocellular Carcinoma.	4
+PMC13783735	10.1186/s12911-026-03761-1	2026	BMC medical informatics and decision making	Development and validation of a machine learning-based prediction model for inpatient fall risk: an informatics solution for empowering precision nursing decision-making.	4
+PMC13570568	10.1155/humu/6316527	2026	Human mutation	Identification of COPZ1 as a Shared Candidate Ferroptosis-Related Hub Gene in Periodontitis and Inflammatory Bowel Disease.	4
+PMC6024196	10.1016/j.nicl.2018.06.006	2018	NeuroImage. Clinical	Acute trajectories of neural activation predict remission to pharmacotherapy in late-life depression.	4
+PMC13434832	10.1038/s41598-026-54867-5	2026	Scientific reports	Explainable machine learning-driven identification of heart failure biomarkers: a multi-model feature selection approach with SHAP-based interpretability.	4
+PMC13845688			Frontiers in psychology	Identifying predictors of stress biomarkers in secondary school students using machine learning	4
+PMC13549822	10.3389/fpubh.2026.1906621	2026	Frontiers in public health	A multimodal feature fusion model integrating voice acoustic features and early key risk factors for early screening of postpartum depression: a prospective short-term longitudinal observational study.	4
+PMC13564765	10.3390/diagnostics16172818	2026	Diagnostics (Basel, Switzerland)	Distinguishing Benign from Malignant Small Enhancing Breast Lesions Using Radiomics.	4
+PMC13216505	10.3389/fmed.2026.1804544	2026	Frontiers in medicine	Application of machine learning models for predicting risk factors of acute exacerbations in chronic obstructive pulmonary disease.	4
+PMC13404633	10.1136/bmjopen-2026-120106	2026	BMJ open	Neuroimaging biomarkers for predicting acupuncture treatment response in chronic pain: a systematic review and meta-analysis protocol.	6
+PMC13709568	10.3390/vetsci13101031	2026	Veterinary sciences	Deep Learning and Explainable Artificial Intelligence for Infrared-Thermography-Based CMT-Status Classification in Dairy Cows: A Comparative Evaluation in Egyptian Farms.	3
+PMC13766409	10.3390/s26216858	2026	Sensors (Basel, Switzerland)	EEG-Based Recognition of Self-Imagined Emotions Using Multi-Domain Features and Subject-Specific Calibration.	3
+PMC6821374	10.1093/bioinformatics/btz225	2019	Bioinformatics (Oxford, England)	Assessing reproducibility of matrix factorization methods in independent transcriptomes.	3
+PMC8963022	10.3390/s22041373	2022	Sensors (Basel, Switzerland)	Comparing Sampling Strategies for Tackling Imbalanced Data in Human Activity Recognition.	3
+PMC13799429	10.3390/biology15222092	2026	Biology	A Two-Tier Grid Search Optimization Framework for Hyperspectral-Based SPAD Estimation and Spatial Mapping in Maize Leaves.	3
+PMC13109393	10.1038/s41598-026-48742-6	2026	Scientific reports	LASSO-HHO two-stage hybrid gene selection framework for accurate Alzheimer's disease diagnosis.	3
+PMC13646287	10.1038/s41467-026-76889-3	2026	Nature communications	Plasma proteomics defines two reproducible subphenotypes of sepsis-associated acute kidney injury with distinct outcomes.	3
+PMC11389941	10.1371/journal.pone.0307815	2024	PloS one	Radiomics analysis of baseline computed tomography to predict oncological outcomes in patients treated for resectable colorectal cancer liver metastasis.	3
+PMC8266907	10.1038/s41538-021-00100-8	2021	NPJ science of food	Combing machine learning and elemental profiling for geographical authentication of Chinese Geographical Indication (GI) rice.	3
+PMC13293084	10.1093/biomethods/bpag023	2026	Biology methods & protocols	Nonlinear combinatorial analysis of blood transcriptomes identifies PRKAR1A as a regulator of TDP-43 pathophysiology in amyotrophic lateral sclerosis.	3
+PMC13561539	10.1093/bioadv/vbag255	2026	Bioinformatics advances	Fedflow: cloud orchestration for federated learning with the FeatureCloud platform.	3
+PMC13452165	10.1093/bioinformatics/btag507	2026	Bioinformatics (Oxford, England)	UniCoracle: automated hierarchical feature selection via bottom-up propagation and top-down skimming using the UniCorP algorithm and the Coracle machine-learning framework.	3
+PMC13221011	10.1371/journal.pcbi.1014280	2026	PLoS computational biology	Fully synthetic replication of complex real biological cell clusters using a novel cluster-based 'Rosetta-Routine' computational modelling process.	3
+PMC2880423	10.1186/bcr2468	2010	Breast cancer research : BCR	Effect of training-sample size and classification difficulty on the accuracy of genomic predictors.	3
+PMC12946122	10.3389/fmolb.2025.1689168	2025	Frontiers in molecular biosciences	A data-driven AI framework for personalized diagnosis, prognosis, and therapeutic optimization in chronic disease management using multimodal big data analytics.	3
+PMC5161307	10.1371/journal.pcbi.1005252	2016	PLoS computational biology	Inferring Aggregated Functional Traits from Metagenomic Data Using Constrained Non-negative Matrix Factorization: Application to Fiber Degradation in the Human Gut Microbiota.	3
+PMC13087628	10.1002/hsr2.71982	2026	Health science reports	Predicting Prolonged Hospital Length of Stay in Trauma Patients Using Machine Learning Techniques: A Cross-Sectional Study.	3
+PMC13772426	10.1186/s12957-026-04553-7	2026	World journal of surgical oncology	Development and validation of DNA methylation-based prognostic models for cervical cancer via multiple machine learning algorithms.	3
+PMC12739384	10.3389/fphar.2025.1654681	2025	Frontiers in pharmacology	Ensemble learning approach with explainable AI for improved heart disease prediction.	3
+PMC11283116	10.1016/j.heliyon.2024.e33846	2024	Heliyon	FCER1G as a novel immune-associated blood biomarker in cardiogenic stroke.	3
+PMC6829121	10.1534/g3.119.400598	2019	G3 (Bethesda, Md.)	Pitfalls and Remedies for Cross Validation with Multi-trait Genomic Prediction Methods.	3
+PMC1482723	10.1186/1471-2105-7-236	2006	BMC bioinformatics	Characterizing disease states from topological properties of transcriptional regulatory networks.	3
+PMC13173809	10.1186/s40168-026-02369-x	2026	Microbiome	Integrative analysis of the mouse cecal microbiome across diet, age, and weight in the diverse BXD population.	3
+PMC13716863	10.3389/fnhum.2026.1875156	2026	Frontiers in human neuroscience	Hierarchical affective predictive imbalance in adolescent borderline personality disorder: task-evoked fMRI evidence from multimodal machine learning.	3
+PMC3230913	10.1186/1471-2105-12-383	2011	BMC bioinformatics	caCORRECT2: Improving the accuracy and reliability of microarray data in the presence of artifacts.	3
+PMC13295461	10.3390/biology15120917	2026	Biology	Dietary Chlorogenic Acid Attenuates Hepatic Lipid Accumulation and Reprograms Lipid Metabolism in Heat-Stressed Laying Hens: Integrated Transcriptomic and Metabolomic Analyses.	3
+PMC10369804	10.1186/s12911-023-02238-9	2023	BMC medical informatics and decision making	XGBoost-SHAP-based interpretable diagnostic framework for alzheimer's disease.	3
+PMC13665000	10.3390/ijms27198612	2026	International journal of molecular sciences	Population Genomics Refines Population Structure and Individual Stock Assignment in Atlantic and Mediterranean Swordfish (&lt;i&gt;Xiphias gladius&lt;/i&gt;).	3
+PMC13377558	10.3389/fnut.2026.1844510	2026	Frontiers in nutrition	Prognostic value of the atherogenic index of plasma for early-stage diabetic kidney disease in type 2 diabetes: a retrospective cohort study using supervised machine learning.	3
+PMC13046994	10.1038/s41598-026-41969-3	2026	Scientific reports	Estimation of liquefaction-induced settlement of shallow foundation by machine learning with imbalanced data.	3
+PMC13066529	10.1038/s41598-026-42378-2	2026	Scientific reports	Multimodal AI-based 28-day mortality prediction of pneumonia patients at ED discharge: a multicenter study.	3
+PMC7775539	10.3389/fgene.2020.567818	2020	Frontiers in genetics	Machine Learning Prediction of Crossbred Pig Feed Efficiency and Growth Rate From Single Nucleotide Polymorphisms.	3
+PMC12939614	10.3390/cancers18040684	2026	Cancers	Diagnostic Biomarkers for Pancreatic Ductal Adenocarcinoma Using Non-Targeted Metabolomic Analysis.	3
+PMC10683290	10.1186/s13326-023-00298-4	2023	Journal of biomedical semantics	Impact of COVID-19 research: a study on predicting influential scholarly documents using machine learning and a domain-independent knowledge graph.	3
+PMC9371329	10.1371/journal.pcbi.1010357	2022	PLoS computational biology	Ten quick tips for biomarker discovery and validation analyses using machine learning.	3
+PMC13386084	10.1136/bmjopen-2025-115135	2026	BMJ open	Machine learning evaluation of clinical, social and behavioural factors influencing progression from pre-diabetes to type 2 diabetes: a retrospective cohort study in southeast Michigan.	3
+PMC8292767	10.3389/fpubh.2021.694306	2021	Frontiers in public health	Predicting Colorectal Cancer Recurrence and Patient Survival Using Supervised Machine Learning Approach: A South African Population-Based Study.	3
+PMC13503537	10.3389/fnagi.2026.1869390	2026	Frontiers in aging neuroscience	Machine learning-based radiomics modeling of combined subcortical nuclei from quantitative susceptibility mapping for Parkinson's disease diagnosis.	3
+PMC13167541	10.3389/fonc.2026.1739125	2026	Frontiers in oncology	Non-invasive prediction of prognostic immune subtypes in lung adenocarcinoma using PET/CT-based radiomics.	3
+PMC12894546	10.1007/s42761-025-00337-6	2025	Affective science	Investigating the Structure of Emotion: Tools, Pitfalls and Recommendations.	3
+PMC13493516	10.3389/fcvm.2026.1838385	2026	Frontiers in cardiovascular medicine	Identification and clinical evaluation of diagnostic biomarkers for ischemic cardiomyopathy based on machine learning and transcriptomics.	3
+PMC13848636	10.31662/jmaj.2026-0194	2026	JMA journal	Clinical Characteristics and a Predictive Scoring Model for &lt;i&gt;Stenotrophomonas maltophilia&lt;/i&gt; Bacteremia: A Comparative Analysis with &lt;i&gt;Pseudomonas aeruginosa&lt;/i&gt;.	3
+PMC13328415	10.1038/s41598-026-51534-7	2026	Scientific reports	Breast ultrasound images for segmentation and classification using multi-task U-Net.	3
+PMC13702640	10.3390/cancers18203353	2026	Cancers	A Leakage-Controlled Benchmark of Metaheuristic Multi-Omics Feature Selection for Reconstructing TCGA Molecular Subtypes in Endometrial Cancer.	3
+PMC13838322	10.1093/bioadv/vbag348	2026	Bioinformatics advances	SynthProteomics: a probabilistic fuzzy rule-based framework for synthetic clinical and proteomics data simulation in endometrial cancer research.	3
+PMC13552662	10.1002/gps3.70047	2026	General psychiatry	Neurophysiological subtyping of schizophrenia reveals a reproducible phenotype with temporoparietal circuit disruptions.	3
+PMC9394285	10.3390/metabo12080679	2022	Metabolites	Preanalytical Pitfalls in Untargeted Plasma Nuclear Magnetic Resonance Metabolomics of Endocrine Hypertension.	3
+PMC10199760	10.1093/bib/bbad159	2023	Briefings in bioinformatics	Benchmarking of analytical combinations for COVID-19 outcome prediction using single-cell RNA sequencing data.	3
+PMC13424107	10.3389/fcimb.2026.1902566	2026	Frontiers in cellular and infection microbiology	Interpretable machine learning identifies a clinically inferred inflammasome-associated inflammatory injury phenotype in children with adenovirus pneumonia.	5
+PMC12927655	10.1016/j.ins.2026.123184	2026	Information sciences	Machine Learning on Dynamic Functional Connectivity: Promise, Pitfalls, and Interpretations.	2
+PMC12896665	10.3390/diagnostics16030447	2026	Diagnostics (Basel, Switzerland)	A Reproducible Post-Valve-Replacement EHR Cohort for Comparative AI Studies.	2
+PMC13871829		2026	Alzheimer's research & therapy	Integrated postmortem brain transcriptomics identifies a five-gene Alzheimer’s disease-associated signature with a reproducible whole-blood CEBPB correlate	2
+PMC12099201	10.5114/pjr/201467	2025	Polish journal of radiology	Reproducibility of MRI-derived radiomic features in prostate cancer detection: a methodological approach.	2
+PMC11914626	10.1007/s12672-025-02115-z	2025	Discover oncology	Enhanced lung cancer subtype classification using attention-integrated DeepCNN and radiomic features from CT images: a focus on feature reproducibility.	2
+PMC13382049	10.1016/j.jpi.2026.100683	2026	Journal of pathology informatics	Explainable deep learning techniques for microscopic fungi classification using a learnable threshold-based ReLULeaky activation function and transfer learning.	2
+PMC8091739	10.1186/s13195-021-00826-3	2021	Alzheimer's research & therapy	Artificial intelligence-based computational framework for drug-target prioritization and inference of novel repositionable drugs for Alzheimer's disease.	2
+PMC13388315	10.3389/fpubh.2026.1879491	2026	Frontiers in public health	"Toward a human-centered digital ecosystem: bridging the ""AI Chasm"" in intelligent nosocomial infection monitoring."	2
+PMC13566553	10.3390/ijms27177811	2026	International journal of molecular sciences	Risk of Erythritol-Associated Ischemic Stroke: Integrated Genetic, Transcriptomic, and Machine Learning Evidence.	2
+PMC3515909	10.1100/2012/380495	2012	TheScientificWorldJournal	Gene expression profiles for predicting metastasis in breast cancer: a cross-study comparison of classification methods.	2
+PMC9380959	10.1371/journal.pone.0269715	2022	PloS one	Critical analysis on the reproducibility of visual quality assessment using deep features.	2
+PMC9477536	10.1093/bioinformatics/btac523	2022	Bioinformatics (Oxford, England)	Overcoming selection bias in synthetic lethality prediction.	2
+PMC13695935	10.2147/bctt.s636369	2026	Breast cancer (Dove Medical Press)	Development and External Validation of an M2 Macrophage-Related Prognostic Signature in Breast Cancer Using Multi-Omics Data and Machine Learning.	2
+PMC13703965	10.3390/diagnostics16203312	2026	Diagnostics (Basel, Switzerland)	A Reproducible Benchmark for Leakage-Resistant Machine Learning on Multi-Site Brain Connectivity Graphs.	2
+PMC11126312	10.7554/elife.88431	2024	eLife	Spotless, a reproducible pipeline for benchmarking cell type deconvolution in spatial transcriptomics.	2
+PMC13316806	10.1002/clc.70395	2026	Clinical cardiology	In-Hospital Cardiac Arrest Detection Performance Analysis and Comparison on Effective Feature Selection.	2
+PMC8009823	10.1016/j.jpsychires.2021.01.019	2021	Journal of psychiatric research	Using machine learning analyses of speech to classify levels of expressed emotion in parents of youth with mood disorders.	2
+PMC9635492	10.1109/msp.2022.3163870	2022	IEEE signal processing magazine	Reproducibility in Matrix and Tensor Decompositions: Focus on Model Match, Interpretability, and Uniqueness.	2
+PMC13293734	10.1016/j.isci.2026.116457	2026	iScience	Reproducible bicarbonate thresholds predict critically ill patient mortality in an international personalized survival study.	2
+PMC13799728	10.3390/biomedicines14112566	2026	Biomedicines	Network Toxicology, Machine Learning and Molecular Docking Uncover Propylparaben's Potential Role in Estrogen Receptor-Positive Breast Cancer via PIK3R1.	2
+PMC2953768	10.1158/1078-0432.ccr-10-0199	2010	Clinical cancer research : an official journal of the American Association for Cancer Research	Lung squamous cell carcinoma mRNA expression subtypes are reproducible, clinically important, and correspond to normal cell types.	2
+PMC12245598	10.1192/bjp.2025.135	2025	The British journal of psychiatry : the journal of mental science	Reproducible sex differences in personalised functional network topography in youth.	2
+PMC3066217	10.1371/journal.pone.0018202	2011	PloS one	Integrated analysis of multiple microarray datasets identifies a reproducible survival predictor in ovarian cancer.	2
+PMC13184270	10.1038/s41598-026-46341-z	2026	Scientific reports	Machine learning-based temperature prediction across diverse ecosystems for the Boro Season in Bangladesh.	2
+PMC12313853	10.1038/s41598-025-12161-w	2025	Scientific reports	Graph feature selection for enhancing radiomic stability and reproducibility across multiple institutions in head and neck cancer.	2
+PMC13430985	10.3389/fncom.2026.1869643	2026	Frontiers in computational neuroscience	Spiking neurons-based facial emotion recognition: a comparative analysis of leaky and a quadratic integrated neuron for the unprocessed dataset.	2
+PMC11124867	10.3390/s24103159	2024	Sensors (Basel, Switzerland)	Critical Analysis of Data Leakage in WiFi CSI-Based Human Action Recognition Using CNNs.	2
+PMC3598915	10.1186/1471-2288-13-25	2013	BMC medical research methodology	Assessment of reproducibility of cancer survival risk predictions across medical centers.	2
+PMC11392829	10.1111/jcmm.70085	2024	Journal of cellular and molecular medicine	Unlocking reproducible transcriptomic signatures for acute myeloid leukaemia: Integration, classification and drug repurposing.	2
+PMC13101395	10.1186/s12877-026-07239-7	2026	BMC geriatrics	A longitudinal cohort study: developing an interpretable machine learning model to predict incident depression risk in elderly Chinese patients with gastrointestinal or chronic liver diseases.	2
+PMC13855535			Frontiers in endocrinology	Transcriptomic signatures associated with thyroid function and autoimmunity identify immune-active and hormone-metabolic subtypes of thyroid cancer: a clinical case-driven integrative analysis	1
+PMC13576548	10.1111/cbdd.70403	2026	Chemical biology & drug design	APOC1-Associated VLDL-Pathway Dysregulation in Papillary Thyroid Carcinoma: A Reproducible Cross-Cohort Transcriptomic Signature Associated With the Diagnostic-to-Treatment Interval.	1
+PMC6871419	10.1002/hbm.20243	2006	Human brain mapping	Exploring predictive and reproducible modeling with the single-subject FIAC dataset.	0
+PMC13752410	10.3389/fcell.2026.1986148	2026	Frontiers in cell and developmental biology	Inflammation- and regulated-cell-death-relevant transcriptomic signatures in bladder urothelial carcinoma: cross-cohort reproducibility, exploratory single-cell localization, and &lt;i&gt;in vitro&lt;/i&gt; qRT-PCR validation.	0
+PMC6561113	10.1021/ac0517085	2006	Analytical chemistry	Assessment of analytical reproducibility of 1H NMR spectroscopy based metabonomics for large-scale epidemiological research: the INTERMAP Study.	0
+PMC13565903	10.3390/jcm15176822	2026	Journal of clinical medicine	Predictors of Six-Month Functional Outcome After Chronic Subdural Hematoma Surgery: Logistic Regression Versus Machine Learning.	10
+PMC13113601	10.3390/bioengineering13040434	2026	Bioengineering (Basel, Switzerland)	Prognostic Power of Ensemble Learning in Colorectal Cancer with Peritoneal Metastasis: A Multi-Institutional Analysis.	7
+PMC13752204	10.3389/fnagi.2026.1981076	2026	Frontiers in aging neuroscience	Integrated gut microbiome and fecal metabolome profiling identifies taurine-associated microbial dysbiosis across the Alzheimer's disease clinical spectrum.	7
+PMC13371748	10.1556/2006.2026.00060	2026	Journal of behavioral addictions	Low-burden data-driven work addiction screening: Comparing demographic and psychosocial predictors using machine learning.	7
+PMC9463529	10.1016/j.ebiom.2022.104243	2022	EBioMedicine	Machine learning integration of multimodal data identifies key features of blood pressure regulation.	7
+PMC13701544	10.3390/biomedicines14102188	2026	Biomedicines	Exploratory Integration of Metabolomics and Machine Learning Identifies Candidate Signatures of Spontaneous Preterm Birth.	6
+PMC13238026	10.1186/s12887-026-06891-7	2026	BMC pediatrics	Harnessing machine learning to non-invasively evaluate mucosal healing in children with Crohn's disease.	6
+PMC12987932	10.1038/s43856-026-01417-9	2026	Communications medicine	Machine learning to infer neurocognitive testing scores among adolescents and young adults with congenital heart disease.	6
+PMC6598279	10.1186/s12859-019-2942-y	2019	BMC bioinformatics	Block Forests: random forests for blocks of clinical and omics covariate data.	5
+PMC13663586	10.3390/ani16193098	2026	Animals : an open access journal from MDPI	Untargeted Metabolomic Profiling of Spermatozoa and Seminal Plasma Identifies Candidate Metabolic Indicators of Semen Quality in Holstein Bulls.	5
+PMC13472729	10.1093/bioadv/vbag213	2026	Bioinformatics advances	MLHeatmap: an interactive application for transcriptomic marker-panel discovery.	5
+PMC12911670	10.1136/bmjhci-2025-101874	2026	BMJ health & care informatics	Early detection of female-specific cancers using longitudinal healthcare records with a multichannel convolutional neural network.	5
+PMC13438305	10.7555/jbr.39.20250294	2026	Journal of biomedical research	Stratified profiling of azoospermia: Differentiating histological subtypes with seminal plasma metabolic signatures.	5
+PMC13414384	10.3390/metabo16070516	2026	Metabolites	Metabolomic Signatures of Biotrauma Associated with Mortality in ICU Patients Requiring Invasive Mechanical Ventilation and ECMO.	4
+PMC13816819	10.3389/fimmu.2026.1985840	2026	Frontiers in immunology	Food antigen-associated IgG and circulating immune complexes in complement-associated maternal-fetal interface injury in a subset of patients with unexplained recurrent pregnancy loss.	4
+PMC13334191	10.1093/g3journal/jkag124	2026	G3 (Bethesda, Md.)	Evolutionary structure constrains genomic prediction accuracy more than model complexity in mango (Mangifera indica L.).	4
+PMC12827333					4
+PMC8253813	10.1038/s41537-021-00162-3	2021	NPJ schizophrenia	Individualized prediction of three- and six-year outcomes of psychosis in a longitudinal multicenter study: a machine learning approach.	4
+PMC13381776	10.3389/fped.2026.1853322	2026	Frontiers in pediatrics	Integration of miRNA profiles and clinical data for early risk assessment of bronchopulmonary dysplasia in VLBW and ELBW newborn infants: a discovery study.	4
+PMC13360218	10.3390/diagnostics16132078	2026	Diagnostics (Basel, Switzerland)	An Exploratory Six-Probe Blood RNA Signature for Predicting 12-Month Cognitive Decline Along the Alzheimer's Disease Continuum: An Interpretable Machine Learning Study.	3
+PMC12370377					3
+PMC13381753	10.3389/fcvm.2026.1805304	2026	Frontiers in cardiovascular medicine	Non-invasive prediction of the first ventilatory threshold in Chinese patients with chronic heart failure for personalized exercise prescription.	3
+PMC13236517	10.3389/fmicb.2026.1824965	2026	Frontiers in microbiology	A multi-omics case-control study identifying oropharyngeal microbiome-metabolite patterns that characterize secondary bacterial pneumonia among influenza patients.	3
+PMC13579860	10.1186/s12935-026-04370-8	2026	Cancer cell international	Machine learning-based prognostic model and single-cell transcriptomic integration for identifying brain metastasis-associated malignant subpopulations and potential therapeutic targets in lung adenocarcinoma.	1

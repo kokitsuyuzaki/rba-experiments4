@@ -1,0 +1,19 @@
+{
+ "n_segments": 2,
+ "ranks": [
+  11,
+  11,
+  11
+ ],
+ "explained_variance_median": 0.9999999654083278,
+ "selected_A": [],
+ "selected_B": [],
+ "n_selected_A": 0,
+ "n_selected_B": 0,
+ "jaccard_selected": 0.0,
+ "best_segment_A": 0,
+ "best_auroc_micro_A": 0.7462195923734386,
+ "best_auroc_micro_B": 0.7324128862590401,
+ "delta_best_segment_pp": 1.3806706114398493,
+ "median_delta_over_selected_A_pp": null
+}

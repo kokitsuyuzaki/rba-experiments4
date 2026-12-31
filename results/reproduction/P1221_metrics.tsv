@@ -1,0 +1,13 @@
+study_id	dataset	model	condition	seed	metric	value	task
+P1221	wine	XGBoost on Tucker loadings (segment 0)	A	0	auroc_micro	0.74622	multiclass
+P1221	wine	XGBoost on Tucker loadings (segment 0)	A	0	pr_max_class	0.939184	multiclass
+P1221	wine	XGBoost on Tucker loadings (segment 0)	A	0	accuracy	0.615385	multiclass
+P1221	wine	XGBoost on Tucker loadings (segment 0)	B	0	auroc_micro	0.732413	multiclass
+P1221	wine	XGBoost on Tucker loadings (segment 0)	B	0	pr_max_class	0.890462	multiclass
+P1221	wine	XGBoost on Tucker loadings (segment 0)	B	0	accuracy	0.538462	multiclass
+P1221	wine	XGBoost on Tucker loadings (segment 1)	A	0	auroc_micro	0.69428	multiclass
+P1221	wine	XGBoost on Tucker loadings (segment 1)	A	0	pr_max_class	0.595829	multiclass
+P1221	wine	XGBoost on Tucker loadings (segment 1)	A	0	accuracy	0.538462	multiclass
+P1221	wine	XGBoost on Tucker loadings (segment 1)	B	0	auroc_micro	0.684747	multiclass
+P1221	wine	XGBoost on Tucker loadings (segment 1)	B	0	pr_max_class	0.625538	multiclass
+P1221	wine	XGBoost on Tucker loadings (segment 1)	B	0	accuracy	0.512821	multiclass

@@ -1,0 +1,13 @@
+{
+ "n_compounds": 2018,
+ "n_bits": 881,
+ "deposited_kept_bits": 409,
+ "my_kept_bits": 392,
+ "kept_bits_identical": false,
+ "values_identical_on_kept_bits": false,
+ "n_internal": 1614,
+ "internal_active": 1372,
+ "internal_inactive": 242,
+ "n_external": 404,
+ "external_active": 348
+}

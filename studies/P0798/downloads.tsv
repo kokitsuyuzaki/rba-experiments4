@@ -1,0 +1,6 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+P0798	Biological_activity.zip	https://raw.githubusercontent.com/tlerksuthirat/data_driven_PARP1/main/Biological_activity.zip	822717	0434387e39d2169d353a147fa58fd9add8c27ee9c277bf85fb6a816d736d899b	2026-12-31T00:12:29+00:00	ok
+P0798	Model_evaluation.zip	https://raw.githubusercontent.com/tlerksuthirat/data_driven_PARP1/main/Model_evaluation.zip	8981434	bc47fb7cbfa9ff2a4fd5f5f7e27f2f8cf04ca225535dfb0fc78b45a40f9a6b0a	2026-12-31T00:12:29+00:00	ok
+P0798	PARP1_oversampling_lowvarianceremoved_datasplit.zip	https://raw.githubusercontent.com/tlerksuthirat/data_driven_PARP1/main/PARP1_oversampling_lowvarianceremoved_datasplit.zip	3249555	08a6f53657ce8773f0b03234d4c5e1ef7ab5aeafc093a18057c3b7d9f560b170	2026-12-31T00:12:29+00:00	ok
+P0798	PARP1_normal_lowvarianceremoved_datasplit.zip	https://raw.githubusercontent.com/tlerksuthirat/data_driven_PARP1/main/PARP1_normal_lowvarianceremoved_datasplit.zip	3249286	47b6434bc375e7e21228ef7fda66f6309f35186578e80b5aea5c95d28573605f	2026-12-31T00:12:29+00:00	ok
+P0798	notebook_2022-01-26-PARP1-TL-Deposit.ipynb	https://raw.githubusercontent.com/tlerksuthirat/data_driven_PARP1/main/2022-01-26-PARP1-TL-Deposit%20on%20Gitub.ipynb	74032	8c6ab2474c276a3da623002bf01a25480814bbf9081e4715836a9f2a823f5103	2026-12-31T00:12:29+00:00	ok

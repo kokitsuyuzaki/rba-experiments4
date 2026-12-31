@@ -1,0 +1,28 @@
+11c11
+< from scipy import fft, ifft
+---
+> from scipy.fft import fft, ifft  # moved namespace in current SciPy; functions unchanged
+126c126
+<     mn, mx = np.Inf, -np.Inf
+---
+>     mn, mx = np.inf, -np.inf
+139c139
+<         if y < mx-delta and mx != np.Inf:
+---
+>         if y < mx-delta and mx != np.inf:
+146,147c146,147
+<                 mx = np.Inf
+<                 mn = np.Inf
+---
+>                 mx = np.inf
+>                 mn = np.inf
+157c157
+<         if y > mn+delta and mn != -np.Inf:
+---
+>         if y > mn+delta and mn != -np.inf:
+164,165c164,165
+<                 mn = -np.Inf
+<                 mx = -np.Inf
+---
+>                 mn = -np.inf
+>                 mx = -np.inf

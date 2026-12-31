@@ -1,0 +1,7 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+P0085	GSE31210_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE31nnn/GSE31210/matrix/GSE31210_series_matrix.txt.gz	59914213	6d74024711fcb64ce6a6db3565682045e140b60ecdc8c214302e25b8f92847fb	2026-12-31T00:14:11+00:00	ok
+P0085	GSE13213_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE13nnn/GSE13213/matrix/GSE13213_series_matrix.txt.gz	11480276	2b178ac570728a3f67303b943bc15d729221727f342547b1ed4e158f4a357f36	2026-12-31T00:14:11+00:00	ok
+P0085	GSE72094_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE72nnn/GSE72094/matrix/GSE72094_series_matrix.txt.gz	105955906	eef6a9704418b745f006f88131a3c041da3dc57d14709fa76812d8cd42b91591	2026-12-31T00:14:13+00:00	ok
+P0085	GPL570.annot.gz	https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPLnnn/GPL570/annot/GPL570.annot.gz	8471521	d7cd44352127b1e34f3a720ebea86093ef255a38f1612a85a2962b71bde8f394	2026-12-31T00:14:13+00:00	ok
+P0085	GPL6480.annot.gz	https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL6nnn/GPL6480/annot/GPL6480.annot.gz	7380104	aacec81b2d95f183f0827b43e769388a92917811b81920c13ecc8fe148c5a3ab	2026-12-31T00:14:14+00:00	ok
+P0085	GPL15048_family.soft.gz	https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL15nnn/GPL15048/soft/GPL15048_family.soft.gz	1296256380	2111660784bc4666627b14bb9d034beee3969a4e91fb92284b40fc00ee002022	2026-12-31T00:14:43+00:00	ok

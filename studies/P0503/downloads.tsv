@@ -1,0 +1,7 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+P0503	EQI/PCA_Input_Variables.csv	https://edg.epa.gov/EPADataCommons/public/ORD/CPHEA/EQI_2006_2010/PCA_Input_Variables.csv	5235894	d58347dd358b6f3ffc2f20a75a52a7f205a6ab3eab270106c58adebfdd2996e2	2026-12-31T00:13:57+00:00	ok
+P0503	EQI/PCA_Input_Variables_Non_Transformed.csv	https://edg.epa.gov/EPADataCommons/public/ORD/CPHEA/EQI_2006_2010/PCA_Input_Variables_Non_Transformed.csv	4155119	0d5e9fac077333eed38a1267a5221945008a9d793b32268bfdf4befbd88c03a3	2026-12-31T00:13:57+00:00	ok
+P0503	EQI/Data_Dictionary_Variables_EQI_2006_2010.xlsx	https://edg.epa.gov/EPADataCommons/public/ORD/CPHEA/EQI_2006_2010/Data%20Dictionary%20Variables%20EQI%202006_2010.xlsx	22569	f0b9fa07f23bbc3b545b766fbf9a23c0557e0a28f2cc2639b3d08059a77e5bbd	2026-12-31T00:13:55+00:00	ok
+P0503	EQI/EQI_2006_2010_Metadata.xlsx	https://edg.epa.gov/EPADataCommons/public/ORD/CPHEA/EQI_2006_2010/EQI_2006_2010_Metadata.xlsx	35235	432a30af5aaa0f16f9b39e13193c30494f7920d91863f7f5c8a94e71e13f9646	2026-12-31T00:13:56+00:00	ok
+P0503	EQI/2006_2010_EQI_2Jan2018_VC.csv	https://edg.epa.gov/EPADataCommons/public/ORD/CPHEA/EQI_2006_2010/2006_2010_EQI_2Jan2018_VC.csv	1005818	314a8cc938a3bd8591fe834856cae0b1d53ec31116bbec04566a1bb3a2dfee16	2026-12-31T00:13:58+00:00	ok
+P0503	EQI/Readme.pdf	https://edg.epa.gov/EPADataCommons/public/ORD/CPHEA/EQI_2006_2010/Readme.pdf	114796	fe6d9820e2cd3ba89eec34cee1e3ad93be0b48f6ffce9fd84685e8ee1914c2a1	2026-12-31T00:13:58+00:00	ok
