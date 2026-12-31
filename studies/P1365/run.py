@@ -12,9 +12,14 @@ Conditions (direct `rba4.oof` calls, as in studies/P1291/run.py):
              one is the K of the other).
   C_scale    only the standardisation moved into the fold (identical to K_select).
 
-The nine predicted-animal-PK columns are the authors' released predictions and are identical in every
-condition; the animal models behind them were fitted on all 371 animal compounds, 300 of which are also in
-the human dataset, and that third path is classified (L3) but not corrected here -- see meta.yaml.
+  B_noanimal the leak-free pipeline without the nine predicted-animal-PK columns at all.
+
+The nine predicted-animal-PK columns are the authors' released predictions and are identical in conditions
+A0..B; the animal models behind them were fitted on all 371 animal compounds, 300 of which are also in the
+human dataset (L3). Refitting those nine models inside every human fold is out of budget, so that path is
+bracketed rather than corrected: B keeps the columns as the authors produced them, B_noanimal drops them, and
+an honest animal step must lie between the two. results.json also splits every condition by whether the
+compound is one of the 299 that the animal models were trained on.
 
 Outer CV: KFold(5, shuffle=True, random_state=i) for i in 42..46, which is the paper's own scheme
 (5-times-repeated fivefold, 25 test folds). Inner CV: KFold(4, shuffle=True, random_state=i) with the
@@ -58,9 +63,9 @@ print(f"{ENDPOINT}: {X.shape[0]} compounds, {X.shape[1]} raw columns ({n_mordred
       f"{X.shape[1] - n_mordred - 9} Morgan, 9 animal)")
 
 
-def pipe(sel=None):
+def pipe(sel=None, n_pass=9):
     """sel: a fixed boolean mask to use instead of re-deriving the selection (condition A0)."""
-    s = Select(n_mordred, 9) if sel is None else Fixed(sel)
+    s = Select(n_mordred, n_pass) if sel is None else Fixed(sel)
     return Pipe([Stage("select", s, leak="L2"), Stage("scale", Scale(), leak="L2")],
                 RandomForestRegressor(n_jobs=1), grid=GRID,
                 scorer=lambda t, s_: r2_score(t, s_),
@@ -82,12 +87,18 @@ released = (ZEN / "features_mfp_mordred_columns_human.txt").read_text().split("\
 rel_mask = np.isin(cols, released + list(anm.columns))
 assert rel_mask.sum() == len(released) + 9, (rel_mask.sum(), len(released))
 
+# The nine animal columns cannot be refitted inside a human fold within the budget (nine Random Forests and
+# their own grids per fold), so the L3 path is bracketed instead: B keeps the authors' animal predictions as
+# they are, B_noanimal drops the nine columns altogether. An honest animal step must lie between the two.
+X_noanimal = X[:, :-9]
+
 CONDS = {
-    "A0":       (pipe(rel_mask), ("select", "scale")),
-    "A":        (pipe(),         ("select", "scale")),
-    "C_select": (pipe(),         ("scale",)),            # == K_scale
-    "C_scale":  (pipe(),         ("select",)),           # == K_select
-    "B":        (pipe(),         ()),
+    "A0":         (pipe(rel_mask), ("select", "scale"), X),
+    "A":          (pipe(),         ("select", "scale"), X),
+    "C_select":   (pipe(),         ("scale",),          X),   # == K_scale
+    "C_scale":    (pipe(),         ("select",),         X),   # == K_select
+    "B":          (pipe(),         (),                  X),
+    "B_noanimal": (pipe(n_pass=0), (),                  X_noanimal),
 }
 
 from joblib import Parallel, delayed
@@ -101,9 +112,9 @@ def job(name, seed):
     f = CKPT / f"{ENDPOINT}_{name}_{seed}.pkl"
     if f.exists():
         return pickle.loads(f.read_bytes())
-    p, leaky = CONDS[name]
+    p, leaky, Xc = CONDS[name]
     t0 = time.time()
-    r = oof(p, X, y, splits(y, "kfold", K, seed), leaky, seed=seed, nested=True, n_jobs=1)
+    r = oof(p, Xc, y, splits(y, "kfold", K, seed), leaky, seed=seed, nested=True, n_jobs=1)
     r.update(condition=name, seed=seed, seconds=round(time.time() - t0, 1))
     f.write_bytes(pickle.dumps(r))
     return r
@@ -144,6 +155,22 @@ for c in CONDS:
     per_fold[c] = {"n_test_folds": len(t), **{f"median_{k}": float(t[k].median()) for k in t.columns},
                    **{f"mean_{k}": float(t[k].mean()) for k in t.columns}}
 
+# ------------------------------------------------- does the gain sit on the compounds the animal models saw?
+# 300 of the 1283 human compounds (299 of the 1249 with a VDss value) are also in the 371-compound animal
+# dataset, matched on the released standardised SMILES, so their "predicted" animal PK is a near-memorised
+# measurement. If the animal features work by that route, the advantage should sit on those compounds.
+in_animal = np.isin(ids, pd.read_csv("/data/rba4/raw/P1365/Animal_PK_data.csv").smiles_r.astype(str)
+                    .str.strip().unique())
+print(f"{int(in_animal.sum())} of {len(ids)} compounds are also in the animal training set")
+by_overlap = {}
+for c in CONDS:
+    sub = [r for r in runs if r["condition"] == c]
+    for label, m in (("in_animal_set", in_animal), ("not_in_animal_set", ~in_animal)):
+        t = np.concatenate([r["y"][m] for r in sub]); p_ = np.concatenate([r["pred"][m] for r in sub])
+        by_overlap.setdefault(c, {})[label] = dict(
+            n=int(m.sum()), r2=float(r2_score(t, p_)),
+            rmse=float(np.sqrt(mean_squared_error(t, p_))))
+
 pooled = summarise(runs, "regression").groupby(["condition", "metric"]).value.mean().unstack()
 sel_n = {}
 for r in runs:
@@ -163,6 +190,7 @@ res = dict(
     n_features_kept={c: [int(np.min(v)), int(np.median(v)), int(np.max(v))] for c, v in sel_n.items()},
     hyperparameters={c: pd.Series([json.dumps(p) for r in runs if r["condition"] == c for p in r["params"]])
                         .value_counts().head(5).to_dict() for c in CONDS},
+    by_animal_overlap=by_overlap,
     ci_A_vs_B={m: list(map(float, paired_ci(runs, m, "regression"))) for m in ("r2", "rmse", "pearson")},
     ci_vs_B={f"{c}_vs_B_r2": list(map(float, paired_ci(runs, "r2", "regression", a=c, b="B")))
              for c in CONDS if c != "B"},

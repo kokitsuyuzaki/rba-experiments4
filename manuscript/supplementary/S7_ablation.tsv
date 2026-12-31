@@ -447,6 +447,78 @@ N0051	TCGA-LIHC (n=344)	five-PR-lncRNA Cox risk score	cindex	C_ucox	0.627445	0.0
 N0051	TCGA-LIHC (n=344)	five-PR-lncRNA Cox risk score	cindex	K_coexp	0.639004	-0.0104449	0.0017737
 N0051	TCGA-LIHC (n=344)	five-PR-lncRNA Cox risk score	cindex	K_de	0.628511	4.84e-05	-0.0087196
 N0051	TCGA-LIHC (n=344)	five-PR-lncRNA Cox risk score	cindex	K_ucox	0.647599	-0.0190397	0.0103685
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	accuracy	C_combat	0.85	0.15	0.0083334
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	accuracy	C_filter	1.0	0.0	0.158333
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	accuracy	C_normalize	1.0	0.0	0.158333
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	accuracy	K_combat	1.0	0.0	0.158333
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	accuracy	K_filter	0.848958	0.151042	0.0072916
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	accuracy	K_normalize	0.853125	0.146875	0.0114584
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	auprc	C_combat	0.972603	0.0273965	-0.000379
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	auprc	C_filter	1.0	0.0	0.0270175
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	auprc	C_normalize	1.0	0.0	0.0270175
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	auprc	K_combat	1.0	0.0	0.0270175
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	auprc	K_filter	0.972274	0.0277255	-0.000708
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	auprc	K_normalize	0.972762	0.0272375	-0.00022
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	auroc	C_combat	0.952989	0.0470114	-0.000759
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	auroc	C_filter	1.0	0.0	0.0462524
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	auroc	C_normalize	1.0	0.0	0.0462524
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	auroc	K_combat	1.0	0.0	0.0462524
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	auroc	K_filter	0.952514	0.0474857	-0.0012333
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	auroc	K_normalize	0.953083	0.0469165	-0.0006641
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	balanced_accuracy	C_combat	0.796205	0.203795	0.0104364
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	balanced_accuracy	C_filter	1.0	0.0	0.214232
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	balanced_accuracy	C_normalize	1.0	0.0	0.214232
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	balanced_accuracy	K_combat	1.0	0.0	0.214232
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	balanced_accuracy	K_filter	0.795399	0.204601	0.0096301
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	balanced_accuracy	K_normalize	0.800617	0.199383	0.0148482
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	brier	C_combat	0.105401	0.00987264	0.00024528
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	brier	C_filter	0.0955269	-1.34e-06	0.0101193
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	brier	C_normalize	0.0955131	-1.517e-05	0.0101331
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	brier	K_combat	0.0955118	-1.644e-05	0.0101344
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	brier	K_filter	0.104194	0.00866553	0.00145239
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	brier	K_normalize	0.104429	0.00890028	0.00121764
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	f1	C_combat	0.894201	0.105799	0.0054442
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	f1	C_filter	1.0	0.0	0.111243
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	f1	C_normalize	1.0	0.0	0.111243
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	f1	K_combat	1.0	0.0	0.111243
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	f1	K_filter	0.893335	0.106665	0.0045782
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	f1	K_normalize	0.896194	0.103806	0.0074371
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	f1_macro	C_combat	0.818025	0.181975	0.0114239
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	f1_macro	C_filter	1.0	0.0	0.193399
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	f1_macro	C_normalize	1.0	0.0	0.193399
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	f1_macro	K_combat	1.0	0.0	0.193399
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	f1_macro	K_filter	0.817026	0.182974	0.0104252
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	f1_macro	K_normalize	0.822311	0.177689	0.0157103
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	logloss	C_combat	0.351091	-0.0072147	0.000987
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	logloss	C_filter	0.358302	-3.4e-06	-0.0062243
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	logloss	C_normalize	0.358269	-3.63e-05	-0.0061914
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	logloss	K_combat	0.358266	-3.91e-05	-0.0061886
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	logloss	K_filter	0.347453	-0.0108525	0.0046248
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	logloss	K_normalize	0.347913	-0.0103922	0.0041645
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	mcc	C_combat	0.674725	0.325275	0.0192715
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	mcc	C_filter	1.0	0.0	0.344547
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	mcc	C_normalize	1.0	0.0	0.344547
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	mcc	K_combat	1.0	0.0	0.344547
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	mcc	K_filter	0.672516	0.327484	0.0170631
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	mcc	K_normalize	0.681638	0.318362	0.0261849
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	precision	C_combat	0.822045	0.177955	0.0066216
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	precision	C_filter	1.0	0.0	0.184576
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	precision	C_normalize	1.0	0.0	0.184576
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	precision	K_combat	1.0	0.0	0.184576
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	precision	K_filter	0.821795	0.178205	0.0063711
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	precision	K_normalize	0.825467	0.174533	0.0100431
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	sensitivity	C_combat	0.980645	0.0193548	0.0032258
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	sensitivity	C_filter	1.0	0.0	0.0225806
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	sensitivity	C_normalize	1.0	0.0	0.0225806
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	sensitivity	K_combat	1.0	0.0	0.0225806
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	sensitivity	K_filter	0.979032	0.0209677	0.0016129
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	sensitivity	K_normalize	0.980645	0.0193548	0.0032258
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	specificity	C_combat	0.611765	0.388235	0.0176471
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	specificity	C_filter	1.0	0.0	0.405882
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	specificity	C_normalize	1.0	0.0	0.405882
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	specificity	K_combat	1.0	0.0	0.405882
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	specificity	K_filter	0.611765	0.388235	0.017647
+N0061	TARGET-ALL-P2 bone marrow primary	elastic net binomial logistic regression (alpha=0.5)	specificity	K_normalize	0.620588	0.379412	0.0264707
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	accuracy	C_ate	0.854891	0.0	0.00244565
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	accuracy	C_smote	0.852446	0.00244565	0.0
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	accuracy	K_ate	0.852446	0.00244565	0.0
@@ -495,6 +567,12 @@ N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble 
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	specificity	C_smote	0.817683	0.0006097	0.0
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	specificity	K_ate	0.817683	0.0006097	0.0
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	specificity	K_smote	0.818293	0.0	0.0006097
+N0080	TCGA-CESC	seven-gene VM LASSO-Cox score	cindex	C_lam	0.653664	0.0063924	0.0082812
+N0080	TCGA-CESC	seven-gene VM LASSO-Cox score	cindex	C_screen	0.648034	0.0120218	0.0026518
+N0080	TCGA-CESC	seven-gene VM LASSO-Cox score	cindex	C_zscore	0.659747	0.0003088	0.0143648
+N0080	TCGA-CESC	seven-gene VM LASSO-Cox score	cindex	K_lam	0.647925	0.012131	0.0025426
+N0080	TCGA-CESC	seven-gene VM LASSO-Cox score	cindex	K_screen	0.653446	0.0066104	0.0080632
+N0080	TCGA-CESC	seven-gene VM LASSO-Cox score	cindex	K_zscore	0.645728	0.0143284	0.0003452
 N0089	GSE159104	GAT on 300 gene nodes	accuracy	C_epoch	0.5	-0.013158	0.0
 N0089	GSE159104	GAT on 300 gene nodes	accuracy	C_filter	0.486842	0.0	-0.013158
 N0089	GSE159104	GAT on 300 gene nodes	accuracy	K_epoch	0.486842	0.0	-0.013158
@@ -687,6 +765,54 @@ N0097	GSE7123 CA patients	chained decision tree over six time points	specificity
 N0097	GSE7123 CA patients	chained decision tree over six time points	specificity	K_pcut	1.0	0.0	0.529412
 N0097	GSE7123 CA patients	chained decision tree over six time points	specificity	K_presence	0.470588	0.529412	0.0
 N0097	GSE7123 CA patients	chained decision tree over six time points	specificity	K_quantile	0.529412	0.470588	0.058824
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	accuracy	C_combat	0.934411	-0.0036952	0.0043882
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	accuracy	C_tuning	0.927483	0.0032332	-0.0025402
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	accuracy	K_combat	0.927483	0.0032332	-0.0025402
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	accuracy	K_tuning	0.934411	-0.0036952	0.0043882
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	auprc	C_combat	0.99038	-0.0003194	0.0033278
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	auprc	C_tuning	0.985418	0.0046426	-0.0016342
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	auprc	K_combat	0.985418	0.0046426	-0.0016342
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	auprc	K_tuning	0.99038	-0.0003194	0.0033278
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	auroc	C_combat	0.970275	-0.0023618	0.0086378
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	auroc	C_tuning	0.955548	0.0123656	-0.0060896
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	auroc	K_combat	0.955548	0.0123656	-0.0060896
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	auroc	K_tuning	0.970275	-0.0023618	0.0086378
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	balanced_accuracy	C_combat	0.906289	-0.012508	0.0043562
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	balanced_accuracy	C_tuning	0.898362	-0.0045808	-0.003571
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	balanced_accuracy	K_combat	0.898362	-0.0045808	-0.003571
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	balanced_accuracy	K_tuning	0.906289	-0.012508	0.0043562
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	brier	C_combat	0.0501982	-0.0030371	0.00625048
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	brier	C_tuning	0.0605689	0.00733358	-0.0041202
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	brier	K_combat	0.0605689	0.00733358	-0.0041202
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	brier	K_tuning	0.0501982	-0.0030371	0.00625048
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	f1	C_combat	0.958119	-0.0021336	0.002859
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	f1	C_tuning	0.953592	0.0023936	-0.0016682
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	f1	K_combat	0.953592	0.0023936	-0.0016682
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	f1	K_tuning	0.958119	-0.0021336	0.002859
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	f1_macro	C_combat	0.903455	-0.006854	0.006134
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	f1_macro	C_tuning	0.893854	0.002747	-0.003467
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	f1_macro	K_combat	0.893854	0.002747	-0.003467
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	f1_macro	K_tuning	0.903455	-0.006854	0.006134
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	logloss	C_combat	0.188334	-0.0086984	0.0344002
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	logloss	C_tuning	0.228894	0.0318618	-0.00616
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	logloss	K_combat	0.228894	0.0318618	-0.00616
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	logloss	K_tuning	0.188334	-0.0086984	0.0344002
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	mcc	C_combat	0.807151	-0.0135302	0.0120236
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	mcc	C_tuning	0.788217	0.0054034	-0.00691
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	mcc	K_combat	0.788217	0.0054034	-0.00691
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	mcc	K_tuning	0.807151	-0.0135302	0.0120236
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	precision	C_combat	0.960702	-0.0071814	0.0012554
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	precision	C_tuning	0.957881	-0.00436	-0.001566
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	precision	K_combat	0.957881	-0.00436	-0.001566
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	precision	K_tuning	0.960702	-0.0071814	0.0012554
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	sensitivity	C_combat	0.955588	0.002941	0.0044114
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	sensitivity	C_tuning	0.949412	0.0091174	-0.001765
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	sensitivity	K_combat	0.949412	0.0091174	-0.001765
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	sensitivity	K_tuning	0.955588	0.002941	0.0044114
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	specificity	C_combat	0.856989	-0.027957	0.004301
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	specificity	C_tuning	0.847312	-0.0182796	-0.0053764
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	specificity	K_combat	0.847312	-0.0182796	-0.0053764
+N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	specificity	K_tuning	0.856989	-0.027957	0.004301
 N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	accuracy	C_combat	0.924558	0.0014135	0.0
 N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	accuracy	K_combat	0.925972	0.0	0.0014135
 N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	auprc	C_combat	0.993742	-0.00139505	0.0
@@ -1139,6 +1265,16 @@ P1291	E-MEXP-3260	LDA on PC2 loading	specificity	C_choice	1.0	0.0	0.0
 P1291	E-MEXP-3260	LDA on PC2 loading	specificity	C_select2	1.0	0.0	0.0
 P1291	E-MEXP-3260	LDA on PC2 loading	specificity	K_feat	1.0	0.0	0.0
 P1291	E-MEXP-3260	LDA on PC2 loading	specificity	K_select	1.0	0.0	0.0
+P1365	PKSmart human PK (human_VDss_L_kg)	RandomForestRegressor, nested 5x5 CV, paper's grid	mae	C_scale	0.328037	-0.000407667	-1.6e-05
+P1365	PKSmart human PK (human_VDss_L_kg)	RandomForestRegressor, nested 5x5 CV, paper's grid	mae	C_select	0.327886	-0.000559	0.000135333
+P1365	PKSmart human PK (human_VDss_L_kg)	RandomForestRegressor, nested 5x5 CV, paper's grid	pearson	C_scale	0.732845	-0.00110933	0.00186467
+P1365	PKSmart human PK (human_VDss_L_kg)	RandomForestRegressor, nested 5x5 CV, paper's grid	pearson	C_select	0.731868	-0.000132333	0.000887667
+P1365	PKSmart human PK (human_VDss_L_kg)	RandomForestRegressor, nested 5x5 CV, paper's grid	r2	C_scale	0.531057	-0.00128633	0.00213767
+P1365	PKSmart human PK (human_VDss_L_kg)	RandomForestRegressor, nested 5x5 CV, paper's grid	r2	C_select	0.529855	-8.43333e-05	0.000935667
+P1365	PKSmart human PK (human_VDss_L_kg)	RandomForestRegressor, nested 5x5 CV, paper's grid	rmse	C_scale	0.438167	-0.000601	0.000994667
+P1365	PKSmart human PK (human_VDss_L_kg)	RandomForestRegressor, nested 5x5 CV, paper's grid	rmse	C_select	0.43872	-4.76667e-05	0.000441333
+P1365	PKSmart human PK (human_VDss_L_kg)	RandomForestRegressor, nested 5x5 CV, paper's grid	spearman	C_scale	0.738878	-0.001485	0.00182767
+P1365	PKSmart human PK (human_VDss_L_kg)	RandomForestRegressor, nested 5x5 CV, paper's grid	spearman	C_select	0.738106	-0.000713333	0.001056
 S002	all_TLE_HS_vs_HC	LinearSVC	accuracy	K_both	0.662222	-0.0014814	-0.0407409
 S002	all_TLE_HS_vs_HC	LinearSVC	accuracy	K_scale	0.702963	-0.0422223	-5e-08
 S002	all_TLE_HS_vs_HC	LinearSVC	auprc	K_both	0.728796	0.0011175	-0.0443934

@@ -11,31 +11,31 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 ## 2. 本文を確認した論文数
 
 全文を取得したのは 17,329 報。文単位のスクリーニングで 3,271 報を精読候補とし、
-うち 280 報を人手で精読・選別した。
+うち 360 報を人手で精読・選別した。
 
 ## 3. リーケージの明確な根拠があった論文数
 
-精読した 280 報のうち、適格 42 報、除外 226 報、判定不能
-12 報。研究台帳には根拠を記録した 59 報が登録されている（種候補と特殊事例を含む）。
+精読した 360 報のうち、適格 59 報、除外 285 報、判定不能
+16 報。研究台帳には根拠を記録した 59 報が登録されている（種候補と特殊事例を含む）。
 根拠の水準（E1–E6）と該当文の逐語引用は補足表 S2 にある。
 
 ## 4. データを実際に取得できた論文数
 
 ダウンロード・展開・読み込み・ラベル対応づけまで検証できた論文のみを取得成功とした。取得できなかった理由は
-補足表 S9 に理由コードで記録してある。主な内訳は、申請が必要 46 報、
-公開データなし 24 報、生データ欠落 5 報、
+補足表 S9 に理由コードで記録してある。主な内訳は、申請が必要 62 報、
+公開データなし 29 報、生データ欠落 6 報、
 ラベル欠落 3 報、リンク切れ 2 報。
 
 ## 5. 原著を再現できた論文数
 
-組み直して評価まで到達した 23 報の忠実度は、著者コードから再現できたもの（F1）が
-5 報、本文のみから再現したもの（F2）が 6 報、部分的再現（F3）が
+組み直して評価まで到達した 27 報の忠実度は、著者コードから再現できたもの（F1）が
+7 報、本文のみから再現したもの（F2）が 7 報、部分的再現（F3）が
 10 報。公表値と再現値の対照は補足表 S5。
 
 ## 6. リーケージ除去後まで実験できた論文数
 
-23 報。うち代表比較を定義できたのは 21 報で、分野は 11 に
-わたる。単一工程条件は 1,220 件（54 工程名、
+27 報。うち代表比較を定義できたのは 25 報で、分野は 12 に
+わたる。単一工程条件は 1,356 件（60 工程名、
 10 族）。
 
 ## 7. 前処理ごとの性能低下量
@@ -45,26 +45,26 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 
 | 工程 | 指標の族 | 論文数 | 中央値 | 最小 | 最大 |
 |---|---|---|---|---|---|
-| batch correction | accuracy | 3 | +0.00 | -10.62 | +5.69 |
-| batch correction | auroc | 3 | -0.31 | -2.85 | +0.21 |
+| batch correction | accuracy | 5 | +0.00 | -10.62 | +40.59 |
+| batch correction | auroc | 5 | -0.15 | -2.85 | +4.63 |
 | decomposition | accuracy | 2 | +0.00 | -4.76 | +0.00 |
 | decomposition | auroc | 2 | -0.17 | -0.34 | +0.00 |
 | discretisation | accuracy | 1 | +0.20 | -0.54 | +0.65 |
 | discretisation | auroc | 1 | +0.36 | +0.32 | +0.79 |
 | imputation | accuracy | 1 | -0.01 | -0.19 | +0.00 |
 | imputation | auroc | 1 | -0.06 | -0.13 | +0.00 |
-| model selection | accuracy | 1 | +4.15 | +0.00 | +8.33 |
-| model selection | auroc | 1 | +0.52 | +0.50 | +0.53 |
+| model selection | accuracy | 2 | +0.44 | +0.00 | +8.33 |
+| model selection | auroc | 2 | +0.52 | +0.33 | +0.86 |
 | resampling | accuracy | 4 | +1.17 | -0.60 | +19.50 |
 | resampling | auroc | 4 | +1.43 | +0.10 | +6.75 |
-| scaling | accuracy | 7 | +0.00 | -12.50 | +5.88 |
-| scaling | auroc | 6 | +0.00 | -2.08 | +3.10 |
+| scaling | accuracy | 8 | +0.00 | -12.50 | +5.88 |
+| scaling | auroc | 7 | +0.00 | -2.08 | +3.10 |
 | scaling | cindex | 1 | +0.03 | +0.03 | +0.03 |
 | supervised selection | accuracy | 5 | +2.08 | +0.00 | +23.92 |
 | supervised selection | auroc | 5 | +1.17 | -1.06 | +20.13 |
-| supervised selection | cindex | 2 | +1.04 | -0.87 | +11.18 |
-| unsupervised filter | accuracy | 3 | +0.00 | -0.10 | +0.00 |
-| unsupervised filter | auroc | 3 | +0.00 | -0.06 | +0.01 |
+| supervised selection | cindex | 3 | +0.92 | -0.87 | +11.18 |
+| unsupervised filter | accuracy | 4 | +0.00 | -0.10 | +1.76 |
+| unsupervised filter | auroc | 4 | +0.00 | -0.12 | +0.01 |
 | unsupervised modules | auroc | 1 | +0.55 | +0.10 | +1.13 |
 | unsupervised modules | cindex | 1 | +0.18 | +0.18 | +0.18 |
 
@@ -102,18 +102,23 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | causal-guided ensemble voting classifier | auroc | 1 | +0.21 |
 | chained decision tree over six time poin | accuracy | 1 | +0.00 |
 | chained decision tree over six time poin | auroc | 1 | +1.47 |
+| elastic net binomial logistic regression | accuracy | 1 | +1.48 |
+| elastic net binomial logistic regression | auroc | 1 | -0.04 |
 | elastic-net SGD logistic regression | accuracy | 1 | -0.08 |
 | elastic-net SGD logistic regression | auroc | 1 | -0.01 |
 | five-PR-lncRNA Cox risk score | auroc | 1 | +0.55 |
 | five-PR-lncRNA Cox risk score | cindex | 1 | +0.18 |
 | radial-kernel SVM on IFN + TNF induced g | accuracy | 1 | +0.18 |
 | radial-kernel SVM on IFN + TNF induced g | auroc | 1 | -0.31 |
+| selector + classifier pair, chosen by AU | accuracy | 1 | -0.02 |
+| selector + classifier pair, chosen by AU | auroc | 1 | +0.08 |
+| seven-gene VM LASSO-Cox score | cindex | 1 | +0.81 |
 | stacking (LR, CB, XGB, RF, ET) | accuracy | 1 | +0.00 |
 | stacking (LR, CB, XGB, RF, ET) | auroc | 1 | +0.25 |
 
 ## 9. 性能がほとんど変化しなかった事例
 
-あらかじめ定めた不変帯は 2 ポイント。該当は 12 報。
+あらかじめ定めた不変帯は 2 ポイント。該当は 15 報。
 
 | 論文 | 分野 | 指標 | A | B | 差（ポイント） |
 |---|---|---|---|---|---|
@@ -122,22 +127,23 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | N0034 | transcriptomics | accuracy | 0.9286 | 0.9286 | +0.00 |
 | N0051 | transcriptomics | auroc_1y | 0.6774 | 0.6834 | -0.60 |
 | N0068 | clinical | accuracy | 0.8549 | 0.8524 | +0.24 |
+| N0080 | transcriptomics | cindex | 0.6601 | 0.6454 | +1.47 |
 | N0089 | transcriptomics | accuracy | 0.4868 | 0.5 | -1.32 |
+| N0208 | transcriptomics | auroc | 0.9679 | 0.9616 | +0.63 |
 | N0209 | transcriptomics | auroc | 0.9698 | 0.9747 | -0.49 |
 | N0229 | transcriptomics | auroc | 0.8601 | 0.8593 | +0.08 |
 | P0503 | environmental epidemiology | rmse | 0.7885 | 0.7938 | +0.53 |
 | P0783 | sports medicine / injury prognosis (multidisciplinary tabular data) | auroc | 0.7619 | 0.7509 | +1.10 |
-| P0849 | clinical tabular data (diabetes classification) | f1 | 0.6921 | 0.6771 | +1.50 |
-| P1291 | transcriptomics | accuracy | 0.9474 | 0.9474 | +0.00 |
 
 ## 10. 性能が大幅に低下した事例
 
-5 ポイントを超える変化を示したのは 3 報。
+5 ポイントを超える変化を示したのは 4 報。
 
 | 論文 | 分野 | 指標 | A | B | 差（ポイント） |
 |---|---|---|---|---|---|
 | N0028 | transcriptomics | auroc | 0.8626 | 0.667 | +19.56 |
 | P0798 | cheminformatics / QSAR | mcc | 0.8957 | 0.706 | +18.97 |
+| N0061 | transcriptomics | accuracy | 1 | 0.8417 | +15.83 |
 | P0040 | transcriptomics / survival prediction | cindex | 0.7346 | 0.6238 | +11.09 |
 
 ## 11. 提案手法と比較手法の順位が逆転した事例

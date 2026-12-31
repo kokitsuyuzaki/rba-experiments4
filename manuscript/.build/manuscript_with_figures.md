@@ -12,18 +12,18 @@ Preprocessing steps that learn from data — scaling, imputation, batch correcti
 tensor factorisation, synthetic over-sampling — are often fitted on an entire dataset before cross-validation,
 so that every held-out sample has already shaped the features and the coordinate system in which it is later
 predicted. How far this moves the numbers in the published life-science literature is not known. We searched the
-open full text of 18,509 papers, read 17,329 of them by machine, triaged 280 by hand and
-rebuilt 23 benchmarks from their own deposited data, comparing the authors' order of operations with
+open full text of 18,509 papers, read 17,329 of them by machine, triaged 360 by hand and
+rebuilt 27 benchmarks from their own deposited data, comparing the authors' order of operations with
 an otherwise identical analysis in which every fitted step is confined to the training part of each outer fold.
 The two runs share samples, folds, seeds, algorithms, hyperparameter grids, search budgets and metrics, so the
 only thing that differs between them is which samples each fitted step saw, and — for a paper that chose a
 feature count, a rank or a model on the folds it reported — where that choice was made. A paper whose two runs
 cannot be scored on the same samples is reported on its own and kept out of every pooled statistic. Single-step conditions separate the contribution of each step. Across the papers rebuilt so far the correction moves the headline accuracy-type result by a median
-of 0.1 points (interquartile range 0.0 to 1.9) and the area under the ROC
-curve by a median of 0.1 points (-0.5 to 1.4), with the largest change in either family 19.6 points. Papers whose own metric has a different scale are not covered by either median: the largest such difference is a published Matthews correlation of 0.90 for a cheminformatics / QSAR classifier falling to 0.71, which is close to the value that paper's own external test set had already reported. Of the 21 papers whose two
+of 0.2 points (interquartile range 0.0 to 2.3) and the area under the ROC
+curve by a median of 0.2 points (-0.5 to 1.1), with the largest change in either family 19.6 points. Papers whose own metric has a different scale are not covered by either median: the largest such difference is a published Matthews correlation of 0.90 for a cheminformatics / QSAR classifier falling to 0.71, which is close to the value that paper's own external test set had already reported. Of the 25 papers whose two
 runs are scored on the same samples,
-57% move by less than two points, 33% fall by more and
-10% improve by more. Only 4 papers so far put several methods on one
+60% move by less than two points, 32% fall by more and
+8% improve by more. Only 4 papers so far put several methods on one
 dataset and metric; across them 7 of 15 method pairs change order and the best
 method changes for 1, but 12 of those pairs come from a single paper,
 so this is an observation and not yet an estimate. The effect is therefore neither universal nor negligible, and its size is a
@@ -63,7 +63,12 @@ Two recent studies come close. One applied a global-versus-nested comparison acr
 found that over-sampling before the split inflated the area under the ROC curve substantially [@garciahidalgo2026];
 another inspected the code of thirty-two drug-response methods and found leakage in most of them [@asiaee2026].
 Neither rebuilt the original analyses from the original deposited data to ask what the published claims become.
-That is what we do here. The contribution is the design — reproduce first, then correct one step at a time, on
+A third kind of precedent exists and should be named: authors who correct their own earlier analysis. One
+rectal-cancer transcriptomic study states that its prior version contained exactly this leakage and presents
+itself as a corrective reanalysis, though it does not report the uncorrected arm beside the corrected one
+[@mirghayed2026]. Its corrected pooled out-of-fold area under the ROC curve is 0.987, which is a reminder that
+removing leakage does not always lower a number much. That is what we do here, across papers rather than within
+one. The contribution is the design — reproduce first, then correct one step at a time, on
 each paper's own data with its own metric — rather than the number of papers, and nothing in this report should
 be read as the first demonstration that the mechanism exists.
 
@@ -74,21 +79,21 @@ be read as the first demonstration that the mechanism exists.
 Twelve full-text queries over six publication periods returned 36,619 records, 18,509 after merging on
 identifier and normalised title and removing reviews, editorials, letters, comments, errata and retractions. Full
 text was retrieved for 17,329 of them. A sentence-level screen for a fitted step placed before, or applied
-across, the evaluation split flagged 3,271 papers for reading. Of the 280 read in full
-so far, 42 were eligible, 226 were excluded and 12 could not be decided. Access was not the main obstacle. The
-largest single group, 70 papers, were method, tool or benchmark papers rather than applied
-analyses; 37 reported no out-of-sample estimate at all, because every performance figure
+across, the evaluation split flagged 3,271 papers for reading. Of the 360 read in full
+so far, 59 were eligible, 285 were excluded and 16 could not be decided. Access was not the main obstacle. The
+largest single group, 89 papers, were method, tool or benchmark papers rather than applied
+analyses; 46 reported no out-of-sample estimate at all, because every performance figure
 was computed on the same samples used to select the features, leaving nothing to correct;
-34 turned out to handle the step correctly. Access accounted for 46
-papers whose data require an application we did not make and 24 with no public data at
+40 turned out to handle the step correctly. Access accounted for 62
+papers whose data require an application we did not make and 29 with no public data at
 all. The full breakdown is in Supplementary Table S9.
 
 ![The audit. (a) The two orders of operations compared for every paper. In A, each step that learns from data is fitted once on all samples and the cross-validation is wrapped around the model alone, as the paper describes; in B the same steps are fitted inside the training part of each outer fold and applied unchanged to the held-out samples. Everything else is shared: the samples, the folds, the seeds, the algorithm, the hyperparameter grid, the search budget and the metric. (b) The number of papers surviving each stage of selection, on a logarithmic scale. (c) Leakage paths recorded in the ledger; a paper with several paths contributes to each. (d) The research fields of the papers rebuilt so far.](/home/ubuntu/rba-experiments4/manuscript/figures/fig1.png){width=100%}
 
 The study ledger holds 59 papers with their evidence recorded — the eligible papers from the triage
 together with the seed candidates and the special cases carried from the start of the project — and
-23 of them have been rebuilt and evaluated end to end, across 11 fields. Of
-those, 5 were rebuilt from the authors' own code and data, 6 reimplemented from the
+27 of them have been rebuilt and evaluated end to end, across 12 fields. Of
+those, 7 were rebuilt from the authors' own code and data, 7 reimplemented from the
 text on the authors' data, and 10 reimplemented with an assumption about a setting the paper does
 not state. The fidelity code records how a paper was rebuilt, not how closely its number was matched; the
 published value beside the reproduced one is in Supplementary Table S5. 2 rebuilt papers are kept
@@ -104,22 +109,22 @@ rebuild, and not an estimate of how common leakage is in the literature.
 Figure 2 shows every rebuilt paper as a pair: the value under the authors' order of operations and the value when
 the same analysis confines each fitted step to the training folds. Differences are reported so that a positive
 value means the corrected run performed worse, and metric families are never pooled. For accuracy-type metrics the
-median difference is 0.1 points over 10 papers (interquartile range 0.0 to
-1.9, largest 3.6); for the area under the ROC curve it is 0.1 points
-over 8 papers (-0.5 to 1.4, largest 19.6).
+median difference is 0.2 points over 11 papers (interquartile range 0.0 to
+2.3, largest 15.8); for the area under the ROC curve it is 0.2 points
+over 9 papers (-0.5 to 1.1, largest 19.6).
 
-Pooling only the direction of the change, over the 21 papers with a representative comparison,
-33% fell by more than two points, 57% stayed within two points and
-10% improved by more than two points.
-Widening the band to five points leaves 14% dropped and 86% unchanged;
-narrowing it to one point leaves 43% dropped and 43% unchanged. The
+Pooling only the direction of the change, over the 25 papers with a representative comparison,
+32% fell by more than two points, 60% stayed within two points and
+8% improved by more than two points.
+Widening the band to five points leaves 16% dropped and 84% unchanged;
+narrowing it to one point leaves 44% dropped and 44% unchanged. The
 distribution is strongly right-skewed: most corrections change little, and a minority change a great deal.
 
 ### Which step is responsible
 
 ![Which step the difference comes from. (a) The contribution of each leaking step on its own, taken from the conditions that leave one step as published and correct the rest; points are coloured by metric family and the median is taken within a family, never across families. (b) The same effects grouped by what the step is allowed to see: the labels, or only the inputs. (c) Median contribution by step and downstream model; cells without a paper are left blank rather than drawn as zero. (d) The number of papers behind each cell of (c).](/home/ubuntu/rba-experiments4/manuscript/figures/fig3.png){width=100%}
 
-78 single-step conditions, covering 54 named steps that fall into
+96 single-step conditions, covering 60 named steps that fall into
 10 families, separate the contribution of each fitted step from their joint effect
 (Figure 3). Steps are grouped by what they are allowed to see. The largest single-step effects we have measured
 come from batch correction and from scaling or normalisation fitted across the whole cohort, rather than from
@@ -181,9 +186,9 @@ recording is the mechanism rather than the rate: a method can lose its place in 
 accuracy of every method in it moves very little, because what the correction removes is shared across methods
 unevenly. Every metric of every such paper is in Supplementary Table S8. Figure 5a and 5b show where each method lands and what happens to the margin at the
 top. The verdict on each paper's own stated conclusion is adjudicated separately, by criteria fixed before the
-results were seen and applied in the order the plan sets. 12 of the 21 papers
-with a representative comparison have been adjudicated so far: 7 Maintained,
-4 Inconclusive and 1 Attenuated, with Figure 5d showing the
+results were seen and applied in the order the plan sets. 14 of the 25 papers
+with a representative comparison have been adjudicated so far: 8 Maintained,
+5 Inconclusive and 1 Attenuated, with Figure 5d showing the
 distribution. Reapplying the rule mechanically to the aggregated tables contradicts
 0 of those verdicts. One is flagged as resting on the clause about the width of the
 paired interval, which the tables do not carry and which the rule applies before the clause on reversal; the

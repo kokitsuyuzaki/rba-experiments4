@@ -217,7 +217,7 @@
    209,
    257
   ],
-  "seconds": 0.9,
+  "seconds": 0.8,
   "published": {
    "auroc_tuned": 0.784,
    "auroc_relief_default": 0.7733,
@@ -276,10 +276,10 @@
    ]
   },
   "auroc_pooled": {
-   "A": 0.7611,
-   "B": 0.7527,
-   "C_relief": 0.7625,
-   "C_tuning": 0.7559
+   "A": 0.7619,
+   "B": 0.7509,
+   "C_relief": 0.7647,
+   "C_tuning": 0.7527
   },
   "auroc_fold_mean": {
    "A": [
@@ -335,9 +335,9 @@
    ]
   },
   "delta_A_minus_cond": {
-   "B": 0.0084,
-   "C_relief": -0.0014,
-   "C_tuning": 0.0052
+   "B": 0.011,
+   "C_relief": -0.0028,
+   "C_tuning": 0.0092
   },
   "selection_stability": {
    "A": {
@@ -370,7 +370,12 @@
     "auroc_fold_mean": 0.768516,
     "auroc_fold_sd": 0.0311587
    },
-   "auroc_at_published_k": null
+   "auroc_at_published_k": {
+    "k": 208,
+    "auroc_pooled": 0.76498,
+    "auroc_fold_mean": 0.765421,
+    "auroc_fold_sd": 0.0298283
+   }
   }
  }
 }
