@@ -1,0 +1,172 @@
+study_id: N0428
+doi: 10.3390/ijms25042102
+pmid: 38396779
+pmcid: PMC10889442
+title: >-
+  Gene Expression-Based Cancer Classification for Handling the Class Imbalance Problem and Curse of
+  Dimensionality
+year: 2024
+journal: International Journal of Molecular Sciences
+field: transcriptomics
+data:
+  accession: CuMiDa GSE9476 (Leukemia_GSE9476)
+  source: https://sbcb.inf.ufrgs.br/cumida
+  files: Leukemia_GSE9476.csv (5,738,845 bytes)
+  n_samples: 64
+  n_features: 22283
+  target: five leukaemia sample types (AML, Bone_Marrow, Bone_Marrow_CD34, PB, PBSC_CD34)
+  verified: >-
+    The downloaded matrix is 64 rows by 22,285 columns (a sample id, the class, and 22,283 probes) and its
+    class counts are exactly the paper's Table 2: AML 26, Bone_Marrow 10, Bone_Marrow_CD34 8, PB 10,
+    PBSC_CD34 10. The paper's own sentence agrees: "Leukemia CuMiDa dataset is composed of 22,283 genes; the
+    minority class is Bone_Marrow_CD34 with 8 samples while the majority class is AML with 26 samples." The
+    values run from 3.19 to 14.47, so the deposit is already on the log scale and no further transform is
+    applied before the min-max step.
+  assumptions:
+    - >-
+      Table 3's parameter lists are read as scikit-learn defaults where a parameter is named but no value is
+      given, and the three base classifiers of the stacking and both voting ensembles are the SVM, decision
+      tree and logistic regression that Table 3 lists.
+    - >-
+      the paper does not say which scikit-learn version produced Table 4; this reproduction uses the version
+      installed in the audit environment, identically in every condition.
+code:
+  url: null
+  note: >-
+    No code was released. The Data Availability statement is "Data are contained within the article and
+    supplementary material. We have cited the sources of the datasets in the manuscript." Every ordering
+    question is therefore settled from the text and from the arithmetic of the published tables.
+leakage:
+  classes: [L2, L3, L6]
+  evidence_level: E2
+  evidence_note: >-
+    E2. The min-max normalisation is described in the dataset-preparation section as a property of the genes
+    of the dataset, before the evaluation method is introduced, and the PCA is introduced in the same
+    sentence as the 10-fold cross-validation and the table of results - so in both cases the order is
+    determined by where the step sits relative to the splitting, with no code to check. The selection step
+    (L6) is E1 on the abstract's own wording: the reported figure is the largest cell of a 36-cell table and
+    the abstract reports it as the result. L5 (the oversampling) is recorded under not_leakage because the
+    arithmetic of Table 4 contradicts it; see below.
+  quotes:
+    - section: "Materials and Methods > 3.1. Datasets"
+      text: "The genes underwent a normalization process employing the min-max normalization method, which scales their values to a standardized range between zero and one."
+    - section: "Materials and Methods > 3.1. Datasets"
+      text: "This normalization technique ensures that gene expression values are uniformly represented within the specified range, thereby facilitating fair comparisons and reducing the impact of variations in gene expression scales across different datasets or experiments."
+    - section: "Results and Discussion > 2.1. Evaluation of Oversampling Techniques with Ensemble Learning"
+      text: "As for the evaluation method, a 10-fold cross-validation approach was adopted. This approach served the dual purpose of benchmarking our results and facilitating comparisons with the existing literature. Principal Component Analysis (PCA) was additionally employed to condense the input features, limiting them to only 50 genes."
+    - section: "Results and Discussion > 2.1. Evaluation of Oversampling Techniques with Ensemble Learning"
+      text: "The highest results were obtained using SVM-SMOTE, along with random forests and hard voting classifiers, with each reporting 100% accuracies."
+    - section: "Abstract"
+      text: "The experimental results also reveal that SVM-SMOTE, along with the random forests classifier, achieved the highest results, with a reporting accuracy of 100%."
+    - section: "Materials and Methods > 3.2. Addressing the Imbalance Issue"
+      text: "Using the oversampling techniques is typically done on the training datasets, since it is not practical to create synthetic testing data and assess models using synthetic test samples"
+    - section: "Materials and Methods > 3.2. Addressing the Imbalance Issue"
+      text: "Once the oversampling techniques are applied, the quantity of training samples for every class across all datasets is adjusted to match the highest counts of the majority classes in the original datasets."
+  paths:
+    L2: >-
+      the per-gene minimum and range of the min-max scaling are fitted on all 64 samples, so every held-out
+      sample is scaled by extremes that its own value helped define. The paper's sentence states the result
+      as a property of the data ("scales their values to a standardized range between zero and one"), which
+      is only exactly true when the fitting set contains every sample that will be scaled.
+    L3: >-
+      the 50 principal components are fitted on all 64 samples. The component directions are a representation
+      learnt from the held-out samples as well as the training samples, and the held-out samples are then
+      scored in that representation.
+    L6: >-
+      the published 100% is the largest of the 36 cells of Table 4, each of which is a complete 10-fold
+      cross-validation on the same 64 samples. The choice of oversampler and of ensemble classifier is
+      therefore made on the evaluation that is being reported, with no second evaluation anywhere in the
+      paper.
+  not_leakage:
+    - >-
+      L5, the resampling leak, is NOT established, and this is the one place where the triage row's reading
+      had to be revised. Every accuracy in Table 4 is an exact count out of 64 to two decimals (100.00 =
+      64/64, 98.44 = 63/64, 95.31 = 61/64, 92.19 = 59/64, 89.06 = 57/64, 78.12 = 50/64, 75.00 = 48/64, 65.62
+      = 42/64) and none of them is reachable as a count out of 130, the size of the oversampled set. The
+      evaluated samples are therefore the 64 real ones, and the paper's own sentence says oversampling "is
+      typically done on the training datasets, since it is not practical to create synthetic testing data".
+      What the arithmetic cannot settle is whether the synthetic rows were generated once from all 64 samples
+      and then confined to the training part of each fold, which is also consistent with every published
+      figure. Both readings are carried: condition A generates them from all 64, and C_smote / K_smote
+      measure what that is worth on its own.
+    - >-
+      the ChiS/IG feature ranking (L1) does not touch this dataset. Table 14 gives a single selected-gene
+      count per dataset, which is evidence that the ranking was computed once over a whole dataset and once
+      again after whole-dataset oversampling, but those counts are for the Leukemia-subtype,
+      Leukemia-ALLAML and Colon datasets of Section 2.2. The primary target here, the CuMiDa leukaemia
+      dataset of Section 2.1, uses PCA to 50 components and no ChiS/IG at all.
+    - >-
+      the 10-fold cross-validation itself is correctly stratified and the samples are independent: 64
+      distinct arrays, one per subject, with no repeated measurement and no group structure to respect.
+  group_structure: >-
+    none. One array per sample; the CuMiDa deposit carries no subject identifier that would link two rows.
+  out_of_sample_extension: >-
+    Defined for every step. Min-max extends by the training column minimum and range, under which a held-out
+    value may leave [0, 1] - which is exactly the information the leaky arm hides. PCA extends by the
+    training mean and the training component directions. The oversampler is a resampler and extends
+    trivially: it adds rows to the training part and none to the evaluated part, in every condition.
+    NO_OOS_EXTENSION does not apply.
+pipeline:
+  preprocessing: per-gene min-max scaling to [0, 1]
+  feature_selection: none on this dataset
+  dimension_reduction: PCA to 50 components
+  model: >-
+    one of six ensemble classifiers - bagging, random forests, stacking, hard voting, soft voting, XGBoost -
+    with the parameters of Table 3; the stacking and both voting ensembles combine an RBF SVM, a decision
+    tree and a logistic regression
+  cv: >-
+    stratified 10-fold cross-validation on the 64 samples, pooled over folds; 20 repetitions for the fixed
+    SVM-SMOTE + random forests model and 5 for the model-choice arm
+primary:
+  task: five-class leukaemia sample-type classification from 22,283 probes
+  model: SVM-SMOTE + random forests
+  dataset: Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)
+  metric: accuracy
+  published_value: 1.0
+  published_value_source: >-
+    The abstract's own performance figure, which is also Table 4's SVM-SMOTE / random forests cell and
+    Table 12's "Our work PCA, SVM-SMOTE, and RF 50 10-fold-CV 100" row.
+  published_claim: "The experimental results also reveal that SVM-SMOTE, along with the random forests classifier, achieved the highest results, with a reporting accuracy of 100%."
+  claim_type: discrimination_level
+  secondary_published_values:
+    table4_max_accuracy: 1.0
+    table4_baseline_rf_accuracy: 0.6562
+    table4_baseline_bagging_accuracy: 0.75
+    table4_baseline_stacking_accuracy: 0.9531
+    table12_comparator_ilyas_holdout_accuracy: 0.9844
+  metric_note: >-
+    Accuracy pooled over the ten folds, which is what an exact count out of 64 implies. Balanced accuracy,
+    the macro F1, MCC and the macro one-vs-rest AUROC are recorded beside it. The AUROC of the hard voting
+    ensemble is computed from the share of its three base classifiers voting for each class, because that
+    estimator defines no probability; accuracy, the paper's metric, does not depend on it.
+  ranking_comparable: true
+reproduction:
+  fidelity: F2
+  fidelity_note: >-
+    original data, re-implemented from the text alone because no code was released. Every parameter in
+    Table 3 is honoured; the two samplers whose behaviour in imbalanced-learn does not match the paper's
+    description of it are documented under discrepancies rather than altered.
+  a0: >-
+    the paper's order of operations at seed 0 over the whole 6 x 6 table: min-max, oversampling and PCA all
+    fitted on the 64 samples, then stratified 10-fold cross-validation, then the maximum cell reported.
+  verdict: partial
+  verdict_note: FILLED_BY_RUN
+  discrepancies:
+    - >-
+      the paper's Results text and its abstract disagree about which classifier reached 100%. The Results
+      say "The highest results were obtained using SVM-SMOTE, along with random forests and hard voting
+      classifiers, with each reporting 100% accuracies"; the abstract names only random forests; Table 4
+      marks SVM-SMOTE with random forests and with soft voting. The audit takes the abstract's cell, which
+      Table 12 also names, as the primary model.
+    - >-
+      two of the samplers the paper names do not do what the paper says they do, in the tool the paper cites.
+      "Once the oversampling techniques are applied, the quantity of training samples for every class ... is
+      adjusted to match the highest counts of the majority classes" is true of SMOTE and of both Borderline
+      variants, but imbalanced-learn's KMeansSMOTE overshoots the majority count by a row or two and its
+      SVMSMOTE - the setting the headline result uses - generates only from support vectors near the class
+      border and routinely stops short of the majority count altogether. On the 64-sample matrix SVM-SMOTE
+      fitted on all samples produced 95 rows where balancing to the majority would give 130. The reproduction
+      keeps imbalanced-learn's behaviour, identically in every condition.
+  conclusion_verdict: FILLED_BY_RUN
+  conclusion_verdict_note: FILLED_BY_RUN
+  reason_codes: {}

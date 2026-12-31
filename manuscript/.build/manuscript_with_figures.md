@@ -159,7 +159,7 @@ either way.
 
 ![Which step the difference comes from. (a) The contribution of each leaking step on its own, taken from the conditions that leave one step as published and correct the rest; points are coloured by metric family and the median is taken within a family, never across families. (b) The same effects grouped by what the step is allowed to see: the labels, or only the inputs. (c) Median contribution by step and downstream model; cells without a paper are left blank rather than drawn as zero. (d) The number of papers behind each cell of (c).](/home/ubuntu/rba-experiments4/manuscript/figures/fig3.png){width=100%}
 
-226 single-step conditions, covering 64 named steps that fall into
+227 single-step conditions, covering 64 named steps that fall into
 10 families, separate the contribution of each fitted step from their joint effect
 (Figure 3). Taking each paper at its own primary dataset and metric, the division that holds over the most
 papers is not between named techniques but between what a step is allowed to see while it is being fitted.
@@ -387,9 +387,10 @@ Figure 4 relates each paper's difference to the number of samples, the number of
 fraction of features kept by the selection step, and the number of coexisting leakage paths. The analysis plan, fixed before any paper was rebuilt and deposited with this report, requires
 at least ten papers before an association is estimated at all; panels that clear it carry a rank correlation and
 panels that do not state the count instead. The panel for the fraction of features kept by the selection step
-carries only the papers whose own results file records that count unambiguously, which is well short of the
-floor; a count inferred from the size of a paper's input matrix would not be the same quantity, so it is left
-out rather than estimated. At this size every one of these estimates is provisional, and none
+carries only the papers whose own results file records that count unambiguously — 13 of them,
+which clears the floor; a count inferred from the size of a paper's input matrix would not be
+the same quantity, so it is left out rather than estimated, and the panel is the sparsest of the four for that
+reason rather than because fewer papers select features. At this size every one of these estimates is provisional, and none
 is used to support a claim in this report.
 
 ### Decompositions, and the cases with no corrected analysis

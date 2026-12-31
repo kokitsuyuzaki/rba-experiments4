@@ -1,4 +1,5 @@
 {
  "big_metric": "Matthews 相関係数",
- "big_field": "ケモインフォマティクス・QSAR"
+ "big_field": "ケモインフォマティクス・QSAR",
+ "factor_frac_clears": "満たしている"
 }

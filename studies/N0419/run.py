@@ -34,8 +34,7 @@ warnings.filterwarnings("ignore")
 from sklearn.naive_bayes import GaussianNB
 
 from pipeline import J5Select, Rma, j5_scores
-from rba4 import Pipe, Stage, record, run_conditions, splits
-from rba4.core import oof
+from rba4 import Pipe, Stage, record, run_conditions
 from rba4.metrics import evaluate
 
 D = Path("/data/rba4/processed/N0419")
@@ -50,6 +49,22 @@ GRID = [20.0, 15.0, 12.0, 10.0, 9.0, 8.0, 7.0, 6.0, 5.0, 4.0, 3.0, 2.0]
 PUBLISHED = dict(accuracy_with_147=1.0, sensitivity_with_147=1.0, specificity_with_147=1.0,
                  accuracy_without_147=0.90, j5_threshold_without_147=8, n_genes_of_interest=36,
                  n_pe=4, n_control=8, n_probesets_stated=53613)
+
+
+def loocv_nb(V, y, cols):
+    """Leave-one-out of the naive Bayes alone, on a column set that is the same in every fold.
+
+    Condition A fits RMA and the J5 screen on all twelve arrays, so under A both are fold-independent and
+    the only thing the loop refits is the classifier.  Every curve and diagnostic below is that loop.
+    """
+    n = len(y)
+    pred, score = np.empty(n, dtype=object), np.zeros(n)
+    for i in range(n):
+        tr = np.setdiff1d(np.arange(n), [i])
+        e = GaussianNB().fit(V[np.ix_(tr, cols)], y[tr])
+        pred[i] = e.predict(V[i:i + 1, cols])[0]
+        score[i] = e.predict_proba(V[i:i + 1, cols])[0, list(e.classes_).index(POS)]
+    return pred, score
 
 
 def load():
@@ -199,15 +214,17 @@ if __name__ == "__main__":
     # ---------------- the accuracy-versus-threshold curve of the reporting loop ----------------
     # this is what the paper read its threshold off: one leave-one-out pass per threshold, every step
     # fitted on all twelve arrays
-    folds = splits(y, "loo")
+    # Under condition A both fitted steps see all twelve arrays, so neither depends on the fold: the RMA
+    # matrix is V and the screen is |J5| >= threshold on s_all, identical in every fold.  What is left
+    # inside the loop is the naive Bayes fit, and the curve is therefore an exact leave-one-out of that
+    # alone.  (This is the same computation run_conditions does for A, written out so that twelve
+    # thresholds do not each refit the all-array RMA twelve times over.)
     curve = []
     for th in GRID:
-        p = pipe(groups, n_sets)
-        p.grid = {}
-        p.stages[1].obj.threshold = th
-        r = oof(p, X, y, folds, leaky={"rma", "j5"}, seed=0, nested=False, n_jobs=8)
+        cols = np.flatnonzero(np.abs(s_all) >= th)
+        yp, sc = loocv_nb(V, y, cols)
         curve.append(dict(threshold=float(th), n_genes_all_samples=n_at[float(th)],
-                          **{k: float(v) for k, v in evaluate(r["y"], r["score"], r["pred"], TASK).items()}))
+                          **{k: float(v) for k, v in evaluate(y, sc, yp, TASK).items()}))
         print(f"  A curve threshold {th:5.1f} ({n_at[float(th)]:5d} genes): "
               f"accuracy {curve[-1]['accuracy']:.4f}", flush=True)
 
@@ -219,9 +236,7 @@ if __name__ == "__main__":
     fine = []
     for k in list(range(1, 61)) + [70, 80, 90, 100, 122, 150, 200, 300, 500, 1000]:
         cols = order[:k]
-        pr = np.array([GaussianNB().fit(V[np.ix_(np.setdiff1d(np.arange(len(y)), [i]), cols)],
-                                        y[np.setdiff1d(np.arange(len(y)), [i])]).predict(V[i:i + 1, cols])[0]
-                       for i in range(len(y))])
+        pr, _ = loocv_nb(V, y, cols)
         fine.append(dict(n_genes=int(k), j5_cutoff=float(abs(s_all[order[k - 1]])),
                          accuracy=float(np.mean(pr == y)),
                          sensitivity=float(np.mean(pr[y == POS] == POS)),
@@ -235,9 +250,7 @@ if __name__ == "__main__":
     #     honest counterpart: the list was published after seeing every sample, so it cannot be refitted
     #     inside a fold, and it is reported as a diagnostic only.
     cols = np.array([pos_of[g] for g in t2.probeset])
-    pr = np.array([GaussianNB().fit(V[np.ix_(np.setdiff1d(np.arange(len(y)), [i]), cols)],
-                                    y[np.setdiff1d(np.arange(len(y)), [i])]).predict(V[i:i + 1, cols])[0]
-                   for i in range(len(y))])
+    pr, _ = loocv_nb(V, y, cols)
     table2["loocv_accuracy_on_the_published_36"] = float(np.mean(pr == y))
     # (ii) resubstitution: the same model scored on the samples it was fitted on, at the threshold the
     #      paper names.  It is the one estimate that does reach 1.00 and is reported to say so.

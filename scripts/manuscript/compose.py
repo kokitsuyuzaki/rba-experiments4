@@ -279,6 +279,19 @@ def collect() -> dict:
         d["cross_disagree"] = ints(int((moved == kept).sum()))
     except Exception as e:
         print('cross-tab skipped:', e)
+    # How many papers each panel of the factor figure can use. The selected-fraction panel is the sparse one,
+    # because only a paper whose own results record the count unambiguously contributes to it, and whether it
+    # clears the plan's ten-paper floor has changed as papers were added; the text reads the count from here.
+    try:
+        fa = pd.read_csv(R / "results/tables/primary.tsv", sep="\t").copy()
+        for col in ("n_samples", "n_features", "n_selected"):
+            fa[col] = pd.to_numeric(fa.get(col), errors="coerce")
+        frac = (fa.n_selected / fa.n_features)
+        d["factor_frac_n"] = ints(int((np.isfinite(frac) & np.isfinite(fa.delta)).sum()))
+        clears = int((np.isfinite(frac) & np.isfinite(fa.delta)).sum()) >= 10
+        d["factor_frac_clears"] = "clears" if clears else "does not clear"
+    except Exception as e:
+        print("factor counts skipped:", e)
     rk = s.get("rankings", {}) or {}
     if rk.get("n_pairs"):
         d.update(rank_papers=ints(rk["n_papers"]),
@@ -433,8 +446,16 @@ def main():
             for k in ("big_metric", "big_field"):
                 if k in local:
                     local[k] = JA.get(local[k], local[k])
+            # A value that is a word rather than a number has to be written in each language. The key stays
+            # the same in both templates, and numbers_ja.json records the Japanese spelling so that the
+            # consistency check looks for the right one in the right document.
+            WORDS = {"clears": "満たしている", "does not clear": "下回っている"}
+            for k in ("factor_frac_clears",):
+                if k in local:
+                    local[k] = WORDS.get(local[k], local[k])
         if src == "body_ja.md":
-            localised.update({k: local[k] for k in ("big_metric", "big_field") if k in local})
+            localised.update({k: local[k] for k in ("big_metric", "big_field", "factor_frac_clears")
+                              if k in local})
         text = render(t, local)
         marker = "<!-- methods_draft.md is inserted here by the build -->"
         if marker in text:

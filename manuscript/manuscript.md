@@ -159,7 +159,7 @@ either way.
 
 <!-- FIGURE 3 -->
 
-226 single-step conditions, covering 64 named steps that fall into
+227 single-step conditions, covering 64 named steps that fall into
 10 families, separate the contribution of each fitted step from their joint effect
 (Figure 3). Taking each paper at its own primary dataset and metric, the division that holds over the most
 papers is not between named techniques but between what a step is allowed to see while it is being fitted.
@@ -387,9 +387,10 @@ Figure 4 relates each paper's difference to the number of samples, the number of
 fraction of features kept by the selection step, and the number of coexisting leakage paths. The analysis plan, fixed before any paper was rebuilt and deposited with this report, requires
 at least ten papers before an association is estimated at all; panels that clear it carry a rank correlation and
 panels that do not state the count instead. The panel for the fraction of features kept by the selection step
-carries only the papers whose own results file records that count unambiguously, which is well short of the
-floor; a count inferred from the size of a paper's input matrix would not be the same quantity, so it is left
-out rather than estimated. At this size every one of these estimates is provisional, and none
+carries only the papers whose own results file records that count unambiguously — 13 of them,
+which clears the floor; a count inferred from the size of a paper's input matrix would not be
+the same quantity, so it is left out rather than estimated, and the panel is the sparsest of the four for that
+reason rather than because fewer papers select features. At this size every one of these estimates is provisional, and none
 is used to support a claim in this report.
 
 ### Decompositions, and the cases with no corrected analysis

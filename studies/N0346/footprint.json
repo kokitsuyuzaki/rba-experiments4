@@ -1,0 +1,558 @@
+{
+ "note": "feature-space footprint only; no model is fitted and no performance figure is produced",
+ "percentiles": [
+  10,
+  20,
+  30,
+  40,
+  50,
+  60
+ ],
+ "fraction": 0.8,
+ "datasets": {
+  "GSE63060": {
+   "arm": "train",
+   "disorder": "AD",
+   "platform": "GPL6947",
+   "n_probes": 38323,
+   "n_samples": 329
+  },
+  "GSE6613": {
+   "arm": "train",
+   "disorder": "AD/PD",
+   "platform": "GPL96",
+   "n_probes": 22283,
+   "n_samples": 105
+  },
+  "GSE16214": {
+   "arm": "train",
+   "disorder": "MS",
+   "platform": "GPL570",
+   "n_probes": 54675,
+   "n_samples": 240
+  },
+  "GSE41890": {
+   "arm": "train",
+   "disorder": "MS",
+   "platform": "GPL6244",
+   "n_probes": 33297,
+   "n_samples": 68
+  },
+  "GSE38484": {
+   "arm": "train",
+   "disorder": "SCZ",
+   "platform": "GPL6947",
+   "n_probes": 48743,
+   "n_samples": 202
+  },
+  "GSE46449": {
+   "arm": "train",
+   "disorder": "BD",
+   "platform": "GPL570",
+   "n_probes": 54675,
+   "n_samples": 88
+  },
+  "GSE46097": {
+   "arm": "train",
+   "disorder": "CD",
+   "platform": "GPL571",
+   "n_probes": 22277,
+   "n_samples": 378
+  },
+  "GSE74143": {
+   "arm": "train",
+   "disorder": "CD",
+   "platform": "GPL13158",
+   "n_probes": 54715,
+   "n_samples": 377
+  },
+  "GSE54837": {
+   "arm": "train",
+   "disorder": "COPD",
+   "platform": "GPL570",
+   "n_probes": 54675,
+   "n_samples": 226
+  },
+  "GSE63061": {
+   "arm": "test",
+   "disorder": "AD",
+   "platform": "GPL10558",
+   "n_probes": 32049,
+   "n_samples": 388
+  },
+  "GSE72267": {
+   "arm": "test",
+   "disorder": "PD",
+   "platform": "GPL571",
+   "n_probes": 22277,
+   "n_samples": 59
+  },
+  "GSE24427-GPL96": {
+   "arm": "test",
+   "disorder": "MS",
+   "platform": "GPL96",
+   "n_probes": 22283,
+   "n_samples": 125
+  },
+  "GSE27383": {
+   "arm": "test",
+   "disorder": "SCZ",
+   "platform": "GPL570",
+   "n_probes": 54675,
+   "n_samples": 72
+  },
+  "GSE38481": {
+   "arm": "test",
+   "disorder": "SCZ",
+   "platform": "GPL6883",
+   "n_probes": 24526,
+   "n_samples": 37
+  },
+  "GSE23848": {
+   "arm": "test",
+   "disorder": "BD",
+   "platform": "GPL6106",
+   "n_probes": 48701,
+   "n_samples": 35
+  },
+  "GSE59867": {
+   "arm": "test",
+   "disorder": "CD",
+   "platform": "GPL6244",
+   "n_probes": 33297,
+   "n_samples": 436
+  },
+  "GSE12288": {
+   "arm": "test",
+   "disorder": "CD",
+   "platform": "GPL96",
+   "n_probes": 22283,
+   "n_samples": 222
+  },
+  "GSE54629": {
+   "arm": "test",
+   "disorder": "RA",
+   "platform": "GPL6244",
+   "n_probes": 33297,
+   "n_samples": 138
+  },
+  "GSE42296": {
+   "arm": "test",
+   "disorder": "RA",
+   "platform": "GPL6244",
+   "n_probes": 33297,
+   "n_samples": 78
+  },
+  "GSE42057": {
+   "arm": "test",
+   "disorder": "COPD",
+   "platform": "GPL570",
+   "n_probes": 12531,
+   "n_samples": 136
+  }
+ },
+ "n_detected": {
+  "GSE63060": {
+   "10": 30318,
+   "20": 23758,
+   "30": 19728,
+   "40": 16609,
+   "50": 14021,
+   "60": 11703
+  },
+  "GSE6613": {
+   "10": 18300,
+   "20": 14931,
+   "30": 12288,
+   "40": 10096,
+   "50": 8165,
+   "60": 6497
+  },
+  "GSE16214": {
+   "10": 48772,
+   "20": 43003,
+   "30": 37271,
+   "40": 31645,
+   "50": 26035,
+   "60": 20558
+  },
+  "GSE41890": {
+   "10": 29116,
+   "20": 25247,
+   "30": 21577,
+   "40": 18209,
+   "50": 14924,
+   "60": 11651
+  },
+  "GSE38484": {
+   "10": 38653,
+   "20": 27676,
+   "30": 23020,
+   "40": 19394,
+   "50": 16375,
+   "60": 13969
+  },
+  "GSE46449": {
+   "10": 47334,
+   "20": 41588,
+   "30": 36118,
+   "40": 30668,
+   "50": 25361,
+   "60": 19960
+  },
+  "GSE46097": {
+   "10": 19546,
+   "20": 17174,
+   "30": 14825,
+   "40": 12544,
+   "50": 10240,
+   "60": 8031
+  },
+  "GSE74143": {
+   "10": 47328,
+   "20": 41243,
+   "30": 35618,
+   "40": 29999,
+   "50": 24550,
+   "60": 19308
+  },
+  "GSE54837": {
+   "10": 45493,
+   "20": 38996,
+   "30": 33649,
+   "40": 28760,
+   "50": 24046,
+   "60": 19429
+  },
+  "GSE63061": {
+   "10": 25897,
+   "20": 19946,
+   "30": 16940,
+   "40": 14920,
+   "50": 13063,
+   "60": 10914
+  },
+  "GSE72267": {
+   "10": 19588,
+   "20": 17153,
+   "30": 14792,
+   "40": 12546,
+   "50": 10275,
+   "60": 7949
+  },
+  "GSE24427-GPL96": {
+   "10": 18565,
+   "20": 15776,
+   "30": 13510,
+   "40": 11520,
+   "50": 9659,
+   "60": 7688
+  },
+  "GSE27383": {
+   "10": 47009,
+   "20": 41293,
+   "30": 36072,
+   "40": 31072,
+   "50": 25975,
+   "60": 20675
+  },
+  "GSE38481": {
+   "10": 20371,
+   "20": 17672,
+   "30": 15465,
+   "40": 13197,
+   "50": 10939,
+   "60": 8816
+  },
+  "GSE23848": {
+   "10": 39875,
+   "20": 32676,
+   "30": 26875,
+   "40": 22206,
+   "50": 18344,
+   "60": 15077
+  },
+  "GSE59867": {
+   "10": 29438,
+   "20": 25799,
+   "30": 22257,
+   "40": 18798,
+   "50": 15494,
+   "60": 12168
+  },
+  "GSE12288": {
+   "10": 18308,
+   "20": 14884,
+   "30": 12264,
+   "40": 10225,
+   "50": 8406,
+   "60": 6654
+  },
+  "GSE54629": {
+   "10": 29362,
+   "20": 25739,
+   "30": 22149,
+   "40": 18584,
+   "50": 15080,
+   "60": 11765
+  },
+  "GSE42296": {
+   "10": 29378,
+   "20": 25676,
+   "30": 22131,
+   "40": 18629,
+   "50": 15341,
+   "60": 12113
+  },
+  "GSE42057": {
+   "10": 10815,
+   "20": 9334,
+   "30": 7948,
+   "40": 6664,
+   "50": 5457,
+   "60": 4314
+  }
+ },
+ "families": {
+  "GPL570": {
+   "members": [
+    "GSE16214",
+    "GSE46449",
+    "GSE54837",
+    "GSE27383"
+   ],
+   "train": [
+    "GSE16214",
+    "GSE46449",
+    "GSE54837"
+   ],
+   "test": [
+    "GSE27383"
+   ],
+   "by_percentile": {
+    "10": {
+     "n_common_all": 36340,
+     "n_common_train_only": 38013,
+     "n_removed_by_the_testing_datasets": 1673,
+     "fraction_of_train_set_removed": 0.04401125930602689,
+     "n_in_all_not_in_train": 0
+    },
+    "20": {
+     "n_common_all": 29122,
+     "n_common_train_only": 30031,
+     "n_removed_by_the_testing_datasets": 909,
+     "fraction_of_train_set_removed": 0.030268722320269056,
+     "n_in_all_not_in_train": 0
+    },
+    "30": {
+     "n_common_all": 24579,
+     "n_common_train_only": 25134,
+     "n_removed_by_the_testing_datasets": 555,
+     "fraction_of_train_set_removed": 0.022081642396753403,
+     "n_in_all_not_in_train": 0
+    },
+    "40": {
+     "n_common_all": 21183,
+     "n_common_train_only": 21575,
+     "n_removed_by_the_testing_datasets": 392,
+     "fraction_of_train_set_removed": 0.01816917728852839,
+     "n_in_all_not_in_train": 0
+    },
+    "50": {
+     "n_common_all": 17980,
+     "n_common_train_only": 18345,
+     "n_removed_by_the_testing_datasets": 365,
+     "fraction_of_train_set_removed": 0.019896429544835104,
+     "n_in_all_not_in_train": 0
+    },
+    "60": {
+     "n_common_all": 14397,
+     "n_common_train_only": 14708,
+     "n_removed_by_the_testing_datasets": 311,
+     "fraction_of_train_set_removed": 0.02114495512646179,
+     "n_in_all_not_in_train": 0
+    }
+   }
+  },
+  "GPL571": {
+   "members": [
+    "GSE46097",
+    "GSE72267"
+   ],
+   "train": [
+    "GSE46097"
+   ],
+   "test": [
+    "GSE72267"
+   ],
+   "by_percentile": {
+    "10": {
+     "n_common_all": 18580,
+     "n_common_train_only": 19546,
+     "n_removed_by_the_testing_datasets": 966,
+     "fraction_of_train_set_removed": 0.04942187659879259,
+     "n_in_all_not_in_train": 0
+    },
+    "20": {
+     "n_common_all": 15816,
+     "n_common_train_only": 17174,
+     "n_removed_by_the_testing_datasets": 1358,
+     "fraction_of_train_set_removed": 0.07907301735181088,
+     "n_in_all_not_in_train": 0
+    },
+    "30": {
+     "n_common_all": 13371,
+     "n_common_train_only": 14825,
+     "n_removed_by_the_testing_datasets": 1454,
+     "fraction_of_train_set_removed": 0.09807757166947724,
+     "n_in_all_not_in_train": 0
+    },
+    "40": {
+     "n_common_all": 11182,
+     "n_common_train_only": 12544,
+     "n_removed_by_the_testing_datasets": 1362,
+     "fraction_of_train_set_removed": 0.10857780612244898,
+     "n_in_all_not_in_train": 0
+    },
+    "50": {
+     "n_common_all": 8939,
+     "n_common_train_only": 10240,
+     "n_removed_by_the_testing_datasets": 1301,
+     "fraction_of_train_set_removed": 0.12705078125,
+     "n_in_all_not_in_train": 0
+    },
+    "60": {
+     "n_common_all": 6657,
+     "n_common_train_only": 8031,
+     "n_removed_by_the_testing_datasets": 1374,
+     "fraction_of_train_set_removed": 0.1710870377288009,
+     "n_in_all_not_in_train": 0
+    }
+   }
+  },
+  "GPL6244": {
+   "members": [
+    "GSE41890",
+    "GSE59867",
+    "GSE54629",
+    "GSE42296"
+   ],
+   "train": [
+    "GSE41890"
+   ],
+   "test": [
+    "GSE59867",
+    "GSE54629",
+    "GSE42296"
+   ],
+   "by_percentile": {
+    "10": {
+     "n_common_all": 27978,
+     "n_common_train_only": 29116,
+     "n_removed_by_the_testing_datasets": 1138,
+     "fraction_of_train_set_removed": 0.039085039153729906,
+     "n_in_all_not_in_train": 0
+    },
+    "20": {
+     "n_common_all": 23587,
+     "n_common_train_only": 25247,
+     "n_removed_by_the_testing_datasets": 1660,
+     "fraction_of_train_set_removed": 0.06575038618449716,
+     "n_in_all_not_in_train": 0
+    },
+    "30": {
+     "n_common_all": 19604,
+     "n_common_train_only": 21577,
+     "n_removed_by_the_testing_datasets": 1973,
+     "fraction_of_train_set_removed": 0.09143995921583167,
+     "n_in_all_not_in_train": 0
+    },
+    "40": {
+     "n_common_all": 15721,
+     "n_common_train_only": 18209,
+     "n_removed_by_the_testing_datasets": 2488,
+     "fraction_of_train_set_removed": 0.1366357295842715,
+     "n_in_all_not_in_train": 0
+    },
+    "50": {
+     "n_common_all": 12021,
+     "n_common_train_only": 14924,
+     "n_removed_by_the_testing_datasets": 2903,
+     "fraction_of_train_set_removed": 0.19451889573840794,
+     "n_in_all_not_in_train": 0
+    },
+    "60": {
+     "n_common_all": 8725,
+     "n_common_train_only": 11651,
+     "n_removed_by_the_testing_datasets": 2926,
+     "fraction_of_train_set_removed": 0.25113724143850313,
+     "n_in_all_not_in_train": 0
+    }
+   }
+  },
+  "GPL96": {
+   "members": [
+    "GSE6613",
+    "GSE24427-GPL96",
+    "GSE12288"
+   ],
+   "train": [
+    "GSE6613"
+   ],
+   "test": [
+    "GSE24427-GPL96",
+    "GSE12288"
+   ],
+   "by_percentile": {
+    "10": {
+     "n_common_all": 16722,
+     "n_common_train_only": 18300,
+     "n_removed_by_the_testing_datasets": 1578,
+     "fraction_of_train_set_removed": 0.08622950819672132,
+     "n_in_all_not_in_train": 0
+    },
+    "20": {
+     "n_common_all": 13015,
+     "n_common_train_only": 14931,
+     "n_removed_by_the_testing_datasets": 1916,
+     "fraction_of_train_set_removed": 0.12832362199450806,
+     "n_in_all_not_in_train": 0
+    },
+    "30": {
+     "n_common_all": 10397,
+     "n_common_train_only": 12288,
+     "n_removed_by_the_testing_datasets": 1891,
+     "fraction_of_train_set_removed": 0.15388997395833334,
+     "n_in_all_not_in_train": 0
+    },
+    "40": {
+     "n_common_all": 8376,
+     "n_common_train_only": 10096,
+     "n_removed_by_the_testing_datasets": 1720,
+     "fraction_of_train_set_removed": 0.17036450079239301,
+     "n_in_all_not_in_train": 0
+    },
+    "50": {
+     "n_common_all": 6641,
+     "n_common_train_only": 8165,
+     "n_removed_by_the_testing_datasets": 1524,
+     "fraction_of_train_set_removed": 0.18665033680342927,
+     "n_in_all_not_in_train": 0
+    },
+    "60": {
+     "n_common_all": 5180,
+     "n_common_train_only": 6497,
+     "n_removed_by_the_testing_datasets": 1317,
+     "fraction_of_train_set_removed": 0.2027089425888872,
+     "n_in_all_not_in_train": 0
+    }
+   }
+  }
+ },
+ "datasets_absent": [],
+ "truncated": [
+  "GSE42057"
+ ],
+ "n_selected_all_samples": null,
+ "n_selected_A": null
+}

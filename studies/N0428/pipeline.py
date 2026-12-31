@@ -191,3 +191,16 @@ class MinMax(BaseEstimator):
 def grid():
     """The 6 x 6 table the reported maximum is taken over."""
     return {"smote__kind": list(SAMPLERS), "est__which": list(ENSEMBLES)}
+
+
+def accuracy_scorer(y, score):
+    """Pooled accuracy, the quantity Table 4 maximises; used by the inner selection of condition B.
+
+    `oof` hands the scorer whatever `score_of` produced, which here is a class-probability matrix for five
+    classes, or the predicted label itself if an estimator ever declines to give one. Both shapes are handled.
+    """
+    s = np.asarray(score)
+    cls = np.unique(y)
+    if s.ndim == 2 and s.shape[1] == len(cls):
+        return float(np.mean(cls[s.argmax(1)] == y))
+    return float(np.mean(s == y))

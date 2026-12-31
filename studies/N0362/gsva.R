@@ -34,11 +34,22 @@ gene_cdf <- function(dens, test) {
 }
 
 #' GSVA scores for every column of `M`, with the per-gene CDF fitted on the columns `fit_cols` only.
+#'
+#' gsvaParam/gsvaRanks drops rows that carry no information before it maps the gene sets to row positions, so
+#' the substituted rank matrix has to be computed on exactly the rows GSVA kept, in GSVA's own order. Handing
+#' it a rank matrix over all rows of M silently shifts every gene-set index; that was a real defect here, and
+#' `gsva.R check` is what caught it, because fitting on all columns then stopped reproducing gsva().
 gsva_fit_on <- function(M, gsc, fit_cols, minSize = 5) {
-  Z <- gene_cdf(M[, fit_cols, drop = FALSE], M)
+  F_ <- M[, fit_cols, drop = FALSE]
+  keep <- rowMins(F_) != rowMaxs(F_)     # GSVA's own constant-row filter, applied to the fitting columns
+  Mk <- M[keep, , drop = FALSE]
+  Z <- gene_cdf(Mk[, fit_cols, drop = FALSE], Mk)
   R <- colRanks(Z, ties.method = "last", preserveShape = TRUE)
-  dimnames(R) <- dimnames(M)
-  rp <- gsvaRanks(gsvaParam(M, gsc, minSize = minSize, kcdf = "Gaussian"), verbose = FALSE)
+  dimnames(R) <- dimnames(Mk)
+  # the gene-set-to-row mapping and the minSize filter are derived from the fitting columns too, so that
+  # nothing about which pathways exist, or which genes are in them, depends on a held-out cell line
+  rp <- gsvaRanks(gsvaParam(Mk[, fit_cols, drop = FALSE], gsc, minSize = minSize, kcdf = "Gaussian"),
+                  verbose = FALSE)
   rp@exprData <- R                       # the ranks are the only thing the scoring step reads
   as.matrix(gsvaScores(rp, verbose = FALSE))
 }
@@ -105,7 +116,7 @@ if (mode == "all") {
   Mp <- Ms; Mp[, te[-1]] <- Mp[, te[-1]] + 5.0
   e_ <- gsva_fit_on(Mp, gsc2, tr)
   bp <- as.matrix(gsva(gsvaParam(Mp, gsc2, minSize = 5, kcdf = "Gaussian"), verbose = FALSE))
-  p3 <- intersect(rownames(bp), rownames(a))
+  p3 <- Reduce(intersect, list(rownames(bp), rownames(b), rownames(a), rownames(e_), rownames(c_)))
   cat(sprintf("perturbing the other held-out cell lines moves the first one's scores by %.3g under B, %.3g under A\n",
               max(abs(e_[p3, te[1]] - c_[p3, te[1]])), max(abs(bp[p3, te[1]] - b[p3, te[1]]))))
 } else {

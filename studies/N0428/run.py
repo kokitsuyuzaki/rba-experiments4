@@ -44,7 +44,8 @@ warnings.filterwarnings("ignore")
 from rba4 import Pipe, Stage, record, run_conditions, splits
 from rba4.metrics import ROOT as RB, evaluate, paired_ci
 from rba4.steps import ProjPCA
-from pipeline import ENSEMBLES, PUBLISHED_CELL, SAMPLERS, EnsembleChoice, MinMax, OverSampler, grid
+from pipeline import (ENSEMBLES, PUBLISHED_CELL, SAMPLERS, EnsembleChoice, MinMax, OverSampler,
+                      accuracy_scorer, grid)
 
 RAW = Path("/data/rba4/raw/N0428/Leukemia_GSE9476.csv")
 DATASET = "Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)"
@@ -86,23 +87,9 @@ def pipe(kind, which, with_grid):
              EnsembleChoice(which=which))
     if with_grid:
         p.grid = grid()
-        p.scorer = lambda y, s: float(np.mean(np.asarray(s).argmax(1) == pd.factorize(y)[0])) if np.ndim(s) > 1 \
-            else float(np.mean(np.asarray(s) == y))
+        p.scorer = accuracy_scorer
         p.inner = INNER
     return p
-
-
-def accuracy_scorer(y, score):
-    """Pooled out-of-fold accuracy, which is the quantity the paper's table maximises.
-
-    `oof` hands the scorer the continuous score, which for these estimators is a class-probability matrix
-    (hard voting has none and returns the predicted label). Both shapes are handled.
-    """
-    s = np.asarray(score)
-    cls = np.unique(y)
-    if s.ndim == 2 and s.shape[1] == len(cls):
-        return float(np.mean(cls[s.argmax(1)] == y))
-    return float(np.mean(s == y))
 
 
 def interaction(by, steps, metric="accuracy"):
@@ -157,7 +144,6 @@ if __name__ == "__main__":
 
     # ---------------- group "grid": the model choice added as a fitted step ----------------
     pg = pipe(*PUBLISHED_CELL, True)
-    pg.scorer = accuracy_scorer
     runs_g = run_conditions(pg, X, y, "stratified", k=K, seeds=SEEDS_GRID, n_jobs=N_JOBS)
     t2 = record("N0428", runs_g, "binary", dataset=DATASET, model=MODEL_GRID, ids=ids, suffix="_grid",
                 append=True)
