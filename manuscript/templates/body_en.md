@@ -181,8 +181,14 @@ recording is the mechanism rather than the rate: a method can lose its place in 
 accuracy of every method in it moves very little, because what the correction removes is shared across methods
 unevenly. Every metric of every such paper is in Supplementary Table S8. Figure 5a and 5b show where each method lands and what happens to the margin at the
 top. The verdict on each paper's own stated conclusion is adjudicated separately, by criteria fixed before the
-results were seen; that adjudication is not complete for the papers rebuilt so far and Figure 5d is empty until
-it is. Figure 6 shows the full ladder of conditions for representative papers, one per kind of leaking step
+results were seen and applied in the order the plan sets. {{verdict_recorded}} of the {{verdict_checked}} papers
+with a representative comparison have been adjudicated so far: {{verdict_maintained}} Maintained,
+{{verdict_inconclusive}} Inconclusive and {{verdict_attenuated}} Attenuated, with Figure 5d showing the
+distribution. Reapplying the rule mechanically to the aggregated tables contradicts
+{{verdict_contradictions}} of those verdicts. One is flagged as resting on the clause about the width of the
+paired interval, which the tables do not carry and which the rule applies before the clause on reversal; the
+paper's own record gives that interval. The remaining papers are not yet adjudicated, and a Maintained verdict
+concerns predictive performance alone, not the whole of a paper's biological finding. Figure 6 shows the full ladder of conditions for representative papers, one per kind of leaking step
 together with the largest and the smallest change observed.
 
 ## Discussion

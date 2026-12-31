@@ -86,6 +86,15 @@ def collect() -> dict:
         d.update(big_study=str(big.study_id), big_field=str(big.field),
                  big_metric=WORDS.get(str(big.family), str(big.metric).replace("_", " ")),
                  big_a=f"{big.A:.2f}", big_b=f"{big.B:.2f}")
+    ca = s.get("conclusion_audit") or {}
+    if ca.get("n_recorded"):
+        d.update(verdict_recorded=ints(ca["n_recorded"]), verdict_checked=ints(ca["n_checked"]),
+                 verdict_contradictions=ints(ca["n_contradictions"]))
+        vc = st[st.has_results == True].conclusion_verdict.fillna("") if "conclusion_verdict" in st else None
+        if vc is not None:
+            counts = vc[vc != ""].value_counts()
+            for k, v in counts.items():
+                d[f"verdict_{str(k).lower().replace(' ', '_')}"] = ints(v)
     rk = s.get("rankings", {}) or {}
     if rk.get("n_pairs"):
         d.update(rank_papers=ints(rk["n_papers"]),

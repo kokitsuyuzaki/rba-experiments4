@@ -1,0 +1,158 @@
+{
+ "n_samples": 53,
+ "n_proteins": 7124,
+ "classes": [
+  "2D1(ST)",
+  "2D1(US)",
+  "3D1(cd)",
+  "3D1(nd)",
+  "MTJ",
+  "Mt",
+  "SkMC,O,Fast",
+  "SkMC,O,Slow",
+  "SkMC,Y,Fast",
+  "SkMC,Y,Slow",
+  "SkMuscle",
+  "T1"
+ ],
+ "published": {
+  "n_selected": 1075,
+  "accuracy_rf_feature_selection": 0.56,
+  "accuracy_entire_dataset": 0.5,
+  "best_params": {
+   "max_depth": null,
+   "min_samples_leaf": 1,
+   "min_samples_split": 2,
+   "n_estimators": 100
+  }
+ },
+ "n_selected": {
+  "A": {
+   "median": 1056.0,
+   "min": 1056,
+   "max": 1056
+  },
+  "B": {
+   "median": 954.0,
+   "min": 954,
+   "max": 954
+  },
+  "C_select": {
+   "median": 954.0,
+   "min": 954,
+   "max": 954
+  },
+  "K_select": {
+   "median": 1056.0,
+   "min": 1056,
+   "max": 1056
+  },
+  "C_scale": {
+   "median": 1056.0,
+   "min": 1056,
+   "max": 1056
+  },
+  "K_scale": {
+   "median": 954.0,
+   "min": 954,
+   "max": 954
+  },
+  "A0": {
+   "median": 1075.0,
+   "min": 1075,
+   "max": 1075
+  }
+ },
+ "jaccard_to_A0_selection": {
+  "A": 0.1438539989264627,
+  "B": 0.12347729789590255,
+  "C_select": 0.12347729789590255,
+  "K_select": 0.1438539989264627,
+  "C_scale": 0.1438539989264627,
+  "K_scale": 0.12347729789590255,
+  "A0": 1.0
+ },
+ "accuracy_by_condition": {
+  "A": {
+   "mean": 0.5125,
+   "std": 0.05229125165837973,
+   "min": 0.4375,
+   "max": 0.5625
+  },
+  "A0": {
+   "mean": 0.5625,
+   "std": NaN,
+   "min": 0.5625,
+   "max": 0.5625
+  },
+  "B": {
+   "mean": 0.4875,
+   "std": 0.14921670482891655,
+   "min": 0.3125,
+   "max": 0.6875
+  },
+  "C_scale": {
+   "mean": 0.525,
+   "std": 0.07126096406869611,
+   "min": 0.4375,
+   "max": 0.625
+  },
+  "C_select": {
+   "mean": 0.5,
+   "std": 0.15309310892394862,
+   "min": 0.3125,
+   "max": 0.6875
+  },
+  "K_scale": {
+   "mean": 0.5,
+   "std": 0.15309310892394862,
+   "min": 0.3125,
+   "max": 0.6875
+  },
+  "K_select": {
+   "mean": 0.525,
+   "std": 0.07126096406869611,
+   "min": 0.4375,
+   "max": 0.625
+  }
+ },
+ "accuracy_entire_dataset_by_condition": {
+  "A": 0.45,
+  "A0": 0.5,
+  "B": 0.45
+ },
+ "ci_A_vs_B": {
+  "accuracy": [
+   0.025,
+   -0.25,
+   0.3125
+  ],
+  "balanced_accuracy": [
+   0.010505050505050517,
+   -0.25,
+   0.20833333333333331
+  ],
+  "f1_macro": [
+   0.025630591630591594,
+   -0.233452380952381,
+   0.22317708333333328
+  ]
+ },
+ "ci_A_vs_C": {
+  "C_select": [
+   0.0125,
+   -0.25,
+   0.3125
+  ],
+  "C_scale": [
+   -0.0125,
+   -0.125,
+   0.0
+  ]
+ },
+ "grid_size": 108,
+ "n_repetitions": {
+  "feature_selected": 5,
+  "entire_dataset": 5
+ }
+}

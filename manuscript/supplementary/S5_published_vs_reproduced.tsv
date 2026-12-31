@@ -17,7 +17,7 @@ N0073	10.1016/j.jgeb.2026.100715	2026	Journal of Genetic Engineering & Biotechno
 N0080	10.3390/ijms272210482	2026	International Journal of Molecular Sciences	cindex	0.752			
 N0084	10.1016/j.isci.2023.108558	2023	iScience	median absolute error in years	4.2			
 N0089	10.1371/journal.pone.0359656	2026	PLOS One	mean AUC over the 20 repeated cross-validation splits	0.624		0.486842	0.5
-N0097	10.1186/1479-5876-6-44	2008	Journal of Translational Medicine	accuracy	0.857		0.714286	0.678571
+N0097	10.1186/1479-5876-6-44	2008	Journal of Translational Medicine	accuracy	0.857	F3	0.714286	0.678571
 N0100	10.1126/science.aea9795	2026	Science	Pearson correlation between estimated and true age	0.94			
 N0110	10.3389/fbinf.2026.1794098	2026	Frontiers in Bioinformatics	AUROC	0.932			
 N0119	10.1016/j.xcrm.2021.100323	2021	Cell Reports Medicine	pearson	0.83			

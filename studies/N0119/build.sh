@@ -38,7 +38,12 @@ if [ ! -f "$D/qn_complete" ]; then
   touch "$D/qn_complete"
 fi
 for nm in all train; do
-  step "median polish $nm";   [ -f "$D/expr_${nm}.npy" ]        || $PY -I studies/N0119/rma.py mp "$nm"
+  step "median polish $nm"
+  if [ ! -f "$D/expr_${nm}.npy" ]; then
+    for w in 1 2 3 4; do $PY -I studies/N0119/rma.py mp "$nm" "$w" 4 > "logs/N0119_mp_${nm}_$w.log" 2>&1 & done
+    wait
+    $PY -I studies/N0119/rma.py join "$nm" 4
+  fi
 done
 rm -f "$D"/pm_qn_all.f32 "$D"/pm_qn_train.f32
 step done

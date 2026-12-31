@@ -8,9 +8,13 @@
                       out-of-sample extension of the normalisation step. Both references are done in one
                       pass, because the ranks that dominate the cost are the same for both. Arrays are
                       dealt round robin to `n` workers, each writing only its own arrays' slots.
-  mp <all|train>      Tukey median polish per probe set over the arrays of the fitting set, giving the
+  mp <all|train> <w> <n>
+                      Tukey median polish per probe set over the arrays of the fitting set, giving the
                       chip effects; then the probe affinities are held fixed and one polish step places
-                      every held-out array in the same summarisation. Writes expr_<nm>.npy, genes x 735.
+                      every held-out array in the same summarisation. The probe sets are split into `n`
+                      contiguous ranges of equal probe count, one per worker, each writing its own part.
+  join <all|train> <n>
+                      concatenate the parts into expr_<nm>.npy, genes x 735.
 
 Why not preprocessCore: every C routine of the installed preprocessCore 1.72.0 aborts with
 "return code from pthread_create() is 22" in this environment, so normalize.quantiles.use.target and
@@ -104,30 +108,53 @@ def medpolish(X, iters=ITERS):
     return t + c, r
 
 
-def mp(nm, step=200):
+def _ranges(bounds, ng, nw):
+    """Contiguous probe-set ranges holding about the same number of probes each."""
+    edges = [int(np.searchsorted(bounds, round(k * bounds[ng] / nw))) for k in range(nw + 1)]
+    edges[0], edges[-1] = 0, ng
+    for k in range(1, nw):
+        edges[k] = min(max(edges[k], edges[k - 1]), ng)
+    return list(zip(edges[:-1], edges[1:]))
+
+
+def mp(nm, w=1, nw=1, step=200):
     g = np.load(OUT / "pm_group.npy")
     ng = int(g.max()) + 1
     fitj = SETS[nm]
     rest = np.setdiff1d(np.arange(NAR), fitj)
     bounds = np.searchsorted(g, np.arange(ng + 1))
+    lo, hi = _ranges(bounds, ng, nw)[w - 1]
     # read straight from the array-major file: one block of probe sets is a contiguous slice of every
     # array, so no separate probe-major copy of the 10.5 GB matrix is needed
     Y = np.memmap(OUT / f"pm_qn_{nm}.f32", np.float32, "r", shape=(NAR, NP))
-    res = np.empty((ng, NAR), np.float32)
-    for g0 in range(0, ng, step):
-        g1 = min(g0 + step, ng)
+    res = np.empty((hi - lo, NAR), np.float32)
+    for g0 in range(lo, hi, step):
+        g1 = min(g0 + step, hi)
         blk = np.array(Y[:, bounds[g0]:bounds[g1]].T, np.float32, order="C")   # probes x arrays
         off = bounds[g0]
         for k in range(g1 - g0):
             p = blk[bounds[g0 + k] - off: bounds[g0 + k + 1] - off]
             chip, aff = medpolish(p[:, fitj])
-            res[g0 + k, fitj] = chip
+            res[g0 + k - lo, fitj] = chip
             if len(rest):
-                res[g0 + k, rest] = np.median(p[:, rest] - aff[:, None], axis=0)
-        if g0 % (step * 20) == 0:
-            print(f"  mp {nm} {g1}/{ng}", flush=True)
-    np.save(OUT / f"expr_{nm}.npy", res)
-    print(f"expr_{nm}.npy written {res.shape}")
+                res[g0 + k - lo, rest] = np.median(p[:, rest] - aff[:, None], axis=0)
+        if (g0 - lo) % (step * 10) == 0:
+            print(f"  mp {nm} worker {w}: {g1 - lo}/{hi - lo}", flush=True)
+    np.save(OUT / f"mp_part_{nm}_{w}.npy", res)
+    print(f"mp_part_{nm}_{w}.npy written {res.shape} (probe sets {lo}..{hi})")
+
+
+def join(nm, nw):
+    g = np.load(OUT / "pm_group.npy")
+    ng = int(g.max()) + 1
+    parts = [np.load(OUT / f"mp_part_{nm}_{w}.npy") for w in range(1, nw + 1)]
+    E = np.concatenate(parts, axis=0)
+    assert E.shape == (ng, NAR), E.shape
+    assert np.isfinite(E).all(), "the summarisation left non-finite values"
+    np.save(OUT / f"expr_{nm}.npy", E)
+    for w in range(1, nw + 1):
+        (OUT / f"mp_part_{nm}_{w}.npy").unlink()
+    print(f"expr_{nm}.npy written {E.shape}")
 
 
 if __name__ == "__main__":
@@ -139,6 +166,8 @@ if __name__ == "__main__":
     elif cmd == "qn":
         qn(int(sys.argv[2]), int(sys.argv[3]))
     elif cmd == "mp":
-        mp(sys.argv[2])
+        mp(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]))
+    elif cmd == "join":
+        join(sys.argv[2], int(sys.argv[3]))
     else:
         raise SystemExit(__doc__)

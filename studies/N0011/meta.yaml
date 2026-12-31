@@ -74,8 +74,43 @@ primary:
     0.50 for LDA, and 0.62-0.81 for the five cellular-composition categories, which is the approach the paper
     advocates; 0.56 is the value tied to the step whose fit range this audit moves
 reproduction:
-  fidelity: ""
-  note: to be filled in later; not yet attempted
+  fidelity: F1
+  note: >-
+    Condition A0 is the authors' released code (MLProteomicsCellCompoFeatureSelection, Code3_basic_ML.py) on the
+    authors' released input (mmc1.xlsx, Table S1) with their own split and seed, reimplemented step for step in
+    the rba4 harness: SelectFromModel(RandomForestClassifier(n_estimators=100, random_state=42)) on all 53
+    samples, StandardScaler on the whole matrix, train_test_split(test_size=0.3, random_state=42) - which is
+    exactly ShuffleSplit(1, test_size=0.3, random_state=42) - and GridSearchCV over the paper's 108-point grid
+    with KFold(3, shuffle=True, random_state=42).
+  verdict: reproduced
+  verdict_basis: >-
+    A0 returns 1075 selected proteins (published 1075), test accuracy 0.5625 against the published 0.56, an
+    entire-dataset accuracy of 0.50 against the published 0.50, and the same best hyperparameters as the Fig. 6
+    caption (n_estimators 100, max_depth None, min_samples_split 2, min_samples_leaf 1). Every number in Table 2
+    that the audit touches reproduces to the printed digit.
+  conclusion: inconclusive
+  conclusion_basis: >-
+    Delta (A - B) = +2.5 pp of accuracy with a sample-level paired bootstrap 95 % interval of -25.0 to +31.3 pp:
+    wider than 20 pp and containing zero, which analysis_plan section 9 calls inconclusive. The reason is
+    structural - each repetition holds out sixteen samples drawn from twelve classes, so one sample is worth
+    6.25 pp of accuracy and the whole observed difference is 0.4 samples, the same magnitude as the 6 pp
+    enhancement the paper itself reports.
+  repetitions: >-
+    5 instead of 20 for both arms, because one repetition is a 108-point grid search over about a thousand
+    proteins in each of six conditions and takes well over ten minutes (analysis_plan section 6).
+  per_step: >-
+    as far as anything is separable at this noise level the selection carries the effect (C_select 0.500,
+    K_select 0.525) while the two scaling conditions move the other way by the same single sample (C_scale 0.525,
+    K_scale 0.500).
+  selection_stability: >-
+    the decisive finding. Condition A refits the same selector on the same 53 samples and labels, changing only
+    the forest's seed, and its ~1056 proteins overlap the published 1075 at a Jaccard of 0.144; two random
+    subsets of 1000 of the 7124 proteins would overlap at about 0.075. The published feature set is barely more
+    reproducible than chance, and moving the selection inside the fold (B, Jaccard 0.123) does not change that.
+  secondary_claim: >-
+    the "modest enhancement of 6 %" from feature selection reproduces exactly under A0 (0.5625 against 0.50),
+    holds at +6.25 pp under A (0.5125 against 0.45) and falls to +3.75 pp under B (0.4875 against 0.45), all of
+    it inside the same one-sample noise.
 published_feature_list:
   file: ""
   source: ""

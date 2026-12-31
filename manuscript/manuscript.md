@@ -89,7 +89,7 @@ The study ledger holds 59 papers with their evidence recorded — the eligible p
 together with the seed candidates and the special cases carried from the start of the project — and
 23 of them have been rebuilt and evaluated end to end, across 11 fields. Of
 those, 5 were rebuilt from the authors' own code and data, 6 reimplemented from the
-text on the authors' data, and 9 reimplemented with an assumption about a setting the paper does
+text on the authors' data, and 10 reimplemented with an assumption about a setting the paper does
 not state. The fidelity code records how a paper was rebuilt, not how closely its number was matched; the
 published value beside the reproduced one is in Supplementary Table S5. 2 rebuilt papers are kept
 out of every pooled statistic because their two runs cannot be scored on the same samples, and the reason is
@@ -181,8 +181,14 @@ recording is the mechanism rather than the rate: a method can lose its place in 
 accuracy of every method in it moves very little, because what the correction removes is shared across methods
 unevenly. Every metric of every such paper is in Supplementary Table S8. Figure 5a and 5b show where each method lands and what happens to the margin at the
 top. The verdict on each paper's own stated conclusion is adjudicated separately, by criteria fixed before the
-results were seen; that adjudication is not complete for the papers rebuilt so far and Figure 5d is empty until
-it is. Figure 6 shows the full ladder of conditions for representative papers, one per kind of leaking step
+results were seen and applied in the order the plan sets. 12 of the 21 papers
+with a representative comparison have been adjudicated so far: 7 Maintained,
+4 Inconclusive and 1 Attenuated, with Figure 5d showing the
+distribution. Reapplying the rule mechanically to the aggregated tables contradicts
+0 of those verdicts. One is flagged as resting on the clause about the width of the
+paired interval, which the tables do not carry and which the rule applies before the clause on reversal; the
+paper's own record gives that interval. The remaining papers are not yet adjudicated, and a Maintained verdict
+concerns predictive performance alone, not the whole of a paper's biological finding. Figure 6 shows the full ladder of conditions for representative papers, one per kind of leaking step
 together with the largest and the smallest change observed.
 
 ## Discussion

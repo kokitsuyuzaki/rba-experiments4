@@ -77,5 +77,46 @@ primary:
     representative value. The Caucasian-American accuracy is 100% (Table 1) and the
     all-patients accuracy is 72.4%.
 reproduction:
-  fidelity: ""
-  note: "to be filled in after the pipeline is written"
+  fidelity: F3
+  verdict: not_reproduced
+  a0_value: 0.7143
+  a0_note: >-
+    A0 is identical to A for this paper: the published value is a leave-one-out accuracy obtained under
+    the paper's own order of operations, with no separate split and no synthetic samples, so there is
+    nothing for a separate A0 to add. On the declared primary task (the 28 African-American patients) it
+    gives 0.7143 against the published 0.857, a gap of 14.3 pp - four misclassified patients against two.
+    The Caucasian-American arm reproduces exactly: 1.000 with the confusion matrix [[17,0],[0,13]] of
+    Table 1. Two further anchors agree: the presence filter keeps 13,640 probe sets against the paper's
+    "approximately 13620", and the CA day-1 cutoff gives 32 differentially expressed probes against the
+    paper's 30.
+  note: >-
+    No code was released, so the pipeline is reimplemented from the text. Three declared assumptions:
+    (1) C4.5 is replaced by an entropy decision tree with min_samples_leaf=2, C4.5's own default, with
+    min_samples_leaf=1 reported as a sensitivity - it leaves CA at 1.000 and drops AA to 0.607;
+    (2) SAM uses the exchangeability factor s0 = 0, because samr's own est_s0 is far more conservative
+    than the paper's published DE count allows (10 probes against the paper's 30, where s0 = 0 gives 32);
+    both variants' DE counts are reported; (3) the inner cutoff selection of the corrected conditions is
+    5-fold rather than leave-one-out, for runtime, which makes those conditions noisier than the paper's
+    own scheme and makes the measured L6 cost an upper bound.
+    The AA gap is unexplained and has not been tuned away. The primary task was fixed on the AA arm
+    before the pipeline was run and has not been switched to the arm that reproduces.
+  a_value: 0.7143
+  b_value: 0.6786
+  delta: 0.0357
+  delta_ci: [-0.25, 0.2857]
+  conclusion: inconclusive
+  secondary:
+    - dataset: GSE7123 CA patients
+      published_value: 1.0
+      a_value: 1.0
+      b_value: 0.7
+      delta: 0.3
+      delta_ci: [0.1333, 0.4667]
+      verdict: reproduced
+      conclusion: attenuated
+  step_attribution: >-
+    both L2 paths contribute nothing - C_quantile and C_presence sit exactly on A in both groups, and
+    K_quantile and K_presence recover at most 3.3 pp from B - while the L6 path carries the whole effect:
+    C_pcut lands on B in AA and at 0.767 in CA, and K_pcut recovers all of A in both groups. Condition A
+    rerun at each candidate cutoff shows the published value is the best of the grid in both groups and
+    the only one that gives a perfect CA classification (1e-5 0.533, 1e-4 1.000, 1e-3 0.700, 1e-2 0.700).
