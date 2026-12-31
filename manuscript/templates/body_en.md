@@ -139,6 +139,19 @@ each, as Figure 3d shows, and should be read as a description of what has been m
 estimate. Where several paths coexist their effects are not additive, so the single-step conditions are
 reported alongside the joint difference and never summed.
 
+### Whether the same features are chosen
+
+A paper's number can survive the correction while the features it names do not. Where the rebuilt analysis has
+a selection step and we could measure both, the set chosen inside a fold overlaps the set chosen on all samples
+at a Jaccard index between {{stab_lo}} and {{stab_hi}} (median {{stab_median}} over {{stab_n}} papers); every
+value and the sentence of the study record it came from are in `results/tables/selection_stability.tsv`. The
+two ends of that range are instructive. At the stable end a filter whose ranking barely depends on which rows
+it sees reproduces almost the same list in every fold, and the correction costs nothing. At the unstable end a
+selector returns a list that overlaps the published one little more than two random subsets of the same size
+would, in which case neither the leaky nor the corrected list is a finding. Stability and performance move
+independently: the paper with the largest performance difference is not the one with the least stable
+selection.
+
 ### What the size of the change travels with
 
 <!-- FIGURE 4 -->

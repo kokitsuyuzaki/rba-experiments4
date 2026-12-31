@@ -110,6 +110,15 @@ def collect() -> dict:
                  split_ratio=f"{spt[0] / rnd[0]:.0f}")
     except Exception as e:
         print(f"P0503 split facts not read: {type(e).__name__}")
+    # selection stability, collected with the sentence each value came from
+    stab = R / "results/tables/selection_stability.tsv"
+    if stab.exists():
+        sb = pd.read_csv(stab, sep="\t")
+        if len(sb):
+            v = sb.jaccard_A_vs_B.sort_values()
+            d.update(stab_n=ints(sb.study_id.str.replace("_state", "", regex=False).nunique()),
+                     stab_lo=f"{v.iloc[0]:.2f}", stab_hi=f"{v.iloc[-1]:.2f}",
+                     stab_median=f"{v.median():.2f}")
     ca = s.get("conclusion_audit") or {}
     if ca.get("n_recorded"):
         d.update(verdict_recorded=ints(ca["n_recorded"]), verdict_checked=ints(ca["n_checked"]),

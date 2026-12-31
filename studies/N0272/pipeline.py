@@ -17,7 +17,13 @@ SD_CUT = 0.4
 # max_iter 5000, random_state 0.  n_jobs is 1 here because the repetitions are what run in parallel.
 BORUTA_ITER = 5000
 BORUTA_DEPTH = 5
-BORUTA_TREES = "auto"
+# Table S8 says n_estimator 'auto'.  BorutaPy's auto rule is int(100 * 2p / (sqrt(2p) * max_depth)),
+# which here means 11,013 trees on the 151,619 probes the raw matrix leaves after the SD filter and
+# 6,225 on the authors' 48,452 -- about an hour of forest per fold on this machine, times twenty
+# folds.  A fixed 1,000 trees is used instead, the same in every condition, so the comparison between
+# conditions is unaffected and only the strength of the selection is.  Recorded in notes.md.
+BORUTA_TREES = 1000
+BORUTA_TREES_AUTO_WOULD_BE = {151619: 11013, 48452: 6225}
 
 # Additional file 1, Table S7: the EHT vs PHT split the paper drew
 TABLE_S7 = dict(train_eht=170, train_pht=34, valid_eht=43, valid_pht=8, train=204, valid=51)

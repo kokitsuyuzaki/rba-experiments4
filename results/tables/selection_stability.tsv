@@ -1,0 +1,8 @@
+study_id	jaccard_A_vs_B	compared	source_sentence
+N0004	0.69	MSPJ's ten genes, per-fold against all 107 samples	under condition B the per-fold sets overlap that reference at a Jaccard of 0.69 for MSPJ, 0.65 for limma, 0.57 for the t-test, 0.73 for Wilcoxon and 0.70 for SNR
+N0011	0.123	1075 proteins, per-fold against all 53 samples	moving the selection inside the fold (B, Jaccard 0.123) changes almost nothing about that
+N0028	0.39	LASSO genes, per-fold against all samples	under condition B the per-fold selections overlap that reference set at a Jaccard of only 0.39
+P0503	0.796	15 county-level drivers, random folds against all 3141 counties	mean Jaccard between selections: 0.903 fitted on all rows, 0.796 inside random folds
+P0503_state	0.582	15 county-level drivers, state-held-out folds against all 3141 counties	0.582 in state-held-out folds
+P1287	0.95	269 probes, per-fold against all 49 samples	such a fold-specific list shares a Jaccard index of 0.95 with the full
+P1291	0.89	101 probes, per-fold against all 19 samples	such a fold-specific set shares a Jaccard index of 0.89 with the 101 probes of the full data

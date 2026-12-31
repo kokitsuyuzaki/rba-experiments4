@@ -15,23 +15,23 @@
  "by_family": [
   {
    "family": "accuracy",
-   "n": 12,
-   "median": 0.01772075,
+   "n": 11,
+   "median": 0.0150325,
    "q1": 0.0,
-   "q3": 0.025328975,
+   "q3": 0.023381,
    "ci_lo": 0.0,
-   "ci_hi": 0.02565795,
+   "ci_hi": 0.025,
    "max_drop": 0.158333,
    "max_gain": -0.0422223
   },
   {
    "family": "auroc",
-   "n": 9,
-   "median": 0.001988,
-   "q1": -0.00490045,
-   "q3": 0.0109553,
-   "ci_lo": -0.00601875,
-   "ci_hi": 0.023446,
+   "n": 10,
+   "median": 0.004132,
+   "q1": -0.0034642874999999997,
+   "q3": 0.020323325,
+   "ci_lo": -0.00490045,
+   "ci_hi": 0.0356234,
    "max_drop": 0.195588,
    "max_gain": -0.0223071
   },
@@ -91,18 +91,18 @@
   "improved": 0.07407407407407407
  },
  "share_at_0.05": {
-  "dropped": 0.14814814814814814,
-  "unchanged": 0.8518518518518519,
+  "dropped": 0.18518518518518517,
+  "unchanged": 0.8148148148148148,
   "improved": 0.0
  },
  "cluster_bootstrap_by_family": {
   "accuracy": [
    0.0,
-   0.02565795
+   0.025
   ],
   "auroc": [
-   -0.00601875,
-   0.023446
+   -0.00490045,
+   0.0356234
   ],
   "cindex": [
    0.0146736,
@@ -121,13 +121,13 @@
    "by_family": [
     {
      "family": "accuracy",
-     "n": 12,
-     "median": 0.01772075
+     "n": 11,
+     "median": 0.0150325
     },
     {
      "family": "auroc",
-     "n": 9,
-     "median": 0.001988
+     "n": 10,
+     "median": 0.004132
     },
     {
      "family": "cindex",
@@ -158,13 +158,13 @@
    "by_family": [
     {
      "family": "accuracy",
-     "n": 11,
-     "median": 0.0150325
+     "n": 10,
+     "median": 0.008739075
     },
     {
      "family": "auroc",
-     "n": 8,
-     "median": 0.0035601
+     "n": 9,
+     "median": 0.006276
     },
     {
      "family": "cindex",
@@ -195,13 +195,13 @@
    "by_family": [
     {
      "family": "accuracy",
-     "n": 6,
-     "median": 0.023381
+     "n": 5,
+     "median": 0.021762
     },
     {
      "family": "auroc",
-     "n": 5,
-     "median": 0.001988
+     "n": 6,
+     "median": 0.00647165
     },
     {
      "family": "cindex",
@@ -265,7 +265,7 @@
   {
    "subset": "reproduced only",
    "note": "papers whose published value was reproduced",
-   "n": 12,
+   "n": 13,
    "by_family": [
     {
      "family": "accuracy",
@@ -274,8 +274,8 @@
     },
     {
      "family": "auroc",
-     "n": 7,
-     "median": 0.0008442
+     "n": 8,
+     "median": 0.0035601
     },
     {
      "family": "cindex",
@@ -329,8 +329,8 @@
   {
    "leak_class": "L2",
    "family": "accuracy",
-   "n": 8,
-   "median": 0.023381,
+   "n": 7,
+   "median": 0.021762,
    "ci": [
     0.0,
     0.035715
@@ -339,11 +339,11 @@
   {
    "leak_class": "L2",
    "family": "auroc",
-   "n": 7,
-   "median": 0.0008442,
+   "n": 8,
+   "median": 0.0035601,
    "ci": [
     -0.00601875,
-    0.023446
+    0.0602915
    ]
   },
   {
@@ -449,8 +449,8 @@
   {
    "leak_class": "L6",
    "family": "accuracy",
-   "n": 3,
-   "median": 0.0263159,
+   "n": 2,
+   "median": 0.028061999999999997,
    "ci": [
     0.020409,
     0.035715
@@ -459,11 +459,11 @@
   {
    "leak_class": "L6",
    "family": "auroc",
-   "n": 2,
-   "median": 0.008615649999999999,
+   "n": 3,
+   "median": 0.0109553,
    "ci": [
     0.006276,
-    0.0109553
+    0.0602915
    ]
   },
   {
@@ -527,8 +527,8 @@
   {
    "variable": "log10_p",
    "n": 21,
-   "spearman": 0.22916666666666669,
-   "p": 0.3176741485044721
+   "spearman": 0.21484374999999997,
+   "p": 0.3496663876420249
   },
   {
    "variable": "log10_p_over_n",
@@ -538,13 +538,13 @@
   }
  ],
  "rankings": {
-  "n_papers": 4,
-  "n_comparisons_all_metrics": 32,
-  "n_pairs": 15,
+  "n_papers": 5,
+  "n_comparisons_all_metrics": 37,
+  "n_pairs": 16,
   "n_pairs_reversed": 7,
-  "share_pairs_reversed": 0.4666666666666667,
+  "share_pairs_reversed": 0.4375,
   "n_papers_winner_changes": 1,
-  "share_papers_winner_changes": 0.25,
+  "share_papers_winner_changes": 0.2,
   "per_paper": [
    {
     "study_id": "N0004",
@@ -577,6 +577,14 @@
     "n_pairs": 1,
     "n_reversed": 0,
     "winner_changes": false
+   },
+   {
+    "study_id": "P0085",
+    "metric": "f1_macro",
+    "n_models": 2,
+    "n_pairs": 1,
+    "n_reversed": 0,
+    "winner_changes": false
    }
   ],
   "all_metrics_note": "results/tables/rankings.tsv holds every metric of every paper"
@@ -605,15 +613,14 @@
     "winner_changes": false
    }
   ],
-  "n_recorded": 17
+  "n_recorded": 18
  },
  "reproduction": {
   "n_with_results": 29,
   "by_fidelity": {
    "F3": 12,
-   "F2": 9,
-   "F1": 7,
-   "unrecorded": 1
+   "F2": 10,
+   "F1": 7
   }
  },
  "fields_rebuilt": 12

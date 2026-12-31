@@ -210,9 +210,9 @@ N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript feat
 N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	r2	correlation	0.508923	0.491835	0.017088	1	0
 N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	rmse	error	9.60462	9.77029	0.16567	1	0
 N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	spearman	correlation	0.822145	0.774072	0.048073	1	0
-N0089	GSE159104	GAT on 300 gene nodes	accuracy	accuracy	0.494737	0.468421	0.0263159	20	1
+N0089	GSE159104	GAT on 300 gene nodes	accuracy	accuracy	0.494737	0.468421	0.0263159	20	0
 N0089	GSE159104	GAT on 300 gene nodes	auprc	auroc	0.559007	0.489274	0.0697328	20	0
-N0089	GSE159104	GAT on 300 gene nodes	auroc	auroc	0.519993	0.459702	0.0602915	20	0
+N0089	GSE159104	GAT on 300 gene nodes	auroc	auroc	0.519993	0.459702	0.0602915	20	1
 N0089	GSE159104	GAT on 300 gene nodes	balanced_accuracy	accuracy	0.492412	0.466736	0.0256756	20	0
 N0089	GSE159104	GAT on 300 gene nodes	brier	error	0.252346	0.25659	0.00424365	20	0
 N0089	GSE159104	GAT on 300 gene nodes	f1	accuracy	0.526526	0.488861	0.037665	20	0
@@ -297,6 +297,11 @@ P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	auroc	auroc	0.880644	0.86444	0.016
 P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	balanced_accuracy	accuracy	0.707448	0.682443	0.025005	1	0
 P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	f1_macro	accuracy	0.716823	0.695061	0.021762	1	1
 P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	mcc	mcc	0.554268	0.521493	0.032775	1	0
+P0085	GSE31210+GSE13213+GSE72094	SoftVoting	accuracy	accuracy	0.726098	0.710594	0.015504	1	0
+P0085	GSE31210+GSE13213+GSE72094	SoftVoting	auroc	auroc	0.881698	0.86684	0.014858	1	0
+P0085	GSE31210+GSE13213+GSE72094	SoftVoting	balanced_accuracy	accuracy	0.717972	0.701798	0.016174	1	0
+P0085	GSE31210+GSE13213+GSE72094	SoftVoting	f1_macro	accuracy	0.724972	0.709303	0.015669	1	0
+P0085	GSE31210+GSE13213+GSE72094	SoftVoting	mcc	mcc	0.565731	0.540727	0.025004	1	0
 P0417	multiomics:aggregate	BlockForest	mean_cindex_across_datasets	cindex	0.6425	0.6376	0.0049	1	1
 P0417	multiomics:aggregate	BlockVarSel	mean_cindex_across_datasets	cindex	0.6201	0.6154	0.0047	1	0
 P0417	multiomics:aggregate	Boost	mean_cindex_across_datasets	cindex	0.5991	0.5944	0.0047	1	0

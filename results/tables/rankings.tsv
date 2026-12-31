@@ -31,3 +31,8 @@ N0034	GSE13015 region R5 (n=14)	auprc	auroc	2	1	0	False
 N0034	GSE13015 region R5 (n=14)	auroc	auroc	2	1	0	False
 N0034	GSE13015 region R5 (n=14)	brier	error	2	1	0	False
 N0034	GSE13015 region R5 (n=14)	logloss	error	2	1	0	False
+P0085	GSE31210+GSE13213+GSE72094	accuracy	accuracy	2	1	0	False
+P0085	GSE31210+GSE13213+GSE72094	auroc	auroc	2	1	0	False
+P0085	GSE31210+GSE13213+GSE72094	balanced_accuracy	accuracy	2	1	0	False
+P0085	GSE31210+GSE13213+GSE72094	f1_macro	accuracy	2	1	0	False
+P0085	GSE31210+GSE13213+GSE72094	mcc	mcc	2	1	0	False

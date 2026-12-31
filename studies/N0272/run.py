@@ -36,7 +36,8 @@ ROOT = Path(__file__).resolve().parents[2]; sys.path[:0] = [str(ROOT / "scripts"
 from rba4 import Pipe, Stage, oof, evaluate, record, paired_ci, transform_fold
 sys.path.insert(0, str(Path(__file__).parent))
 from pipeline import (QuantileNorm, Logit2, SdKeep, BorutaSelect, SD_CUT, BORUTA_ITER,
-                      BORUTA_DEPTH, BORUTA_TREES, TABLE_S4_EHT_LR, TABLE_S7)
+                      BORUTA_DEPTH, BORUTA_TREES, BORUTA_TREES_AUTO_WOULD_BE,
+                      TABLE_S4_EHT_LR, TABLE_S7)
 
 D = Path("/data/rba4/processed/N0272")
 TEST_SIZE = 0.2
@@ -148,7 +149,8 @@ def main():
             train=int(len(split(0)[0][0])), valid=int(len(split(0)[0][1])),
             train_pht=int((y[split(0)[0][0]] == 0).sum()), valid_pht=int((y[split(0)[0][1]] == 0).sum()))),
         boruta=dict(max_iter=BORUTA_ITER, max_depth=BORUTA_DEPTH, n_estimators=BORUTA_TREES,
-                    source="Additional file 1, Table S8"),
+                    source="Additional file 1, Table S8",
+                    auto_would_be=BORUTA_TREES_AUTO_WOULD_BE),
         table_s4=dict(listed=TABLE_S4_EHT_LR, **s4),
         prepare_report=json.loads((D / "prepare_report.json").read_text()),
     )

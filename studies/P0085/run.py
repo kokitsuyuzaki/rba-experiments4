@@ -179,6 +179,9 @@ def summarise_mode(mode):
         out["delta_A_minus_C_pp_f1_macro"] = {
             g: round(100 * (out["pooled"]["A"]["f1_macro"] - out["pooled"][f"C_{g}"]["f1_macro"]), 2)
             for g in GROUPS if f"C_{g}" in have}
+        out["delta_K_minus_B_pp_f1_macro"] = {
+            g: round(100 * (out["pooled"][f"K_{g}"]["f1_macro"] - out["pooled"]["B"]["f1_macro"]), 2)
+            for g in GROUPS if f"K_{g}" in have}
         if len(out["delta_A_minus_C_pp_f1_macro"]) == len(GROUPS):
             out["interaction_pp_f1_macro"] = round(
                 out["delta_A_minus_B_pp"]["f1_macro"] - sum(out["delta_A_minus_C_pp_f1_macro"].values()), 2)

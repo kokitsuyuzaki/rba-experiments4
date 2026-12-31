@@ -13,6 +13,7 @@ echo "--- tables"
 $PY scripts/statistics/aggregate.py
 $PY scripts/statistics/analyse.py > /dev/null
 $PY scripts/statistics/software.py
+$PY scripts/statistics/stability.py
 $PY scripts/manuscript/supplementary.py | tail -1
 
 echo "--- figures"
