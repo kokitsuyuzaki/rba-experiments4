@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "scripts"), str(Path(__file__).parent)]
 from joblib import Parallel, delayed
 from rba4 import Pipe, Stage, evaluate, record, paired_ci
-from pipeline import EnONENorm, AgeCorrelation, GlmnetGaussian
+from pipeline import EnONENorm, AgeCorrelation, enet_grid
 
 D = Path("/data/rba4/processed/N0084")
 CACHE = Path("/data/rba4/processed/N0084/genesets")
@@ -70,10 +70,10 @@ def one_fold(norm_all, i, X, genes, sub, exclude, y):
         s = AgeCorrelation(n_nad=n_nad)
         s.fit(base if sel_all else base[tr], y if sel_all else y[tr])
         Xtr, Xte = s.transform(base[tr]), s.transform(base[[i]])
-        for a in ALPHAS:
-            for l in LAMBDAS:
-                m = GlmnetGaussian(a, l).fit(Xtr, y[tr])
-                out[(sel_all, a, l)] = float(m.predict(Xte)[0])
+        pr, ns = enet_grid(Xtr, y[tr], Xte, ALPHAS, LAMBDAS)
+        for k, v in pr.items():
+            out[(sel_all,) + k] = float(v[0])
+        out[("ncoef", sel_all)] = ns
         out[("nsel", sel_all)] = int(s.get_support().sum())
         out[("fallback", sel_all)] = bool(s.fallback_)
     return dict(preds=out, n_nad=n_nad, n_genes_kept=len(nz.keep_), n_features=int(base.shape[1] - 1))
@@ -105,7 +105,9 @@ def main():
         runs.append(dict(index=disc, y=y[disc], score=pr, pred=pr, fold=np.arange(len(disc)),
                          params=[{"alpha": best[0], "lambda": best[1]}] * len(disc),
                          selected=[None] * len(disc), condition=c, seed=0))
-        info["tuned"][c] = {"alpha": best[0], "lambda": best[1]}
+        info["tuned"][c] = {"alpha": best[0], "lambda": best[1],
+                            "n_coef_median": float(np.median([res[k]["preds"][("ncoef", sel_all)][best]
+                                                              for k in ks]))}
     record("N0084", runs, "regression", dataset="GSE226636 aging cohort",
            model="elastic net on NAD modification and transcript features", ids=ids)
     info["per_condition"] = {r["condition"]: {k: (float(v) if v == v else None) for k, v in

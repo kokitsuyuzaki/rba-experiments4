@@ -207,6 +207,31 @@ class AgeCorrelation(BaseEstimator, TransformerMixin):
         return np.hstack([X[:, :1], X[:, 1:][:, self.mask_]])
 
 
+def enet_grid(Xtr, ytr, Xte, alphas, lambdas):
+    """Predictions for every (alpha, lambda) of the authors' grid, by the glmnet-style coordinate-descent path.
+
+    glmnet standardises the columns internally, so the columns are standardised on the training rows and the
+    response centred; scikit-learn's `enet_path` then minimises the same objective with `alphas` = lambda and
+    `l1_ratio` = glmnet's alpha. Descending lambda with warm starts is what glmnet itself does."""
+    from sklearn.linear_model import enet_path
+    F = np.asarray(Xtr, float)[:, 1:]
+    T = np.asarray(Xte, float)[:, 1:]
+    mu, s = F.mean(0), F.std(0)
+    sd = np.where(s > 0, s, 1.0)
+    Fs, Ts = (F - mu) / sd, (T - mu) / sd
+    y = np.asarray(ytr, float)
+    y0 = y.mean()
+    order = np.argsort(lambdas)[::-1]
+    lam = np.asarray(lambdas, float)[order]
+    out, nsel = {}, {}
+    for a in alphas:
+        _, coefs, _ = enet_path(Fs, y - y0, l1_ratio=a, alphas=lam, max_iter=20000, tol=1e-5)
+        for j, l in enumerate(lam):
+            out[(a, float(lambdas[order[j]]))] = Ts @ coefs[:, j] + y0
+            nsel[(a, float(lambdas[order[j]]))] = int((coefs[:, j] != 0).sum())
+    return out, nsel
+
+
 class GlmnetGaussian(BaseEstimator, RegressorMixin):
     """glmnet(family='gaussian', standardize=TRUE) at a fixed (alpha, lambda), as caret/glmnet parameterise it.
 
