@@ -36,13 +36,17 @@ sig3 <- function(M, tr) {
 }
 
 folds <- read.table(file.path(OUT, "folds.tsv"), sep = "\t", header = TRUE)
-res <- list()
-all_sig <- sig3(B, seq_along(samps))
-writeLines(all_sig$degs, file.path(OUT, "degs_all_samples.txt"))
-writeLines(all_sig$top, file.path(OUT, "mrmr_top3_all_samples.txt"))
-cat("all-sample DEGs:", length(all_sig$degs), "top3:", all_sig$top, "\n")
+# optional "first last" arguments so that several processes can share the folds
+args <- as.integer(commandArgs(trailingOnly = TRUE))
+rows <- if (length(args) == 2) seq(args[1], min(args[2], nrow(folds))) else seq_len(nrow(folds))
+if (rows[1] == 1) {
+  all_sig <- sig3(B, seq_along(samps))
+  writeLines(all_sig$degs, file.path(OUT, "degs_all_samples.txt"))
+  writeLines(all_sig$top, file.path(OUT, "mrmr_top3_all_samples.txt"))
+  cat("all-sample DEGs:", length(all_sig$degs), "top3:", all_sig$top, "\n")
+}
 
-for (i in seq_len(nrow(folds))) {
+for (i in rows) {
   seed <- folds$seed[i]; fold <- folds$fold[i]
   tr <- as.integer(strsplit(folds$train[i], ",")[[1]]) + 1L                 # python 0-based
   tag <- sprintf("s%d_f%d", seed, fold)

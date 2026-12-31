@@ -1,0 +1,35 @@
+environment	package	version	build	channel
+rba4-py	catboost	1.2.10	cuda129_py312h3fcdad1_100	conda-forge
+rba4-py	h5py	3.16.0	nompi_py312h7082e50_105	conda-forge
+rba4-py	imbalanced-learn	0.14.2	pyhd8ed1ab_0	conda-forge
+rba4-py	joblib	1.6.0	pyhcf101f3_0	conda-forge
+rba4-py	lifelines	0.30.3	pyhd8ed1ab_0	conda-forge
+rba4-py	lightgbm	4.7.0	cpu_py_h6f8b580_8	conda-forge
+rba4-py	matplotlib	3.11.2	py312h7900ff3_2	conda-forge
+rba4-py	numpy	2.5.5	py312he827f4e_1	conda-forge
+rba4-py	pandas	2.3.3	py312hf79963d_1	conda-forge
+rba4-py	pyarrow	26.0.1	py312h7900ff3_1	conda-forge
+rba4-py	pytest	9.2.0	pyhc364b38_1	conda-forge
+rba4-py	python	3.12.16	h5f976f7_0_cpython	conda-forge
+rba4-py	pyyaml	6.0.5	py312h8b7ec3f_0	conda-forge
+rba4-py	scikit-learn	1.9.1	np2py312h91ec553_2	conda-forge
+rba4-py	scikit-survival	0.28.0	py312h9be0db6_1	conda-forge
+rba4-py	scipy	1.18.1	py312he827f4e_5	conda-forge
+rba4-py	statsmodels	0.15.0	np2py312h32d774f_3	conda-forge
+rba4-py	tensorly	0.8.2	pyhd8ed1ab_0	conda-forge
+rba4-py	xgboost	3.4.2	cuda129_pyh5c66634_3	conda-forge
+rba4-r	bioconductor-affxparser	1.82.0	r45ha27e39d_0	bioconda
+rba4-r	bioconductor-affy	1.88.0	r45h01b2380_0	bioconda
+rba4-r	bioconductor-biobase	2.70.0	r45h01b2380_0	bioconda
+rba4-r	bioconductor-limma	3.66.0	r45h01b2380_0	bioconda
+rba4-r	bioconductor-sva	3.58.0	r45h01b2380_0	bioconda
+rba4-r	r-base	4.5.3	h06db8f6_9	conda-forge
+rba4-r	r-glmnet	5.0	r45h73d7ae3_1	conda-forge
+rba4-r	r-mass	7.3_66	r45hddc5280_1	conda-forge
+rba4-r	r-randomforest	4.7_1.2	r45h82cbdf1_2	conda-forge
+rba4-r	r-survival	3.8_12	r45hddc5280_1	conda-forge
+rba4-doc	pandoc	3.10	ha770c72_0	conda-forge
+rba4-doc	typst	0.15.1	h2d90d6e_1	conda-forge
+host	operating system	Linux 7.0.0-1021-aws	x86_64	
+host	logical cores	32		
+host	analysis commit	9c3dfd5e3e330a0b7b0d75b62936fa32f67446bf		

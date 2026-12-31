@@ -1,0 +1,385 @@
+study_id	dataset	model	metric	family	A	B	delta	n_seeds	is_primary
+N0004	GSE10072	SVM(radial) on the top 10 genes of MSPJ	accuracy	accuracy	1.0	0.974299	0.0257008	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of MSPJ	auprc	auroc	1.0	0.998279	0.00172125	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of MSPJ	auroc	auroc	1.0	0.998012	0.001988	20	1
+N0004	GSE10072	SVM(radial) on the top 10 genes of MSPJ	balanced_accuracy	accuracy	1.0	0.973126	0.0268738	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of MSPJ	brier	error	0.00358465	0.0171859	0.0136012	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of MSPJ	f1	accuracy	1.0	0.976525	0.0234755	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of MSPJ	f1_macro	accuracy	1.0	0.974066	0.0259344	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of MSPJ	logloss	error	0.030014	0.0680256	0.0380117	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of MSPJ	mcc	accuracy	1.0	0.948453	0.0515469	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of MSPJ	precision	accuracy	1.0	0.966242	0.0337578	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of MSPJ	sensitivity	accuracy	1.0	0.987069	0.0129308	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of MSPJ	specificity	accuracy	1.0	0.959184	0.040816	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of RF	accuracy	accuracy	0.984579	0.98271	0.0018692	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of RF	auprc	auroc	0.999113	0.998325	0.00078795	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of RF	auroc	auroc	0.998997	0.998258	0.00073895	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of RF	balanced_accuracy	accuracy	0.983718	0.981914	0.0018034	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of RF	brier	error	0.0112271	0.0138743	0.00264717	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of RF	f1	accuracy	0.985903	0.984215	0.00168815	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of RF	f1_macro	accuracy	0.98444	0.982549	0.00189165	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of RF	logloss	error	0.0527656	0.0618792	0.00911362	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of RF	mcc	accuracy	0.969203	0.965453	0.0037504	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of RF	precision	accuracy	0.978103	0.977338	0.00076525	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of RF	sensitivity	accuracy	0.993966	0.991379	0.0025861	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of RF	specificity	accuracy	0.97347	0.972449	0.00102045	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of SNR	accuracy	accuracy	1.0	0.971496	0.0285045	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of SNR	auprc	auroc	1.0	0.997622	0.0023782	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of SNR	auroc	auroc	1.0	0.997291	0.00270945	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of SNR	balanced_accuracy	accuracy	1.0	0.970619	0.0293809	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of SNR	brier	error	0.00401992	0.0188621	0.0148422	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of SNR	f1	accuracy	1.0	0.97388	0.0261202	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of SNR	f1_macro	accuracy	1.0	0.971255	0.0287449	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of SNR	logloss	error	0.0311594	0.0738375	0.042678	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of SNR	mcc	accuracy	1.0	0.942692	0.0573079	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of SNR	precision	accuracy	1.0	0.966874	0.0331257	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of SNR	sensitivity	accuracy	1.0	0.981035	0.0189653	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of SNR	specificity	accuracy	1.0	0.960204	0.0397956	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of Wilcoxon	accuracy	accuracy	1.0	0.985047	0.0149534	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of Wilcoxon	auprc	auroc	1.0	0.999431	0.00056855	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of Wilcoxon	auroc	auroc	1.0	0.999314	0.0006862	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of Wilcoxon	balanced_accuracy	accuracy	1.0	0.984782	0.0152183	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of Wilcoxon	brier	error	0.00215215	0.0115553	0.00940314	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of Wilcoxon	f1	accuracy	1.0	0.986251	0.013749	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of Wilcoxon	f1_macro	accuracy	1.0	0.984931	0.0150695	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of Wilcoxon	logloss	error	0.0257317	0.0512019	0.0254703	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of Wilcoxon	mcc	accuracy	1.0	0.969948	0.030052	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of Wilcoxon	precision	accuracy	1.0	0.984644	0.0153563	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of Wilcoxon	sensitivity	accuracy	1.0	0.987931	0.0120687	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of Wilcoxon	specificity	accuracy	1.0	0.981633	0.0183672	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of limma	accuracy	accuracy	0.989719	0.974766	0.014953	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of limma	auprc	auroc	0.999694	0.998161	0.00153315	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of limma	auroc	auroc	0.99963	0.997871	0.0017592	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of limma	balanced_accuracy	accuracy	0.988855	0.973557	0.0152974	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of limma	brier	error	0.00893065	0.0176251	0.00869445	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of limma	f1	accuracy	0.990598	0.976959	0.0136391	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of limma	f1_macro	accuracy	0.989629	0.974535	0.0150938	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of limma	logloss	error	0.0432398	0.0695794	0.0263396	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of limma	mcc	accuracy	0.979451	0.949419	0.0300326	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of limma	precision	accuracy	0.982217	0.966271	0.0159467	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of limma	sensitivity	accuracy	0.999138	0.987931	0.0112067	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of limma	specificity	accuracy	0.978572	0.959184	0.0193876	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of t-test	accuracy	accuracy	0.981775	0.975234	0.0065416	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of t-test	auprc	auroc	0.999651	0.99913	0.0005212	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of t-test	auroc	auroc	0.999578	0.998944	0.0006332	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of t-test	balanced_accuracy	accuracy	0.981527	0.973988	0.00753855	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of t-test	brier	error	0.00846701	0.0157993	0.00733229	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of t-test	f1	accuracy	0.983208	0.977401	0.0058072	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of t-test	f1_macro	accuracy	0.981642	0.975004	0.0066382	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of t-test	logloss	error	0.0412967	0.0630516	0.0217549	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of t-test	mcc	accuracy	0.96331	0.950364	0.0129458	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of t-test	precision	accuracy	0.981955	0.9663	0.0156556	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of t-test	sensitivity	accuracy	0.984483	0.988793	-0.00431025	20	0
+N0004	GSE10072	SVM(radial) on the top 10 genes of t-test	specificity	accuracy	0.978572	0.959184	0.0193876	20	0
+N0006	GSE156063	RandomForest on the 33 non-GSE156063 descriptors	accuracy	accuracy	0.854701	0.837393	0.0173078	20	0
+N0006	GSE156063	RandomForest on the 33 non-GSE156063 descriptors	auprc	auroc	0.857587	0.818441	0.0391468	20	0
+N0006	GSE156063	RandomForest on the 33 non-GSE156063 descriptors	auroc	auroc	0.911752	0.888306	0.023446	20	1
+N0006	GSE156063	RandomForest on the 33 non-GSE156063 descriptors	balanced_accuracy	accuracy	0.854724	0.832035	0.0226894	20	0
+N0006	GSE156063	RandomForest on the 33 non-GSE156063 descriptors	brier	error	0.115263	0.128757	0.0134949	20	0
+N0006	GSE156063	RandomForest on the 33 non-GSE156063 descriptors	f1	accuracy	0.823819	0.797475	0.0263439	20	0
+N0006	GSE156063	RandomForest on the 33 non-GSE156063 descriptors	f1_macro	accuracy	0.850072	0.8308	0.0192722	20	0
+N0006	GSE156063	RandomForest on the 33 non-GSE156063 descriptors	logloss	error	0.388005	0.452371	0.0643656	20	0
+N0006	GSE156063	RandomForest on the 33 non-GSE156063 descriptors	mcc	accuracy	0.702136	0.662031	0.040105	20	0
+N0006	GSE156063	RandomForest on the 33 non-GSE156063 descriptors	precision	accuracy	0.795437	0.789626	0.00581145	20	0
+N0006	GSE156063	RandomForest on the 33 non-GSE156063 descriptors	sensitivity	accuracy	0.854839	0.805914	0.0489246	20	0
+N0006	GSE156063	RandomForest on the 33 non-GSE156063 descriptors	specificity	accuracy	0.85461	0.858156	-0.0035461	20	0
+N0006	GSE156063	RandomForest on the 52 fingerprint genes	accuracy	accuracy	0.869872	0.852991	0.0168805	20	0
+N0006	GSE156063	RandomForest on the 52 fingerprint genes	auprc	auroc	0.878356	0.841145	0.0372109	20	0
+N0006	GSE156063	RandomForest on the 52 fingerprint genes	auroc	auroc	0.926647	0.905062	0.0215855	20	0
+N0006	GSE156063	RandomForest on the 52 fingerprint genes	balanced_accuracy	accuracy	0.871431	0.849462	0.0219687	20	0
+N0006	GSE156063	RandomForest on the 52 fingerprint genes	brier	error	0.102185	0.116145	0.0139605	20	0
+N0006	GSE156063	RandomForest on the 52 fingerprint genes	f1	accuracy	0.842992	0.818084	0.0249078	20	0
+N0006	GSE156063	RandomForest on the 52 fingerprint genes	f1_macro	accuracy	0.865931	0.847353	0.0185781	20	0
+N0006	GSE156063	RandomForest on the 52 fingerprint genes	logloss	error	0.351231	0.388759	0.0375278	20	0
+N0006	GSE156063	RandomForest on the 52 fingerprint genes	mcc	accuracy	0.734181	0.69535	0.0388307	20	0
+N0006	GSE156063	RandomForest on the 52 fingerprint genes	precision	accuracy	0.810033	0.804785	0.005248	20	0
+N0006	GSE156063	RandomForest on the 52 fingerprint genes	sensitivity	accuracy	0.879032	0.832258	0.0467741	20	0
+N0006	GSE156063	RandomForest on the 52 fingerprint genes	specificity	accuracy	0.86383	0.866667	-0.00283685	20	0
+N0028	GSE56815+GSE56814	SVM (radial) on the LASSO-selected HRGs	accuracy	accuracy	0.770968	0.612903	0.158065	20	0
+N0028	GSE56815+GSE56814	SVM (radial) on the LASSO-selected HRGs	auprc	auroc	0.844664	0.65314	0.191524	20	0
+N0028	GSE56815+GSE56814	SVM (radial) on the LASSO-selected HRGs	auroc	auroc	0.862605	0.667017	0.195588	20	1
+N0028	GSE56815+GSE56814	SVM (radial) on the LASSO-selected HRGs	balanced_accuracy	accuracy	0.759979	0.604202	0.155777	20	0
+N0028	GSE56815+GSE56814	SVM (radial) on the LASSO-selected HRGs	brier	error	0.156532	0.246252	0.0897202	20	0
+N0028	GSE56815+GSE56814	SVM (radial) on the LASSO-selected HRGs	f1	accuracy	0.712356	0.54299	0.169366	20	0
+N0028	GSE56815+GSE56814	SVM (radial) on the LASSO-selected HRGs	f1_macro	accuracy	0.759845	0.601087	0.158757	20	0
+N0028	GSE56815+GSE56814	SVM (radial) on the LASSO-selected HRGs	logloss	error	0.482205	0.705602	0.223397	20	0
+N0028	GSE56815+GSE56814	SVM (radial) on the LASSO-selected HRGs	mcc	accuracy	0.545474	0.216174	0.3293	20	0
+N0028	GSE56815+GSE56814	SVM (radial) on the LASSO-selected HRGs	precision	accuracy	0.820638	0.591083	0.229555	20	0
+N0028	GSE56815+GSE56814	SVM (radial) on the LASSO-selected HRGs	sensitivity	accuracy	0.646429	0.514286	0.132143	20	0
+N0028	GSE56815+GSE56814	SVM (radial) on the LASSO-selected HRGs	specificity	accuracy	0.873529	0.694118	0.179412	20	0
+N0031	actual	stacking (LR, CB, XGB, RF, ET)	accuracy	accuracy	0.901923	0.901923	0.0	20	1
+N0031	actual	stacking (LR, CB, XGB, RF, ET)	auprc	auroc	0.988709	0.988721	-1.185e-05	20	0
+N0031	actual	stacking (LR, CB, XGB, RF, ET)	auroc	auroc	0.927059	0.927132	-7.355e-05	20	0
+N0031	actual	stacking (LR, CB, XGB, RF, ET)	balanced_accuracy	accuracy	0.715588	0.715588	0.0	20	0
+N0031	actual	stacking (LR, CB, XGB, RF, ET)	brier	error	0.0754861	0.0754861	2e-08	20	0
+N0031	actual	stacking (LR, CB, XGB, RF, ET)	f1	accuracy	0.945007	0.945007	0.0	20	0
+N0031	actual	stacking (LR, CB, XGB, RF, ET)	f1_macro	accuracy	0.740305	0.740305	0.0	20	0
+N0031	actual	stacking (LR, CB, XGB, RF, ET)	logloss	error	0.257107	0.257139	3.18e-05	20	0
+N0031	actual	stacking (LR, CB, XGB, RF, ET)	mcc	accuracy	0.50374	0.50374	0.0	20	0
+N0031	actual	stacking (LR, CB, XGB, RF, ET)	precision	accuracy	0.925292	0.925292	0.0	20	0
+N0031	actual	stacking (LR, CB, XGB, RF, ET)	sensitivity	accuracy	0.966176	0.966176	0.0	20	0
+N0031	actual	stacking (LR, CB, XGB, RF, ET)	specificity	accuracy	0.465	0.465	0.0	20	0
+N0031	balanced	stacking (LR, CB, XGB, RF, ET)	accuracy	accuracy	0.917948	0.909615	0.0083332	20	0
+N0031	balanced	stacking (LR, CB, XGB, RF, ET)	auprc	auroc	0.993627	0.988907	0.0047196	20	0
+N0031	balanced	stacking (LR, CB, XGB, RF, ET)	auroc	auroc	0.955662	0.927279	0.0283824	20	0
+N0031	balanced	stacking (LR, CB, XGB, RF, ET)	balanced_accuracy	accuracy	0.846323	0.801029	0.0452941	20	0
+N0031	balanced	stacking (LR, CB, XGB, RF, ET)	brier	error	0.0670392	0.0763655	0.00932633	20	0
+N0031	balanced	stacking (LR, CB, XGB, RF, ET)	f1	accuracy	0.952314	0.948022	0.0042926	20	0
+N0031	balanced	stacking (LR, CB, XGB, RF, ET)	f1_macro	accuracy	0.825326	0.795214	0.030112	20	0
+N0031	balanced	stacking (LR, CB, XGB, RF, ET)	logloss	error	0.235031	0.269778	0.0347469	20	0
+N0031	balanced	stacking (LR, CB, XGB, RF, ET)	mcc	accuracy	0.662131	0.60236	0.0597714	20	0
+N0031	balanced	stacking (LR, CB, XGB, RF, ET)	precision	accuracy	0.963381	0.95019	0.0131911	20	0
+N0031	balanced	stacking (LR, CB, XGB, RF, ET)	sensitivity	accuracy	0.942647	0.947059	-0.0044118	20	0
+N0031	balanced	stacking (LR, CB, XGB, RF, ET)	specificity	accuracy	0.75	0.655	0.095	20	0
+N0031	upsampled	stacking (LR, CB, XGB, RF, ET)	accuracy	accuracy	0.942948	0.902564	0.0403845	20	0
+N0031	upsampled	stacking (LR, CB, XGB, RF, ET)	auprc	auroc	0.997249	0.986076	0.0111733	20	0
+N0031	upsampled	stacking (LR, CB, XGB, RF, ET)	auroc	auroc	0.981029	0.913529	0.0674999	20	0
+N0031	upsampled	stacking (LR, CB, XGB, RF, ET)	balanced_accuracy	accuracy	0.869191	0.762867	0.106324	20	0
+N0031	upsampled	stacking (LR, CB, XGB, RF, ET)	brier	error	0.0473045	0.0860159	0.0387115	20	0
+N0031	upsampled	stacking (LR, CB, XGB, RF, ET)	f1	accuracy	0.967291	0.944404	0.0228877	20	0
+N0031	upsampled	stacking (LR, CB, XGB, RF, ET)	f1_macro	accuracy	0.869883	0.768887	0.100996	20	0
+N0031	upsampled	stacking (LR, CB, XGB, RF, ET)	logloss	error	0.175778	0.384839	0.209061	20	0
+N0031	upsampled	stacking (LR, CB, XGB, RF, ET)	mcc	accuracy	0.749145	0.553242	0.195902	20	0
+N0031	upsampled	stacking (LR, CB, XGB, RF, ET)	precision	accuracy	0.966911	0.939164	0.027747	20	0
+N0031	upsampled	stacking (LR, CB, XGB, RF, ET)	sensitivity	accuracy	0.968382	0.950735	0.0176471	20	0
+N0031	upsampled	stacking (LR, CB, XGB, RF, ET)	specificity	accuracy	0.77	0.575	0.195	20	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the 40 most significant probes	accuracy	accuracy	0.928571	0.928571	0.0	1	1
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the 40 most significant probes	auprc	auroc	1.0	0.975	0.025	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the 40 most significant probes	auroc	auroc	1.0	0.96875	0.03125	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the 40 most significant probes	balanced_accuracy	accuracy	0.9375	0.9375	0.0	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the 40 most significant probes	brier	error	0.0457143	0.0628571	0.0171428	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the 40 most significant probes	f1	accuracy	0.933333	0.933333	0.0	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the 40 most significant probes	f1_macro	accuracy	0.928205	0.928205	0.0	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the 40 most significant probes	logloss	error	0.114961	0.183326	0.068365	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the 40 most significant probes	mcc	accuracy	0.866025	0.866025	0.0	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the 40 most significant probes	precision	accuracy	1.0	1.0	0.0	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the 40 most significant probes	sensitivity	accuracy	0.875	0.875	0.0	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the 40 most significant probes	specificity	accuracy	1.0	1.0	0.0	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the P<0.01 / 1.5-fold set	accuracy	accuracy	0.928571	0.857143	0.071428	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the P<0.01 / 1.5-fold set	auprc	auroc	0.975	0.959375	0.015625	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the P<0.01 / 1.5-fold set	auroc	auroc	0.979167	0.947917	0.03125	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the P<0.01 / 1.5-fold set	balanced_accuracy	accuracy	0.9375	0.854167	0.083333	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the P<0.01 / 1.5-fold set	brier	error	0.0542857	0.0942857	0.04	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the P<0.01 / 1.5-fold set	f1	accuracy	0.933333	0.875	0.058333	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the P<0.01 / 1.5-fold set	f1_macro	accuracy	0.928205	0.854167	0.074038	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the P<0.01 / 1.5-fold set	logloss	error	0.162777	0.253385	0.090608	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the P<0.01 / 1.5-fold set	mcc	accuracy	0.866025	0.708333	0.157692	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the P<0.01 / 1.5-fold set	precision	accuracy	1.0	0.875	0.125	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the P<0.01 / 1.5-fold set	sensitivity	accuracy	0.875	0.875	0.0	1	0
+N0034	GSE13015 region R5 (n=14)	KNN k=5 on the P<0.01 / 1.5-fold set	specificity	accuracy	1.0	0.833333	0.166667	1	0
+N0051	TCGA-LIHC (n=344)	five-PR-lncRNA Cox risk score	auroc_1y	auroc	0.677424	0.683443	-0.00601875	20	1
+N0051	TCGA-LIHC (n=344)	five-PR-lncRNA Cox risk score	auroc_3y	auroc	0.62607	0.628554	-0.0024845	20	0
+N0051	TCGA-LIHC (n=344)	five-PR-lncRNA Cox risk score	auroc_5y	auroc	0.599641	0.571817	0.027824	20	0
+N0051	TCGA-LIHC (n=344)	five-PR-lncRNA Cox risk score	cindex	cindex	0.628559	0.637231	-0.0086712	20	0
+N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	accuracy	accuracy	0.854891	0.852446	0.00244565	20	1
+N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	auprc	auroc	0.921849	0.918625	0.0032235	20	0
+N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	auroc	auroc	0.917778	0.916822	0.00095625	20	0
+N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	balanced_accuracy	accuracy	0.851303	0.849038	0.0022658	20	0
+N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	brier	error	0.109078	0.109597	0.000518495	20	0
+N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	f1	accuracy	0.871177	0.868741	0.00243565	20	0
+N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	f1_macro	accuracy	0.852448	0.849985	0.0024628	20	0
+N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	logloss	error	0.368149	0.371088	0.00293905	20	0
+N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	mcc	accuracy	0.706206	0.701717	0.00448885	20	0
+N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	precision	accuracy	0.859021	0.858423	0.0005981	20	0
+N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	sensitivity	accuracy	0.884314	0.880392	0.0039216	20	0
+N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	specificity	accuracy	0.818293	0.817683	0.0006097	20	0
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	accuracy	accuracy	0.659692	0.677533	-0.0178414	20	0
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	auprc	auroc	0.692962	0.721441	-0.0284791	20	0
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	auroc	auroc	0.718398	0.740705	-0.0223071	20	1
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	balanced_accuracy	accuracy	0.653188	0.677857	-0.0246696	20	0
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	f1	accuracy	0.607662	0.659673	-0.052011	20	0
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	f1_macro	accuracy	0.653555	0.675971	-0.0224159	20	0
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	mcc	accuracy	0.310527	0.356185	-0.045658	20	0
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	precision	accuracy	0.643989	0.641875	0.00211475	20	0
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	sensitivity	accuracy	0.575481	0.681731	-0.10625	20	0
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	specificity	accuracy	0.730894	0.673984	0.0569103	20	0
+P0417	multiomics:aggregate	BlockForest	mean_cindex_across_datasets	cindex	0.6425	0.6376	0.0049	1	1
+P0417	multiomics:aggregate	BlockForest	mean_rank	other	3.0	2.95	0.05	1	0
+P0417	multiomics:aggregate	BlockVarSel	mean_cindex_across_datasets	cindex	0.6201	0.6154	0.0047	1	0
+P0417	multiomics:aggregate	BlockVarSel	mean_rank	other	5.9	5.81	0.09	1	0
+P0417	multiomics:aggregate	Boost	mean_cindex_across_datasets	cindex	0.5991	0.5944	0.0047	1	0
+P0417	multiomics:aggregate	Boost	mean_rank	other	6.05	6.05	0.0	1	0
+P0417	multiomics:aggregate	IPFLasso	mean_cindex_across_datasets	cindex	0.6252	0.6125	0.0127	1	0
+P0417	multiomics:aggregate	IPFLasso	mean_rank	other	5.45	5.57	-0.12	1	0
+P0417	multiomics:aggregate	Lasso	mean_cindex_across_datasets	cindex	0.5978	0.5978	0.0	1	0
+P0417	multiomics:aggregate	Lasso	mean_rank	other	6.3	6.3	0.0	1	0
+P0417	multiomics:aggregate	RSF	mean_cindex_across_datasets	cindex	0.616	0.6188	-0.0028	1	0
+P0417	multiomics:aggregate	RSF	mean_rank	other	5.25	5.05	0.2	1	0
+P0417	multiomics:aggregate	RandomBlock	mean_cindex_across_datasets	cindex	0.638	0.6312	0.0068	1	0
+P0417	multiomics:aggregate	RandomBlock	mean_rank	other	3.5	3.67	-0.17	1	0
+P0417	multiomics:aggregate	SplitWeights	mean_cindex_across_datasets	cindex	0.6068	0.6035	0.0033	1	0
+P0417	multiomics:aggregate	SplitWeights	mean_rank	other	6.55	6.38	0.17	1	0
+P0417	multiomics:aggregate	VarProb	mean_cindex_across_datasets	cindex	0.6172	0.6117	0.0055	1	0
+P0417	multiomics:aggregate	VarProb	mean_rank	other	6.1	6.05	0.05	1	0
+P0417	multiomics:aggregate	priorityLasso	mean_cindex_across_datasets	cindex	0.598	0.5858	0.0122	1	0
+P0417	multiomics:aggregate	priorityLasso	mean_rank	other	6.9	7.0	-0.1	1	0
+P0417	twoblocks:aggregate	BlockForest	mean_cindex_across_datasets	cindex	0.6573	0.652	0.0053	1	0
+P0417	twoblocks:aggregate	BlockForest	mean_rank	other	2.6	2.67	-0.07	1	0
+P0417	twoblocks:aggregate	BlockVarSel	mean_cindex_across_datasets	cindex	0.6481	0.6431	0.005	1	0
+P0417	twoblocks:aggregate	BlockVarSel	mean_rank	other	4.75	4.81	-0.06	1	0
+P0417	twoblocks:aggregate	Boost	mean_cindex_across_datasets	cindex	0.6137	0.6056	0.0081	1	0
+P0417	twoblocks:aggregate	Boost	mean_rank	other	6.6	6.67	-0.07	1	0
+P0417	twoblocks:aggregate	IPFLasso	mean_cindex_across_datasets	cindex	0.621	0.614	0.007	1	0
+P0417	twoblocks:aggregate	IPFLasso	mean_rank	other	6.8	6.81	-0.01	1	0
+P0417	twoblocks:aggregate	Lasso	mean_cindex_across_datasets	cindex	0.5993	0.5917	0.0076	1	0
+P0417	twoblocks:aggregate	Lasso	mean_rank	other	8.05	8.1	-0.05	1	0
+P0417	twoblocks:aggregate	RSF	mean_cindex_across_datasets	cindex	0.6281	0.6262	0.0019	1	0
+P0417	twoblocks:aggregate	RSF	mean_rank	other	6.05	5.81	0.24	1	0
+P0417	twoblocks:aggregate	RandomBlock	mean_cindex_across_datasets	cindex	0.6478	0.6437	0.0041	1	0
+P0417	twoblocks:aggregate	RandomBlock	mean_rank	other	4.35	4.24	0.11	1	0
+P0417	twoblocks:aggregate	SplitWeights	mean_cindex_across_datasets	cindex	0.6305	0.6267	0.0038	1	0
+P0417	twoblocks:aggregate	SplitWeights	mean_rank	other	6.2	6.05	0.15	1	0
+P0417	twoblocks:aggregate	VarProb	mean_cindex_across_datasets	cindex	0.6487	0.6438	0.0049	1	0
+P0417	twoblocks:aggregate	VarProb	mean_rank	other	4.1	4.14	-0.04	1	0
+P0417	twoblocks:aggregate	priorityLasso	mean_cindex_across_datasets	cindex	0.6379	0.626	0.0119	1	0
+P0417	twoblocks:aggregate	priorityLasso	mean_rank	other	5.5	5.71	-0.21	1	0
+P0417	twoblocks_mutation:aggregate	BlockForest	mean_cindex_across_datasets	cindex	0.6257	0.6288	-0.0031	1	0
+P0417	twoblocks_mutation:aggregate	BlockForest	mean_rank	other	3.16	3.15	0.01	1	0
+P0417	twoblocks_mutation:aggregate	BlockVarSel	mean_cindex_across_datasets	cindex	0.5974	0.601	-0.0036	1	0
+P0417	twoblocks_mutation:aggregate	BlockVarSel	mean_rank	other	5.47	5.4	0.07	1	0
+P0417	twoblocks_mutation:aggregate	Boost	mean_cindex_across_datasets	cindex	0.549	0.5466	0.0024	1	0
+P0417	twoblocks_mutation:aggregate	Boost	mean_rank	other	7.63	7.6	0.03	1	0
+P0417	twoblocks_mutation:aggregate	IPFLasso	mean_cindex_across_datasets	cindex	0.6106	0.6038	0.0068	1	0
+P0417	twoblocks_mutation:aggregate	IPFLasso	mean_rank	other	4.16	4.35	-0.19	1	0
+P0417	twoblocks_mutation:aggregate	Lasso	mean_cindex_across_datasets	cindex	0.5482	0.5482	0.0	1	0
+P0417	twoblocks_mutation:aggregate	Lasso	mean_rank	other	7.53	7.53	0.0	1	0
+P0417	twoblocks_mutation:aggregate	RSF	mean_cindex_across_datasets	cindex	0.5779	0.5852	-0.0073	1	0
+P0417	twoblocks_mutation:aggregate	RSF	mean_rank	other	6.74	6.45	0.29	1	0
+P0417	twoblocks_mutation:aggregate	RandomBlock	mean_cindex_across_datasets	cindex	0.5961	0.5944	0.0017	1	0
+P0417	twoblocks_mutation:aggregate	RandomBlock	mean_rank	other	4.84	4.9	-0.06	1	0
+P0417	twoblocks_mutation:aggregate	SplitWeights	mean_cindex_across_datasets	cindex	0.5862	0.5925	-0.0063	1	0
+P0417	twoblocks_mutation:aggregate	SplitWeights	mean_rank	other	6.11	5.9	0.21	1	0
+P0417	twoblocks_mutation:aggregate	VarProb	mean_cindex_across_datasets	cindex	0.5943	0.5954	-0.0011	1	0
+P0417	twoblocks_mutation:aggregate	VarProb	mean_rank	other	5.68	5.65	0.03	1	0
+P0417	twoblocks_mutation:aggregate	priorityLasso	mean_cindex_across_datasets	cindex	0.611	0.584	0.027	1	0
+P0417	twoblocks_mutation:aggregate	priorityLasso	mean_rank	other	3.68	3.95	-0.27	1	0
+P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperparameters)	mae	error	0.558225	0.56053	0.002305	5	0
+P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperparameters)	medae	other	0.407749	0.410954	0.0032052	5	0
+P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperparameters)	pearson	correlation	0.838682	0.836264	0.002418	5	0
+P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperparameters)	r2	correlation	0.70332	0.699273	0.0040468	5	0
+P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperparameters)	rmse	error	0.788491	0.793804	0.0053126	5	1
+P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperparameters)	spearman	correlation	0.825508	0.824686	0.0008222	5	0
+P0783	class1	random forest (class 1 features)	accuracy	accuracy	0.898021	0.894947	0.003074	3	0
+P0783	class1	random forest (class 1 features)	auprc	auroc	0.242958	0.237194	0.00576467	3	0
+P0783	class1	random forest (class 1 features)	auroc	auroc	0.760287	0.754487	0.00579967	3	1
+P0783	class1	random forest (class 1 features)	balanced_accuracy	accuracy	0.550187	0.550888	-0.000701333	3	0
+P0783	class1	random forest (class 1 features)	brier	error	0.0807878	0.0826369	0.00184903	3	0
+P0783	class1	random forest (class 1 features)	f1	accuracy	0.182498	0.184461	-0.00196267	3	0
+P0783	class1	random forest (class 1 features)	f1_macro	accuracy	0.564055	0.564159	-0.000103667	3	0
+P0783	class1	random forest (class 1 features)	logloss	error	0.356033	0.382285	0.0262513	3	0
+P0783	class1	random forest (class 1 features)	mcc	accuracy	0.16212	0.154802	0.00731767	3	0
+P0783	class1	random forest (class 1 features)	precision	accuracy	0.345781	0.318141	0.02764	3	0
+P0783	class1	random forest (class 1 features)	sensitivity	accuracy	0.124705	0.130024	-0.005319	3	0
+P0783	class1	random forest (class 1 features)	specificity	accuracy	0.975669	0.971753	0.00391633	3	0
+P0798	deposited_409bit	RandomForestClassifier(random_state=42) on the deposited PubChem matrix	accuracy	accuracy	0.970043	0.928872	0.0411709	20	0
+P0798	deposited_409bit	RandomForestClassifier(random_state=42) on the deposited PubChem matrix	auprc	auroc	0.999248	0.983744	0.0155044	20	0
+P0798	deposited_409bit	RandomForestClassifier(random_state=42) on the deposited PubChem matrix	auroc	auroc	0.99667	0.936229	0.0604411	20	0
+P0798	deposited_409bit	RandomForestClassifier(random_state=42) on the deposited PubChem matrix	balanced_accuracy	accuracy	0.979912	0.830026	0.149886	20	0
+P0798	deposited_409bit	RandomForestClassifier(random_state=42) on the deposited PubChem matrix	brier	error	0.028089	0.0557685	0.0276794	20	0
+P0798	deposited_409bit	RandomForestClassifier(random_state=42) on the deposited PubChem matrix	f1	accuracy	0.982081	0.958701	0.0233803	20	0
+P0798	deposited_409bit	RandomForestClassifier(random_state=42) on the deposited PubChem matrix	f1_macro	accuracy	0.9454	0.851283	0.0941171	20	0
+P0798	deposited_409bit	RandomForestClassifier(random_state=42) on the deposited PubChem matrix	logloss	error	0.124552	0.225958	0.101406	20	0
+P0798	deposited_409bit	RandomForestClassifier(random_state=42) on the deposited PubChem matrix	mcc	accuracy	0.895704	0.706003	0.189701	20	1
+P0798	deposited_409bit	RandomForestClassifier(random_state=42) on the deposited PubChem matrix	precision	accuracy	0.998908	0.946517	0.052391	20	0
+P0798	deposited_409bit	RandomForestClassifier(random_state=42) on the deposited PubChem matrix	sensitivity	accuracy	0.965816	0.97121	-0.00539365	20	0
+P0798	deposited_409bit	RandomForestClassifier(random_state=42) on the deposited PubChem matrix	specificity	accuracy	0.994008	0.688843	0.305166	20	0
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42) on recomputed PubChem fingerprints	accuracy	accuracy	0.971685	0.93355	0.0381349	20	0
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42) on recomputed PubChem fingerprints	auprc	auroc	0.999462	0.988778	0.0106842	20	0
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42) on recomputed PubChem fingerprints	auroc	auroc	0.997483	0.953176	0.0443071	20	0
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42) on recomputed PubChem fingerprints	balanced_accuracy	accuracy	0.981984	0.843669	0.138316	20	0
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42) on recomputed PubChem fingerprints	brier	error	0.0243069	0.0495453	0.0252384	20	0
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42) on recomputed PubChem fingerprints	f1	accuracy	0.983072	0.961345	0.0217274	20	0
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42) on recomputed PubChem fingerprints	f1_macro	accuracy	0.94828	0.862383	0.0858969	20	0
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42) on recomputed PubChem fingerprints	logloss	error	0.109375	0.197375	0.0879992	20	0
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42) on recomputed PubChem fingerprints	mcc	accuracy	0.901206	0.727362	0.173844	20	0
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42) on recomputed PubChem fingerprints	precision	accuracy	0.999398	0.950887	0.0485115	20	0
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42) on recomputed PubChem fingerprints	sensitivity	accuracy	0.967274	0.972048	-0.0047741	20	0
+P0798	recomputed_881bit	RandomForestClassifier(random_state=42) on recomputed PubChem fingerprints	specificity	accuracy	0.996694	0.715289	0.281405	20	0
+P0849	diab2019	Gradient Boosting + SMOTE-ENN (secondary dataset)	accuracy	accuracy	0.897644	0.888744	0.0089003	21	0
+P0849	diab2019	Gradient Boosting + SMOTE-ENN (secondary dataset)	auprc	auroc	0.825868	0.811899	0.0139692	21	0
+P0849	diab2019	Gradient Boosting + SMOTE-ENN (secondary dataset)	auroc	auroc	0.947368	0.934396	0.0129718	21	0
+P0849	diab2019	Gradient Boosting + SMOTE-ENN (secondary dataset)	balanced_accuracy	accuracy	0.91464	0.89773	0.0169093	21	0
+P0849	diab2019	Gradient Boosting + SMOTE-ENN (secondary dataset)	brier	error	0.0852307	0.0928381	0.00760739	21	0
+P0849	diab2019	Gradient Boosting + SMOTE-ENN (secondary dataset)	f1	accuracy	0.838636	0.820959	0.0176775	21	0
+P0849	diab2019	Gradient Boosting + SMOTE-ENN (secondary dataset)	f1_macro	accuracy	0.881808	0.870068	0.0117408	21	0
+P0849	diab2019	Gradient Boosting + SMOTE-ENN (secondary dataset)	logloss	error	0.342779	0.371391	0.0286117	21	0
+P0849	diab2019	Gradient Boosting + SMOTE-ENN (secondary dataset)	mcc	accuracy	0.778163	0.75191	0.0262527	21	0
+P0849	diab2019	Gradient Boosting + SMOTE-ENN (secondary dataset)	precision	accuracy	0.750445	0.745056	0.00538925	21	0
+P0849	diab2019	Gradient Boosting + SMOTE-ENN (secondary dataset)	sensitivity	accuracy	0.95283	0.917924	0.0349056	21	0
+P0849	diab2019	Gradient Boosting + SMOTE-ENN (secondary dataset)	specificity	accuracy	0.876449	0.877536	-0.00108705	21	0
+P0849	pima	Gradient Boosting + SMOTE-ENN	accuracy	accuracy	0.739935	0.72987	0.010065	21	0
+P0849	pima	Gradient Boosting + SMOTE-ENN	auprc	auroc	0.690778	0.675084	0.0156943	21	0
+P0849	pima	Gradient Boosting + SMOTE-ENN	auroc	auroc	0.827148	0.816704	0.0104446	21	0
+P0849	pima	Gradient Boosting + SMOTE-ENN	balanced_accuracy	accuracy	0.761204	0.747704	0.0135	21	0
+P0849	pima	Gradient Boosting + SMOTE-ENN	brier	error	0.221828	0.229325	0.00749685	21	0
+P0849	pima	Gradient Boosting + SMOTE-ENN	f1	accuracy	0.692132	0.6771	0.0150325	21	1
+P0849	pima	Gradient Boosting + SMOTE-ENN	f1_macro	accuracy	0.733084	0.722045	0.0110389	21	0
+P0849	pima	Gradient Boosting + SMOTE-ENN	logloss	error	0.963656	0.985904	0.0222482	21	0
+P0849	pima	Gradient Boosting + SMOTE-ENN	mcc	accuracy	0.500686	0.474815	0.025871	21	0
+P0849	pima	Gradient Boosting + SMOTE-ENN	precision	accuracy	0.594406	0.58496	0.00944515	21	0
+P0849	pima	Gradient Boosting + SMOTE-ENN	sensitivity	accuracy	0.832407	0.807407	0.0249999	21	0
+P0849	pima	Gradient Boosting + SMOTE-ENN	specificity	accuracy	0.69	0.688	0.002	21	0
+P1287	GSE45114	LDA on the first L PC loadings	accuracy	accuracy	0.938776	0.918367	0.020409	1	1
+P1287	GSE45114	LDA on the first L PC loadings	auprc	auroc	0.972361	0.971703	0.000658	1	0
+P1287	GSE45114	LDA on the first L PC loadings	auroc	auroc	0.953333	0.951667	0.001666	1	0
+P1287	GSE45114	LDA on the first L PC loadings	balanced_accuracy	accuracy	0.9375	0.916667	0.020833	1	0
+P1287	GSE45114	LDA on the first L PC loadings	brier	error	0.0539916	0.0647343	0.0107427	1	0
+P1287	GSE45114	LDA on the first L PC loadings	f1	accuracy	0.933333	0.909091	0.024242	1	0
+P1287	GSE45114	LDA on the first L PC loadings	f1_macro	accuracy	0.938365	0.917508	0.020857	1	0
+P1287	GSE45114	LDA on the first L PC loadings	logloss	error	0.297759	0.360507	0.062748	1	0
+P1287	GSE45114	LDA on the first L PC loadings	mcc	accuracy	0.883883	0.847579	0.036304	1	0
+P1287	GSE45114	LDA on the first L PC loadings	precision	accuracy	1.0	1.0	0.0	1	0
+P1287	GSE45114	LDA on the first L PC loadings	sensitivity	accuracy	0.875	0.833333	0.041667	1	0
+P1287	GSE45114	LDA on the first L PC loadings	specificity	accuracy	1.0	1.0	0.0	1	0
+P1291	E-MEXP-3260	LDA on PC2 loading	accuracy	accuracy	0.947368	0.947368	0.0	1	1
+P1291	E-MEXP-3260	LDA on PC2 loading	auprc	auroc	1.0	1.0	0.0	1	0
+P1291	E-MEXP-3260	LDA on PC2 loading	auroc	auroc	1.0	1.0	0.0	1	0
+P1291	E-MEXP-3260	LDA on PC2 loading	balanced_accuracy	accuracy	0.944444	0.944444	0.0	1	0
+P1291	E-MEXP-3260	LDA on PC2 loading	brier	error	0.020377	0.0228937	0.0025167	1	0
+P1291	E-MEXP-3260	LDA on PC2 loading	f1	accuracy	0.941176	0.941176	0.0	1	0
+P1291	E-MEXP-3260	LDA on PC2 loading	f1_macro	accuracy	0.946779	0.946779	0.0	1	0
+P1291	E-MEXP-3260	LDA on PC2 loading	logloss	error	0.0683285	0.0764674	0.0081389	1	0
+P1291	E-MEXP-3260	LDA on PC2 loading	mcc	accuracy	0.898933	0.898933	0.0	1	0
+P1291	E-MEXP-3260	LDA on PC2 loading	precision	accuracy	1.0	1.0	0.0	1	0
+P1291	E-MEXP-3260	LDA on PC2 loading	sensitivity	accuracy	0.888889	0.888889	0.0	1	0
+P1291	E-MEXP-3260	LDA on PC2 loading	specificity	accuracy	1.0	1.0	0.0	1	0
+S002	all_TLE_HS_vs_HC	LinearSVC	accuracy	accuracy	0.660741	0.702963	-0.0422223	20	1
+S002	all_TLE_HS_vs_HC	LinearSVC	auprc	auroc	0.729914	0.77319	-0.0432759	20	0
+S002	all_TLE_HS_vs_HC	LinearSVC	auroc	auroc	0.732243	0.777952	-0.0457089	20	0
+S002	all_TLE_HS_vs_HC	LinearSVC	balanced_accuracy	accuracy	0.660601	0.70287	-0.0422685	20	0
+S002	all_TLE_HS_vs_HC	LinearSVC	f1	accuracy	0.662086	0.702408	-0.0403212	20	0
+S002	all_TLE_HS_vs_HC	LinearSVC	f1_macro	accuracy	0.660206	0.702436	-0.0422299	20	0
+S002	all_TLE_HS_vs_HC	LinearSVC	mcc	accuracy	0.322257	0.407061	-0.084804	20	0
+S002	all_TLE_HS_vs_HC	LinearSVC	precision	accuracy	0.661464	0.705379	-0.0439146	20	0
+S002	all_TLE_HS_vs_HC	LinearSVC	sensitivity	accuracy	0.664596	0.701657	-0.037061	20	0
+S002	all_TLE_HS_vs_HC	LinearSVC	specificity	accuracy	0.656607	0.704082	-0.0474758	20	0
+S002	all_TLE_HS_vs_HC_sitefilter	LinearSVC	accuracy	accuracy	0.673864	0.712121	-0.0382575	20	0
+S002	all_TLE_HS_vs_HC_sitefilter	LinearSVC	auprc	auroc	0.737903	0.777597	-0.0396943	20	0
+S002	all_TLE_HS_vs_HC_sitefilter	LinearSVC	auroc	auroc	0.738303	0.784791	-0.0464876	20	0
+S002	all_TLE_HS_vs_HC_sitefilter	LinearSVC	balanced_accuracy	accuracy	0.673864	0.712121	-0.0382575	20	0
+S002	all_TLE_HS_vs_HC_sitefilter	LinearSVC	f1	accuracy	0.671236	0.708149	-0.0369135	20	0
+S002	all_TLE_HS_vs_HC_sitefilter	LinearSVC	f1_macro	accuracy	0.673207	0.711748	-0.0385416	20	0
+S002	all_TLE_HS_vs_HC_sitefilter	LinearSVC	mcc	accuracy	0.349007	0.425323	-0.0763159	20	0
+S002	all_TLE_HS_vs_HC_sitefilter	LinearSVC	precision	accuracy	0.677718	0.720466	-0.0427485	20	0
+S002	all_TLE_HS_vs_HC_sitefilter	LinearSVC	sensitivity	accuracy	0.667424	0.697727	-0.030303	20	0
+S002	all_TLE_HS_vs_HC_sitefilter	LinearSVC	specificity	accuracy	0.680303	0.726515	-0.0462121	20	0
+S002	all_lateralisation_L_vs_R	LinearSVC	accuracy	accuracy	0.764	0.776	-0.012	20	0
+S002	all_lateralisation_L_vs_R	LinearSVC	auprc	auroc	0.84362	0.863213	-0.0195927	20	0
+S002	all_lateralisation_L_vs_R	LinearSVC	auroc	auroc	0.83872	0.85712	-0.0184	20	0
+S002	all_lateralisation_L_vs_R	LinearSVC	balanced_accuracy	accuracy	0.764	0.776	-0.012	20	0
+S002	all_lateralisation_L_vs_R	LinearSVC	f1	accuracy	0.764849	0.772808	-0.00795845	20	0
+S002	all_lateralisation_L_vs_R	LinearSVC	f1_macro	accuracy	0.762925	0.775398	-0.0124729	20	0
+S002	all_lateralisation_L_vs_R	LinearSVC	mcc	accuracy	0.532187	0.555874	-0.0236871	20	0
+S002	all_lateralisation_L_vs_R	LinearSVC	precision	accuracy	0.766141	0.787128	-0.0209868	20	0
+S002	all_lateralisation_L_vs_R	LinearSVC	sensitivity	accuracy	0.77	0.764	0.006	20	0
+S002	all_lateralisation_L_vs_R	LinearSVC	specificity	accuracy	0.758	0.788	-0.03	20	0
+S002	diffusion_FA_TLE_HS_vs_HC	LinearSVC	accuracy	accuracy	0.69413	0.696522	-0.00239125	20	0
+S002	diffusion_FA_TLE_HS_vs_HC	LinearSVC	auprc	auroc	0.783484	0.781263	0.0022208	20	0
+S002	diffusion_FA_TLE_HS_vs_HC	LinearSVC	auroc	auroc	0.76659	0.768873	-0.0022836	20	0
+S002	diffusion_FA_TLE_HS_vs_HC	LinearSVC	balanced_accuracy	accuracy	0.69413	0.696522	-0.00239125	20	0
+S002	diffusion_FA_TLE_HS_vs_HC	LinearSVC	f1	accuracy	0.676137	0.680898	-0.00476065	20	0
+S002	diffusion_FA_TLE_HS_vs_HC	LinearSVC	f1_macro	accuracy	0.692883	0.695492	-0.0026088	20	0
+S002	diffusion_FA_TLE_HS_vs_HC	LinearSVC	mcc	accuracy	0.391208	0.395592	-0.0043843	20	0
+S002	diffusion_FA_TLE_HS_vs_HC	LinearSVC	precision	accuracy	0.717986	0.717851	0.000135	20	0
+S002	diffusion_FA_TLE_HS_vs_HC	LinearSVC	sensitivity	accuracy	0.640435	0.649131	-0.00869565	20	0
+S002	diffusion_FA_TLE_HS_vs_HC	LinearSVC	specificity	accuracy	0.747826	0.743913	0.0039131	20	0

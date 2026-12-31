@@ -89,7 +89,7 @@ primary:
   published_claim: >-
     "the set of 30 features (Gselected) demonstrated consistent classification performance across the multiple
     independent validation datasets (n = 680) with different microarray technologies, clinical outcomes, and
-    sample sizes. These datasets yielded an average AUROC of 0.77 +/- 0.09"
+    sample sizes. These datasets yielded an average AUROC of 0.77 ± 0.09"
   claim_type: accuracy_level
   secondary_target: >-
     the threshold-dependent metrics of Table 2 (accuracy 0.78, sensitivity 0.73, specificity 0.80, MCC 0.55,

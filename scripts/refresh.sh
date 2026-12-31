@@ -12,6 +12,8 @@ cd "$ROOT"
 echo "--- tables"
 $PY scripts/statistics/aggregate.py
 $PY scripts/statistics/analyse.py > /dev/null
+$PY scripts/statistics/software.py
+$PY scripts/manuscript/supplementary.py | tail -1
 
 echo "--- figures"
 for f in fig_design fig_overall fig_steps fig_factors fig_rankings fig_cases fig_simulation; do

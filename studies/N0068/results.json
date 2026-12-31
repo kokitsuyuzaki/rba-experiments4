@@ -1,0 +1,251 @@
+{
+ "n_real": 918,
+ "n_positive": 508,
+ "n_features": 11,
+ "published": {
+  "cgevc_accuracy": 0.89,
+  "exang_ate": 0.36,
+  "st_slope_ate": 0.33
+ },
+ "authors_notebook_output": {
+  "accuracy": 0.8867,
+  "precision": 0.886,
+  "n_test": 309,
+  "source": "08_causal_voting_cgevc.ipynb cell 23 stored output"
+ },
+ "A0_table": "combined_statslogExcluded_SMOTE_GenderBalancedWithCTGAN.csv (1542 rows, 624 synthetic)",
+ "ate_authors_table_max_abs_diff": 9.159339953157541e-15,
+ "ate_on_918_real_rows": {
+  "age": 0.0033849376872346995,
+  "sex": 0.2718393941577621,
+  "cp": 0.16300549094732994,
+  "trestbps": 0.000571916696353953,
+  "chol": -0.0008253568880103564,
+  "fbs": 0.2044091275864438,
+  "restecg": 0.039189470682272534,
+  "thalach": -0.003687914704627721,
+  "exang": 0.24298429117062634,
+  "oldpeak": 0.0866986242659807,
+  "slope": 0.3000070946246557
+ },
+ "selected_on_918_real_rows": [
+  "slope",
+  "sex",
+  "exang",
+  "fbs",
+  "cp",
+  "oldpeak"
+ ],
+ "ate_threshold_note": "the paper states |ATE| >= 0.1 but the authors kept oldpeak at 0.0926; the rule used here is the six largest |ATE|, which reproduces their feature set",
+ "per_condition": {
+  "A": {
+   "accuracy": 0.8548913043478261,
+   "auroc": 0.9177785748445719,
+   "f1": 0.8711766511053918,
+   "precision": 0.8590213079137706,
+   "balanced_accuracy": 0.8513032042085126,
+   "mcc": 0.7062060411817178,
+   "n_evaluated": 184,
+   "features_selected_median": 6.0,
+   "feature_frequency": {
+    "age": 0.0,
+    "sex": 1.0,
+    "cp": 1.0,
+    "trestbps": 0.0,
+    "chol": 0.0,
+    "fbs": 1.0,
+    "restecg": 0.0,
+    "thalach": 0.0,
+    "exang": 1.0,
+    "oldpeak": 1.0,
+    "slope": 1.0
+   }
+  },
+  "B": {
+   "accuracy": 0.8524456521739131,
+   "auroc": 0.9168220946915351,
+   "f1": 0.8687410658127088,
+   "precision": 0.8584232073239578,
+   "balanced_accuracy": 0.8490375418460069,
+   "mcc": 0.7017170564818719,
+   "n_evaluated": 184,
+   "features_selected_median": 6.0,
+   "feature_frequency": {
+    "age": 0.0,
+    "sex": 1.0,
+    "cp": 1.0,
+    "trestbps": 0.0,
+    "chol": 0.0,
+    "fbs": 1.0,
+    "restecg": 0.0,
+    "thalach": 0.0,
+    "exang": 1.0,
+    "oldpeak": 1.0,
+    "slope": 1.0
+   }
+  },
+  "C_ate": {
+   "accuracy": 0.8548913043478261,
+   "auroc": 0.9177785748445719,
+   "f1": 0.8711766511053918,
+   "precision": 0.8590213079137706,
+   "balanced_accuracy": 0.8513032042085126,
+   "mcc": 0.7062060411817178,
+   "n_evaluated": 184,
+   "features_selected_median": 6.0,
+   "feature_frequency": {
+    "age": 0.0,
+    "sex": 1.0,
+    "cp": 1.0,
+    "trestbps": 0.0,
+    "chol": 0.0,
+    "fbs": 1.0,
+    "restecg": 0.0,
+    "thalach": 0.0,
+    "exang": 1.0,
+    "oldpeak": 1.0,
+    "slope": 1.0
+   }
+  },
+  "C_smote": {
+   "accuracy": 0.8524456521739131,
+   "auroc": 0.9168220946915351,
+   "f1": 0.8687410658127088,
+   "precision": 0.8584232073239578,
+   "balanced_accuracy": 0.8490375418460069,
+   "mcc": 0.7017170564818719,
+   "n_evaluated": 184,
+   "features_selected_median": 6.0,
+   "feature_frequency": {
+    "age": 0.0,
+    "sex": 1.0,
+    "cp": 1.0,
+    "trestbps": 0.0,
+    "chol": 0.0,
+    "fbs": 1.0,
+    "restecg": 0.0,
+    "thalach": 0.0,
+    "exang": 1.0,
+    "oldpeak": 1.0,
+    "slope": 1.0
+   }
+  },
+  "K_ate": {
+   "accuracy": 0.8524456521739131,
+   "auroc": 0.9168220946915351,
+   "f1": 0.8687410658127088,
+   "precision": 0.8584232073239578,
+   "balanced_accuracy": 0.8490375418460069,
+   "mcc": 0.7017170564818719,
+   "n_evaluated": 184,
+   "features_selected_median": 6.0,
+   "feature_frequency": {
+    "age": 0.0,
+    "sex": 1.0,
+    "cp": 1.0,
+    "trestbps": 0.0,
+    "chol": 0.0,
+    "fbs": 1.0,
+    "restecg": 0.0,
+    "thalach": 0.0,
+    "exang": 1.0,
+    "oldpeak": 1.0,
+    "slope": 1.0
+   }
+  },
+  "K_smote": {
+   "accuracy": 0.8548913043478261,
+   "auroc": 0.9177785748445719,
+   "f1": 0.8711766511053918,
+   "precision": 0.8590213079137706,
+   "balanced_accuracy": 0.8513032042085126,
+   "mcc": 0.7062060411817178,
+   "n_evaluated": 184,
+   "features_selected_median": 6.0,
+   "feature_frequency": {
+    "age": 0.0,
+    "sex": 1.0,
+    "cp": 1.0,
+    "trestbps": 0.0,
+    "chol": 0.0,
+    "fbs": 1.0,
+    "restecg": 0.0,
+    "thalach": 0.0,
+    "exang": 1.0,
+    "oldpeak": 1.0,
+    "slope": 1.0
+   }
+  },
+  "D": {
+   "accuracy": 0.8491847826086956,
+   "auroc": 0.9105272596843615,
+   "f1": 0.8654011978000196,
+   "precision": 0.8577007372704275,
+   "balanced_accuracy": 0.8460963653754184,
+   "mcc": 0.6953611210625935,
+   "n_evaluated": 184
+  },
+  "A0": {
+   "accuracy": 0.883495145631068,
+   "auroc": 0.944086956521739,
+   "f1": 0.9042553191489362,
+   "precision": 0.8854166666666666,
+   "balanced_accuracy": 0.8739565217391304,
+   "mcc": 0.7567831958114909,
+   "n_evaluated": 309
+  },
+  "A0_s": {
+   "accuracy": 0.8872549019607843,
+   "auroc": 0.9357458669742407,
+   "f1": 0.8878048780487805,
+   "precision": 0.883495145631068,
+   "balanced_accuracy": 0.8872549019607843,
+   "mcc": 0.7745470283372257,
+   "n_evaluated": 204
+  }
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "delta_A_minus_B": {
+  "accuracy": 0.0024456521739130155,
+  "auroc": 0.0009564801530368428
+ },
+ "ci_A_vs_B": {
+  "accuracy": [
+   0.0024456521739130432,
+   -0.01630434782608703,
+   0.02717391304347827
+  ],
+  "auroc": [
+   0.0009564801530368428,
+   -0.006731039325842564,
+   0.011720880527170557
+  ],
+  "f1": [
+   0.002435585292682918,
+   -0.016556712760371094,
+   0.02279553877667551
+  ]
+ },
+ "interaction_accuracy": 0.0
+}
