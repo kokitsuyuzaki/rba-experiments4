@@ -69,7 +69,9 @@ def main():
     if not chosen:
         print("no case studies available yet"); return
     n = len(chosen)
-    fig, axs = plt.subplots((n + 1) // 2, 2, figsize=(7.2, 1.7 * ((n + 1) // 2) + 0.6), squeeze=False)
+    rows = (n + 1) // 2
+    fig, axs = plt.subplots(rows, 2, figsize=(7.2, 1.8 * rows + 1.0), squeeze=False,
+                            layout=None)   # the legend needs reserved space, which constrained layout will not give
     for ax, (label, sid) in zip(axs.ravel(), chosen.items()):
         L = ladder(sid, perf, abl)
         if L.empty:
@@ -89,9 +91,8 @@ def main():
                         plt.Line2D([], [], marker="o", ls="", color=PALETTE["drop"], label="only this step corrected"),
                         plt.Line2D([], [], marker="o", ls="", color=PALETTE["gain"], label="only this step leaks"),
                         plt.Line2D([], [], marker="o", ls="", color=PALETTE["corrected"], label="leakage-free")],
-               loc="lower center", ncols=4, frameon=False, fontsize=7,
-               bbox_to_anchor=(0.5, -0.02))
-    fig.subplots_adjust(bottom=0.1)
+               loc="lower center", ncols=4, frameon=False, fontsize=7)
+    fig.tight_layout(rect=(0, 0.055, 1, 1))
     print(save(fig, FIG / "fig6"))
 
 
