@@ -51,7 +51,7 @@ leakage:
       text: >-
         The corelation between PRGs and the lncRNAs was identified using Pearson's correlation analysis while
         keeping |Pearson R| > 0.4 and P < 0.001. We conducted a differential expression analysis of PR-lncRNAs
-        using the P < 0.05 and |log2FC| >= 1 criterion.
+        using the P < 0.05 and |log2FC| ≥ 1 criterion.
   paths:
     L1: >-
       the univariate Cox screen that cut 209 differentially expressed PR-lncRNAs down to 71 candidates used the
@@ -150,3 +150,38 @@ reproduction:
     the exact split cannot be rerun; there are no synthetic samples and no separate evaluation set, so the
     paper's order of operations on the same cohort with the same split scheme is condition A itself. The verdict
     below therefore compares A with P.
+  verdict: reproduced
+  verdict_note: >-
+    Primary target, the testing-set 1-year AUC published as 0.735: condition A averages 0.677 over 20 random 7:3
+    splits. The 5.8 pp gap alone would be "partial", but the published value lies inside the 2.5-97.5 percentile
+    range of A across the splits, [0.618, 0.777], which section 7 of the plan accepts as reproduced; the paper
+    reports one random split and gives no seed, so that range is the reference. The other two horizons do not
+    reproduce: published 3-year 0.763 against A's 0.626, a 13.7 pp gap outside A's range [0.527, 0.698], and
+    5-year 0.714 against 0.600, 11.4 pp, outside [0.473, 0.668]. Nothing was tuned.
+  verdict_published_model: >-
+    Separately from the pipeline, the paper's own published formula (HPN-AS1 -0.49, MED8-AS1 0.83, MKLN1-AS 0.96,
+    SREBF2-AS1 0.27, ZNF232-AS1 0.08) scored on all 344 patients of this matrix gives a c-index of 0.704 against
+    the published 0.707, and 1-, 3- and 5-year AUCs of 0.745, 0.712 and 0.713 against the published entire-set
+    0.760, 0.726 and 0.683. The signature therefore validates on an independently rebuilt matrix even though
+    refitting the selection cascade does not recover it.
+  known_gap: >-
+    Refitting the three screens on all 344 patients keeps 379 differentially expressed lncRNAs of 6,386, 166
+    after the co-expression filter and 72 at univariate Cox P < 0.05 (the paper: 307 PR-lncRNAs of 4,668, 209
+    differentially expressed, 71 univariate Cox), and the LASSO plus AIC reduction then returns four lncRNAs
+    (AP003469.2, AC009779.2, AL049840.5, AL117336.2), none of the paper's five. Four of the five fail the
+    differential-expression filter; only ZNF232-AS1 passes all three screens, and the LASSO does not pick it.
+    The cause is the unreconstructable 4,668-lncRNA starting matrix, not a step of the modelling.
+  conclusion: Inconclusive
+  conclusion_note: >-
+    A - B on the primary metric is -0.60 pp, 95% paired bootstrap [-16.3, +20.2] pp (c-index -0.87 pp
+    [-13.0, +10.4]). The point estimate is below the 2 pp "no change" threshold of section 8 and has the sign
+    that says the corrected pipeline scores slightly higher, but the interval is 36 pp wide and contains zero, so
+    by section 9 the conclusion is Inconclusive. Per-step: A - C_de = -0.53 pp [-12.9, +11.6], A - C_coexp =
+    +0.08 pp [-15.8, +15.2], A - C_ucox = +0.08 pp [-8.8, +10.5]; the total spread over the eight conditions is
+    1.8 pp on the 1-year AUC against a 5.2 pp standard deviation across the 20 splits of condition A alone. A
+    time-dependent AUC on 104 testing patients with about 20 first-year deaths cannot resolve an effect of this
+    size.
+  reason_code: LEAK_UNCERTAIN
+  reason_code_scope: >-
+    The leak classification itself is E1 from the paper's own text; LEAK_UNCERTAIN records only that the measured
+    effect of the leak cannot be distinguished from zero at this sample size, not any doubt about the leak paths.

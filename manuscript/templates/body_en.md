@@ -121,6 +121,33 @@ of features kept by the selection step, and the number of coexisting leakage pat
 rebuilt, the associations are not yet estimated; the plan fixes a minimum of ten papers per association and the
 panels state the count rather than showing a correlation that the data cannot support.
 
+### Decompositions, and the cases with no corrected analysis
+
+Placing a held-out sample in a space built from the training samples is part of a decomposition method, not an
+afterthought, and we state the extension used for each: fixed centring, scaling and directions for principal
+components; a fixed basis and non-negative least squares for non-negative factorisation; fixed non-sample
+factors and core, with least squares on the sample-mode unfolding, for canonical polyadic and Tucker
+decompositions. Each implementation was checked by confirming that it returns the training samples' own
+coordinates when applied to the training rows.
+
+One audited analysis admits no such extension. Its tensor is indexed by genomic interval, measurement group,
+tissue and replicate, with no sample mode: what the classifier predicts is the pair of index values that
+locates a cell in the array. A held-out cell's feature is a product of entries of the mode factors selected by
+its own class, so choosing the entry is knowing the label, and removing the cell breaks the array's
+rectangularity. Because the tissue mode has two levels, its factor is a two-by-two orthogonal matrix with one
+positive and one negative entry, while the leading factors of the other modes are single-signed; the sign of
+the discriminant feature is therefore the tissue label by construction. This holds on tensors of the same shape
+filled with noise, and is visible in the paper's own published tables, whose leave-one-out errors lie entirely
+in the measurement-group direction and are exactly invariant under exchanging the two tissues. We report this
+as a structural result rather than substituting a different method, and it is excluded from the quantitative
+summary above.
+
+A second case runs the other way. In a multi-site neuroimaging benchmark, harmonisation fitted across all sites
+before the split is stated by the authors themselves as a limitation, and correcting it raises accuracy rather
+than lowering it: the scanning site alone predicts diagnosis at 0.72 in that cohort, so the more completely the
+site effect is removed, the lower the achievable accuracy. Here the leak is conservative, and a reader who
+assumed that every correction lowers a number would have drawn the wrong conclusion.
+
 ### Whether the conclusions survive
 
 <!-- FIGURE 5 -->

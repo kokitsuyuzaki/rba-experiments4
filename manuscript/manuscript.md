@@ -13,15 +13,15 @@ tensor factorisation, synthetic over-sampling — are often fitted on an entire 
 so that every held-out sample has already shaped the features and the coordinate system in which it is later
 predicted. How far this moves the numbers in the published life-science literature is not known. We searched the
 open full text of 18,509 papers, read 17,329 of them by machine, triaged 280 by hand and
-rebuilt 15 benchmarks from their own deposited data, comparing the authors' order of operations with
+rebuilt 18 benchmarks from their own deposited data, comparing the authors' order of operations with
 an otherwise identical analysis in which every fitted step is confined to the training part of each outer fold.
 The two runs share samples, folds, seeds, algorithms, hyperparameter grids, search budgets and metrics, so the
 difference between them is attributable to the order alone, and single-step conditions separate the contribution
 of each step. Across the papers rebuilt so far the correction moves the headline accuracy-type result by a median
-of 0.0 points (interquartile range -0.4 to 1.6) and the area under the ROC
-curve by a median of 1.3 points (-0.0 to 6.6), with the largest single change
-19.0 points; 62% of papers move by less than two points and
-31% by more. The effect is therefore neither universal nor negligible, and its size is a
+of 0.0 points (interquartile range 0.0 to 1.5) and the area under the ROC
+curve by a median of 0.6 points (0.2 to 2.3), with the largest single change
+19.0 points; 69% of papers move by less than two points and
+25% by more. The effect is therefore neither universal nor negligible, and its size is a
 property of the individual analysis rather than of the leakage path alone. This is an interim report: the audit
 continues, and every number here is regenerated from the deposited tables.
 
@@ -79,7 +79,7 @@ Table S9).
 In particular, a large group of papers report every performance figure on the same samples used to
 select the features, with no split at all, so there is no out-of-sample estimate to correct.
 
-58 papers are in the ledger with their evidence recorded, and 15 have been rebuilt and
+58 papers are in the ledger with their evidence recorded, and 18 have been rebuilt and
 evaluated end to end, spanning 18 fields. Availability decided which papers reached this stage, and the
 set is therefore purposive: it supports statements about how much the numbers move in the analyses we could
 rebuild, and not an estimate of how common leakage is in the literature.
@@ -91,21 +91,21 @@ rebuild, and not an estimate of how common leakage is in the literature.
 Figure 2 shows every rebuilt paper as a pair: the value under the authors' order of operations and the value when
 the same analysis confines each fitted step to the training folds. Differences are reported so that a positive
 value means the corrected run performed worse, and metric families are never pooled. For accuracy-type metrics the
-median difference is 0.0 points over 8 papers (interquartile range -0.4 to
-1.6, largest 19.0); for the area under the ROC curve it is 1.3 points
-over 4 papers (-0.0 to 6.6, largest 19.6).
+median difference is 0.0 points over 9 papers (interquartile range 0.0 to
+1.5, largest 19.0); for the area under the ROC curve it is 0.6 points
+over 5 papers (0.2 to 2.3, largest 19.6).
 
-Pooling only the direction of the change, 31% of papers fell by more than two points,
-62% stayed within two points and 8% improved by more than two points.
-Widening the band to five points leaves 15% dropped and 85% unchanged;
-narrowing it to one point leaves 38% dropped and 46% unchanged. The
+Pooling only the direction of the change, 25% of papers fell by more than two points,
+69% stayed within two points and 6% improved by more than two points.
+Widening the band to five points leaves 12% dropped and 88% unchanged;
+narrowing it to one point leaves 31% dropped and 56% unchanged. The
 distribution is strongly right-skewed: most corrections change little, and a minority change a great deal.
 
 ### Which step is responsible
 
 <!-- FIGURE 3 -->
 
-844 single-step conditions across 19 distinct steps separate the contribution of
+916 single-step conditions across 21 distinct steps separate the contribution of
 each fitted step from their joint effect (Figure 3). Steps are grouped by what they are allowed to see. The
 largest single-step effects come from batch correction and from scaling or normalisation fitted across the whole
 cohort, not only from supervised feature selection, which is the path the methodological literature emphasises.
@@ -117,9 +117,36 @@ the joint difference rather than summed.
 <!-- FIGURE 4 -->
 
 Figure 4 relates each paper's difference to the number of samples, the number of features per sample, the fraction
-of features kept by the selection step, and the number of coexisting leakage paths. With 13 papers
+of features kept by the selection step, and the number of coexisting leakage paths. With 16 papers
 rebuilt, the associations are not yet estimated; the plan fixes a minimum of ten papers per association and the
 panels state the count rather than showing a correlation that the data cannot support.
+
+### Decompositions, and the cases with no corrected analysis
+
+Placing a held-out sample in a space built from the training samples is part of a decomposition method, not an
+afterthought, and we state the extension used for each: fixed centring, scaling and directions for principal
+components; a fixed basis and non-negative least squares for non-negative factorisation; fixed non-sample
+factors and core, with least squares on the sample-mode unfolding, for canonical polyadic and Tucker
+decompositions. Each implementation was checked by confirming that it returns the training samples' own
+coordinates when applied to the training rows.
+
+One audited analysis admits no such extension. Its tensor is indexed by genomic interval, measurement group,
+tissue and replicate, with no sample mode: what the classifier predicts is the pair of index values that
+locates a cell in the array. A held-out cell's feature is a product of entries of the mode factors selected by
+its own class, so choosing the entry is knowing the label, and removing the cell breaks the array's
+rectangularity. Because the tissue mode has two levels, its factor is a two-by-two orthogonal matrix with one
+positive and one negative entry, while the leading factors of the other modes are single-signed; the sign of
+the discriminant feature is therefore the tissue label by construction. This holds on tensors of the same shape
+filled with noise, and is visible in the paper's own published tables, whose leave-one-out errors lie entirely
+in the measurement-group direction and are exactly invariant under exchanging the two tissues. We report this
+as a structural result rather than substituting a different method, and it is excluded from the quantitative
+summary above.
+
+A second case runs the other way. In a multi-site neuroimaging benchmark, harmonisation fitted across all sites
+before the split is stated by the authors themselves as a limitation, and correcting it raises accuracy rather
+than lowering it: the scanning site alone predicts diagnosis at 0.72 in that cohort, so the more completely the
+site effect is removed, the lower the achievable accuracy. Here the leak is conservative, and a reader who
+assumed that every correction lowers a number would have drawn the wrong conclusion.
 
 ### Whether the conclusions survive
 

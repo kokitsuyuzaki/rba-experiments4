@@ -9,38 +9,79 @@ field: metabolomics
 data:
   accession: "ST001849;ST001853"
   source: "https://www.metabolomicsworkbench.org/rest/study/study_id/ST001849/mwtab/txt"
-  files: "ST001849_mwtab.txt (9,905,077 bytes) and ST001853_mwtab.txt from the Metabolomics Workbench REST API"
+  files: "ST001849_mwtab.txt (9,905,077 bytes) and ST001853_mwtab.txt from the Metabolomics Workbench REST API; the pre-ComBat peak areas of batches 1-8 from the authors' released repository, data/old/QTof-B1-8_pHILIC_HSS_pos-neg_forMPP.csv"
   n_samples: 263
-  n_features: ""
-  target: "COVID-19 severity (WHO ordinal scale) at day 0"
+  n_features: 707
+  target: "ICU admission during disease progression (severe) versus no ICU admission (non-severe), among SARS-CoV-2-positive patients at study entry (d0)"
   download_ok: "yes"
   download_bytes: 10020021
+  verified:
+    - "707 metabolites = 105 HILIC+ + 130 HILIC- (235 polar) + 314 RP+ + 158 RP- (472 lipid), the paper's counts"
+    - "700 plasma samples; 322 at d0; 263 d0 SARS-CoV-2-positive patients, 123 severe and 140 non-severe, the counts of Figure 1A"
+    - "163 of those patients in batches 1-6 and 100 in batches 7-9, the paper's training and test sizes"
+    - "samples with the factor 'Admitted to the ICU:None' (20 of the 263) are treated as non-severe; this is what makes 140"
+  raw_missing:
+    reason_code: RAW_MISSING
+    scope: "the nine-batch cohort only"
+    evidence: "in the deposited matrix the spread of the nine per-batch metabolite means is 0.018 in log2 units against a within-batch spread of 1.015, i.e. the batch effect is already removed; the authors' normalise notebook writes 2^ComBat(log2(imputed)) to a file named *_normalized.csv and the deposit carries those values"
 code:
   url: "https://github.com/e-stan/covid_19_analysis"
-  note: "public analysis repository"
+  note: "default branch is master; the main.zip archive URL 404s. Clone in /data/rba4/src/N0252/. src/combat.py is the standard python port of sva::ComBat (parametric, no covariates), which rba4.steps.ComBat reproduces to 1e-3 on the authors' own pre/post pair."
 leakage:
   classes: [L2]
   evidence_level: E1
   quotes:
     - section: "STAR Methods > Method details > Machine learning"
       text: "Training and tests sets were treated independently except for batch normalization, which was carried out for all patients (including samples collected after d0 and COV- samples) together."
+    - section: "STAR Methods > Method details > Machine learning"
+      text: "d0 COV+ patient samples within batches 1-6 made up the training set and d0 COV+ patient samples from batches 7 through 9 made up the test set."
+  quotes_code:
+    - file: "notebooks/covid_19_vent_prediction_qTOF_id_features_normalize_data.ipynb"
+      text: "d_whole_norm = combat.combat(pd.DataFrame(d_whole_imput.transpose()),batchInfo).transpose().to_numpy()"
+      note: "followed by data[areaCols] = np.power(2,d_whole_norm.transpose()); data.to_csv(datafilename.replace('.csv','_normalized.csv'))"
   paths:
-    L2: "the ComBat batch correction is fitted across all nine LC/MS batches at once, and the train/test split is by batch, so the test batches 7-9 shape the correction applied to the training batches 1-6"
+    L2: "the ComBat location and scale parameters are estimated from all nine LC/MS batches at once, and the train/test split is by batch, so the held-out batches 7-9 shape the correction applied to the training batches 1-6 and vice versa"
   not_leakage:
-    - "every other preprocessing step is stated to have been applied to training and test sets independently"
+    - "the correlation-based feature selection and the model are stated, and shown in the released code, to use the training set only"
+    - "per-feature minimum imputation and the log2 transform act within one column and one sample respectively"
 pipeline:
-  preprocessing: "ComBat batch normalisation fitted across all nine LC/MS batches, held-out batches included, before the batch-wise train/test split"
-  feature_selection: "elastic-net predictor selection on the training batches"
+  preprocessing: "per-metabolite minimum imputation, log2, then ComBat batch normalisation fitted across all nine LC/MS batches (research, QC and blank samples together), before the batch-wise train/test split"
+  feature_selection: "top 33 percent of metabolites by absolute Pearson correlation with severity, fitted on the training set"
   dimension_reduction: "none"
-  model: "elastic net"
-  cv: "holdout (batches 1-6 train, 7-9 test)"
+  model: "ElasticNet linear regression, alpha = 10.0, rho (l1_ratio) = 0.0"
+  cv: "holdout by batch (1-6 train, 7-9 test); 20-fold CV on the training set was used only for model and hyperparameter selection"
 primary:
-  task: "COVID-19 severity at day 0"
-  model: "elastic net"
-  metric: "AUC"
+  task: "ICU admission (severe COVID-19) from the d0 plasma metabolome of SARS-CoV-2-positive patients"
+  model: "ElasticNet"
+  metric: "auroc"
   published_value: 0.72
-  published_claim: "AUC of 0.72 on the test set"
+  published_claim: "On the test set, we saw strong predictive performance (AUC = 0.72) that outperformed a simple model that only uses BMI and age to predict disease severity"
   claim_type: metric_value
+  cv_type: holdout
+  baseline: "age and BMI (condition D)"
 reproduction:
-  fidelity: ""
-  note: "not yet reproduced; triage only"
+  fidelity: F1
+  note: "A0 uses the authors' own code path, their hyperparameters and the deposited matrix, which is the file their modelling notebook reads; A/B use their released pre-ComBat table for batches 1-8. The only assumption is that 'Admitted to the ICU:None' means non-severe, which reproduces the paper's 140/123 split exactly."
+  a0_value: 0.7242
+  a0_metric: auroc
+  a0_detail: "test AUC on the published batch 1-6 / 7-9 split, 163 train and 100 test patients, 233 selected metabolites"
+  verdict: reproduced
+  verdict_rule: "plan section 7: |0.7242 - 0.72| = 0.004, well inside 5 pp"
+  cohort_for_A_B: "227 d0 COV+ patients of batches 1-8 (104 severe), the sub-cohort for which the pre-ComBat matrix is public; batch 9 and its 36 patients are excluded"
+  conditions:
+    A: 0.7184
+    B: 0.7407
+    B_self: 0.7096
+    C_combat: 0.7407
+    K_combat: 0.7184
+    D: 0.6617
+  delta_A_minus_B: -0.0223
+  delta_A_minus_B_ci: [-0.0684, 0.0332]
+  delta_A_minus_B_self: 0.0088
+  delta_A_minus_B_self_ci: [-0.0011, 0.0207]
+  unseen_batch_rule: "both reported: B leaves a wholly held-out batch unharmonised (gamma = 0, delta = 1, the identity map, the only option for a single new sample); B_self estimates that batch's parameters from the study's own never-evaluated samples in it (QC, COV- controls, longitudinal draws), using no label and no evaluated held-out row"
+  interaction: "not applicable: one leaking stage, so C_combat = B and K_combat = A"
+  seeds: 20
+  outer_cv_for_A_B: "GroupKFold over the 8 batches, k = 4, so each fold holds out two whole batches"
+  conclusion: Maintained
+  conclusion_rule: "plan section 9: A0 reproduced; |Delta| 2.2 pp (favourable direction) is below 5 pp; the Delta interval is 10 pp wide; the model stays above the age/BMI baseline in every condition"

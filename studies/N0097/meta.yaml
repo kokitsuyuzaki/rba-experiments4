@@ -66,6 +66,7 @@ primary:
     good versus poor response to pegylated interferon and ribavirin in the 28 African-American
     patients of GSE7123
   model: chained C4.5 time-dependent diagnostic model
+  dataset: GSE7123 AA patients
   metric: accuracy
   published_value: 0.857
   published_claim: "The model could correctly predict all Caucasian American patients' treatment effects at very early time point. The prediction accuracy of African-American patients achieved 85.7%."

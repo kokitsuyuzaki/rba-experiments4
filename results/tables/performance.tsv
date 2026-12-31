@@ -183,9 +183,9 @@ N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble 
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	precision	accuracy	0.859021	0.858423	0.0005981	20	0
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	sensitivity	accuracy	0.884314	0.880392	0.0039216	20	0
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	specificity	accuracy	0.818293	0.817683	0.0006097	20	0
-N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	accuracy	accuracy	0.659692	0.677533	-0.0178414	20	1
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	accuracy	accuracy	0.659692	0.677533	-0.0178414	20	0
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	auprc	auroc	0.692962	0.721441	-0.0284791	20	0
-N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	auroc	auroc	0.718398	0.740705	-0.0223071	20	0
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	auroc	auroc	0.718398	0.740705	-0.0223071	20	1
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	balanced_accuracy	accuracy	0.653188	0.677857	-0.0246696	20	0
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	f1	accuracy	0.607662	0.659673	-0.052011	20	0
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	f1_macro	accuracy	0.653555	0.675971	-0.0224159	20	0
@@ -259,6 +259,18 @@ P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperpa
 P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperparameters)	r2	correlation	0.70332	0.699273	0.0040468	5	0
 P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperparameters)	rmse	error	0.788491	0.793804	0.0053126	5	1
 P0503	EQI 2006-2010 + Dhana 2023 county AD prevalence	XGBoost (published hyperparameters)	spearman	correlation	0.825508	0.824686	0.0008222	5	0
+P0783	class1	random forest (class 1 features)	accuracy	accuracy	0.898021	0.894947	0.003074	3	0
+P0783	class1	random forest (class 1 features)	auprc	auroc	0.242958	0.237194	0.00576467	3	0
+P0783	class1	random forest (class 1 features)	auroc	auroc	0.760287	0.754487	0.00579967	3	1
+P0783	class1	random forest (class 1 features)	balanced_accuracy	accuracy	0.550187	0.550888	-0.000701333	3	0
+P0783	class1	random forest (class 1 features)	brier	error	0.0807878	0.0826369	0.00184903	3	0
+P0783	class1	random forest (class 1 features)	f1	accuracy	0.182498	0.184461	-0.00196267	3	0
+P0783	class1	random forest (class 1 features)	f1_macro	accuracy	0.564055	0.564159	-0.000103667	3	0
+P0783	class1	random forest (class 1 features)	logloss	error	0.356033	0.382285	0.0262513	3	0
+P0783	class1	random forest (class 1 features)	mcc	accuracy	0.16212	0.154802	0.00731767	3	0
+P0783	class1	random forest (class 1 features)	precision	accuracy	0.345781	0.318141	0.02764	3	0
+P0783	class1	random forest (class 1 features)	sensitivity	accuracy	0.124705	0.130024	-0.005319	3	0
+P0783	class1	random forest (class 1 features)	specificity	accuracy	0.975669	0.971753	0.00391633	3	0
 P0798	deposited_409bit	RandomForestClassifier(random_state=42) on the deposited PubChem matrix	accuracy	accuracy	0.970043	0.928872	0.0411709	20	0
 P0798	deposited_409bit	RandomForestClassifier(random_state=42) on the deposited PubChem matrix	auprc	auroc	0.999248	0.983744	0.0155044	20	0
 P0798	deposited_409bit	RandomForestClassifier(random_state=42) on the deposited PubChem matrix	auroc	auroc	0.99667	0.936229	0.0604411	20	0

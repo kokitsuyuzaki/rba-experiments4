@@ -121,3 +121,59 @@ reproduction:
     set is the 140 non-identifier EPA columns minus cat_RUCC and DEMO2008 (which gives exactly the 138 the
     paper reports), the outcome is the point estimate of the AD table's "Prevalence, % (95%CI)" column, and the
     county crosswalk is the one described under data.cohort_note.
+  a0_value: 0.7849
+  a0_note: >-
+    The 40-candidate RandomizedSearchCV(random_state=42) on the whole matrix chose the published
+    hyperparameter vector exactly, all nine values, and the elimination kept 15 features of which 12 are the
+    paper's 15; so the reconstruction tracks the released procedure closely. RMSE 0.7849 +/- 0.0489 and
+    R2 0.7044 +/- 0.0219 (mean +/- sd over the five folds, as the paper reports them).
+  verdict: partial
+  verdict_note: >-
+    |0.7849 - 0.89| / 0.89 = 11.8 percent, above the 10 percent band for an error metric and inside the 20
+    percent band. The reproduction is better than the published value, not worse, so the gap cannot be an
+    effect of repairing the leak: A0 keeps the leak. It is not the one missing county, it is not the
+    pre-elimination figure (condition D, all 138 predictors, is better still at 0.749), and both figures imply
+    the same outcome variance, so it is not a different outcome column. The notebook in the repository was
+    last modified after submission and may not be the code that produced the published table. No setting was
+    adjusted to close the gap.
+results:
+  repetitions: 5
+  repetitions_note: >-
+    Twenty were planned. One repetition of condition B takes well over ten minutes on this shared machine, so
+    the plan's allowance to reduce to five was taken, identically for every condition and group. Recorded in
+    docs/amendments.md.
+  conditions:
+    A: {rmse: 0.7885, r2: 0.7033}
+    B: {rmse: 0.7939, r2: 0.6993}
+    D: {rmse: 0.7490, r2: 0.7323}
+    A_state: {rmse: 0.9448, r2: 0.5740}
+    B_state: {rmse: 1.0067, r2: 0.5164}
+  delta_primary: 0.0053
+  delta_primary_ci: [-0.0073, 0.0290]
+  delta_primary_note: >-
+    Delta = B - A in RMSE, from a sample-level paired bootstrap (1000 draws) on the out-of-fold predictions,
+    folds shared between A and B. 0.7 percent of the error, interval covering zero.
+  no_change: true
+  conclusion_verdict: Maintained
+  conclusion_note: >-
+    The performance claim survives the repair, at a level 12 percent better than the one published. Condition
+    D explains why the leak is free: the elimination step does not help at all, so a selection that removes
+    signal cannot leak much of it either, and with n = 3141 and five folds each training set is 80 percent of
+    the data, so the all-data ranking and the in-fold ranking are nearly the same ranking.
+  spatial_delta: 0.0618
+  spatial_delta_ci: [0.0374, 0.0868]
+  spatial_note: >-
+    Under GroupKFold on state the same leak costs 6.5 percent of the error with an interval clear of zero, ten
+    times its effect under random county folds, and the spatial split by itself costs a fifth of the error
+    (0.789 to 0.945 RMSE, R2 0.70 to 0.57). Reported apart from the A/B contrast: holding out whole states is
+    a different question, not a repair of the paper's procedure.
+  selection_stability:
+    mean_jaccard_all_rows: 0.906
+    mean_jaccard_in_fold_random: 0.782
+    mean_jaccard_in_fold_state: 0.582
+    note: >-
+      What the repair moves is not the error but the driver list, which is the paper's substantive output. The
+      socio-economic and precipitation-chemistry core survives every honest fold; coal mines (18/25),
+      recreational establishments (21/25) and benzo[a]pyrene (22/25) do not, and herbicide application, which
+      is not among the paper's 15, enters 13/25. Under state-held-out folds calcium falls to 14/25.
+  secondary_reason_codes: [COMPUTE]

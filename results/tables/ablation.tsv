@@ -499,6 +499,30 @@ N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	sensit
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	sensitivity	K_combat	0.575481	0	-0.10625
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	specificity	C_combat	0.673984	0.0569103	0
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	specificity	K_combat	0.730894	0	0.0569103
+P0783	class1	random forest (class 1 features)	accuracy	C_relief	0.898021	0	0.003074
+P0783	class1	random forest (class 1 features)	accuracy	C_tuning	0.894354	0.003667	-0.000593
+P0783	class1	random forest (class 1 features)	auprc	C_relief	0.242958	0	0.00576467
+P0783	class1	random forest (class 1 features)	auprc	C_tuning	0.240516	0.002442	0.00332267
+P0783	class1	random forest (class 1 features)	auroc	C_relief	0.760287	0	0.00579967
+P0783	class1	random forest (class 1 features)	auroc	C_tuning	0.759173	0.00111433	0.00468533
+P0783	class1	random forest (class 1 features)	balanced_accuracy	C_relief	0.550187	0	-0.000701333
+P0783	class1	random forest (class 1 features)	balanced_accuracy	C_tuning	0.552954	-0.002767	0.00206567
+P0783	class1	random forest (class 1 features)	brier	C_relief	0.0807878	0	0.00184903
+P0783	class1	random forest (class 1 features)	brier	C_tuning	0.0823052	0.0015174	0.000331633
+P0783	class1	random forest (class 1 features)	f1	C_relief	0.182498	0	-0.00196267
+P0783	class1	random forest (class 1 features)	f1	C_tuning	0.1898	-0.00730167	0.005339
+P0783	class1	random forest (class 1 features)	f1_macro	C_relief	0.564055	0	-0.000103667
+P0783	class1	random forest (class 1 features)	f1_macro	C_tuning	0.566646	-0.00259067	0.002487
+P0783	class1	random forest (class 1 features)	logloss	C_relief	0.356033	0	0.0262513
+P0783	class1	random forest (class 1 features)	logloss	C_tuning	0.376116	0.020083	0.00616833
+P0783	class1	random forest (class 1 features)	mcc	C_relief	0.16212	0	0.00731767
+P0783	class1	random forest (class 1 features)	mcc	C_tuning	0.158137	0.003983	0.00333467
+P0783	class1	random forest (class 1 features)	precision	C_relief	0.345781	0	0.02764
+P0783	class1	random forest (class 1 features)	precision	C_tuning	0.318449	0.0273323	0.000307667
+P0783	class1	random forest (class 1 features)	sensitivity	C_relief	0.124705	0	-0.005319
+P0783	class1	random forest (class 1 features)	sensitivity	C_tuning	0.135343	-0.010638	0.005319
+P0783	class1	random forest (class 1 features)	specificity	C_relief	0.975669	0	0.00391633
+P0783	class1	random forest (class 1 features)	specificity	C_tuning	0.970566	0.00510333	-0.001187
 P0798	deposited_409bit	RandomForestClassifier(random_state=42) on the deposited PubChem matrix	accuracy	C_over	0.929492	0.0405514	0.00061945
 P0798	deposited_409bit	RandomForestClassifier(random_state=42) on the deposited PubChem matrix	accuracy	C_var	0.969548	0.00049555	0.0406753
 P0798	deposited_409bit	RandomForestClassifier(random_state=42) on the deposited PubChem matrix	accuracy	K_over	0.969548	0.00049555	0.0406753
