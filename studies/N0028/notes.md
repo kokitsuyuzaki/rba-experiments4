@@ -56,6 +56,27 @@ The whole effect is the supervised gene selection. Correcting it alone reproduce
 it alone outside the fold reproduces A to within 0.6 pp; the two unsupervised steps, quantile normalisation and
 ComBat, move the AUROC by less than half a point in either direction. There is essentially no interaction.
 
+Sample-level paired bootstrap, 1000 draws over the 20 repetitions:
+
+| comparison | AUROC difference | 95 % interval |
+|---|---|---|
+| A − B | +19.56 pp | +3.57 to +41.25 |
+| A − C_qnorm | −0.02 pp | −0.43 to +0.42 |
+| A − C_combat | −0.36 pp | −8.19 to +10.42 |
+| A − C_select | +19.52 pp | +3.51 to +43.70 |
+| K_qnorm − B | −0.06 pp | −3.03 to +1.75 |
+| K_combat − B | +0.21 pp | −11.97 to +11.43 |
+| K_select − B | +20.13 pp | +3.80 to +42.74 |
+
+The A−B interval excludes zero but is 38 pp wide: with 31 held-out samples per repetition, and 14 cases among
+them, a single AUROC estimate is coarse. The interaction term, (A−B) − (A−C_qnorm) − (A−C_combat) − (A−C_select),
+is +0.42 pp, so the three steps are effectively additive and the selection is all of it.
+
+A second symptom of the same problem: the 31 genes chosen on all 153 samples are reproduced exactly by every
+condition in which the selection stays outside the fold (Jaccard 1.0 for A and C_qnorm), while under condition B
+the per-fold selections overlap that reference set at a Jaccard of only 0.39. The published 18-gene signature is
+not a stable property of this cohort; it is a property of this cohort's particular 153 samples.
+
 ## Reading
 The published internal-validation AUROC of 0.83 is reproducible, but it is a figure that the held-out samples
 helped produce. An honest 0.8:0.2 evaluation of the same cascade on the same cohort gives an AUROC around 0.67 —

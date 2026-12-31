@@ -29,7 +29,8 @@ SEEDS = range(int(os.environ.get("P0040_SEEDS", 5)))    # 5 rather than 20 repet
 K = int(os.environ.get("P0040_K", 10))                     # "Each method is evaluated under a 10 fold cross validation design"
 FDR = 0.06                 # "the 6% FDR Elastic Net model was selected as the final modeling strategy"
 GRID = [0.01, 0.02, 0.03, 0.04, 0.05, 0.06]
-NJOBS = 16                 # the machine is shared with other work; the gene screen is chunked to bound memory
+INNER = int(os.environ.get("P0040_INNER", 3))              # inner folds for the honest FDR choice
+NJOBS = int(os.environ.get("P0040_JOBS", 10))               # one worker per outer fold; the machine is shared
 
 PRIMARY = "canonical_noamp"   # the covariate set closest to the paper's Model 1B; its predictions are
                              # written to results/predictions/P0040.tsv.gz, the path the study contract checks
@@ -60,6 +61,7 @@ def build(cov, fdr=FDR, grid=False):
              CoxnetCV(l1_ratio=0.5), scorer=scorer)
     if grid:
         p.grid = {"screen__fdr": GRID}
+        p.inner = INNER            # the paper has no inner loop at all, so any value here is an assumption
     return p
 
 

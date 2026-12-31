@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Assemble the manuscript from the drafted prose and the aggregated tables.
+
+Every number in the text comes from this script, never from a figure read by eye or a value typed by hand.
+The values are also written to manuscript/numbers.json so that check_numbers.py can confirm the English
+manuscript, the Japanese manuscript and the built documents all carry the same ones.
+"""
+import json, re
+from pathlib import Path
+import numpy as np, pandas as pd
+
+R = Path(__file__).resolve().parents[2]
+T = R / "results/tables"
+M = R / "manuscript"
+
+
+def tsv(name, **kw):
+    f = T / name
+    return pd.read_csv(f, sep="\t", **kw) if f.exists() else pd.DataFrame()
+
+
+def ints(x):
+    return f"{int(x):,}"
+
+
+def pp(x, d=1):
+    """A difference on a 0-1 metric, written in points."""
+    return f"{100 * float(x):.{d}f}"
+
+
+def collect() -> dict:
+    s = json.loads((T / "summary.json").read_text()) if (T / "summary.json").exists() else {}
+    search = tsv("../../literature/search_results.tsv".replace("../../", "")) if False else None
+    lit = R / "literature"
+    n_search = sum(1 for _ in open(lit / "search_results.tsv")) - 1
+    log = pd.read_csv(lit / "search_log.tsv", sep="\t")
+    n_fulltext = len(list((Path("/data/rba4/raw/fulltext")).glob("*.xml.gz")))
+    cand = pd.read_csv(lit / "candidates_priority.tsv", sep="\t", engine="python", on_bad_lines="skip")
+    triage = pd.concat([pd.read_csv(f, sep="\t", engine="python", on_bad_lines="skip")
+                        for f in sorted(lit.glob("triage_*.tsv"))], ignore_index=True)
+    st = tsv("studies.tsv")
+    prim = tsv("primary.tsv")
+    prim = prim[prim.is_primary == 1] if "is_primary" in prim else prim
+    fam = tsv("by_metric_family.tsv")
+    abl = tsv("ablation.tsv")
+
+    d = dict(
+        n_search=ints(n_search),
+        n_queries=ints(log.query_id.nunique()) if "query_id" in log else "",
+        n_hits=ints(log.hits.sum()) if "hits" in log else "",
+        n_fulltext=ints(n_fulltext),
+        n_screened_flagged=ints(len(cand)),
+        n_triaged=ints(len(triage)),
+        n_eligible=ints((triage.decision == "eligible").sum()) if "decision" in triage else "",
+        n_excluded=ints((triage.decision == "excluded").sum()) if "decision" in triage else "",
+        n_uncertain=ints((triage.decision == "uncertain").sum()) if "decision" in triage else "",
+        n_ledger=ints(len(st)),
+        n_reanalysed=ints(int(st.has_results.sum())) if "has_results" in st else "0",
+        n_fields=ints(st.field.nunique()) if "field" in st else "",
+        n_ablation_rows=ints(len(abl)),
+    )
+    if len(prim):
+        d["n_primary"] = ints(len(prim))
+        for _, r in fam.iterrows():
+            k = r.family
+            d[f"{k}_n"] = ints(r.n)
+            d[f"{k}_median"] = pp(r["median"])
+            d[f"{k}_q1"] = pp(r.q1)
+            d[f"{k}_q3"] = pp(r.q3)
+            d[f"{k}_max_drop"] = pp(r.max_drop)
+        for b in ("0.01", "0.02", "0.05"):
+            sh = s.get(f"share_at_{b}", {})
+            for key in ("dropped", "unchanged", "improved"):
+                d[f"share_{key}_{b.replace('.', '')}"] = f"{100 * sh.get(key, 0):.0f}"
+    if len(abl):
+        a = abl[abl.condition.str.startswith("C_")]
+        if len(a):
+            d["ablation_steps"] = ints(a.condition.nunique())
+    # the reason codes behind every paper that was looked at but not reanalysed
+    if "reason_code" in triage:
+        rc = triage.loc[triage.decision != "eligible", "reason_code"].fillna("").str.strip()
+        rc = rc[rc != ""].value_counts()
+        d["reasons"] = "; ".join(f"{k} {v}" for k, v in rc.head(8).items())
+        for k, v in rc.items():
+            d[f"reason_{k.lower()}"] = ints(v)
+    return d
+
+
+def render(template: Path, ctx: dict) -> str:
+    text = template.read_text()
+    missing = sorted(set(re.findall(r"\{\{(\w+)\}\}", text)) - set(ctx))
+    if missing:
+        raise SystemExit(f"{template.name}: no value for {missing}")
+    return re.sub(r"\{\{(\w+)\}\}", lambda m: str(ctx[m.group(1)]), text)
+
+
+def main():
+    ctx = collect()
+    # only values the manuscripts actually cite are recorded, so the consistency check has nothing spurious to find
+    used = set()
+    for t in sorted((M / "templates").glob("body_*.md")):
+        used |= set(re.findall(r"\{\{(\w+)\}\}", t.read_text()))
+    missing = sorted(used - set(ctx))
+    if missing:
+        raise SystemExit(f"no value for {missing}")
+    ctx_all, ctx = ctx, {k: v for k, v in ctx.items() if k in used}
+    (M / "numbers.json").write_text(json.dumps(ctx, indent=1, ensure_ascii=False) + "\n")
+    (M / "numbers_all.json").write_text(json.dumps(ctx_all, indent=1, ensure_ascii=False) + "\n")
+    def body_of(name):
+        t = (M / name).read_text()
+        return t.split("\n", 1)[1].strip() if t.lstrip().startswith("## ") else t
+
+    methods = {"body_en.md": body_of("methods_draft.md"), "body_ja.md": body_of("methods_draft_jp.md")}
+    for src, out in (("body_en.md", "manuscript.md"), ("body_ja.md", "manuscript_jp.md")):
+        t = M / "templates" / src
+        if not t.exists():
+            continue
+        text = render(t, ctx)
+        marker = "<!-- methods_draft.md is inserted here by the build -->"
+        if marker in text:
+            text = text.replace(marker, methods[src])
+        (M / out).write_text(text)
+        print(f"wrote {M / out}")
+    print(f"{len(ctx)} values in {M / 'numbers.json'}")
+
+
+main()

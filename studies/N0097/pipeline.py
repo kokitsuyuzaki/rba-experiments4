@@ -158,13 +158,16 @@ class C45Chain(BaseEstimator, ClassifierMixin):
     """One decision tree per time point on the cumulative marker set; a patient is "poor" as soon as
     any of the trees says so, which is the paper's treatable/nontreatable workflow.
 
-    pcut_mode="fixed": the published P-value cutoff. "inner": chosen by a leave-one-out cross-validation
-    among `grid` inside the rows it is fitted on (ties go to the more stringent cutoff).
+    pcut_mode="fixed": the published P-value cutoff. "inner": chosen by an inner cross-validation among
+    `grid` inside the rows it is fitted on (ties go to the more stringent cutoff). The inner scheme is
+    `inner_k`-fold rather than leave-one-out purely for runtime: an inner leave-one-out multiplies the
+    cost of every corrected condition by about seven and did not fit the compute budget of this audit.
     """
     def __init__(self, pcut=1e-3, pcut_mode="fixed", grid=PCUT_GRID, min_de=MIN_DE,
-                 sam_s0=SAM_S0, min_samples_leaf=2, random_state=0):
+                 sam_s0=SAM_S0, min_samples_leaf=2, inner_k=5, random_state=0):
         self.pcut, self.pcut_mode, self.grid, self.min_de = pcut, pcut_mode, grid, min_de
-        self.sam_s0, self.min_samples_leaf, self.random_state = sam_s0, min_samples_leaf, random_state
+        self.sam_s0, self.min_samples_leaf, self.inner_k = sam_s0, min_samples_leaf, inner_k
+        self.random_state = random_state
 
     # ---- helpers ----
     @staticmethod
@@ -209,17 +212,24 @@ class C45Chain(BaseEstimator, ClassifierMixin):
         self.classes_ = np.array([0, 1])
         pvs = self._pvs(X, y)
         if self.pcut_mode == "inner":
+            from sklearn.model_selection import LeaveOneOut, StratifiedKFold
             cuts = sorted(self.grid)
-            acc = np.zeros(len(cuts))
-            for i in range(len(y)):
-                keep = np.ones(len(y), bool); keep[i] = False
-                if len(np.unique(y[keep])) < 2:
+            acc = np.zeros(len(cuts)); n_used = 0
+            if self.inner_k and self.inner_k > 0:
+                k = int(min(self.inner_k, np.bincount(y).min()))
+                inner = StratifiedKFold(max(2, k), shuffle=True,
+                                        random_state=self.random_state).split(X[:, 0, :1], y)
+            else:
+                inner = LeaveOneOut().split(y)
+            for a, b in inner:
+                if len(np.unique(y[a])) < 2:
                     continue
-                ipv = self._pvs(X[keep], y[keep])
+                ipv = self._pvs(X[a], y[a])
+                n_used += len(b)
                 for c, cut in enumerate(cuts):
-                    s, tr = self._build(X[keep], y[keep], ipv, cut)
-                    acc[c] += int((self._apply(X[i:i + 1], s, tr)[0] >= 0.5) == y[i])
-            self.inner_accuracy_ = (acc / len(y)).tolist()
+                    s, tr = self._build(X[a], y[a], ipv, cut)
+                    acc[c] += int(((self._apply(X[b], s, tr) >= 0.5).astype(int) == y[b]).sum())
+            self.inner_accuracy_ = (acc / max(n_used, 1)).tolist()
             self.pcut_ = float(cuts[int(np.argmax(acc))])      # argmax takes the first = most stringent
         elif self.pcut_mode == "fixed":
             self.pcut_ = float(self.pcut)

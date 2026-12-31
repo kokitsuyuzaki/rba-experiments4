@@ -32,7 +32,12 @@ def pipe():
                 CoxLassoAIC(cv=10))
 
 
-runs = run_conditions(pipe(), X, y, "holdout_reg", seeds=SEEDS, test_size=TEST_SIZE, n_jobs=2)
+CACHE = D / "runs.pkl"          # the conditions take about an hour on this machine; cache them
+if CACHE.exists():
+    import pickle; runs = pickle.load(open(CACHE, "rb")); print("conditions loaded from", CACHE)
+else:
+    runs = run_conditions(pipe(), X, y, "holdout_reg", seeds=SEEDS, test_size=TEST_SIZE, n_jobs=2)
+    import pickle; pickle.dump(runs, open(CACHE, "wb"))
 t = record("N0051", runs, "survival", dataset="TCGA-LIHC (n=%d)" % len(y),
            model="five-PR-lncRNA Cox risk score", ids=ids)
 

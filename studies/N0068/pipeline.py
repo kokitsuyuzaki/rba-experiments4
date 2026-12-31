@@ -71,6 +71,27 @@ class CausalATE(BaseEstimator, TransformerMixin):
         return np.asarray(X, float)[:, self.mask_]
 
 
+class IntSmote(BaseEstimator):
+    """SMOTE with the integer columns cast back to integers.
+
+    imblearn preserves the dtypes of a DataFrame it is handed, so the authors' int64 columns were
+    truncated in their released table: every column of combined_statslogExcluded_SMOTE.csv except
+    oldpeak holds whole numbers. Reproducing that is necessary as well as faithful, because the causal
+    step fits a classifier to the discrete columns.
+    """
+    def __init__(self, int_cols=(), random_state=42):
+        self.int_cols, self.random_state = int_cols, random_state
+
+    def fit_resample(self, X, y):
+        from imblearn.over_sampling import SMOTE
+        Xr, yr = SMOTE(random_state=self.random_state).fit_resample(np.asarray(X, float),
+                                                                    np.asarray(y))
+        Xr = np.asarray(Xr, float)
+        for j in tuple(self.int_cols):
+            Xr[:, j] = np.trunc(Xr[:, j])           # astype(int64) truncates toward zero
+        return Xr, yr
+
+
 def cgevc():
     """The soft voting ensemble of notebook 08 cell 23, with the authors' settings."""
     from xgboost import XGBClassifier

@@ -1,0 +1,75 @@
+study_id: N0023
+doi: 10.2196/82084
+pmid: ""
+pmcid: PMC12928690
+title: "Cardiorespiratory Markers of Type 2 Diabetes: Machine Learning-Based Analysis"
+year: 2026
+journal: JMIR Diabetes
+field: clinical
+status: excluded
+data:
+  accession: cerebral-vasoreg-diabetes; cerebral-perfusion-diabetes (PhysioNet)
+  source: https://physionet.org/content/cerebral-vasoreg-diabetes/1.0.0/
+  files: >-
+    the two Open-access subject tables were fetched (641,408 bytes; see downloads.tsv): 50 subjects
+    (22 Control, 28 DM) in the cerebral-vasoreg-diabetes summary table and 88 (13 CONTROL, 75 DM) in
+    cerebral-perfusion-diabetes, each with a Group column giving the label. The raw Labview and ECG signal
+    archives were not fetched, because they cannot close the gaps below.
+  n_samples: 29
+  n_features: 3-6 per feature set
+  target: type 2 diabetes versus age-matched control
+code:
+  url: ""
+  note: >-
+    no repository is given; the paper names the MATLAB-based Cardiorespiratory System Identification Lab for the
+    HRV, frequency-response-function and impulse-response descriptors, and scikit-learn-style classifiers
+leakage:
+  classes: [L2, L5]
+  evidence_level: E1
+  quotes:
+    - section: Handling Class Imbalance
+      text: >-
+        In this exploratory study, NM and SMOTE were applied to the full usable dataset prior to generating the
+        5-fold stratified cross-validation partitions, rather than separately within each training fold.
+    - section: Cross-Validation and Feature Correlation
+      text: >-
+        Prior to model training, we performed correlation analysis within each feature set to identify and
+        exclude features with correlations above 0.8. ... Applying this filtering prior to cross-validation
+        ensured consistent feature definitions across classifiers and balancing strategies, which would not have
+        been feasible with fold-wise filtering given the modest sample size.
+  paths:
+    L2: >-
+      z-score standardisation and the |r| > 0.8 correlation filter are fitted once on the full dataset, before
+      the 5-fold partitions, so every held-out subject's values enter both
+    L5: >-
+      NearMiss-1 undersampling and SMOTE oversampling are applied to the full dataset before partitioning, so
+      synthetic control samples interpolated from test-fold subjects can enter the training folds
+primary:
+  task: type 2 diabetes versus control from impulse-response cardiorespiratory descriptors
+  model: logistic regression with NearMiss-1 undersampling
+  metric: accuracy
+  published_value: 0.770
+  published_value_source: >-
+    Abstract, Results: "With logistic regression and NM, IR features achieved mean accuracy of 0.770 (SD 0.179),
+    precision of 0.783 (SD 0.217), recall of 0.900 (SD 0.224), and F1-score of 0.798 (SD 0.140)"
+  published_claim: >-
+    "Across classifiers and balancing strategies, IR features frequently produced comparatively strong standalone
+    performance, suggesting that causal, time-domain cardiorespiratory dynamics capture informative physiological
+    differences between groups."
+  claim_type: accuracy_level
+reproduction:
+  fidelity: not_attempted
+  verdict: no_published_value_comparison_possible
+  reason_code: METHOD_UNDERSPECIFIED
+  secondary_reason_codes: [RAW_MISSING]
+  note: >-
+    No condition was run. Two gaps, neither closable from the paper. (1) The analysed cohort cannot be
+    identified: "The original pooled dataset included 21 control subjects and 49 individuals with T2DM. ... After
+    applying all preprocessing steps, the final consistent dataset comprised 18 T2DM subjects and 11 controls"
+    (Data Preprocessing), and which 29 of those 70 subjects survived the exclusion for signal loss, signal
+    flattening or ectopy is never stated, so the paper's sample count and labels cannot be matched. (2) The
+    feature table that goes into the leaking steps is not released, and the frequency-response-function and
+    impulse-response descriptors - the feature set carrying the abstract's first performance value - are produced
+    by the MATLAB Cardiorespiratory System Identification Lab, which is not installed. The leak classification
+    above is E1 from the authors' own text and is kept for the prevalence tally; the performance comparison is
+    not reported.

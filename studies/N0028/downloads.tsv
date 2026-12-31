@@ -7,3 +7,4 @@ N0028	GSE83148_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE8
 N0028	GPL96.annot.gz	https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPLnnn/GPL96/annot/GPL96.annot.gz	4522748	88e0b22362bac779eb220b3b185c80faa6510a92b9358eaad159a561ab4351c4	2026-12-31T00:50:02+00:00	ok
 N0028	GPL5175.annot.gz	https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPLnnn/GPL5175/annot/GPL5175.annot.gz	0		2026-12-31T00:50:16+00:00	FAILED
 N0028	GPL570.annot.gz	https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPLnnn/GPL570/annot/GPL570.annot.gz	8471521	d7cd44352127b1e34f3a720ebea86093ef255a38f1612a85a2962b71bde8f394	2026-12-31T00:50:04+00:00	ok
+N0028	GPL5175_symbol.tsv.gz	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL5175&targ=self&form=text&view=full	927348	e2d1f0d0cf1e60663cd6afb27c58a94dc9728eff0cf8699f6658984396cb4dde	2026-12-31T00:58:00+00:00	ok (ID-to-symbol distilled from the 88 MB GPL5175 platform table, 316919 rows; GEO publishes no GPL5175.annot.gz)

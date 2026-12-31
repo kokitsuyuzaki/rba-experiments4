@@ -217,15 +217,23 @@ class CoxLassoAIC(BaseEstimator, RegressorMixin):
 
 
 # ---------------------------------------------------------------- time-dependent ROC
+def km_at(time, event, t_star, mask=None):
+    """Kaplan-Meier survival at one horizon, for a subset of the rows; vectorised over the event times."""
+    t = time if mask is None else time[mask]
+    d = event if mask is None else event[mask]
+    ev = np.unique(t[(d > 0) & (t <= t_star)])
+    if len(ev) == 0: return 1.0
+    at = (t[:, None] >= ev[None, :]).sum(0)
+    de = ((t[:, None] == ev[None, :]) & (d[:, None] > 0)).sum(0)
+    return float(np.prod(1.0 - de / np.maximum(at, 1)))
+
+
 def km(time, event, grid=None):
+    """Step function of the Kaplan-Meier estimate; kept for inspection."""
     t = np.asarray(time, float); d = np.asarray(event, float)
     o = np.argsort(t, kind="stable"); t, d = t[o], d[o]
-    uniq = np.unique(t); S, s = [], 1.0
-    for u in uniq:
-        n_at = (t >= u).sum(); dd = d[t == u].sum()
-        if n_at > 0 and dd > 0: s *= 1 - dd / n_at
-        S.append(s)
-    S = np.array(S)
+    uniq = np.unique(t)
+    S = np.array([km_at(t, d, u) for u in uniq])
     if grid is None: return uniq, S
     i = np.searchsorted(uniq, grid, side="right") - 1
     return np.where(i >= 0, S[np.clip(i, 0, len(S) - 1)], 1.0)
@@ -234,13 +242,13 @@ def km(time, event, grid=None):
 def survival_roc_km(time, event, marker, t_star):
     """Heagerty's KM estimator of the time-dependent ROC (R survivalROC, method = "KM")."""
     time = np.asarray(time, float); event = np.asarray(event, float); m = np.asarray(marker, float)
-    St = float(km(time, event, np.array([t_star]))[0])
+    St = km_at(time, event, t_star)
     if St <= 0 or St >= 1: return np.nan
     cuts = np.unique(m); tp, fp = [], []
     for c in np.concatenate([[-np.inf], cuts]):
         sub = m > c; pc = sub.mean()
         if pc == 0: tp.append(0.0); fp.append(0.0); continue
-        Sc = float(km(time[sub], event[sub], np.array([t_star]))[0])
+        Sc = km_at(time, event, t_star, sub)
         fp.append(Sc * pc / St)
         tp.append((1 - Sc) * pc / (1 - St))
     tp = np.clip(np.array(tp), 0, 1); fp = np.clip(np.array(fp), 0, 1)

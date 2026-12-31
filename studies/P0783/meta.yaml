@@ -74,7 +74,8 @@ leakage:
       grid search and the choice between the Relief and the LASSO subset are scored the same way, with no outer
       loop, so the reported figure is the maximum of a large number of cross-validation estimates.
   not_leakage:
-    - the oversampling is a tuned step of an imbalanced-learn pipeline ("sampler: ADASYN()", "sampler:
+    - >-
+      the oversampling is a tuned step of an imbalanced-learn pipeline ("sampler: ADASYN()", "sampler:
       RandomOverSampler()" in Supplementary Material Section 5), i.e. fitted inside each training fold, so the
       resampling is not a leaking step in this paper
     - scaling each value to 0-1 and the fixed fills (vertical-loading-rate features set to 0 for non-rearfoot
@@ -116,12 +117,12 @@ primary:
     the figure after the hyperparameter grid search, whose grid the paper does not print; the directly
     comparable figure for the stage that is fully specified - Relief on all rows, scikit-learn default random
     forest, best prefix by average cross-validated AUC - is the Relief-AUC of 0.7733 in Supplementary Table 16,
-    obtained with 209 of the 257 features. Both are recorded; 0.784 is the published value P.
+    obtained with 208 of the 257 features. Both are recorded; 0.784 is the published value P.
   secondary_values:
     class1_tuned: 0.781
     class1_relief_default: 0.765169092
     class1_n_selected: 39
-    class123_n_selected: 209
+    class123_n_selected: 208
 cv_type: stratified_10fold
 reproduction:
   fidelity: F2
@@ -129,8 +130,12 @@ reproduction:
     Reimplemented from the text. The Relief variant is not named beyond "Relief" (its reference 60), but
     skrebate's ReliefF with default settings (n_neighbors=100, discrete_threshold=10) on float64 input
     reproduces the authors' published feature order exactly: all 39 ranks of the class 1 table (Supplementary
-    Table 15) and the first 209 ranks of the class 1-3 table (Supplementary Table 16, the longest list the PDF
-    preserves). That fixes the step this audit measures. Two settings are this audit's own, applied identically
+    Table 15) and the first 208 ranks of the class 1-3 table (Supplementary Table 16, the longest list the PDF
+    preserves). That fixes the step this audit measures. skrebate scores one sample-feature pair per Python
+    call, which is too slow to refit per fold, so pipeline.py overrides its neighbour search and its scoring
+    with array computations of the same quantities; tests/test_P0783.py checks that the neighbour sets are
+    identical and the importances agree with skrebate's to 1e-12, and the published order above is reproduced
+    by the fast version. Two settings are this audit's own, applied identically
     to every condition: the inner cross-validation that condition B uses to choose the feature count is 3-fold,
     and the repeated conditions search a coarse grid of feature counts instead of all 257 (the single A0 sweep
     uses a fine grid). The hyperparameter grid of the published 0.784 is not printed anywhere, so the tuned
@@ -147,6 +152,6 @@ reason_codes:
       and the choice between the two subsets are likewise not reproduced'
   - code: COMPUTE
     scope: number of repetitions of the 10-fold cross-validation
-    note: fewer than the 20 repetitions of plan section 6; the Relief ranking costs about 9 CPU-minutes per
-      fit on the 257-feature table and condition B needs one per outer and per inner training set. Recorded
-      in results.json as n_seeds.
+    note: fewer than the 20 repetitions of plan section 6; one Relief ranking of the 257-feature table costs
+      about two CPU-minutes even after the rewrite described above, and condition B needs one per outer and
+      per inner training set, i.e. 40 per repetition. Recorded in results.json as n_seeds.

@@ -113,8 +113,8 @@ reproduction:
     - "The Elastic Net mixing parameter is not stated; l1_ratio = 0.5 is assumed."
     - "The shrinkage parameter is tuned by 5-fold cross-validation inside each training set (the paper says only \"hyperparameter tuning ... within the cross-validation framework\")."
     - "The screening p-value is the Rao score test of the gene added to the covariate model, computed for all genes at once. Validated against survival::coxph Wald p-values on the full cohort: Spearman correlation of log p 0.99999, Jaccard 0.97 of the sets kept at 6% FDR (studies/P0040/check_screening.json)."
-    - "The inner cross-validation that chooses the FDR threshold in condition B_fdrchoice is 5-fold (the library default); the paper has no inner loop."
-    - "10 rather than 20 repetitions of the 10-fold cross-validation, because one repetition of B_fdrchoice takes more than 10 min (plan section 6)."
+    - "The inner cross-validation that chooses the FDR threshold in condition B_fdrchoice is 3-fold; the paper has no inner loop at all, so any value is an assumption, and 3 keeps the nested condition inside the compute budget on a heavily shared machine."
+    - "5 rather than 20 repetitions of the 10-fold cross-validation, because one repetition of the nested condition B_fdrchoice takes more than 10 min (plan section 6 allows the reduction, which is recorded here)."
   known_gap:
     gene_counts: >
       The screen keeps 42 genes at 1% FDR and 424 at 6% against the published 15 and 146 (nodisease covariates: 131

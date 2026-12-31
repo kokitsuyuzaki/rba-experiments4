@@ -1,0 +1,1340 @@
+gene_symbol	gene_set
+CD160	Anergic/Activated T cells
+CD244	Anergic/Activated T cells
+CTLA4	Anergic/Activated T cells
+HAVCR2	Anergic/Activated T cells
+ICOS	Anergic/Activated T cells
+KLRG1	Anergic/Activated T cells
+LAG3	Anergic/Activated T cells
+PDCD1	Anergic/Activated T cells
+IL1RN	Anti inflammation
+SOCS3	Anti inflammation
+TNFAIP3	Anti inflammation
+BANK1	B cells
+BLK	B cells
+BLNK	B cells
+CD19	B cells
+CD22	B cells
+CD79A	B cells
+CD79B	B cells
+DAPP1	B cells
+FCRL1	B cells
+FCRL2	B cells
+FCRL3	B cells
+FCRLA	B cells
+GON4L	B cells
+GPR183	B cells
+IGHD	B cells
+IGHM	B cells
+KLHL6	B cells
+MS4A1	B cells
+PAX5	B cells
+PLCL2	B cells
+SH3BP5	B cells
+VPREB1	B cells
+ZNF318	B cells
+ASPM	Cell Cycle
+AURKA	Cell Cycle
+AURKB	Cell Cycle
+BRCA1	Cell Cycle
+CCNB1	Cell Cycle
+CCNB2	Cell Cycle
+CCNE1	Cell Cycle
+CDC20	Cell Cycle
+CENPM	Cell Cycle
+CEP55	Cell Cycle
+E2F3	Cell Cycle
+GINS2	Cell Cycle
+MCM10	Cell Cycle
+MCM2	Cell Cycle
+MKI67	Cell Cycle
+NCAPG	Cell Cycle
+NDC80	Cell Cycle
+PTTG1	Cell Cycle
+TYMS	Cell Cycle
+CLEC10A	Dendritic
+CLEC12A	Dendritic
+CLEC9A	Dendritic
+CSF1R	Dendritic
+IGIP	Dendritic
+LILRA4	Dendritic
+LY75	Dendritic
+XCR1	Dendritic
+TRG-AS1	gd T cells
+BLK	gd T cells
+TARP	gd T cells
+TRDC	gd T cells
+CD3E	gd T cells
+CD3G	gd T cells
+EIF2AK2	IFN
+GBP1	IFN
+GBP2	IFN
+GBP4	IFN
+HERC5	IFN
+HERC6	IFN
+IFI27	IFN
+IFI30	IFN
+IFI35	IFN
+IFI44	IFN
+IFI44L	IFN
+IFI6	IFN
+IFIT1	IFN
+IFIT2	IFN
+IFIT3	IFN
+IFIT5	IFN
+IFITM1	IFN
+IFITM2	IFN
+IFITM3	IFN
+ISG15	IFN
+ISG20	IFN
+MX1	IFN
+MX2	IFN
+OAS1	IFN
+OAS2	IFN
+OAS3	IFN
+OASL	IFN
+RSAD2	IFN
+SAMD9	IFN
+SAMD9L	IFN
+SP100	IFN
+SP110	IFN
+IGHA1	IG CHAINS
+IGHA2	IG CHAINS
+IGHD2-15	IG CHAINS
+IGHD2-2	IG CHAINS
+IGHD2-21	IG CHAINS
+IGHD3-10	IG CHAINS
+IGHD3-16	IG CHAINS
+IGHD3-3	IG CHAINS
+IGHD3-9	IG CHAINS
+IGHG1	IG CHAINS
+IGHG2	IG CHAINS
+IGHG3	IG CHAINS
+IGHG4	IG CHAINS
+IGHJ1	IG CHAINS
+IGHJ2	IG CHAINS
+IGHJ3	IG CHAINS
+IGHJ4	IG CHAINS
+IGHJ5	IG CHAINS
+IGHJ6	IG CHAINS
+IGHV1-18	IG CHAINS
+IGHV1-2	IG CHAINS
+IGHV1-24	IG CHAINS
+IGHV1-3	IG CHAINS
+IGHV1-45	IG CHAINS
+IGHV1-46	IG CHAINS
+IGHV1-58	IG CHAINS
+IGHV1-69-2	IG CHAINS
+IGHV2-26	IG CHAINS
+IGHV2-5	IG CHAINS
+IGHV2-70	IG CHAINS
+IGHV3-13	IG CHAINS
+IGHV3-15	IG CHAINS
+IGHV3-20	IG CHAINS
+IGHV3-21	IG CHAINS
+IGHV3-23	IG CHAINS
+IGHV3-33	IG CHAINS
+IGHV3-43	IG CHAINS
+IGHV3-48	IG CHAINS
+IGHV3-49	IG CHAINS
+IGHV3-53	IG CHAINS
+IGHV3-62	IG CHAINS
+IGHV3-64	IG CHAINS
+IGHV3-7	IG CHAINS
+IGHV3-72	IG CHAINS
+IGHV3-73	IG CHAINS
+IGHV3-74	IG CHAINS
+IGHV4-28	IG CHAINS
+IGHV4-30-2	IG CHAINS
+IGHV4-34	IG CHAINS
+IGHV4-39	IG CHAINS
+IGHV4-59	IG CHAINS
+IGHV4-61	IG CHAINS
+IGHV5-51	IG CHAINS
+IGHV6-1	IG CHAINS
+IGHV7-81	IG CHAINS
+IGKC	IG CHAINS
+IGKJ1	IG CHAINS
+IGKJ2	IG CHAINS
+IGKJ3	IG CHAINS
+IGKJ4	IG CHAINS
+IGKJ5	IG CHAINS
+IGKV1-16	IG CHAINS
+IGKV1-17	IG CHAINS
+IGKV1-27	IG CHAINS
+IGKV1-5	IG CHAINS
+IGKV1-6	IG CHAINS
+IGKV1-9	IG CHAINS
+IGKV1D-16	IG CHAINS
+IGKV1D-17	IG CHAINS
+IGKV1D-43	IG CHAINS
+IGKV1D-8	IG CHAINS
+IGKV2-24	IG CHAINS
+IGKV2D-26	IG CHAINS
+IGKV2D-29	IG CHAINS
+IGKV2D-30	IG CHAINS
+IGKV3-20	IG CHAINS
+IGKV3D-20	IG CHAINS
+IGKV3D-7	IG CHAINS
+IGKV4-1	IG CHAINS
+IGKV5-2	IG CHAINS
+IGLC2	IG CHAINS
+IGLC7	IG CHAINS
+IGLJ6	IG CHAINS
+IGLV10-54	IG CHAINS
+IGLV1-36	IG CHAINS
+IGLV1-40	IG CHAINS
+IGLV1-47	IG CHAINS
+IGLV2-11	IG CHAINS
+IGLV2-18	IG CHAINS
+IGLV2-23	IG CHAINS
+IGLV2-33	IG CHAINS
+IGLV2-8	IG CHAINS
+IGLV3-1	IG CHAINS
+IGLV3-10	IG CHAINS
+IGLV3-12	IG CHAINS
+IGLV3-16	IG CHAINS
+IGLV3-19	IG CHAINS
+IGLV3-21	IG CHAINS
+IGLV3-25	IG CHAINS
+IGLV3-27	IG CHAINS
+IGLV3-32	IG CHAINS
+IGLV4-3	IG CHAINS
+IGLV4-60	IG CHAINS
+IGLV4-69	IG CHAINS
+IGLV5-37	IG CHAINS
+IGLV5-45	IG CHAINS
+IGLV6-57	IG CHAINS
+IGLV7-43	IG CHAINS
+IGLV8-61	IG CHAINS
+IGLV9-49	IG CHAINS
+IGLVI-70	IG CHAINS
+CHUK	IL1 Pathway
+IKBKB	IL1 Pathway
+NFKB1	IL1 Pathway
+MAP2K1	IL1 Pathway
+MAP2K4	IL1 Pathway
+IKBKG	IL1 Pathway
+IL1A	IL1 Pathway
+IL1R1	IL1 Pathway
+IRAK1	IL1 Pathway
+MAP3K3	IL1 Pathway
+MYD88	IL1 Pathway
+MAP2K6	IL1 Pathway
+MAP3K7	IL1 Pathway
+TRAF6	IL1 Pathway
+TAB1	IL1 Pathway
+TAB2	IL1 Pathway
+IRAK4	IL1 Pathway
+TOLLIP	IL1 Pathway
+MAP3K8	IL1 Pathway
+IL1RAP	IL1 Pathway
+IRAK2	IL1 Pathway
+MAPK8	IL1 Pathway
+RELA	IL1 Pathway
+TAB3	IL1 Pathway
+IL1B	IL1 Pathway
+UBE2N	IL1 Pathway
+SQSTM1	IL1 Pathway
+IRAK3	IL1 Pathway
+IL12B	IL23 Complex
+IL12RB1	IL23 Complex
+IL23A	IL23 Complex
+IL23R	IL23 Complex
+PSMB10	Immunoproteasome
+PSMB8	Immunoproteasome
+PSMB9	Immunoproteasome
+AIM2	Inflammasome
+CASP1	Inflammasome
+CASP5	Inflammasome
+CTSB	Inflammasome
+GSDMB	Inflammasome
+GSDMD	Inflammasome
+NAIP	Inflammasome
+NEK7	Inflammasome
+NLRC4	Inflammasome
+NLRP1	Inflammasome
+NLRP3	Inflammasome
+NOD2	Inflammasome
+P2RX7	Inflammasome
+PANX1	Inflammasome
+PYCARD	Inflammasome
+RIPK1	Inflammasome
+IL1A	Inflammatory Cytokines
+CXCL10	Inflammatory Cytokines
+CXCL11	Inflammatory Cytokines
+CXCL9	Inflammatory Cytokines
+TNFSF13B	Inflammatory Cytokines
+CCL8	Inflammatory Cytokines
+TNF	Inflammatory Cytokines
+IL1B	Inflammatory Cytokines
+IL18	Inflammatory Cytokines
+AOAH	Inhibitory Macs
+BACH1	Inhibitory Macs
+CD200R1	Inhibitory Macs
+CD300A	Inhibitory Macs
+CD163	Inhibitory Macs
+CLEC7A	Inhibitory Macs
+SCARB1	Inhibitory Macs
+MS4A4A	Inhibitory Macs
+IL10	Inhibitory Macs
+HLA-DMA	MHC II
+HLA-DMB	MHC II
+HLA-DPA1	MHC II
+HLA-DPB1	MHC II
+HLA-DPB2	MHC II
+HLA-DQA1	MHC II
+HLA-DQA2	MHC II
+HLA-DQB1	MHC II
+HLA-DQB2	MHC II
+HLA-DRA	MHC II
+HLA-DRB1	MHC II
+HLA-DRB3	MHC II
+HLA-DRB4	MHC II
+HLA-DRB5	MHC II
+HLA-DRB6	MHC II
+ACE	Monocyte
+ADAM8	Monocyte
+ADAMDEC1	Monocyte
+ADGRE1	Monocyte
+ADGRE2	Monocyte
+APOBEC3B	Monocyte
+APOBEC3G	Monocyte
+APOBR	Monocyte
+ART4	Monocyte
+C1QA	Monocyte
+C1QC	Monocyte
+C2	Monocyte
+C4A	Monocyte
+C4B	Monocyte
+C4BPA	Monocyte
+C4BPB	Monocyte
+C5	Monocyte
+C6	Monocyte
+C8A	Monocyte
+C9	Monocyte
+CCL17	Monocyte
+CCL18	Monocyte
+CCL22	Monocyte
+CCL28	Monocyte
+CCL7	Monocyte
+CCL8	Monocyte
+CD14	Monocyte
+CD163	Monocyte
+CD209	Monocyte
+CD300C	Monocyte
+CD300E	Monocyte
+CD5L	Monocyte
+CD80	Monocyte
+CFB	Monocyte
+CFD	Monocyte
+CFP	Monocyte
+CHI3L1	Monocyte
+CHIT1	Monocyte
+CLEC12A	Monocyte
+CLEC12B	Monocyte
+CLEC4D	Monocyte
+CLEC4E	Monocyte
+CLEC5A	Monocyte
+CLEC7A	Monocyte
+CLEC9A	Monocyte
+CSF1R	Monocyte
+CXCL1	Monocyte
+CXCL10	Monocyte
+CXCL11	Monocyte
+CXCL13	Monocyte
+CXCL8	Monocyte
+CXCL9	Monocyte
+CYBB	Monocyte
+F12	Monocyte
+FCGR3B	Monocyte
+FFAR2	Monocyte
+HMMR	Monocyte
+HVCN1	Monocyte
+IGSF6	Monocyte
+IL10RA	Monocyte
+IL12A	Monocyte
+IL12B	Monocyte
+IL1RAP	Monocyte
+IL20	Monocyte
+IL23A	Monocyte
+IL27	Monocyte
+IL31RA	Monocyte
+LAMP3	Monocyte
+LGALS12	Monocyte
+LGALS4	Monocyte
+LGALS9	Monocyte
+LGALS9B	Monocyte
+LGALS9C	Monocyte
+LILRA2	Monocyte
+LILRA5	Monocyte
+LILRA6	Monocyte
+LILRB5	Monocyte
+LMNB1	Monocyte
+LY86	Monocyte
+LYZ	Monocyte
+MARCO	Monocyte
+MEGF10	Monocyte
+MERTK	Monocyte
+MFGE8	Monocyte
+MPEG1	Monocyte
+MRC1	Monocyte
+MS4A4A	Monocyte
+MSR1	Monocyte
+NTSR1	Monocyte
+OCM	Monocyte
+OLR1	Monocyte
+OSCAR	Monocyte
+OTOF	Monocyte
+PDCD1LG2	Monocyte
+PILRA	Monocyte
+PLA2G2D	Monocyte
+PLA2G5	Monocyte
+PYHIN1	Monocyte
+S100A8	Monocyte
+S100A9	Monocyte
+S1PR5	Monocyte
+SCARB1	Monocyte
+SCARF2	Monocyte
+SECTM1	Monocyte
+SEMA4A	Monocyte
+SERPINB9	Monocyte
+SERPING1	Monocyte
+SIGLEC1	Monocyte
+SIGLEC14	Monocyte
+SIGLEC5	Monocyte
+SIGLEC7	Monocyte
+SLC11A1	Monocyte
+SLITRK4	Monocyte
+SMPDL3B	Monocyte
+SPIC	Monocyte
+STAB2	Monocyte
+STAP2	Monocyte
+TEK	Monocyte
+TGM2	Monocyte
+TIMD4	Monocyte
+TLR2	Monocyte
+TLR8	Monocyte
+TNF	Monocyte
+TNFAIP8L2	Monocyte
+TNFRSF1B	Monocyte
+TNIP3	Monocyte
+TULP1	Monocyte
+UBD	Monocyte
+VENTX	Monocyte
+VSTM1	Monocyte
+KLRF1	NK
+NCAM1	NK
+NCR1	NK
+NCR3	NK
+SH2D1B	NK
+ATP5A1	Oxidative Phosphorylation
+ATP5B	Oxidative Phosphorylation
+ATP5D	Oxidative Phosphorylation
+ATP5E	Oxidative Phosphorylation
+ATP5F1	Oxidative Phosphorylation
+ATP5G1	Oxidative Phosphorylation
+ATP5G2	Oxidative Phosphorylation
+ATP5G3	Oxidative Phosphorylation
+ATP5H	Oxidative Phosphorylation
+ATP5I	Oxidative Phosphorylation
+ATP5J	Oxidative Phosphorylation
+ATP5J2	Oxidative Phosphorylation
+ATP5L	Oxidative Phosphorylation
+ATP5O	Oxidative Phosphorylation
+ATP5S	Oxidative Phosphorylation
+BCS1L	Oxidative Phosphorylation
+CEP89	Oxidative Phosphorylation
+COA1	Oxidative Phosphorylation
+COA3	Oxidative Phosphorylation
+COA4	Oxidative Phosphorylation
+COA5	Oxidative Phosphorylation
+COA6	Oxidative Phosphorylation
+COA7	Oxidative Phosphorylation
+COX10	Oxidative Phosphorylation
+COX10-AS1	Oxidative Phosphorylation
+COX11	Oxidative Phosphorylation
+COX14	Oxidative Phosphorylation
+COX15	Oxidative Phosphorylation
+COX16	Oxidative Phosphorylation
+COX17	Oxidative Phosphorylation
+COX18	Oxidative Phosphorylation
+COX19	Oxidative Phosphorylation
+COX20	Oxidative Phosphorylation
+COX4I1	Oxidative Phosphorylation
+COX4I2	Oxidative Phosphorylation
+COX5A	Oxidative Phosphorylation
+COX5B	Oxidative Phosphorylation
+COX6A1	Oxidative Phosphorylation
+COX6A2	Oxidative Phosphorylation
+COX6B1	Oxidative Phosphorylation
+COX6B2	Oxidative Phosphorylation
+COX6C	Oxidative Phosphorylation
+COX7A1	Oxidative Phosphorylation
+COX7A2	Oxidative Phosphorylation
+COX7A2L	Oxidative Phosphorylation
+COX7B	Oxidative Phosphorylation
+COX7B2	Oxidative Phosphorylation
+COX7C	Oxidative Phosphorylation
+COX8A	Oxidative Phosphorylation
+COX8C	Oxidative Phosphorylation
+CYC1	Oxidative Phosphorylation
+CYCS	Oxidative Phosphorylation
+DNAJC15	Oxidative Phosphorylation
+MT-ATP6	Oxidative Phosphorylation
+MT-ATP8	Oxidative Phosphorylation
+MT-CO1	Oxidative Phosphorylation
+MT-CO2	Oxidative Phosphorylation
+MT-CO3	Oxidative Phosphorylation
+MT-CYB	Oxidative Phosphorylation
+MT-ND1	Oxidative Phosphorylation
+MT-ND2	Oxidative Phosphorylation
+MT-ND3	Oxidative Phosphorylation
+MT-ND4	Oxidative Phosphorylation
+MT-ND4L	Oxidative Phosphorylation
+MT-ND5	Oxidative Phosphorylation
+MT-ND6	Oxidative Phosphorylation
+NDUFA1	Oxidative Phosphorylation
+NDUFA10	Oxidative Phosphorylation
+NDUFA11	Oxidative Phosphorylation
+NDUFA12	Oxidative Phosphorylation
+NDUFA13	Oxidative Phosphorylation
+NDUFA2	Oxidative Phosphorylation
+NDUFA3	Oxidative Phosphorylation
+NDUFA4	Oxidative Phosphorylation
+NDUFA4L2	Oxidative Phosphorylation
+NDUFA5	Oxidative Phosphorylation
+NDUFA6	Oxidative Phosphorylation
+NDUFA7	Oxidative Phosphorylation
+NDUFA8	Oxidative Phosphorylation
+NDUFA9	Oxidative Phosphorylation
+NDUFAB1	Oxidative Phosphorylation
+NDUFAF1	Oxidative Phosphorylation
+NDUFAF2	Oxidative Phosphorylation
+NDUFAF3	Oxidative Phosphorylation
+NDUFAF4	Oxidative Phosphorylation
+NDUFAF5	Oxidative Phosphorylation
+NDUFAF6	Oxidative Phosphorylation
+NDUFAF7	Oxidative Phosphorylation
+NDUFAF8	Oxidative Phosphorylation
+NDUFB1	Oxidative Phosphorylation
+NDUFB10	Oxidative Phosphorylation
+NDUFB11	Oxidative Phosphorylation
+NDUFB2	Oxidative Phosphorylation
+NDUFB2-AS1	Oxidative Phosphorylation
+NDUFB3	Oxidative Phosphorylation
+NDUFB4	Oxidative Phosphorylation
+NDUFB5	Oxidative Phosphorylation
+NDUFB6	Oxidative Phosphorylation
+NDUFB7	Oxidative Phosphorylation
+NDUFB8	Oxidative Phosphorylation
+NDUFB9	Oxidative Phosphorylation
+NDUFC1	Oxidative Phosphorylation
+NDUFC2	Oxidative Phosphorylation
+NDUFS1	Oxidative Phosphorylation
+NDUFS2	Oxidative Phosphorylation
+NDUFS3	Oxidative Phosphorylation
+NDUFS4	Oxidative Phosphorylation
+NDUFS5	Oxidative Phosphorylation
+NDUFS6	Oxidative Phosphorylation
+NDUFS7	Oxidative Phosphorylation
+NDUFS8	Oxidative Phosphorylation
+NDUFV1	Oxidative Phosphorylation
+NDUFV2	Oxidative Phosphorylation
+NDUFV3	Oxidative Phosphorylation
+NUBPL	Oxidative Phosphorylation
+OXA1L	Oxidative Phosphorylation
+RFESD	Oxidative Phosphorylation
+SCO1	Oxidative Phosphorylation
+SCO2	Oxidative Phosphorylation
+SLC25A4	Oxidative Phosphorylation
+SURF1	Oxidative Phosphorylation
+TACO1	Oxidative Phosphorylation
+TIMMDC1	Oxidative Phosphorylation
+TMEM126B	Oxidative Phosphorylation
+TRAP1	Oxidative Phosphorylation
+TTC19	Oxidative Phosphorylation
+UQCC1	Oxidative Phosphorylation
+UQCC2	Oxidative Phosphorylation
+UQCC3	Oxidative Phosphorylation
+UQCR10	Oxidative Phosphorylation
+UQCR11	Oxidative Phosphorylation
+UQCRB	Oxidative Phosphorylation
+UQCRC1	Oxidative Phosphorylation
+UQCRC2	Oxidative Phosphorylation
+UQCRFS1	Oxidative Phosphorylation
+UQCRH	Oxidative Phosphorylation
+UQCRHL	Oxidative Phosphorylation
+UQCRQ	Oxidative Phosphorylation
+CLEC4C	pDC
+NRP1	pDC
+IL3RA	pDC
+C19orf10	Plasma Cells
+IGH	Plasma Cells
+IGHD	Plasma Cells
+IGHG1	Plasma Cells
+IGHMBP2	Plasma Cells
+IGHV2-5	Plasma Cells
+IGHV3-20	Plasma Cells
+IGHV3-23	Plasma Cells
+IGHV4-28	Plasma Cells
+IGHV4-31	Plasma Cells
+IGHV4-34	Plasma Cells
+IGK	Plasma Cells
+IGKC	Plasma Cells
+IGL	Plasma Cells
+IGLJ3	Plasma Cells
+IGLL1	Plasma Cells
+IGLV@	Plasma Cells
+IGLV1-40	Plasma Cells
+IGLV1-44	Plasma Cells
+IGLV2-14	Plasma Cells
+IGLV2-5	Plasma Cells
+IGLV3-1	Plasma Cells
+IGLV3-19	Plasma Cells
+IGLV3-25	Plasma Cells
+IGLV4-3	Plasma Cells
+IGLV4-60	Plasma Cells
+IGLV5-45	Plasma Cells
+IGLV6-57	Plasma Cells
+IGLVI-70	Plasma Cells
+MZB1	Plasma Cells
+PRDM1	Plasma Cells
+SDC1	Plasma Cells
+THEMIS2	Plasma Cells
+TNFRSF17	Plasma Cells
+CEACAM1	SNOR LOW Up
+FCGR1A	SNOR LOW Up
+LGALS1	SNOR LOW Up
+SNORD24	SNOR LOW Up
+SNORD44	SNOR LOW Up
+SNORD47	SNOR LOW Up
+SNORD80	SNOR LOW Up
+CCR3	T Cells
+CD226	T Cells
+CD247	T Cells
+CD28	T Cells
+CD3D	T Cells
+CD3E	T Cells
+CD3G	T Cells
+CD4	T Cells
+CD5	T Cells
+CD8A	T Cells
+CD8B	T Cells
+ETS1	T Cells
+GATA3	T Cells
+GRAP2	T Cells
+LEF1	T Cells
+SH2D1A	T Cells
+TRAC	T Cells
+TRBC1	T Cells
+TRDC	T Cells
+FOXP3	T reg
+IKZF2	T reg
+TRAV10	TCRA
+TRAV1-1	TCRA
+TRAV1-2	TCRA
+TRAV12-1	TCRA
+TRAV12-2	TCRA
+TRAV12-3	TCRA
+TRAV13-1	TCRA
+TRAV13-2	TCRA
+TRAV14DV4	TCRA
+TRAV16	TCRA
+TRAV17	TCRA
+TRAV18	TCRA
+TRAV19	TCRA
+TRAV2	TCRA
+TRAV20	TCRA
+TRAV21	TCRA
+TRAV22	TCRA
+TRAV23DV6	TCRA
+TRAV24	TCRA
+TRAV25	TCRA
+TRAV26-1	TCRA
+TRAV26-2	TCRA
+TRAV27	TCRA
+TRAV29DV5	TCRA
+TRAV3	TCRA
+TRAV30	TCRA
+TRAV34	TCRA
+TRAV35	TCRA
+TRAV36DV7	TCRA
+TRAV38-1	TCRA
+TRAV38-2DV8	TCRA
+TRAV39	TCRA
+TRAV4	TCRA
+TRAV40	TCRA
+TRAV41	TCRA
+TRAV5	TCRA
+TRAV7	TCRA
+TRAV8-1	TCRA
+TRAV8-2	TCRA
+TRAV8-3	TCRA
+TRAV8-4	TCRA
+TRAV8-6	TCRA
+TRAV8-7	TCRA
+TRAV9-1	TCRA
+TRAV9-2	TCRA
+TRAJ10	TCRAJ
+TRAJ11	TCRAJ
+TRAJ12	TCRAJ
+TRAJ13	TCRAJ
+TRAJ14	TCRAJ
+TRAJ15	TCRAJ
+TRAJ16	TCRAJ
+TRAJ17	TCRAJ
+TRAJ18	TCRAJ
+TRAJ19	TCRAJ
+TRAJ20	TCRAJ
+TRAJ21	TCRAJ
+TRAJ22	TCRAJ
+TRAJ23	TCRAJ
+TRAJ24	TCRAJ
+TRAJ25	TCRAJ
+TRAJ26	TCRAJ
+TRAJ27	TCRAJ
+TRAJ28	TCRAJ
+TRAJ29	TCRAJ
+TRAJ3	TCRAJ
+TRAJ30	TCRAJ
+TRAJ31	TCRAJ
+TRAJ32	TCRAJ
+TRAJ33	TCRAJ
+TRAJ34	TCRAJ
+TRAJ35	TCRAJ
+TRAJ36	TCRAJ
+TRAJ37	TCRAJ
+TRAJ38	TCRAJ
+TRAJ39	TCRAJ
+TRAJ4	TCRAJ
+TRAJ40	TCRAJ
+TRAJ41	TCRAJ
+TRAJ42	TCRAJ
+TRAJ43	TCRAJ
+TRAJ44	TCRAJ
+TRAJ45	TCRAJ
+TRAJ46	TCRAJ
+TRAJ47	TCRAJ
+TRAJ48	TCRAJ
+TRAJ49	TCRAJ
+TRAJ5	TCRAJ
+TRAJ50	TCRAJ
+TRAJ52	TCRAJ
+TRAJ53	TCRAJ
+TRAJ54	TCRAJ
+TRAJ56	TCRAJ
+TRAJ57	TCRAJ
+TRAJ58	TCRAJ
+TRAJ59	TCRAJ
+TRAJ6	TCRAJ
+TRAJ61	TCRAJ
+TRAJ7	TCRAJ
+TRAJ8	TCRAJ
+TRAJ9	TCRAJ
+TRBC2	TCRB
+TRBJ2-1	TCRB
+TRBJ2-2	TCRB
+TRBJ2-2P	TCRB
+TRBJ2-3	TCRB
+TRBJ2-4	TCRB
+TRBJ2-5	TCRB
+TRBJ2-6	TCRB
+TRBJ2-7	TCRB
+TRBV1	TCRB
+TRBV10-1	TCRB
+TRBV10-2	TCRB
+TRBV11-1	TCRB
+TRBV11-2	TCRB
+TRBV19	TCRB
+TRBV2	TCRB
+TRBV20-1	TCRB
+TRBV21-1	TCRB
+TRBV23-1	TCRB
+TRBV24-1	TCRB
+TRBV25-1	TCRB
+TRBV27	TCRB
+TRBV28	TCRB
+TRBV3-1	TCRB
+TRBV4-1	TCRB
+TRBV4-2	TCRB
+TRBV5-1	TCRB
+TRBV5-3	TCRB
+TRBV5-4	TCRB
+TRBV5-5	TCRB
+TRBV5-6	TCRB
+TRBV5-7	TCRB
+TRBV6-1	TCRB
+TRBV6-4	TCRB
+TRBV6-5	TCRB
+TRBV6-6	TCRB
+TRBV6-7	TCRB
+TRBV6-8	TCRB
+TRBV7-1	TCRB
+TRBV7-3	TCRB
+TRBV7-4	TCRB
+TRBV7-5	TCRB
+TRBV7-6	TCRB
+TRBV7-7	TCRB
+TRBV9	TCRB
+TRDC	TCRD
+TRDJ1	TCRD
+TRDJ2	TCRD
+TRDJ3	TCRD
+TRDJ4	TCRD
+TRDV1	TCRD
+TRDV2	TCRD
+TRDV3	TCRD
+ACLY	TNF induced genes
+ACSL1	TNF induced genes
+ADGRE2	TNF induced genes
+AK3	TNF induced genes
+AKAP10	TNF induced genes
+AMPD3	TNF induced genes
+APOL3	TNF induced genes
+ARID3A	TNF induced genes
+ARSE	TNF induced genes
+ASAP1	TNF induced genes
+B4GALT5	TNF induced genes
+BCL2A1	TNF induced genes
+BHLHE41	TNF induced genes
+BHMT	TNF induced genes
+BIRC3	TNF induced genes
+BRCA1	TNF induced genes
+CALD1	TNF induced genes
+CASP1	TNF induced genes
+CASP10	TNF induced genes
+CCL15	TNF induced genes
+CCL20	TNF induced genes
+CCL23	TNF induced genes
+CCL3L1	TNF induced genes
+CD37	TNF induced genes
+CD38	TNF induced genes
+CD83	TNF induced genes
+CDKN3	TNF induced genes
+CKB	TNF induced genes
+CR2	TNF induced genes
+CTNND2	TNF induced genes
+CXCL1	TNF induced genes
+CXCL2	TNF induced genes
+CXCL3	TNF induced genes
+CXCL8	TNF induced genes
+CYP27B1	TNF induced genes
+DAB2	TNF induced genes
+EBI3	TNF induced genes
+EGR1	TNF induced genes
+EGR2	TNF induced genes
+EPB41	TNF induced genes
+EREG	TNF induced genes
+ETAA1	TNF induced genes
+F3	TNF induced genes
+FABP1	TNF induced genes
+FBXL2	TNF induced genes
+FCER2	TNF induced genes
+FCGR2A	TNF induced genes
+FLJ11129	TNF induced genes
+FLNA	TNF induced genes
+G0S2	TNF induced genes
+GBP1	TNF induced genes
+GCH1	TNF induced genes
+GJB2	TNF induced genes
+GLS	TNF induced genes
+GMIP	TNF induced genes
+GP1BA	TNF induced genes
+GRK3	TNF induced genes
+HCAR3	TNF induced genes
+HHEX	TNF induced genes
+HOMER2	TNF induced genes
+HP	TNF induced genes
+ICAM1	TNF induced genes
+IDO1	TNF induced genes
+IFI44	TNF induced genes
+IKBKG	TNF induced genes
+IL16	TNF induced genes
+IL18	TNF induced genes
+IL1A	TNF induced genes
+IL1B	TNF induced genes
+IL1RN	TNF induced genes
+IL6	TNF induced genes
+INHBA	TNF induced genes
+INSIG1	TNF induced genes
+ITGA6	TNF induced genes
+KITLG	TNF induced genes
+KLF1	TNF induced genes
+KMO	TNF induced genes
+LGALS3BP	TNF induced genes
+MAP3K4	TNF induced genes
+MARCKS	TNF induced genes
+MGLL	TNF induced genes
+MMP19	TNF induced genes
+MN1	TNF induced genes
+MRPS15	TNF induced genes
+MSC	TNF induced genes
+MTF1	TNF induced genes
+MX1	TNF induced genes
+NAMPT	TNF induced genes
+NELL2	TNF induced genes
+NFKB1	TNF induced genes
+NFKB2	TNF induced genes
+NFKBIA	TNF induced genes
+NFKBIZ	TNF induced genes
+NKX3-2	TNF induced genes
+NR3C1	TNF induced genes
+OAS3	TNF induced genes
+PATJ	TNF induced genes
+PDE4DIP	TNF induced genes
+PDPN	TNF induced genes
+PIAS4	TNF induced genes
+PLAUR	TNF induced genes
+PTGES	TNF induced genes
+PTGS2	TNF induced genes
+RELB	TNF induced genes
+RPGR	TNF induced genes
+RPS9	TNF induced genes
+SDC4	TNF induced genes
+SERPIND1	TNF induced genes
+SFRP1	TNF induced genes
+SH3BP5	TNF induced genes
+SLAMF1	TNF induced genes
+SLC30A4	TNF induced genes
+SOD2	TNF induced genes
+SPI1	TNF induced genes
+SSPN	TNF induced genes
+STAT4	TNF induced genes
+TAF15	TNF induced genes
+TAP2	TNF induced genes
+TBX3	TNF induced genes
+TFF1	TNF induced genes
+TNF	TNF induced genes
+TNFAIP2	TNF induced genes
+TNFAIP3	TNF induced genes
+TNFRSF11A	TNF induced genes
+TRAF1	TNF induced genes
+TSC22D1	TNF induced genes
+TYROBP	TNF induced genes
+UBE2C	TNF induced genes
+VEGFA	TNF induced genes
+WT1	TNF induced genes
+B4GALT3	Unfolded Protein
+CALR	Unfolded Protein
+CALU	Unfolded Protein
+CANX	Unfolded Protein
+CDS2	Unfolded Protein
+CHST12	Unfolded Protein
+CHST2	Unfolded Protein
+DERL1	Unfolded Protein
+DERL2	Unfolded Protein
+DNAJC3	Unfolded Protein
+EDEM2	Unfolded Protein
+EDEM3	Unfolded Protein
+EMC9	Unfolded Protein
+ERAP1	Unfolded Protein
+ERGIC2	Unfolded Protein
+ERO1L	Unfolded Protein
+EXT1	Unfolded Protein
+GALNT2	Unfolded Protein
+GOLT1B	Unfolded Protein
+HERPUD1	Unfolded Protein
+HYOU1	Unfolded Protein
+IER3IP1	Unfolded Protein
+IMPAD1	Unfolded Protein
+KDELC1	Unfolded Protein
+KDELR2	Unfolded Protein
+LMAN2	Unfolded Protein
+LPGAT1	Unfolded Protein
+MAN1A1	Unfolded Protein
+MANEA	Unfolded Protein
+MANF	Unfolded Protein
+NUCB2	Unfolded Protein
+PDIA4	Unfolded Protein
+PDIA6	Unfolded Protein
+PIGK	Unfolded Protein
+PPIB	Unfolded Protein
+SEC24D	Unfolded Protein
+SEC61G	Unfolded Protein
+SPCS3	Unfolded Protein
+SSR1	Unfolded Protein
+SSR3	Unfolded Protein
+TRAM1	Unfolded Protein
+TRAM2	Unfolded Protein
+UGGT1	Unfolded Protein
+XBP1	Unfolded Protein
+NPHS1	Podocyte
+NPHS2	Podocyte
+COL4A3	Podocyte
+ARHGAP24	Podocyte
+SLC17A3	Kidney Tubules
+UMOD	Kidney Tubules
+SLC22A12	Kidney Tubules
+SLC22A2	Kidney Tubules
+SLC22A8	Kidney Tubules
+SLC26A4	Kidney Tubules
+CLTRN	Kidney Tubules
+NOX4	Kidney Tubules
+SLC4A4	Kidney Tubules
+AASS	Amino Acid Metabolism
+AGXT	Amino Acid Metabolism
+AGXT2	Amino Acid Metabolism
+ALDH4A1	Amino Acid Metabolism
+ALDH7A1	Amino Acid Metabolism
+ARG1	Amino Acid Metabolism
+GAD1	Amino Acid Metabolism
+GLUD1	Amino Acid Metabolism
+GOT1	Amino Acid Metabolism
+GPT2	Amino Acid Metabolism
+GRHPR	Amino Acid Metabolism
+IVD	Amino Acid Metabolism
+MCCC2	Amino Acid Metabolism
+OAT	Amino Acid Metabolism
+OTC	Amino Acid Metabolism
+OXCT1	Amino Acid Metabolism
+PC	Amino Acid Metabolism
+PSAT1	Amino Acid Metabolism
+SDS	Amino Acid Metabolism
+HAAO	Fatty Acid Alpha Oxidation
+HACL1	Fatty Acid Alpha Oxidation
+PEX13	Fatty Acid Alpha Oxidation
+PHYH	Fatty Acid Alpha Oxidation
+SLC27A2	Fatty Acid Alpha Oxidation
+ABCD1	Fatty Acid Beta Oxidation
+ABCD2	Fatty Acid Beta Oxidation
+ABCD3	Fatty Acid Beta Oxidation
+ACAA2	Fatty Acid Beta Oxidation
+ACACB	Fatty Acid Beta Oxidation
+ACAD11	Fatty Acid Beta Oxidation
+ACADL	Fatty Acid Beta Oxidation
+ACADM	Fatty Acid Beta Oxidation
+ACADS	Fatty Acid Beta Oxidation
+ACADVL	Fatty Acid Beta Oxidation
+ACAT1	Fatty Acid Beta Oxidation
+ACAT2	Fatty Acid Beta Oxidation
+ACOX1	Fatty Acid Beta Oxidation
+ACOX2	Fatty Acid Beta Oxidation
+ACOX3	Fatty Acid Beta Oxidation
+ACOXL	Fatty Acid Beta Oxidation
+ACSBG2	Fatty Acid Beta Oxidation
+ACSL5	Fatty Acid Beta Oxidation
+ADIPOQ	Fatty Acid Beta Oxidation
+AKT2	Fatty Acid Beta Oxidation
+AUH	Fatty Acid Beta Oxidation
+BDH2	Fatty Acid Beta Oxidation
+CPT1A	Fatty Acid Beta Oxidation
+CPT2	Fatty Acid Beta Oxidation
+CROT	Fatty Acid Beta Oxidation
+DECR1	Fatty Acid Beta Oxidation
+ECHDC1	Fatty Acid Beta Oxidation
+ECHDC2	Fatty Acid Beta Oxidation
+ECHS1	Fatty Acid Beta Oxidation
+ECI1	Fatty Acid Beta Oxidation
+ECI2	Fatty Acid Beta Oxidation
+EHHADH	Fatty Acid Beta Oxidation
+ETFA	Fatty Acid Beta Oxidation
+ETFB	Fatty Acid Beta Oxidation
+ETFDH	Fatty Acid Beta Oxidation
+FABP1	Fatty Acid Beta Oxidation
+GCDH	Fatty Acid Beta Oxidation
+HADH	Fatty Acid Beta Oxidation
+HADHA	Fatty Acid Beta Oxidation
+HADHB	Fatty Acid Beta Oxidation
+HIBCH	Fatty Acid Beta Oxidation
+HSD17B4	Fatty Acid Beta Oxidation
+IRS1	Fatty Acid Beta Oxidation
+IRS2	Fatty Acid Beta Oxidation
+IVD	Fatty Acid Beta Oxidation
+LEP	Fatty Acid Beta Oxidation
+PEX2	Fatty Acid Beta Oxidation
+PEX5	Fatty Acid Beta Oxidation
+PEX7	Fatty Acid Beta Oxidation
+SESN2	Fatty Acid Beta Oxidation
+SLC25A17	Fatty Acid Beta Oxidation
+SLC27A2	Fatty Acid Beta Oxidation
+TWIST1	Fatty Acid Beta Oxidation
+G6PC2	Glycolysis
+HKDC1	Glycolysis
+LDHAL6A	Glycolysis
+LDHAL6B	Glycolysis
+PFKFB2	Glycolysis
+PFKFB3	Glycolysis
+PFKFB4	Glycolysis
+PKM	Glycolysis
+SLC2A1	Glycolysis
+SLC2A3	Glycolysis
+SLC2A4	Glycolysis
+SLC2A5	Glycolysis
+BAK1	GO_0008637_ApopMitoChange
+BAX	GO_0008637_ApopMitoChange
+BBC3	GO_0008637_ApopMitoChange
+BCL2L1	GO_0008637_ApopMitoChange
+BID	GO_0008637_ApopMitoChange
+CDKN2A	GO_0008637_ApopMitoChange
+GPX1	GO_0008637_ApopMitoChange
+IFI6	GO_0008637_ApopMitoChange
+PMAIP1	GO_0008637_ApopMitoChange
+SFN	GO_0008637_ApopMitoChange
+BNIP3	GO_MITO_FISSION
+DCN	GO_MITO_FISSION
+DDHD1	GO_MITO_FISSION
+DDHD2	GO_MITO_FISSION
+DHODH	GO_MITO_FISSION
+DNM1	GO_MITO_FISSION
+DNM2	GO_MITO_FISSION
+DNM3	GO_MITO_FISSION
+FIS1	GO_MITO_FISSION
+GDAP1	GO_MITO_FISSION
+GGNBP1	GO_MITO_FISSION
+INF2	GO_MITO_FISSION
+LRRK2	GO_MITO_FISSION
+MAPT	GO_MITO_FISSION
+MARCHF5	GO_MITO_FISSION
+MFF	GO_MITO_FISSION
+MIEF1	GO_MITO_FISSION
+MIEF2	GO_MITO_FISSION
+MTFP1	GO_MITO_FISSION
+MTFR1	GO_MITO_FISSION
+MTFR1L	GO_MITO_FISSION
+MTFR2	GO_MITO_FISSION
+MUL1	GO_MITO_FISSION
+MX1	GO_MITO_FISSION
+MX2	GO_MITO_FISSION
+MYO19	GO_MITO_FISSION
+OPA1	GO_MITO_FISSION
+PINK1	GO_MITO_FISSION
+PPARGC1A	GO_MITO_FISSION
+PRKN	GO_MITO_FISSION
+SLC25A46	GO_MITO_FISSION
+STAT2	GO_MITO_FISSION
+TMEM135	GO_MITO_FISSION
+VPS35	GO_MITO_FISSION
+ACOT8	GO_PEROX_FISSION
+CRYZL2P-SEC16B	GO_PEROX_FISSION
+DNM1L	GO_PEROX_FISSION
+PEX11A	GO_PEROX_FISSION
+PEX11B	GO_PEROX_FISSION
+PEX11G	GO_PEROX_FISSION
+SEC16B	GO_PEROX_FISSION
+HIF1A	HIF1A
+MALSU1	Mito Large Ribo
+MRM1	Mito Large Ribo
+MRM3	Mito Large Ribo
+MRPL1	Mito Large Ribo
+MRPL10	Mito Large Ribo
+MRPL11	Mito Large Ribo
+MRPL12	Mito Large Ribo
+MRPL13	Mito Large Ribo
+MRPL14	Mito Large Ribo
+MRPL15	Mito Large Ribo
+MRPL16	Mito Large Ribo
+MRPL17	Mito Large Ribo
+MRPL18	Mito Large Ribo
+MRPL19	Mito Large Ribo
+MRPL2	Mito Large Ribo
+MRPL20	Mito Large Ribo
+MRPL21	Mito Large Ribo
+MRPL22	Mito Large Ribo
+MRPL23	Mito Large Ribo
+MRPL24	Mito Large Ribo
+MRPL27	Mito Large Ribo
+MRPL28	Mito Large Ribo
+MRPL3	Mito Large Ribo
+MRPL30	Mito Large Ribo
+MRPL32	Mito Large Ribo
+MRPL33	Mito Large Ribo
+MRPL34	Mito Large Ribo
+MRPL35	Mito Large Ribo
+MRPL36	Mito Large Ribo
+MRPL37	Mito Large Ribo
+MRPL38	Mito Large Ribo
+MRPL39	Mito Large Ribo
+MRPL4	Mito Large Ribo
+MRPL40	Mito Large Ribo
+MRPL41	Mito Large Ribo
+MRPL42	Mito Large Ribo
+MRPL43	Mito Large Ribo
+MRPL44	Mito Large Ribo
+MRPL45	Mito Large Ribo
+MRPL46	Mito Large Ribo
+MRPL47	Mito Large Ribo
+MRPL48	Mito Large Ribo
+MRPL49	Mito Large Ribo
+MRPL50	Mito Large Ribo
+MRPL51	Mito Large Ribo
+MRPL52	Mito Large Ribo
+MRPL53	Mito Large Ribo
+MRPL54	Mito Large Ribo
+MRPL55	Mito Large Ribo
+MRPL57	Mito Large Ribo
+MRPL58	Mito Large Ribo
+MRPL9	Mito Large Ribo
+NSUN4	Mito Large Ribo
+METTL17	Mito Small Ribo
+MRPS10	Mito Small Ribo
+MRPS11	Mito Small Ribo
+MRPS12	Mito Small Ribo
+MRPS14	Mito Small Ribo
+MRPS15	Mito Small Ribo
+MRPS16	Mito Small Ribo
+MRPS17	Mito Small Ribo
+MRPS18A	Mito Small Ribo
+MRPS18B	Mito Small Ribo
+MRPS18C	Mito Small Ribo
+MRPS2	Mito Small Ribo
+MRPS21	Mito Small Ribo
+MRPS22	Mito Small Ribo
+MRPS23	Mito Small Ribo
+MRPS24	Mito Small Ribo
+MRPS25	Mito Small Ribo
+MRPS26	Mito Small Ribo
+MRPS27	Mito Small Ribo
+MRPS28	Mito Small Ribo
+MRPS30	Mito Small Ribo
+MRPS31	Mito Small Ribo
+MRPS33	Mito Small Ribo
+MRPS34	Mito Small Ribo
+MRPS35	Mito Small Ribo
+MRPS36	Mito Small Ribo
+MRPS5	Mito Small Ribo
+MRPS6	Mito Small Ribo
+MRPS7	Mito Small Ribo
+MRPS9	Mito Small Ribo
+CLUH	Mito_Transcription
+FASTKD5	Mito_Transcription
+LRPPRC	Mito_Transcription
+MTERF1	Mito_Transcription
+MTERF2	Mito_Transcription
+MTERF3	Mito_Transcription
+MTERF4	Mito_Transcription
+MTPAP	Mito_Transcription
+MTRES1	Mito_Transcription
+NT5M	Mito_Transcription
+POLG	Mito_Transcription
+POLG2	Mito_Transcription
+POLRMT	Mito_Transcription
+PRIMPOL	Mito_Transcription
+SSBP1	Mito_Transcription
+SUPV3L1	Mito_Transcription
+TEFM	Mito_Transcription
+TFAM	Mito_Transcription
+TFB1M	Mito_Transcription
+TFB2M	Mito_Transcription
+TOP1MT	Mito_Transcription
+AARS2	Mito_Translation
+C12orf65	Mito_Translation
+DARS2	Mito_Translation
+DDX28	Mito_Translation
+EARS2	Mito_Translation
+FARS2	Mito_Translation
+GATB	Mito_Translation
+GATC	Mito_Translation
+GFM1	Mito_Translation
+GFM2	Mito_Translation
+GRSF1	Mito_Translation
+GTPBP3	Mito_Translation
+GUF1	Mito_Translation
+HARS2	Mito_Translation
+HEMK1	Mito_Translation
+IARS2	Mito_Translation
+LARS2	Mito_Translation
+MARS2	Mito_Translation
+METAP1D	Mito_Translation
+MPV17L2	Mito_Translation
+MRM2	Mito_Translation
+MRRF	Mito_Translation
+MTFMT	Mito_Translation
+MTG1	Mito_Translation
+MTG2	Mito_Translation
+MTIF2	Mito_Translation
+MTIF3	Mito_Translation
+MTO1	Mito_Translation
+MTRF1	Mito_Translation
+MTRF1L	Mito_Translation
+NARS2	Mito_Translation
+PARS2	Mito_Translation
+PTCD1	Mito_Translation
+PTCD2	Mito_Translation
+PTCD3	Mito_Translation
+PTRH1	Mito_Translation
+PTRH2	Mito_Translation
+QRSL1	Mito_Translation
+RARS2	Mito_Translation
+RMND1	Mito_Translation
+SARS2	Mito_Translation
+TARS2	Mito_Translation
+TRIT1	Mito_Translation
+TRMT10C	Mito_Translation
+TRMT61B	Mito_Translation
+TRMU	Mito_Translation
+TRNT1	Mito_Translation
+TSFM	Mito_Translation
+TUFM	Mito_Translation
+VARS2	Mito_Translation
+WARS2	Mito_Translation
+YARS2	Mito_Translation
+G6PD	Pentose Phosphate Signature
+H6PD	Pentose Phosphate Signature
+PGD	Pentose Phosphate Signature
+PRPS1	Pentose Phosphate Signature
+PRPS1L1	Pentose Phosphate Signature
+PRPS2	Pentose Phosphate Signature
+RBKS	Pentose Phosphate Signature
+RGN	Pentose Phosphate Signature
+RPE	Pentose Phosphate Signature
+RPIA	Pentose Phosphate Signature
+TALDO1	Pentose Phosphate Signature
+TKT	Pentose Phosphate Signature
+TKTL1	Pentose Phosphate Signature
+TKTL2	Pentose Phosphate Signature
+LONP2	PEROX_BIOGEN
+PEX1	PEROX_BIOGEN
+PEX10	PEROX_BIOGEN
+PEX12	PEROX_BIOGEN
+PEX14	PEROX_BIOGEN
+PEX16	PEROX_BIOGEN
+PEX19	PEROX_BIOGEN
+PEX26	PEROX_BIOGEN
+PEX3	PEROX_BIOGEN
+PEX5L	PEROX_BIOGEN
+PEX6	PEROX_BIOGEN
+PIPOX	PEROX_BIOGEN
+PXMP2	PEROX_BIOGEN
+PXMP4	PEROX_BIOGEN
+VPS4B	PEROX_BIOGEN
+ACO2	TCA cycle
+CS	TCA cycle
+DLAT	TCA cycle
+DLD	TCA cycle
+DLST	TCA cycle
+FH	TCA cycle
+GLUD1	TCA cycle
+IDH1	TCA cycle
+IDH2	TCA cycle
+IDH3A	TCA cycle
+IDH3B	TCA cycle
+IDH3G	TCA cycle
+MDH2	TCA cycle
+MPC1	TCA cycle
+MPC2	TCA cycle
+OGDH	TCA cycle
+OGDHL	TCA cycle
+PDHA1	TCA cycle
+PDHA2	TCA cycle
+PDHB	TCA cycle
+PDHX	TCA cycle
+PDK1	TCA cycle
+PDK2	TCA cycle
+PDK3	TCA cycle
+PDK4	TCA cycle
+PDP1	TCA cycle
+PDP2	TCA cycle
+PDPR	TCA cycle
+SDHA	TCA cycle
+SDHAF1	TCA cycle
+SDHAF2	TCA cycle
+SDHAF3	TCA cycle
+SDHAF4	TCA cycle
+SDHB	TCA cycle
+SDHC	TCA cycle
+SDHD	TCA cycle
+SUCLA2	TCA cycle
+SUCLG1	TCA cycle
+SUCLG2	TCA cycle
+SUGCT	TCA cycle

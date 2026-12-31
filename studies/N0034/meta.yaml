@@ -13,72 +13,133 @@ data:
     GSE13015-GPL6106_series_matrix.txt.gz (67 arrays, Illumina Sentrix Human-6 V2),
     GSE13015-GPL6947_series_matrix.txt.gz (39 arrays, Illumina HumanHT-12 V3),
     GSE13015_RAW.tar (106 per-sample BeadStudio .xls.gz files plus the HT-12 V3 .bgx manifest), filelist.txt
-  n_samples: 67
+  n_samples: 14
   n_features: 48687
   target: >-
-    septicemic melioidosis versus sepsis caused by other organisms, from the GEO
-    "Illness:" characteristic ("Sepsis/Melioidosis", "Sepsis/Other infections",
-    "Control/Recovery", "Control/type 2 diabetes", "Control/healthy"); the primary
-    task uses the 14 R5 training-set septic patients (8 melioidosis, 6 other organisms)
-  note: >-
-    the paper enrolled 92 subjects (32 septicemic melioidosis, 31 sepsis from other
-    pathogens, 29 uninfected controls) split into a 34-sample training set, a 33-sample
-    test set 1 (both on Human-6 V2, 67 arrays total) and a 25-sample test set 2 on
-    HumanHT-12 V3, which with 14 technical reruns gives the 39 arrays of the second platform
+    septicemic melioidosis (8) versus sepsis caused by other organisms (6) among the 14 training-set septic
+    patients of region R5, from the GEO "Illness:" characteristic ("Sepsis/Melioidosis" versus
+    "Sepsis/Other infections")
+  cohort_note: >-
+    the paper enrolled 92 subjects (32 septicemic melioidosis, 31 sepsis from other pathogens, 29 uninfected
+    controls) split into a 34-array training set and a 33-array test set 1 on Human-6 V2 (the 67 arrays of
+    GPL6106) and a 25-array test set 2 on HumanHT-12 V3, which with the 14 technical reruns gives the 39 arrays
+    of GPL6947
+  how_r5_was_identified: >-
+    Region R5 is defined in the paper only by unsupervised hierarchical clustering of the training set, and its
+    members are not listed. They are recovered exactly from the data instead: the secondary validation
+    "generated technical replicates by running the cRNA samples of septic patients in region R5 (n = 14) of our
+    training set on the new BeadChip platform", and the GPL6947 series matrix contains exactly 14 arrays whose
+    titles begin with "Rerun_": I001, I008, I009, I010, I012, I014, M001, M002, M006, M007, M008, M009, M012,
+    M014. That is 8 melioidosis and 6 other-organism patients, matching Figure 8a, and their GEO "Pathogen:"
+    characteristics are 8 B. pseudomallei, 1 C. albicans, 2 E. coli, 1 Salmonella spp., 1 Staphylococcus aureus
+    and 1 Streptococcus non A,B - exactly the composition the Results give for R5 ("R5: 1 Salmonella spp.,
+    1 S. aureus, 1 Streptococcus non group A or B, 1 C. albicans, 2 E. coli, and 8 B. pseudomallei").
+    The identification is therefore determined by the deposited data, not assumed.
+  signal_matrix_note: >-
+    the GPL6106 series matrix equals the per-sample BeadStudio AVG_Signal of the raw files multiplied by one
+    constant per array (within-array standard deviation of the ratio <= 2.7e-7; factors 0.7233 to 1.4127), i.e.
+    it is the across-array average normalisation the Methods describe, so it is used as the signal matrix; the
+    detection P-values, which the series matrix does not carry, come from the raw per-sample files
 code:
   url: ""
   note: >-
-    no code or repository is given; the paper names Illumina BeadStudio 2.0 and
-    GeneSpring GX 7.3 (data file filter, Welch t-test, k-nearest-neighbour class
-    prediction with leave-one-out cross-validation)
+    no code or repository is given; the paper names Illumina BeadStudio 2.0 and GeneSpring GX 7.3 (data file
+    filter, Welch t-test, k-nearest-neighbour class prediction with leave-one-out cross-validation)
 leakage:
   classes: [L1, L2]
-  evidence_level: E2
+  evidence_level: E1
   quotes:
-    - section: Discovery and validation of a candidate biomarker signature for the diagnosis of septicemic melioidosis
-      text: "Class prediction identified a set of 37 classifiers that separated samples from the training set (R5; n = 14) with 100% accuracy in a leave-one-out cross-validation scheme"
-    - section: Figure 6 legend
-      text: "This algorithm identified 37 classifiers that discriminated samples with 100% accuracy in the training set."
-    - section: Normalization
-      text: "In addition, per-gene normalization was applied by dividing each probe intensity by the median intensity value for all samples."
-    - section: Unsupervised analysis
-      text: "they must vary by at least two-fold from the median intensity calculated across all samples with a minimum difference"
+    - section: "Results: Discovery and validation of a candidate biomarker signature for the diagnosis of septicemic melioidosis"
+      text: >-
+        Class prediction identified a set of 37 classifiers that separated samples from the training set (R5;
+        n = 14) with 100% accuracy in a leave-one-out cross-validation scheme
+    - section: "Materials and methods: Class prediction"
+      text: >-
+        Significantly different transcripts (parametric Welch t-test, P < 0.01) changing by at least 1.5-fold
+        between the study groups were used as a starting point for the identification of classifiers using the
+        K-nearest neighbors algorithm.
+    - section: "Materials and methods: Normalization"
+      text: >-
+        In addition, per-gene normalization was applied by dividing each probe intensity by the median intensity
+        value for all samples.
+    - section: "Materials and methods: Supervised analysis"
+      text: >-
+        First, transcripts that were present in at least two samples in the dataset were selected for statistical
+        group comparison.
   paths:
     L1: >-
-      the 37 classifiers were chosen by GeneSpring class prediction from the same 14
-      R5 training samples whose leave-one-out cross-validation accuracy (100%) is the
-      reported figure, so every held-out sample's label contributed to the selection
-      of the features used to classify it
+      the classifiers were chosen by a Welch t-test and a fold-change cutoff computed on the same 14 R5 samples
+      whose leave-one-out cross-validation accuracy is the reported figure, so every held-out sample's label
+      contributed to the selection of the features used to classify it
     L2: >-
-      per-gene normalisation divides each probe by the median of that probe across all
-      arrays, and the variability filter keeps probes by their fold change against the
-      all-sample median, so both scaling and filtering carry the held-out arrays' values
+      per-gene normalisation divides each probe by the median of that probe across all samples, and the
+      detection filter keeps probes detected in at least two samples of the dataset, so both the scaling and the
+      filtering carry values from the held-out array
   not_leakage:
     - >-
-      the two independent test sets (test set 1, n = 33 arrays; test set 2, n = 15 samples
-      on a different BeadChip) are evaluated with the signature fixed, and the 78% and 80%
-      accuracies reported there are not affected by the L1 path
+      the two independent test sets (test set 1, region R9, n = 18; test set 2, n = 15 samples on a different
+      BeadChip) are evaluated with the signature fixed, and the 78% and 80% accuracies reported there are not
+      affected by the L1 path
+    - >-
+      the BeadStudio across-array average normalisation is a single multiplicative constant per array, which
+      leaves every per-probe t-test, fold change and rank within an array unchanged
 pipeline:
   preprocessing: >-
-    BeadStudio background subtraction and average normalisation to the median average
-    intensity across arrays; intensity values below 10 set to 10; per-gene normalisation
-    by the median intensity across all samples; detection p < 0.01 in at least two samples
-    and >=2-fold / >=200 difference from the all-sample median as a variability filter
-  feature_selection: GeneSpring k-nearest-neighbour class prediction, which returned 37 classifiers from the 14 R5 training samples
-  dimension_reduction: none in the reported classifier (PCA on the 2,785 filtered transcripts is descriptive only)
+    BeadStudio background subtraction and average normalisation to the median average intensity across arrays;
+    intensity values below 10 set to 10; per-gene normalisation by the median intensity across all samples;
+    detection P < 0.01 in at least two samples
+  feature_selection: >-
+    Welch t-test P < 0.01 with at least a 1.5-fold difference between the study groups, then GeneSpring's own
+    k-nearest-neighbour predictor ranking, which returned 37 classifiers (40 Hu6 V2 probes)
+  dimension_reduction: none in the reported classifier (the PCA on the 2,785 filtered transcripts is descriptive only)
   model: k-nearest neighbours, P-value ratio cutoff 0.9, k = 5
-  cv: leave-one-out cross-validation on the 14 R5 training samples
+  cv: leave-one-out cross-validation on the 14 R5 samples
 primary:
-  task: septicemic melioidosis versus sepsis caused by other organisms among the 14 R5 septic patients of the training set
-  model: k-nearest neighbours on the 37 selected classifiers
+  task: >-
+    septicemic melioidosis versus sepsis caused by other organisms among the 14 R5 septic patients of the
+    training set (the first performance value of the abstract for this model)
+  model: k-nearest neighbours (k = 5) on the selected classifiers
   metric: accuracy
   published_value: 1.00
-  published_claim: "class prediction analysis identified a 37 transcript candidate diagnostic signature that distinguished melioidosis from sepsis caused by other organisms with 100% accuracy in a training set"
+  published_value_source: >-
+    Abstract and Results: "a 37 transcript candidate diagnostic signature that distinguished melioidosis from
+    sepsis caused by other organisms with 100% accuracy in a training set"; Figure 6 legend repeats it
+  published_claim: >-
+    "class prediction analysis identified a 37 transcript candidate diagnostic signature that distinguished
+    melioidosis from sepsis caused by other organisms with 100% accuracy in a training set"
   claim_type: accuracy_level
+  secondary_published_values:
+    test_set_1_accuracy: 0.78
+    test_set_2_accuracy: 0.80
+    n_classifiers: 37
+    n_probes_hu6_v2: 40
 reproduction:
-  fidelity: ""
-  note: >-
-    to be filled in later; triage only. No pipeline has been written and no condition has
-    been run. Open question recorded at triage: region R5 is defined by unsupervised
-    hierarchical clustering of the training set, so reconstructing the exact 14-sample
-    subset will have to be redone from the clustering before any condition is run.
+  fidelity: F3
+  assumptions:
+    - >-
+      GeneSpring GX 7.3's predictor-ranking step, which cut the P < 0.01 / 1.5-fold starting point down to the 37
+      classifiers, is not described in the paper and is not reproduced. The audit's selection step is the
+      documented starting point itself (Welch P < 0.01 and at least 1.5-fold), and a second model row keeps only
+      the 40 most significant probes so that the paper's own probe count can be matched.
+    - >-
+      The Welch t-test and the fold change are computed on the per-gene-normalised values; because that
+      normalisation divides each probe by a constant, both are identical to the values on the unnormalised
+      signal, so this choice cannot affect the selection.
+    - >-
+      GeneSpring's "P-value ratio cutoff = 0.9", which decides when its k-nearest-neighbour predictor declines
+      to call a sample, has no scikit-learn counterpart; KNeighborsClassifier(n_neighbors = 5) always makes a
+      call, so no sample is left unclassified. Euclidean distance (the library default) is assumed.
+    - >-
+      "the median intensity value for all samples" does not say which arrays were loaded in the GeneSpring
+      experiment. Condition A fits the per-gene medians and the detection filter on the 14 R5 arrays; condition
+      A0 fits them on all 67 arrays of the platform. The two give the same result, so the ambiguity does not
+      matter here.
+  conditions:
+    A0: >-
+      the paper's order with the per-gene medians and the detection calls taken from all 67 Hu6 V2 arrays and the
+      selection from all 14 R5 samples
+    A0_table5: >-
+      the paper's own published signature: the 49 Hu6 V2 probes whose BeadStudio SYMBOL matches one of the 37
+      gene symbols of Table 5 (36 of the 37 are on the chip under the 2008 annotation, FAM26F as C6orf32, MYOF as
+      FER1L3, AGPAT9 as HMFN0839, C16orf75 as MGC24665 and ROBLD3 as MAPBPIP; SEPT4 carries no symbol in the
+      BeadStudio annotation), classified with the same k-nearest-neighbour rule under leave-one-out

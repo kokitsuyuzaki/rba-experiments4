@@ -1,76 +1,134 @@
 {
- "n_papers_with_results": 1,
- "n_papers_in_ledger": 1,
+ "n_papers_with_results": 13,
+ "n_papers_in_ledger": 58,
  "by_family": [
   {
    "family": "accuracy",
-   "n": 1,
+   "n": 8,
    "median": 0.0,
-   "q1": 0.0,
-   "q3": 0.0,
+   "q1": -0.00446035,
+   "q3": 0.016376625,
+   "ci_lo": -0.0178414,
+   "ci_hi": 0.020409,
+   "max_drop": 0.189701,
+   "max_gain": -0.0422223
+  },
+  {
+   "family": "auroc",
+   "n": 4,
+   "median": 0.012717000000000001,
+   "q1": -1.3687499999999811e-05,
+   "q3": 0.0664815,
+   "ci_lo": -0.00601875,
+   "ci_hi": 0.195588,
+   "max_drop": 0.195588,
+   "max_gain": -0.00601875
+  },
+  {
+   "family": "cindex",
+   "n": 1,
+   "median": 0.0049,
+   "q1": 0.0049,
+   "q3": 0.0049,
    "ci_lo": NaN,
    "ci_hi": NaN,
-   "max_drop": 0.0,
-   "max_gain": 0.0
+   "max_drop": 0.0049,
+   "max_gain": 0.0049
   }
  ],
  "share_at_0.01": {
-  "dropped": 0.0,
-  "unchanged": 1.0,
-  "improved": 0.0
+  "dropped": 0.38461538461538464,
+  "unchanged": 0.46153846153846156,
+  "improved": 0.15384615384615385
  },
  "share_at_0.02": {
-  "dropped": 0.0,
-  "unchanged": 1.0,
-  "improved": 0.0
+  "dropped": 0.3076923076923077,
+  "unchanged": 0.6153846153846154,
+  "improved": 0.07692307692307693
  },
  "share_at_0.05": {
-  "dropped": 0.0,
-  "unchanged": 1.0,
+  "dropped": 0.15384615384615385,
+  "unchanged": 0.8461538461538461,
   "improved": 0.0
  },
  "cluster_bootstrap_median_all": [
   0.0,
-  0.0
+  0.020409
  ],
  "by_leak_class": [
   {
-   "leak_class": "L3",
-   "n": 1,
-   "median": 0.0,
+   "leak_class": "L1",
+   "n": 4,
+   "median": 0.000994,
    "ci": [
-    NaN,
-    NaN
+    -0.00601875,
+    0.195588
+   ]
+  },
+  {
+   "leak_class": "L2",
+   "n": 8,
+   "median": 0.00996625,
+   "ci": [
+    -0.0178414,
+    0.189701
+   ]
+  },
+  {
+   "leak_class": "L3",
+   "n": 2,
+   "median": 0.0102045,
+   "ci": [
+    0.0,
+    0.020409
    ]
   },
   {
    "leak_class": "L4",
-   "n": 1,
-   "median": 0.0,
+   "n": 2,
+   "median": 0.0102045,
    "ci": [
-    NaN,
-    NaN
+    0.0,
+    0.020409
+   ]
+  },
+  {
+   "leak_class": "L5",
+   "n": 4,
+   "median": 0.01923925,
+   "ci": [
+    0.0,
+    0.189701
+   ]
+  },
+  {
+   "leak_class": "L6",
+   "n": 3,
+   "median": 0.020409,
+   "ci": [
+    0.0049,
+    0.189701
    ]
   }
  ],
  "associations": [
   {
    "variable": "log10_n",
-   "n": 1,
+   "n": 8,
    "spearman": null,
    "p": null,
    "note": "fewer than 10 papers"
   },
   {
    "variable": "log10_p",
-   "n": 1,
+   "n": 6,
    "spearman": null,
    "p": null,
    "note": "fewer than 10 papers"
   },
   {
    "variable": "log10_p_over_n",
-   "n": 1,
+   "n": 6,
    "spearman": null,
    "p": null,
    "note": "fewer than 10 papers"

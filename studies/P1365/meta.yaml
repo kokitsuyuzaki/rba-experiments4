@@ -84,7 +84,9 @@ reproduction:
     - "reproducing the authors' unsupervised selection on this Mordred table gives 502 features (350 Mordred + 152 Morgan) against the 504 (352 + 152) in their released features_mfp_mordred_columns_human.txt, Jaccard 0.965; the differences are interchangeable ring-count descriptors that the correlation pruning breaks ties between (nARing/nRing/nHRing versus n3Ring/n8FRing). Condition A0 uses the authors' own 504-name list so that the published value is not chased with a re-derived one"
     - "rba4's inner-loop selection scores the pooled inner-fold predictions, whereas GridSearchCV averages the per-fold R2; the search budget, the grid and the inner folds are identical"
     - "the grid entry 'n_jobs': [30] of the released param_grid is a parallelism setting, not a hyperparameter, and is dropped; the estimator runs with n_jobs=1 inside the parallel folds"
-    - "5 repeats (random_state 42-46) are used rather than the 20 of analysis_plan.md section 6, because they are the paper's own repeats and one condition already costs about 20 minutes with the 108-configuration nested search"
+    - "the paper fits the selection on all 1283 human compounds and then drops, per endpoint, the rows with no value for it; condition A fits it on the 1249 rows that carry a VDss value, i.e. on exactly the samples that are evaluated, which is what makes A and B comparable. The 34 rows that this leaves out are why condition A keeps 526 columns where the authors' released list has 513 (504 selected + 9 animal); condition A0 uses their list unchanged"
+    - "the three repeats actually run are random_state 42, 43 and 44; the model label written to the metrics file reads 'nested 5x5 CV' after the paper's scheme"
+    - "3 of the paper's 5 repeats are used (15 of its 25 test folds), rather than the 20 of analysis_plan.md section 6: one condition at one repeat is 2165 Random Forest fits of the paper's 108-configuration grid, and five conditions at five repeats does not fit the runtime budget on this shared machine"
 reason_codes:
   - code: COMPUTE
     scope: "the L3 path (the nine animal feature-generating models)"

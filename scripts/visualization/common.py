@@ -1,0 +1,86 @@
+"""Shared loading for the figures: every figure reads the aggregated tables, never a study directory."""
+import json
+from pathlib import Path
+import numpy as np, pandas as pd
+
+ROOT = Path(__file__).resolve().parents[2]
+T = ROOT / "results/tables"
+FIG = ROOT / "manuscript/figures"
+
+#: the preprocessing family a stage name belongs to, for the per-step figures
+STEP_FAMILY = {
+    "select": "supervised selection", "select2": "supervised selection", "screen": "supervised selection",
+    "cox": "supervised selection", "limma": "supervised selection", "de": "supervised selection",
+    "lasso": "supervised selection", "rfe": "supervised selection", "mrmr": "supervised selection",
+    "variance": "unsupervised filter", "mad": "unsupervised filter", "filter": "unsupervised filter",
+    "scale": "scaling", "standardise": "scaling", "minmax": "scaling", "quantile": "scaling",
+    "vst": "scaling", "norm": "scaling", "log": "scaling",
+    "combat": "batch correction", "sva": "batch correction", "harmonise": "batch correction",
+    "pca": "decomposition", "svd": "decomposition", "nmf": "decomposition", "tucker": "decomposition",
+    "cp": "decomposition", "ica": "decomposition", "feat": "decomposition", "autoencoder": "decomposition",
+    "smote": "resampling", "oversample": "resampling", "adasyn": "resampling",
+    "impute": "imputation", "knnimpute": "imputation",
+    "tuning": "model selection", "choice": "model selection", "model": "model selection",
+    "bin": "discretisation", "discret": "discretisation",
+    "balance": "resampling", "qnorm": "scaling", "pergene": "scaling",
+    "detect": "unsupervised filter", "coexp": "unsupervised modules",
+    "ucox": "supervised selection", "both": "several steps at once",
+}
+
+#: conditions that move more than one step, and so belong to the interaction analysis, not the per-step one
+MULTI = {"several steps at once"}
+
+
+def step_family(condition: str) -> str:
+    """Map a C_<stage> or K_<stage> condition name to a preprocessing family.
+
+    The stage name is matched whole first, so a short key such as `de` cannot capture `detect`;
+    only then is a substring allowed, and only for keys of three characters or more.
+    """
+    stage = condition.split("_", 1)[1].lower() if "_" in condition else condition.lower()
+    if stage in STEP_FAMILY:
+        return STEP_FAMILY[stage]
+    for key, fam in STEP_FAMILY.items():
+        if len(key) >= 3 and key in stage:
+            return fam
+    return "other"
+
+
+def primary() -> pd.DataFrame:
+    """One row per paper: the comparison fixed by the plan's primary-target rule."""
+    p = pd.read_csv(T / "primary.tsv", sep="\t")
+    return p[p.is_primary == 1].copy() if "is_primary" in p else p
+
+
+def performance() -> pd.DataFrame:
+    return pd.read_csv(T / "performance.tsv", sep="\t")
+
+
+def ablation() -> pd.DataFrame:
+    a = pd.read_csv(T / "ablation.tsv", sep="\t")
+    if len(a):
+        a["family"] = a.condition.map(step_family)
+        a["kind"] = np.where(a.condition.str.startswith("C_"), "one step leaking", "one step corrected")
+    return a
+
+
+def studies() -> pd.DataFrame:
+    return pd.read_csv(T / "studies.tsv", sep="\t")
+
+
+def summary() -> dict:
+    f = T / "summary.json"
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
+def pp(delta, family: str) -> float:
+    """Accuracy-family differences are reported in percentage points; everything else on its own scale."""
+    return delta * 100 if family == "accuracy" else delta
+
+
+def unit(family: str) -> str:
+    return "percentage points" if family == "accuracy" else "units of the metric"
+
+
+def annotate_n(ax, n, where=(0.98, 0.02)):
+    ax.text(*where, f"n = {n}", transform=ax.transAxes, ha="right", va="bottom", fontsize=7, color="#555555")

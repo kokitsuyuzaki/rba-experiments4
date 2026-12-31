@@ -1,0 +1,104 @@
+study_id: N0060
+doi: 10.1016/j.isci.2026.116295
+pmid: ""
+pmcid: PMC13264094
+title: Tumor-infiltrating lymphocytes display prognostic signatures associated with chemotherapy response in TNBC patients
+year: 2026
+journal: iScience
+field: transcriptomics
+status: eligible_not_yet_audited
+data:
+  accession: GSE25055;GSE25065;GSE20271;GSE20194;GSE31519;GSE140494;GSE21653;GSE103091;GSE50948;GSE32646;GSE21974;GSE106977;GSE41998
+  source: https://github.com/RamanLab/TNBC-single-cell-markers
+  files: >-
+    the released repository ships the processed per-cohort feature and label files under
+    code-data-for-submission/data (cloned read-only to /data/rba4/src/N0060/repo); the underlying series are all
+    public in GEO
+  n_samples: 680
+  n_features: 30
+  target: pathological complete response versus residual disease after neoadjuvant chemotherapy in TNBC
+code:
+  url: https://github.com/RamanLab/TNBC-single-cell-markers
+  clone: /data/rba4/src/N0060/repo
+  note: >-
+    code-data-for-submission/code holds the submission script run_external_validation_top30.py, the notebook
+    external_validation_11_test_set.ipynb that produced the published numbers, and
+    selected_external_validation_models.json, which hardcodes one sampling-classifier pair per external cohort.
+leakage:
+  classes: [L6]
+  evidence_level: E3
+  quotes:
+    - section: "STAR Methods: external validation of gene signatures"
+      text: >-
+        First, an upper-bound performance estimate was obtained by applying, to each external dataset, the
+        best-performing sampling-classifier pair selected for that dataset based on training-set cross-validation.
+    - section: "released code: code-data-for-submission/code/run_external_validation_top30.py, choose_threshold"
+      text: >-
+        def choose_threshold(y_true: np.ndarray, y_probs: np.ndarray) -> tuple[float, np.ndarray]:
+        thresholds = np.arange(0, 1, 0.001); scores = []; for threshold in thresholds: y_pred = (y_probs >=
+        threshold).astype(int); try: scores.append(roc_auc_score(y_true, y_pred)) ... best_idx =
+        int(np.argmax(scores)); best_threshold = float(thresholds[best_idx]); return best_threshold, (y_probs >=
+        best_threshold).astype(int)
+    - section: "released code: code-data-for-submission/code/run_external_validation_top30.py, compute_metrics"
+      text: >-
+        def compute_metrics(y_true: np.ndarray, y_probs: np.ndarray) -> dict[str, float | np.ndarray]:
+        threshold, y_pred = choose_threshold(y_true, y_probs)
+  paths:
+    L6: >-
+      the decision threshold at which every threshold-dependent number of Table 2 is reported is chosen by
+      scanning 1,000 candidate thresholds and keeping the one that maximises a score computed against the
+      external cohort's own labels. The same search appears in all nine classifier functions of
+      external_validation_11_test_set.ipynb (`scores = [roc_auc_score(y_test, convert_to_labels(y_probs, t)) for
+      t in thresholds_grid]; ix = argmax(scores)`) and in the submission script. It affects the reported
+      sensitivity (0.73), specificity (0.80), accuracy (0.78), MCC (0.55) and F1 (0.74); AUROC is threshold-free
+      and is not affected by this path.
+  open_path:
+    verdict: LEAK_UNCERTAIN
+    text: >-
+      Whether the headline mean AUROC of 0.77 is also selected on the test cohorts could not be settled. The
+      notebook's run_external_validation_for_signature trains on the derivation cohort and evaluates all eight
+      sampling methods by seven classifiers on each external test set, recording that cohort's test AUC for all
+      56 combinations; the per-cohort winner is then hardcoded in selected_external_validation_models.json. The
+      table the winners were read off therefore contains test AUROCs, and the text's own account - selection
+      "for that dataset based on training-set cross-validation" - cannot by itself produce eleven different
+      winners. The selection table is not shipped with the repository, so the argmax cannot be verified.
+  not_leakage:
+    - >-
+      hyperparameters are tuned honestly: each classifier function runs GridSearchCV with
+      StratifiedKFold(n_splits=5, shuffle=True, random_state=42) on the training rows only
+    - >-
+      StandardScaler is fitted on the resampled training rows and applied to the test rows
+      ("StandardScaler normalization learned on the training data and applied to the test data")
+    - the multi-stage feature selection that produced the 30 genes is run inside each training fold
+pipeline:
+  preprocessing: gcrma/RMA normalisation and ComBat applied to the pooled derivation and pooled validation sets separately
+  feature_selection: multi-stage consensus ranking inside each training fold, giving the fixed 30-gene panel
+  dimension_reduction: none
+  resampling: one of SMOTE, ADASYN, SVMSMOTE, ClusterCentroids, ENN, RENN, InstanceHardnessThreshold, RandomUnderSampler
+  model: per-cohort best of BRF, ExtraTrees, XGBoost, SVM and random forest
+  cv: repeated stratified 5-fold cross-validation (10 repetitions) on the derivation cohort, then eleven external cohorts
+primary:
+  task: pathological complete response versus residual disease across the eleven external TNBC cohorts (n = 680)
+  model: the 30-gene TIL signature with the per-cohort best sampling-classifier pair
+  metric: auroc
+  published_value: 0.77
+  published_value_source: >-
+    Summary: "achieving strong prediction of pathological complete response versus residual disease across eleven
+    independent TNBC cohorts (n = 680; mean area under the ROC curve [AUROC] = 0.77)"; Results and Table 2 give
+    0.77 +/- 0.09 with accuracy 0.78 +/- 0.10
+  published_claim: >-
+    "the set of 30 features (Gselected) demonstrated consistent classification performance across the multiple
+    independent validation datasets (n = 680) with different microarray technologies, clinical outcomes, and
+    sample sizes. These datasets yielded an average AUROC of 0.77 +/- 0.09"
+  claim_type: accuracy_level
+  secondary_target: >-
+    the threshold-dependent metrics of Table 2 (accuracy 0.78, sensitivity 0.73, specificity 0.80, MCC 0.55,
+    F1 0.74), which is where the established L6 path acts; condition A would keep the published threshold search
+    on the test labels and condition B would choose the threshold inside the training data, with both scoring the
+    same 680 external samples.
+reproduction:
+  fidelity: not_attempted
+  note: >-
+    Triage only. No data were downloaded for this study and no condition was run; this record raises the paper
+    from uncertain to eligible and states what the released code settles and what it does not. The repository was
+    cloned read-only to /data/rba4/src/N0060/repo on 2026-12-31 and nothing in it was executed.

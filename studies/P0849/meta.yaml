@@ -82,8 +82,8 @@ leakage:
       table has no missing entry, so this path does not exist there.
   not_leakage:
     - the fixed fills the paper names (Pregnancies -> 0, Pdiabetes/gender/smoking_history -> "Unknown"),
-      the whitespace and case normalisation of category labels, and one-hot encoding with drop_first: each
-      uses nothing from other samples and is applied identically in every condition
+      the whitespace and case normalisation of category labels, and one-hot encoding with drop_first -- each
+      of these uses nothing from other samples and is applied identically in every condition
     - the paper's sentence "The test set was used exclusively for final evaluation and never involved in
       parameter tuning, thereby eliminating any risk of data leakage or inflated performance estimates"
       (Dataset-specific preprocessing) concerns hyperparameters only and is contradicted by its own

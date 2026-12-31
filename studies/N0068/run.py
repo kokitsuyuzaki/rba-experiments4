@@ -18,16 +18,15 @@ import numpy as np, pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "scripts"), str(Path(__file__).parent)]
-from imblearn.over_sampling import SMOTE
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, precision_score
 from sklearn.model_selection import train_test_split
-from rba4 import Pipe, Stage, Oversample, oof, splits, evaluate, record, paired_ci, run_conditions
-from pipeline import CausalATE, cgevc, CGEVC_FEATURES, AUTHOR_ATE, ATE_THRESHOLD
+from rba4 import Pipe, Stage, oof, splits, evaluate, record, paired_ci, run_conditions
+from pipeline import CausalATE, IntSmote, cgevc, CGEVC_FEATURES, AUTHOR_ATE, ATE_THRESHOLD
 
 D = Path("/data/rba4/processed/N0068")
 SEEDS = list(range(20))
-N_JOBS = 6
+N_JOBS = 3        # other studies are holding workers while this runs
 CONTINUOUS_NAMES = ["age", "trestbps", "chol", "thalach", "oldpeak"]
 
 real = pd.read_pickle(D / "real.pkl")
@@ -40,7 +39,8 @@ assert X.shape == (918, 11) and list(np.bincount(y)) == [410, 508]
 
 
 def pipe():
-    return Pipe([Stage("smote", Oversample(sampler=SMOTE(random_state=42)), kind="resample", leak="L5"),
+    int_cols = tuple(j for j, c in enumerate(feats) if c != "oldpeak")
+    return Pipe([Stage("smote", IntSmote(int_cols=int_cols, random_state=42), kind="resample", leak="L5"),
                  Stage("ate", CausalATE(continuous=cont, n_keep=len(CGEVC_FEATURES)), leak="L1")],
                 cgevc())
 

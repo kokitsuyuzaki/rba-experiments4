@@ -129,9 +129,10 @@ if __name__ == "__main__":
     checks["inner_cutoff_curve"] = {}
     for g in GROUPS:
         idx = np.flatnonzero(P.race.values == g)
-        m = C45Chain(pcut=PCUT_PUBLISHED[g], pcut_mode="inner").fit(Zs[idx], y[idx])
+        m = C45Chain(pcut=PCUT_PUBLISHED[g], pcut_mode="inner", inner_k=0).fit(Zs[idx], y[idx])
         checks["inner_cutoff_curve"][g] = dict(grid=sorted(PCUT_GRID), accuracy=m.inner_accuracy_,
-                                               chosen=m.pcut_, published=PCUT_PUBLISHED[g])
+                                               chosen=m.pcut_, published=PCUT_PUBLISHED[g],
+                                               scheme="leave-one-out on the whole group")
         print(g, "inner cutoff curve", m.inner_accuracy_, "->", m.pcut_, flush=True)
     print(json.dumps(checks, indent=1), flush=True)
 

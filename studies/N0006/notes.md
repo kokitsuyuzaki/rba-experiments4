@@ -52,6 +52,22 @@ Twenty repetitions of 5-fold cross-validation, pooled out-of-fold predictions:
 
 and on the 33 descriptors that no GSE156063 experiment contributed: A 0.912, B 0.888.
 
+Sample-level paired bootstrap, 1000 draws over the 20 repetitions:
+
+| comparison | AUROC difference | 95 % interval |
+|---|---|---|
+| A − B | +2.16 pp | −0.46 to +5.36 |
+| A − C_smote | +1.79 pp | −0.21 to +4.39 |
+| A − C_bin | +0.44 pp | −1.43 to +2.29 |
+| K_smote − B | +1.71 pp | −0.64 to +4.39 |
+| K_bin − B | +0.37 pp | −1.65 to +2.91 |
+| A − B, 33-descriptor arm | +2.34 pp | −0.71 to +5.48 |
+
+Every interval contains zero. The point estimate for A − B is just over the 2 pp line that `analysis_plan`
+section 8 calls "no change", and under the 1 pp sensitivity threshold nothing but the binning is a non-effect; at
+the 5 pp threshold the whole thing is a non-effect. The interaction term, (A−B) − (A−C_smote) − (A−C_bin), is
+−0.07 pp.
+
 The effect is small and belongs entirely to SMOTE. Correcting the binning alone changes nothing (C_bin is within
 0.5 pp of A, and K_bin equals C_smote), which is what one expects of an equal-width cut: with 234 samples the two
 cut points are set by the extreme values of each gene, and a single held-out sample moves them only if it is one

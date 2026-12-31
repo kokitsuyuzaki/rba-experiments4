@@ -9,15 +9,24 @@ field: clinical
 data:
   accession: UCI Heart Disease (UCI Machine Learning Repository dataset 45)
   source: https://archive.ics.uci.edu/dataset/45/heart+disease
-  files: combined_statslogExcluded.csv (918 x 12, pre-SMOTE input), combined_statslogExcluded_SMOTE.csv (1016 x 12), cleveland.csv (303 x 12) from the authors' public Google Drive folder, plus the UCI source archive heart_disease_uci.zip
+  files: >-
+    combined_statslogExcluded.csv (918 x 12, the pre-SMOTE input and the matrix this audit uses),
+    combined_statslogExcluded_SMOTE.csv (1016 x 12), combined_statslogExcluded_SMOTE_GenderBalancedWithCTGAN.csv
+    (1542 x 12, the table the published CGEVC was actually fitted on), cleveland.csv (303 x 12), all from the
+    authors' public Google Drive folder, plus the UCI source archive heart_disease_uci.zip and the nine
+    Colab notebooks of the released analysis (studies/N0068/downloads.tsv)
   n_samples: 918
   n_features: 11
   target: presence of heart disease (target column; 508 positive, 410 negative before SMOTE)
 code:
   url: https://github.com/SakibHasanSimanto/CVD-AI-Research
-  note: the repository holds only a README; the code is a chain of public Google Colab notebooks and the data a public Google Drive folder, both linked from it
+  note: >-
+    the repository holds only a README; the code is a chain of nine public Google Colab notebooks and the
+    data a public Google Drive folder, both linked from it. All nine notebooks and all five CSVs were
+    downloaded and are logged in downloads.tsv; the notebooks carry their stored outputs, so the authors'
+    own printed numbers can be read off them.
 leakage:
-  classes: [L5]
+  classes: [L5, L1]
   evidence_level: E1
   quotes:
     - section: Methodology - Modeling on multi-regional data
@@ -26,16 +35,41 @@ leakage:
       text: "Given that generalization has already been established, the use of SMOTE does not raise ethical concerns regarding data leakage."
   paths:
     L5: SMOTE interpolates new minority-class rows between neighbours drawn from all 918 rows, and the 80/20 split is taken afterwards on the 1016 resampled rows, so synthetic points built from test-set patients sit in the training set
+    L5_ctgan: >-
+      a second resampling path, verified in the notebooks after the triage: the table the published CGEVC
+      was fitted on is combined_statslogExcluded_SMOTE_GenderBalancedWithCTGAN.csv, in which a CTGAN
+      synthesiser fitted to the whole SMOTE-expanded table generated 526 further rows (84 + 118 + 324) to
+      equalise sex by outcome, again before the split. Of its 1542 rows only 918 are real patients, so
+      about 40% of the 309-row test set is synthetic. This path is NOT assessable here: the notebook sets
+      no seed for CTGANSynthesizer and sdv is not installed, so it cannot be recomputed. Conditions A and
+      B therefore cover the SMOTE path only and are a lower bound on the resampling leak of this paper.
+    L1: >-
+      the features of the CGEVC are the six with the largest average treatment effect, and every ATE was
+      estimated with DoWhy on the whole table including the outcome of every row, so the feature set was
+      chosen with the labels of the rows the model is then scored on. Added after the triage; it is
+      measured here as the `ate` stage.
   code_evidence:
-    - the released notebook applies SMOTE(random_state=42).fit_resample(X, y) to the whole combined dataset, writes combined_statslogExcluded_SMOTE.csv, and only then calls train_test_split(X, y, test_size=0.2, stratify=y, random_state=123)
+    - "01_modeling1.ipynb cell 37: smote = SMOTE(random_state=42); X_resampled, y_resampled = smote.fit_resample(X, y) on the whole combined table, written out as combined_statslogExcluded_SMOTE.csv in cell 39"
+    - "01_modeling1.ipynb cell 41: X_train, X_test, y_train, y_test = train_test_split(X,y,test_size=0.2,stratify=y,random_state=123) on the resampled table"
+    - "03_ctgan_gender_balance.ipynb cells 10, 17 and 20: CTGANSynthesizer(metadata).fit(...) then .sample(num_rows=84 / 118 / 324) on subsets of the SMOTE table, merged and shuffled in cell 23 and written out in cell 25"
+    - "08_causal_voting_cgevc.ipynb cells 5-15: CausalModel(data=df, treatment=<each feature>, outcome=\"target\", common_causes=top_feats) on the whole 1542-row table, estimate_effect(method_name=\"backdoor.linear_regression\")"
+    - "08_causal_voting_cgevc.ipynb cells 19-23: the six features ['exang','slope','fbs','cp','sex','oldpeak'], train_test_split(test_size=0.2, stratify=y, random_state=123), VotingClassifier(voting='soft') over XGBClassifier, LGBMClassifier, RandomForestClassifier, LogisticRegression and KNeighborsClassifier; stored output 'Voting Classifier Accuracy: 0.8867', precision 0.886, 309 test rows"
   not_leakage:
     - Optuna hyperparameter search uses cross_val_score with cv=10 restricted to the training split, so tuning itself does not see the test rows
     - the agglomerative clustering that creates the synthetic region feature is excluded from the final models
 pipeline:
-  preprocessing: SMOTE oversampling of the whole 918-row combined dataset to 1016 rows; CTGAN gender balancing in a parallel branch
-  feature_selection: none for the ensemble models; the causal-guided voting classifier keeps only features with average treatment effect at least 0.1
+  preprocessing: >-
+    SMOTE oversampling of the whole 918-row combined dataset to 1016 rows, then CTGAN gender balancing to
+    1542 rows; the published CGEVC was fitted on the CTGAN-balanced table, not on a parallel branch
+  feature_selection: >-
+    none for the ensemble models; the causal-guided voting classifier keeps only features with average
+    treatment effect at least 0.1. The paper states that threshold, but the authors' own ATE for oldpeak
+    is 0.0926 and they kept it, so their realised rule is the six largest |ATE|; that is the rule used here.
   dimension_reduction: none
-  model: causal-guided ensemble voting classifier over XGBoost, LightGBM and Random Forest, with TabNet, FT-Transformer, TabPFN and a Bayesian neural network as comparators
+  model: >-
+    causal-guided ensemble voting classifier (soft voting over XGBoost, LightGBM, Random Forest,
+    logistic regression and k nearest neighbours - five models, not the three the triage row listed),
+    with TabNet, FT-Transformer, TabPFN and a Bayesian neural network as comparators
   cv: holdout 80/20 stratified (random_state 123) on the SMOTE-expanded data; inner 10-fold CV for Optuna tuning
 primary:
   task: presence of heart disease in the Multi-Region (Cleveland + Hungary + Switzerland + Long Beach VA) dataset

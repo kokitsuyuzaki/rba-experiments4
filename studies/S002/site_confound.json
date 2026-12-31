@@ -1,5 +1,5 @@
 {
- "all:TLE_HS_vs_HC": {
+ "all_TLE_HS_vs_HC": {
   "site_only_accuracy_mean": 0.7241,
   "site_only_accuracy_sd": 0.0407,
   "n_sites": 16,
@@ -73,7 +73,7 @@
    ]
   }
  },
- "all:TLE_HS_vs_HC_sitefilter": {
+ "all_TLE_HS_vs_HC_sitefilter": {
   "site_only_accuracy_mean": 0.7311,
   "site_only_accuracy_sd": 0.0474,
   "n_sites": 16,
@@ -147,7 +147,7 @@
    ]
   }
  },
- "all:TLE_HS_L_vs_TLE_HS_R": {
+ "all_lateralisation_L_vs_R": {
   "site_only_accuracy_mean": 0.608,
   "site_only_accuracy_sd": 0.0575,
   "n_sites": 8,
@@ -189,7 +189,7 @@
    ]
   }
  },
- "FA:TLE_HS_vs_HC": {
+ "diffusion_FA_TLE_HS_vs_HC": {
   "site_only_accuracy_mean": 0.613,
   "site_only_accuracy_sd": 0.0344,
   "n_sites": 22,

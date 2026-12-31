@@ -14,8 +14,11 @@ ROOT = Path(__file__).resolve().parents[2]; sys.path[:0] = [str(ROOT / "scripts"
 from rba4 import splits
 from pipeline import cohort
 
-TASKS = [("all", "TLE_HS_vs_HC", (3, 4), (0,), 0), ("all", "TLE_HS_vs_HC_sitefilter", (3, 4), (0,), 10),
-         ("all", "TLE_HS_L_vs_TLE_HS_R", (4,), (3,), 10), ("FA", "TLE_HS_vs_HC", (3, 4), (0,), 10)]
+# the dataset names of run.py, so the two JSON files key alike
+TASKS = [("all", "all_TLE_HS_vs_HC", (3, 4), (0,), 0),
+         ("all", "all_TLE_HS_vs_HC_sitefilter", (3, 4), (0,), 10),
+         ("all", "all_lateralisation_L_vs_R", (4,), (3,), 10),
+         ("FA", "diffusion_FA_TLE_HS_vs_HC", (3, 4), (0,), 10)]
 
 
 def main():
@@ -34,7 +37,7 @@ def main():
                 t = pd.crosstab(pd.Series(site, name="site"), pd.Series(y, name="label"))
                 imb = {int(s): [int(t.loc[s, 0]) if 0 in t.columns else 0, int(t.loc[s, 1]) if 1 in t.columns else 0]
                        for s in t.index}
-        out[f"{opt}:{name}"] = dict(
+        out[name] = dict(
             site_only_accuracy_mean=round(float(np.mean(accs)), 4), site_only_accuracy_sd=round(float(np.std(accs, ddof=1)), 4),
             n_sites=len(imb), sites_with_one_class_only=int(sum(1 for v in imb.values() if 0 in v)),
             label_1_fraction_per_site_min=round(min(v[1] / (v[0] + v[1]) for v in imb.values()), 3),

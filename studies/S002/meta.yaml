@@ -180,6 +180,7 @@ leakage:
 pipeline:
   preprocessing: ComBat (site as batch, sex and age as preserved covariates), then per-ROI min-max scaling
   feature_selection: none
+  dimension_reduction: none
   model: >-
     LinearSVC (l2 penalty, hinge-squared dual form, max_iter 10000), C chosen by a 10-fold grid search inside the
     training and validation split. The paper also reports a fully connected two-hidden-layer network; the
@@ -245,6 +246,62 @@ reproduction:
   combat_implementation_check: >-
     rba4.steps.ComBat and the authors' neurocombat_sklearn.CombatModel, fitted on the same structural cohort
     with the same batch and covariates, differ by at most 5.3e-7 of a standard deviation (fidelity.json).
+conditions:
+  scheme: "holdout, StratifiedShuffleSplit, test_size 0.2, 20 repetitions (seeds 0-19); inner 10-fold grid search inside the training split"
+  definitions:
+    A: "ComBat fitted on every participant of the cohort (the paper's section 2.4/2.7 order); min-max scaler and C search inside the training split"
+    B: "ComBat, scaler and C search all fitted inside the outer training split"
+    K_scale: "only the scaler leaks (fitted on everyone); ComBat in the fold - isolates the ambiguity of section 2.6.1"
+    K_both: "ComBat and scaler both fitted on everyone"
+    D: "no harmonisation at all; the site and covariate columns are dropped (pipeline.Passthrough)"
+  results_file: results/reproduction/S002_metrics.tsv
+  dataset_names: >-
+    The four dataset labels are chosen so that the primary target sorts first alphabetically:
+    scripts/statistics/aggregate.py marks the primary row with
+    cand.sort_values(["dataset", "model"]).index[0], so the paper's first reported value has to be
+    alphabetically first among this study's datasets. Verified: primary.tsv marks all_TLE_HS_vs_HC.
+  predictions:
+    "all_TLE_HS_vs_HC": results/predictions/S002.tsv.gz
+    "all_TLE_HS_vs_HC_sitefilter": results/predictions/S002_all_TLE_HS_vs_HC_sitefilter.tsv.gz
+    "all_lateralisation_L_vs_R": results/predictions/S002_all_lateralisation_L_vs_R.tsv.gz
+    "diffusion_FA_TLE_HS_vs_HC": results/predictions/S002_diffusion_FA_TLE_HS_vs_HC.tsv.gz
+  summary_file: studies/S002/results.json
+  accuracy_mean_sd:
+    "all_TLE_HS_vs_HC":            {n: 672,  sites: 16, published: 0.75, A: [0.6607, 0.0364], B: [0.7030, 0.0358], K_scale: [0.7030, 0.0389], K_both: [0.6622, 0.0369], D: [0.7726, 0.0373]}
+    "all_TLE_HS_vs_HC_sitefilter": {n: 660,  sites: 16, published: 0.75, A: [0.6739, 0.0378], B: [0.7121, 0.0428], K_scale: [0.7125, 0.0519], K_both: [0.6777, 0.0373], D: [0.7864, 0.0353]}
+    "all_lateralisation_L_vs_R":    {n: 246,  sites: 8,  published: 0.83, A: [0.7640, 0.0526], B: [0.7760, 0.0583], K_scale: [0.7900, 0.0568], K_both: [0.7630, 0.0540], D: [0.8160, 0.0564]}
+    "diffusion_FA_TLE_HS_vs_HC":             {n: 1148, sites: 22, published: 0.76, A: [0.6941, 0.0283], B: [0.6965, 0.0314], K_scale: [0.6970, 0.0282], K_both: [0.6952, 0.0302], D: [0.6902, 0.0338]}
+  delta_A_minus_B_pp:
+    "all_TLE_HS_vs_HC":            {accuracy: -4.222, accuracy_ci: [-9.63, 1.48], auroc: -4.571, auroc_ci: [-9.94, -1.14]}
+    "all_TLE_HS_vs_HC_sitefilter": {accuracy: -3.826, accuracy_ci: [-11.36, 2.27], auroc: -4.649, auroc_ci: [-8.82, -0.36]}
+    "all_lateralisation_L_vs_R":    {accuracy: -1.200, accuracy_ci: [-12.00, 8.00], auroc: -1.840, auroc_ci: [-7.47, 3.25]}
+    "diffusion_FA_TLE_HS_vs_HC":             {accuracy: -0.239, accuracy_ci: [-3.48, 3.04], auroc: -0.228, auroc_ci: [-2.21, 1.82]}
+  reading: >-
+    Every Delta is negative: fitting ComBat inside the fold RAISES accuracy, so the leak in this paper is
+    conservative with respect to the paper's own headline value rather than flattering to it. The sizes track how
+    much of the outcome the site code alone explains (see site_is_confounded_with_diagnosis): about 4 pp where the
+    site-only rule reaches 0.72-0.73, about 1 pp or less where it reaches 0.61. The min-max scaler's fit scope is
+    immaterial - K_scale tracks B and K_both tracks A throughout - so the whole effect is ComBat's. On the
+    diffusion cohort, uniquely, not harmonising at all is slightly worse than harmonising in the fold, which fits
+    its 23 named centres differing in real acquisition terms (31, 39 and 88 diffusion directions at IDIBAPS).
+  reproduction_verdict:
+    verdict: partial
+    note: >-
+      There is no separate A0: the paper's own evaluation protocol is condition A, so A carries the verdict.
+      |A - P| = 8.9 pp on the primary target, which is "partial" by section 7 of the plan (<= 10 pp). B is 4.7 pp
+      away, also partial, and D 2.3 pp away, which would be "reproduced" - but D is not a reading of the paper,
+      and the level cannot be used to settle the attribution, because the C grid (9 of 39 values), the number of
+      repetitions (20 of 1000), the refit of the chosen C and the unreproduced control count (706 against the
+      paper's 631) can each move it by points.
+conclusion: Maintained
+conclusion_reason: >-
+  |Delta| = 4.22 pp on the primary target, above the 2 pp no-change band, but in the direction that favours the
+  corrected run, and the paired accuracy interval still straddles zero (the AUROC one does not). The paper's
+  claim is a level claim - "with moderate accuracy" - and 0.70 is as moderate as 0.75. A is a partial rather than
+  a failed reproduction and the Delta interval is 11 pp wide, so the Inconclusive condition of section 9 does not
+  apply. The finding worth carrying forward is the sign, not the size: where the nuisance a preprocessing step
+  removes is itself correlated with the outcome, fitting it on the whole cohort removes more of the outcome's
+  proxy and LOWERS the reported score. A leak is not automatically an inflation.
 site_is_confounded_with_diagnosis:
   measured_by: studies/S002/site_confound.py -> site_confound.json
   method: >-
@@ -252,10 +309,10 @@ site_is_confounded_with_diagnosis:
     the held-out rows, over the same 20 repetitions, the same 80/20 splits and the same per-seed balanced cohorts
     that run.py uses.
   site_only_accuracy:
-    "all:TLE_HS_vs_HC": [0.7241, 0.0407]
-    "all:TLE_HS_vs_HC_sitefilter": [0.7311, 0.0474]
-    "all:TLE_HS_L_vs_TLE_HS_R": [0.608, 0.0575]
-    "FA:TLE_HS_vs_HC": [0.613, 0.0344]
+    "all_TLE_HS_vs_HC": [0.7241, 0.0407]
+    "all_TLE_HS_vs_HC_sitefilter": [0.7311, 0.0474]
+    "all_lateralisation_L_vs_R": [0.608, 0.0575]
+    "diffusion_FA_TLE_HS_vs_HC": [0.613, 0.0344]
   per_site_imbalance_primary_task: >-
     16 sites; 3 of them contribute only one of the two classes to the balanced cohort; the patient fraction per
     site runs from 0.000 to 0.917.

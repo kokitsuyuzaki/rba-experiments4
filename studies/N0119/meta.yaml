@@ -23,6 +23,18 @@ leakage:
     - section: Quantification and statistical analysis / Transcriptomics data preprocessing
       text: "CEL files from this study and those for the Calgary cohort were preprocessed separately for each platform."
     - section: Quantification and statistical analysis / Transcriptomics data preprocessing
+      text: "ENTREZID gene level expression summaries were obtained with Robust Multi-array Average (RMA) implemented in the oligo package using suitable chip definition files from http://brainarray.mbni.med.umich.edu."
+      note: >-
+        this and the next sentence, not the cross-study/platform sentence the triage row quoted, are the
+        evidence that bears on sub-challenge 1: that sub-challenge used the Detroit HTA 2.0 arrays alone,
+        so the combined cross-platform quantile normalisation belongs to a different analysis. RMA is by
+        construction a multi-array method and GEO distributes one 32,830 x 735 matrix for the series, so
+        the reference distribution and the probe affinities come from all 735 arrays at once.
+    - section: Quantification and statistical analysis / Transcriptomics data preprocessing
+      text: "Since samples in the Detroit cohort were profiled in several batches, correction for potential batch effects was performed using the removeBatchEffect function of the limma package in Bioconductor."
+    - section: Method details / Sub-challenge 1 top two algorithms
+      text: "Team 1: The first-ranked team in this sub-challenge (authors B.A.P. and I.C.) used gene-level expression data after filtering out samples considered as outliers, followed by the standardization of gene expression for each microarray experiment batch separately."
+    - section: Quantification and statistical analysis / Transcriptomics data preprocessing
       text: "Cross-study/platform analyses were performed on a combined dataset after quantile normalizing data across all samples for the set of common genes, followed by platform effect-removal."
     - section: Results / Prediction of gestational age by maternal whole-blood transcriptomics
       text: "The research community was challenged to use data from the training set to develop gene expression prediction models for gestational age, as defined by the LMP and ultrasound fetal biometry, and to make predictions based only on gene expression in the test set."
@@ -30,6 +42,11 @@ leakage:
       text: "Transcriptomic gene expression data were made available to participants for both the training and test sets."
   paths:
     L2: RMA is a multi-array summarisation, so the quantile reference and the probe-level median-polish fit are estimated across all 735 arrays at once, and the limma removeBatchEffect fit spans the Detroit batches; both were computed before the 367/368 split, so the held-out arrays' intensities entered the preprocessing that produced the training matrix
+    L2_batch_z: >-
+      a third unsupervised path, identified after the triage: team 1 additionally standardised every gene
+      within each microarray experiment batch, and the eleven batches each contain both training and test
+      samples, so that location and scale were also estimated from the held-out arrays. It is measured
+      here as the `zbatch` stage.
   not_leakage:
     - the gestational ages of the test samples were blinded to the challenge participants, so no label information reached the fitted steps; this is a deviation from the conditions of inductive evaluation, not label leakage
     - team 1's gene ranking by singular value decomposition and its selection of about 6000 genes were carried out on the training samples only
@@ -37,12 +54,15 @@ leakage:
 pipeline:
   preprocessing: RMA summarisation of all CEL files with the brainarray ENTREZG chip definition file; limma removeBatchEffect across the Detroit batches; standardisation of each gene within each microarray experiment batch by team 1
   feature_selection: genes ranked by their dot products with the leading singular vectors across the training samples; about 6000 genes retained, the count chosen by cross-validation on the training set
-  dimension_reduction: principal-component meta-genes built from the retained genes
+  dimension_reduction: >-
+    none. The triage row recorded principal-component meta-genes, but the paper's description of team 1
+    (Method details / Sub-challenge 1 top two algorithms) goes straight from the ~6000 ranked genes to the
+    ridge regression; no meta-gene step appears in it.
   model: ridge regression (scikit-learn)
   cv: holdout, 367 training and 368 test transcriptomes, split by patient so that no woman contributes to both
 primary:
   task: gestational age at blood draw in the blinded DREAM sub-challenge 1 test set of GSE149440
-  model: M_GA_Team1, ridge regression on PCA meta-genes
+  model: M_GA_Team1, ridge regression on the ~6000 SVD-ranked genes
   metric: Pearson correlation between predicted and actual gestational age
   published_value: 0.83
   published_claim: "The findings indicate that whole-blood gene expression predicts ultrasound-based gestational ages in normal and complicated pregnancies (r = 0.83)"

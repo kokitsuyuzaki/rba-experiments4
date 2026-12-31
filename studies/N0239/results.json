@@ -1,0 +1,18 @@
+{
+ "n_arrays": 26,
+ "n_probes_after_filters": 1650,
+ "n_infected": 20,
+ "n_early": 8,
+ "n_late": 12,
+ "published_auc": 0.99,
+ "published_ci": [
+  0.96,
+  1.0
+ ],
+ "oob_auc_mean": 0.990625,
+ "oob_auc_min": 0.9895833333333333,
+ "oob_auc_max": 1.0,
+ "oob_accuracy_mean": 0.925,
+ "reason_code": "NO_CV_METRIC",
+ "note": "the only estimate the paper reports for this target is the Random Forest's own out-of-bag vote AUC; there is no outer split, so A, B and the per-step C/K conditions are not defined for it"
+}

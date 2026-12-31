@@ -7,7 +7,7 @@ from sklearn import metrics as M
 
 __all__ = ["evaluate", "HIGHER", "delta", "paired_ci", "save_predictions", "summarise", "record", "ROOT"]
 ROOT = Path(__file__).resolve().parents[2]
-LOWER = {"rmse", "mae", "logloss", "brier", "ibs"}
+LOWER = {"rmse", "mae", "medae", "logloss", "brier", "ibs"}
 def HIGHER(m): return m not in LOWER
 def delta(m, a, b): return a - b if HIGHER(m) else b - a
 
@@ -20,7 +20,7 @@ def evaluate(y, score, pred, task="binary"):
     if task == "survival": return {"cindex": cindex(y[:, 0], y[:, 1], score)}
     if task == "regression":
         e = pred - y
-        return dict(rmse=np.sqrt(np.mean(e**2)), mae=np.abs(e).mean(), r2=M.r2_score(y, pred), pearson=stats.pearsonr(y, pred)[0], spearman=stats.spearmanr(y, pred)[0])
+        return dict(rmse=np.sqrt(np.mean(e**2)), mae=np.abs(e).mean(), medae=float(np.median(np.abs(e))), r2=M.r2_score(y, pred), pearson=stats.pearsonr(y, pred)[0], spearman=stats.spearmanr(y, pred)[0])
     multi = len(np.unique(y)) > 2
     r = dict(accuracy=M.accuracy_score(y, pred), balanced_accuracy=M.balanced_accuracy_score(y, pred), mcc=M.matthews_corrcoef(y, pred), f1_macro=M.f1_score(y, pred, average="macro", zero_division=0))
     s = np.asarray(score, float)

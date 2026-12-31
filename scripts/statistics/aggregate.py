@@ -6,8 +6,34 @@ import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from rba4.metrics import HIGHER, delta, ROOT
 FAMILY = {"auroc": "auroc", "auprc": "auroc", "accuracy": "accuracy", "balanced_accuracy": "accuracy", "f1": "accuracy",
           "f1_macro": "accuracy", "mcc": "accuracy", "sensitivity": "accuracy", "specificity": "accuracy",
-          "cindex": "cindex", "r2": "correlation", "pearson": "correlation", "spearman": "correlation",
+          "precision": "accuracy", "recall": "accuracy", "ppv": "accuracy", "npv": "accuracy",
+          "kappa": "accuracy", "youden": "accuracy", "dice": "accuracy", "iou": "accuracy",
+          "cindex": "cindex", "mean_cindex": "cindex", "concordance": "cindex", "c_index": "cindex", "r2": "correlation", "pearson": "correlation", "spearman": "correlation",
           "rmse": "error", "mae": "error", "brier": "error", "logloss": "error", "ibs": "error"}
+
+def flat(v):
+    """TSV cells hold no newlines or tabs: a quoted block in a study file would otherwise break the table."""
+    if not isinstance(v, str): return v
+    return " ".join(v.split())
+
+
+#: values a study may record that are statistics about a comparison rather than a performance metric;
+#: they are kept in the per-study file but never enter the performance tables or the primary choice
+NOT_PERFORMANCE = ("holm_p", "p_value", "pval", "_p_vs_", "nominal_p", "q_value")
+
+
+def is_performance(metric: str) -> bool:
+    m = str(metric).lower()
+    return not any(k in m for k in NOT_PERFORMANCE)
+
+
+def family_of(metric: str) -> str:
+    m = str(metric).lower()
+    if m in FAMILY: return FAMILY[m]
+    for key, fam in FAMILY.items():          # auroc_1y, accuracy_fold3 and the like
+        if m.startswith(key): return fam
+    return "other"
+
 
 def studies():
     for f in sorted(ROOT.glob("studies/*/meta.yaml")):
@@ -19,32 +45,61 @@ def studies():
 
 def main():
     meta_rows, prim, abl = [], [], []
+    metric_of, model_of = {}, {}
     for m in studies():
         sid = m["study_id"]; p = ROOT / f"results/reproduction/{sid}_metrics.tsv"
         lk = m.get("leakage", {}) or {}; pr = m.get("primary", {}) or {}; rp = m.get("reproduction", {}) or {}
+        pl = m.get("pipeline", {}) or {}; dt = m.get("data", {}) or {}
+        classes = lk.get("classes", []) or []
         meta_rows.append(dict(study_id=sid, doi=m.get("doi", ""), year=m.get("year", ""), field=m.get("field", ""),
                               journal=m.get("journal", ""), leak_classes="+".join(lk.get("classes", []) or []),
                               evidence=lk.get("evidence_level", ""), n_samples=(m.get("data") or {}).get("n_samples", ""),
                               n_features=(m.get("data") or {}).get("n_features", ""), cv=(m.get("pipeline") or {}).get("cv", ""),
                               model=pr.get("model", ""), metric=pr.get("metric", ""), published=pr.get("published_value", ""),
-                              claim_type=pr.get("claim_type", ""), fidelity=rp.get("fidelity", ""), has_results=p.exists()))
+                              claim_type=pr.get("claim_type", ""), fidelity=rp.get("fidelity", ""),
+                              leak_count=len(classes),
+                              preprocessing=pl.get("preprocessing", ""),
+                              feature_selection=pl.get("feature_selection", ""),
+                              dimension_reduction=pl.get("dimension_reduction", ""),
+                              n_selected=pl.get("n_selected", ""),
+                              target=dt.get("target", ""), has_results=p.exists()))
+        metric_of[sid] = pr.get("metric", ""); model_of[sid] = pr.get("model", "")
         if not p.exists(): continue
         t = pd.read_csv(p, sep="\t")
         for (ds, mod, metric), g in t.groupby(["dataset", "model", "metric"], dropna=False):
             v = g.groupby("condition")["value"].mean()
             if not {"A", "B"} <= set(v.index): continue
-            row = dict(study_id=sid, dataset=ds, model=mod, metric=metric, family=FAMILY.get(metric, "other"),
+            if not is_performance(metric): continue
+            row = dict(study_id=sid, dataset=ds, model=mod, metric=metric, family=family_of(metric),
                        A=v["A"], B=v["B"], delta=delta(metric, v["A"], v["B"]), n_seeds=g.seed.nunique(),
-                       is_primary=int(metric == pr.get("metric") and mod == pr.get("model", mod)))
+                       is_primary=0)
             prim.append(row)
             for c in v.index:
                 if c.startswith(("C_", "K_")):
                     abl.append(dict(study_id=sid, dataset=ds, model=mod, metric=metric, condition=c, value=v[c],
                                     delta_from_A=delta(metric, v["A"], v[c]), delta_to_B=delta(metric, v[c], v["B"])))
+    P0 = pd.DataFrame(prim)
+    if len(P0):
+        P0["is_primary"] = 0
+        want = {r["study_id"]: r for r in meta_rows}
+        for sid, g in P0.groupby("study_id"):
+            pm = str(metric_of.get(sid, "")).strip(); pmod = str(model_of.get(sid, "")).strip()
+            cand = g[g.metric.astype(str) == pm] if pm else g.iloc[0:0]
+            if cand.empty:                       # the declared metric is absent: fall back to the family
+                cand = g[g.family == family_of(pm)] if pm else g
+            if cand.empty:
+                cand = g
+            if pmod:
+                exact = cand[cand.model.astype(str) == pmod]
+                if not exact.empty: cand = exact
+            pick = cand.sort_values(["dataset", "model"]).index[0]
+            P0.loc[pick, "is_primary"] = 1
+        prim = P0.to_dict("records")
+
     T = ROOT / "results/tables"; T.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame(meta_rows).to_csv(T / "studies.tsv", sep="\t", index=False)
-    P = pd.DataFrame(prim); P.to_csv(T / "performance.tsv", sep="\t", index=False, float_format="%.6g")
-    pd.DataFrame(abl).to_csv(T / "ablation.tsv", sep="\t", index=False, float_format="%.6g")
+    pd.DataFrame(meta_rows).map(flat).to_csv(T / "studies.tsv", sep="\t", index=False)
+    P = pd.DataFrame(prim).map(flat); P.to_csv(T / "performance.tsv", sep="\t", index=False, float_format="%.6g")
+    pd.DataFrame(abl).map(flat).to_csv(T / "ablation.tsv", sep="\t", index=False, float_format="%.6g")
     print(f"studies: {len(meta_rows)}, with results: {sum(r['has_results'] for r in meta_rows)}, "
           f"comparisons: {len(P)}, ablation rows: {len(abl)}")
 main()

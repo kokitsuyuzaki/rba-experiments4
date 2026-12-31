@@ -145,7 +145,24 @@ released cohort filter of `enigma_data.partition` — keep only label-by-site gr
 a rule the paper does not mention — because without it the lateralisation cohort contains sites of a single
 participant and, in some repetitions, sites that miss the training split entirely, and parametric ComBat then
 has nothing to estimate. The primary task is reported both without the filter (the paper's own 336 + 336) and
-with it, so that the filter's effect can be read off directly.
+with it, so that the filter's effect can be read off directly: it costs 12 participants, raises every condition
+by about a point, and leaves the Delta almost unchanged.
+
+| dataset | n (pos/neg), sites | published SVM | A | B | D | Delta A − B (pp) | site alone |
+|---|---|---|---|---|---|---|---|
+| structural, TLE-HS vs HC | 672 (336/336), 16 | 0.75 | 0.6607 | 0.7030 | 0.7726 | **−4.22** | 0.724 |
+| structural, same with the released site filter | 660 (330/330), 16 | 0.75 | 0.6739 | 0.7121 | 0.7864 | **−3.83** | 0.731 |
+| structural, TLE-HS-L vs TLE-HS-R | 246 (123/123), 8 | 0.83 | 0.7640 | 0.7760 | 0.8160 | **−1.20** | 0.608 |
+| FA, TLE-HS vs HC | 1148 (574/574), 22 | 0.76 | 0.6941 | 0.6965 | 0.6902 | **−0.24** | 0.613 |
+
+Accuracies, 20 repetitions each; "site alone" is the majority-label-per-site rule of `site_confound.py`, scored
+out of fold. All four Deltas have the same sign, and their sizes line up with how much of the outcome the site
+code alone explains: about 4 pp where site alone reaches 0.72–0.73, about 1 pp or less where it reaches 0.61.
+Three distinct comparisons is weak evidence for a dose-response, but it is the evidence there is, and it is
+consistent with the mechanism rather than with noise. The diffusion cohort is the one case where harmonising at
+all is roughly neutral (D is 0.6 pp *below* B), which fits: its 23 named centres differ in real acquisition terms
+— the three IDIBAPS entries are 31, 39 and 88 diffusion directions — so there ComBat removes site variance that
+was not doing the classifier's work for it.
 
 A related note for the coordinator: `rba4.steps.ComBat` divides by zero and returns NaN for a batch holding a
 single row, because the within-batch variance estimate is then the constant 1 for every feature and its variance

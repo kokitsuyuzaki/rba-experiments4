@@ -29,15 +29,19 @@ SEEDS = range(20)
 TEST_SIZE = 0.2
 # SVCModel.py of the released code; the paper's text says 0.1 to 2.0 in 0.05 steps (see meta.yaml, assumptions)
 C_GRID = [0.1, 0.25, 0.5, 0.7, 0.9, 1.0, 1.1, 1.5, 2.0]
-# (table, name, positive SDx, negative SDx, the paper's SVM accuracy, released >9 label-by-site filter)
+# (table, dataset name, positive SDx, negative SDx, the paper's SVM accuracy, released >9 label-by-site filter)
+# The dataset names are chosen so that the primary target sorts first: scripts/statistics/aggregate.py marks the
+# primary row with `cand.sort_values(["dataset", "model"]).index[0]`, so the paper's first reported value has to
+# be alphabetically first among this study's datasets.
 # min_group=0 keeps the paper's own cohort; min_group=10 is the filter of enigma_data.partition. ComBat is not
 # well posed without it for the lateralisation and FA cohorts, where a site would contribute one participant or
 # would miss the training split entirely; see results.json["site_coverage"].
+PRIMARY = "all_TLE_HS_vs_HC"
 TASKS = [
-    ("all", "TLE_HS_vs_HC", (3, 4), (0,), 0.75, 0),            # section 3.1, first performance value of the Results
-    ("all", "TLE_HS_vs_HC_sitefilter", (3, 4), (0,), 0.75, 10),  # the same, with the released cohort filter
-    ("all", "TLE_HS_L_vs_TLE_HS_R", (4,), (3,), 0.83, 10),     # section 3.1, lateralisation
-    ("FA", "TLE_HS_vs_HC", (3, 4), (0,), 0.76, 10),            # section 3.2.1
+    ("all", "all_TLE_HS_vs_HC", (3, 4), (0,), 0.75, 0),             # section 3.1, the Results' first value: PRIMARY
+    ("all", "all_TLE_HS_vs_HC_sitefilter", (3, 4), (0,), 0.75, 10),  # the same, with the released cohort filter
+    ("all", "all_lateralisation_L_vs_R", (4,), (3,), 0.83, 10),     # section 3.1, lateralisation
+    ("FA", "diffusion_FA_TLE_HS_vs_HC", (3, 4), (0,), 0.76, 10),    # section 3.2.1
 ]
 acc_scorer = lambda yt, s: float(((np.asarray(s) > 0).astype(int) == np.asarray(yt)).mean())
 
@@ -84,7 +88,7 @@ def main():
     for opt, name, pos, neg, published, min_group in TASKS:
         d = pd.read_pickle(D / f"{opt}.pkl")
         X0, y0, _, site0 = cohort(d, pos, neg, seed=0, min_group=min_group)
-        key = f"{opt}:{name}"
+        key = name
         out["cohorts"][key] = dict(n=int(len(y0)), n_pos=int(y0.sum()), n_neg=int((y0 == 0).sum()),
                                    n_features=int(X0.shape[1] - 3), n_sites=int(len(np.unique(site0))),
                                    released_site_filter=min_group,
@@ -93,8 +97,8 @@ def main():
         out["site_coverage"][key] = check_site_coverage(d, pos, neg, min_group)
         runs = Parallel(16)(delayed(one)(d, pos, neg, min_group, c, s) for c in list(CONDS) + ["D"] for s in SEEDS)
         record("S002", runs, "binary", dataset=key, model="LinearSVC", ids=None,
-               suffix="" if key == "all:TLE_HS_vs_HC" else "_" + key.replace(":", "_"),
-               append=key != "all:TLE_HS_vs_HC")
+               suffix="" if key == PRIMARY else "_" + key,
+               append=key != PRIMARY)
         tab = pd.DataFrame([(r["condition"], r["seed"], k, v) for r in runs
                             for k, v in evaluate(r["y"], r["score"], r["pred"]).items()],
                            columns=["condition", "seed", "metric", "value"])

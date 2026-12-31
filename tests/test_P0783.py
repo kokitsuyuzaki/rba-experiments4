@@ -12,7 +12,7 @@ from skrebate import ReliefF                                              # noqa
 from sklearn.ensemble import RandomForestClassifier                       # noqa: E402
 from rba4 import Pipe, Stage, splits, transform_fold                      # noqa: E402
 import pipeline                                                           # noqa: E402
-from pipeline import ReliefRank                                           # noqa: E402
+from pipeline import FastReliefF, ReliefRank                              # noqa: E402
 
 PROC = Path("/data/rba4/processed/P0783")
 
@@ -38,8 +38,8 @@ def test_relief_rank_is_skrebate_relieff_with_its_defaults(cache):
     X, y = toy()
     r = ReliefRank(k=4, n_neighbors=20).fit(X, y)
     w = ReliefF(n_neighbors=20, n_jobs=1).fit(X, y).feature_importances_
-    assert np.allclose(r.w_, w)
-    assert list(r.order_) == list(np.argsort(-w, kind="stable"))
+    assert np.allclose(r.w_, w, rtol=0, atol=1e-12), "the vectorised scoring must agree with skrebate's own"
+    assert list(r.order_) == list(np.argsort(-r.w_, kind="stable"))
     assert r.get_support().sum() == 4
     assert set(np.flatnonzero(r.get_support())) == set(np.argsort(-w, kind="stable")[:4])
     assert r.transform(X).shape == (len(X), 4)
@@ -80,6 +80,25 @@ def test_held_out_labels_reach_the_ranking_only_in_the_leaky_arm(cache):
     for leaky in (frozenset(), {"relief"}):
         Xtr, ytr, Xte, _ = f(y, leaky)
         assert Xtr.shape == (len(tr), 5) and Xte.shape == (len(te), 5) and len(ytr) == len(tr)
+
+
+def test_the_vectorised_relieff_finds_skrebates_own_neighbours(cache):
+    """The neighbour sets are identical; only the order of the floating-point sums differs."""
+    class Loop(ReliefF):                      # skrebate deletes the distance array after fitting, so the
+        def _run_algorithm(self):             # neighbour sets have to be kept while it is still there
+            self.nn_ = [self._find_neighbors(i) for i in range(self._datalen)]
+            return super()._run_algorithm()
+
+    class Fast(FastReliefF):
+        def _run_algorithm(self):
+            self.nn_ = self._all_neighbors()
+            return super()._run_algorithm()
+
+    X, y = toy(n=200, seed=5)
+    f = Fast(n_neighbors=15, n_jobs=1).fit(X, y)
+    s = Loop(n_neighbors=15, n_jobs=1).fit(X, y)
+    assert [list(v) for v in f.nn_] == [list(v) for v in s.nn_]
+    assert np.allclose(f.feature_importances_, s.feature_importances_, rtol=0, atol=1e-12)
 
 
 @pytest.mark.skipif(not (PROC / "class1.npz").exists(), reason="run studies/P0783/prepare.py first")

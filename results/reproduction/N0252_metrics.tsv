@@ -1,0 +1,1221 @@
+study_id	dataset	model	condition	seed	metric	value	task
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	0	accuracy	0.647577	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	0	balanced_accuracy	0.639892	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	0	mcc	0.284978	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	0	f1_macro	0.639968	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	0	auroc	0.719356	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	0	auprc	0.692133	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	0	f1	0.587629	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	0	sensitivity	0.548077	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	0	specificity	0.731707	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	0	precision	0.633333	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	0	accuracy	0.647577	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	0	balanced_accuracy	0.639892	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	0	mcc	0.284978	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	0	f1_macro	0.639968	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	0	auroc	0.719356	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	0	auprc	0.692133	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	0	f1	0.587629	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	0	sensitivity	0.548077	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	0	specificity	0.731707	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	0	precision	0.633333	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	0	accuracy	0.69163	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	0	balanced_accuracy	0.690197	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	0	mcc	0.379889	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	0	f1_macro	0.689891	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	0	auroc	0.755159	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	0	auprc	0.737938	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	0	f1	0.666667	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	0	sensitivity	0.673077	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	0	specificity	0.707317	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	0	precision	0.660377	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	0	accuracy	0.69163	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	0	balanced_accuracy	0.690197	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	0	mcc	0.379889	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	0	f1_macro	0.689891	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	0	auroc	0.755159	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	0	auprc	0.737938	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	0	f1	0.666667	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	0	sensitivity	0.673077	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	0	specificity	0.707317	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	0	precision	0.660377	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	0	accuracy	0.643172	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	0	balanced_accuracy	0.635827	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	0	mcc	0.276182	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	0	f1_macro	0.635937	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	0	auroc	0.708959	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	0	auprc	0.684252	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	0	f1	0.584615	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	0	sensitivity	0.548077	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	0	specificity	0.723577	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	0	precision	0.626374	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	1	accuracy	0.669604	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	1	balanced_accuracy	0.663188	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	1	mcc	0.330669	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	1	f1_macro	0.66373	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	1	auroc	0.730769	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	1	auprc	0.71808	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	1	f1	0.619289	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	1	sensitivity	0.586538	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	1	specificity	0.739837	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	1	precision	0.655914	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	1	accuracy	0.669604	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	1	balanced_accuracy	0.663188	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	1	mcc	0.330669	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	1	f1_macro	0.66373	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	1	auroc	0.730769	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	1	auprc	0.71808	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	1	f1	0.619289	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	1	sensitivity	0.586538	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	1	specificity	0.739837	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	1	precision	0.655914	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	1	accuracy	0.643172	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	1	balanced_accuracy	0.65068	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	1	mcc	0.303937	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	1	f1_macro	0.642728	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	1	auroc	0.705285	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	1	auprc	0.679945	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	1	f1	0.655319	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	1	sensitivity	0.740385	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	1	specificity	0.560976	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	1	precision	0.587786	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	1	accuracy	0.643172	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	1	balanced_accuracy	0.65068	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	1	mcc	0.303937	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	1	f1_macro	0.642728	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	1	auroc	0.705285	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	1	auprc	0.679945	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	1	f1	0.655319	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	1	sensitivity	0.740385	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	1	specificity	0.560976	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	1	precision	0.587786	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	1	accuracy	0.69163	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	1	balanced_accuracy	0.687226	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	1	mcc	0.376668	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	1	f1_macro	0.687844	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	1	auroc	0.721936	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	1	auprc	0.710235	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	1	f1	0.653465	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	1	sensitivity	0.634615	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	1	specificity	0.739837	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	1	precision	0.673469	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	2	accuracy	0.651982	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	2	balanced_accuracy	0.646185	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	2	mcc	0.295293	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	2	f1_macro	0.646606	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	2	auroc	0.717323	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	2	auprc	0.693715	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	2	f1	0.603015	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	2	sensitivity	0.576923	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	2	specificity	0.715447	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	2	precision	0.631579	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	2	accuracy	0.651982	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	2	balanced_accuracy	0.646185	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	2	mcc	0.295293	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	2	f1_macro	0.646606	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	2	auroc	0.717323	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	2	auprc	0.693715	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	2	f1	0.603015	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	2	sensitivity	0.576923	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	2	specificity	0.715447	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	2	precision	0.631579	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	2	accuracy	0.709251	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	2	balanced_accuracy	0.704229	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	2	mcc	0.411951	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	2	f1_macro	0.705079	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	2	auroc	0.769934	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	2	auprc	0.766283	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	2	f1	0.67	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	2	sensitivity	0.644231	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	2	specificity	0.764228	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	2	precision	0.697917	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	2	accuracy	0.709251	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	2	balanced_accuracy	0.704229	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	2	mcc	0.411951	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	2	f1_macro	0.705079	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	2	auroc	0.769934	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	2	auprc	0.766283	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	2	f1	0.67	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	2	sensitivity	0.644231	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	2	specificity	0.764228	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	2	precision	0.697917	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	2	accuracy	0.61674	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	2	balanced_accuracy	0.612179	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	2	mcc	0.225419	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	2	f1_macro	0.612408	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	2	auroc	0.707083	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	2	auprc	0.68691	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	2	f1	0.571429	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	2	sensitivity	0.557692	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	2	specificity	0.666667	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	2	precision	0.585859	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	3	accuracy	0.643172	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	3	balanced_accuracy	0.638055	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	3	mcc	0.278095	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	3	f1_macro	0.638428	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	3	auroc	0.705675	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	3	auprc	0.684363	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	3	f1	0.597015	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	3	sensitivity	0.576923	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	3	specificity	0.699187	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	3	precision	0.618557	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	3	accuracy	0.643172	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	3	balanced_accuracy	0.638055	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	3	mcc	0.278095	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	3	f1_macro	0.638428	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	3	auroc	0.705675	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	3	auprc	0.684363	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	3	f1	0.597015	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	3	sensitivity	0.576923	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	3	specificity	0.699187	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	3	precision	0.618557	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	3	accuracy	0.643172	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	3	balanced_accuracy	0.64771	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	3	mcc	0.295419	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	3	f1_macro	0.643172	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	3	auroc	0.716229	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	3	auprc	0.701179	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	3	f1	0.643172	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	3	sensitivity	0.701923	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	3	specificity	0.593496	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	3	precision	0.593496	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	3	accuracy	0.643172	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	3	balanced_accuracy	0.64771	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	3	mcc	0.295419	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	3	f1_macro	0.643172	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	3	auroc	0.716229	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	3	auprc	0.701179	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	3	f1	0.643172	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	3	sensitivity	0.701923	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	3	specificity	0.593496	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	3	precision	0.593496	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	3	accuracy	0.621145	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	3	balanced_accuracy	0.615502	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	3	mcc	0.232979	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	3	f1_macro	0.615709	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	3	auroc	0.690588	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	3	auprc	0.671228	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	3	f1	0.57	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	3	sensitivity	0.548077	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	3	specificity	0.682927	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	3	precision	0.59375	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	4	accuracy	0.638767	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	4	balanced_accuracy	0.631019	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	4	mcc	0.266903	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	4	f1_macro	0.630967	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	4	auroc	0.715916	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	4	auprc	0.681845	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	4	f1	0.57732	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	4	sensitivity	0.538462	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	4	specificity	0.723577	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	4	precision	0.622222	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	4	accuracy	0.638767	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	4	balanced_accuracy	0.631019	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	4	mcc	0.266903	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	4	f1_macro	0.630967	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	4	auroc	0.715916	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	4	auprc	0.681845	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	4	f1	0.57732	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	4	sensitivity	0.538462	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	4	specificity	0.723577	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	4	precision	0.622222	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	4	accuracy	0.674009	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	4	balanced_accuracy	0.675422	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	4	mcc	0.349617	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	4	f1_macro	0.673496	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	4	auroc	0.748202	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	4	auprc	0.723853	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	4	f1	0.66055	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	4	sensitivity	0.692308	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	4	specificity	0.658537	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	4	precision	0.631579	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	4	accuracy	0.674009	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	4	balanced_accuracy	0.675422	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	4	mcc	0.349617	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	4	f1_macro	0.673496	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	4	auroc	0.748202	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	4	auprc	0.723853	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	4	f1	0.66055	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	4	sensitivity	0.692308	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	4	specificity	0.658537	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	4	precision	0.631579	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	4	accuracy	0.634361	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	4	balanced_accuracy	0.626212	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	4	mcc	0.257611	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	4	f1_macro	0.62597	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	4	auroc	0.70677	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	4	auprc	0.674463	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	4	f1	0.569948	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	4	sensitivity	0.528846	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	4	specificity	0.723577	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	4	precision	0.617978	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	5	accuracy	0.674009	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	5	balanced_accuracy	0.667253	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	5	mcc	0.339478	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	5	f1_macro	0.667814	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	5	auroc	0.713727	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	5	auprc	0.690687	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	5	f1	0.622449	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	5	sensitivity	0.586538	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	5	specificity	0.747967	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	5	precision	0.663043	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	5	accuracy	0.674009	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	5	balanced_accuracy	0.667253	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	5	mcc	0.339478	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	5	f1_macro	0.667814	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	5	auroc	0.713727	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	5	auprc	0.690687	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	5	f1	0.622449	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	5	sensitivity	0.586538	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	5	specificity	0.747967	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	5	precision	0.663043	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	5	accuracy	0.643172	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	5	balanced_accuracy	0.648452	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	5	mcc	0.297393	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	5	f1_macro	0.643144	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	5	auroc	0.698171	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	5	auprc	0.659615	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	5	f1	0.646288	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	5	sensitivity	0.711538	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	5	specificity	0.585366	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	5	precision	0.592	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	5	accuracy	0.643172	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	5	balanced_accuracy	0.648452	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	5	mcc	0.297393	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	5	f1_macro	0.643144	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	5	auroc	0.698171	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	5	auprc	0.659615	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	5	f1	0.646288	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	5	sensitivity	0.711538	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	5	specificity	0.585366	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	5	precision	0.592	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	5	accuracy	0.669604	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	5	balanced_accuracy	0.664673	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	5	mcc	0.331715	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	5	f1_macro	0.665211	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	5	auroc	0.708177	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	5	auprc	0.687583	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	5	f1	0.626866	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	5	sensitivity	0.605769	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	5	specificity	0.723577	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	5	precision	0.649485	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	6	accuracy	0.674009	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	6	balanced_accuracy	0.670224	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	6	mcc	0.341678	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	6	f1_macro	0.670627	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	6	auroc	0.704659	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	6	auprc	0.678221	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	6	f1	0.637255	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	6	sensitivity	0.625	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	6	specificity	0.715447	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	6	precision	0.65	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	6	accuracy	0.674009	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	6	balanced_accuracy	0.670224	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	6	mcc	0.341678	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	6	f1_macro	0.670627	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	6	auroc	0.704659	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	6	auprc	0.678221	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	6	f1	0.637255	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	6	sensitivity	0.625	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	6	specificity	0.715447	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	6	precision	0.65	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	6	accuracy	0.674009	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	6	balanced_accuracy	0.670966	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	6	mcc	0.342495	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	6	f1_macro	0.671195	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	6	auroc	0.726079	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	6	auprc	0.711469	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	6	f1	0.640777	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	6	sensitivity	0.634615	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	6	specificity	0.707317	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	6	precision	0.647059	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	6	accuracy	0.674009	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	6	balanced_accuracy	0.670966	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	6	mcc	0.342495	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	6	f1_macro	0.671195	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	6	auroc	0.726079	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	6	auprc	0.711469	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	6	f1	0.640777	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	6	sensitivity	0.634615	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	6	specificity	0.707317	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	6	precision	0.647059	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	6	accuracy	0.665198	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	6	balanced_accuracy	0.662093	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	6	mcc	0.324721	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	6	f1_macro	0.662308	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	6	auroc	0.696216	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	6	auprc	0.672002	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	6	f1	0.631068	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	6	sensitivity	0.625	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	6	specificity	0.699187	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	6	precision	0.637255	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	7	accuracy	0.634361	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	7	balanced_accuracy	0.626954	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	7	mcc	0.258141	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	7	f1_macro	0.626948	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	7	auroc	0.698249	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	7	auprc	0.667836	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	7	f1	0.574359	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	7	sensitivity	0.538462	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	7	specificity	0.715447	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	7	precision	0.615385	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	7	accuracy	0.634361	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	7	balanced_accuracy	0.626954	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	7	mcc	0.258141	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	7	f1_macro	0.626948	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	7	auroc	0.698249	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	7	auprc	0.667836	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	7	f1	0.574359	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	7	sensitivity	0.538462	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	7	specificity	0.715447	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	7	precision	0.615385	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	7	accuracy	0.665198	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	7	balanced_accuracy	0.668777	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	7	mcc	0.336923	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	7	f1_macro	0.66514	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	7	auroc	0.735929	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	7	auprc	0.722682	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	7	f1	0.660714	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	7	sensitivity	0.711538	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	7	specificity	0.626016	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	7	precision	0.616667	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	7	accuracy	0.665198	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	7	balanced_accuracy	0.668777	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	7	mcc	0.336923	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	7	f1_macro	0.66514	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	7	auroc	0.735929	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	7	auprc	0.722682	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	7	f1	0.660714	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	7	sensitivity	0.711538	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	7	specificity	0.626016	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	7	precision	0.616667	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	7	accuracy	0.60793	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	7	balanced_accuracy	0.601079	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	7	mcc	0.204817	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	7	f1_macro	0.60096	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	7	auroc	0.68879	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	7	auprc	0.663489	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	7	f1	0.548223	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	7	sensitivity	0.519231	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	7	specificity	0.682927	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	7	precision	0.580645	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	8	accuracy	0.669604	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	8	balanced_accuracy	0.663188	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	8	mcc	0.330669	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	8	f1_macro	0.66373	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	8	auroc	0.729675	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	8	auprc	0.699844	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	8	f1	0.619289	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	8	sensitivity	0.586538	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	8	specificity	0.739837	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	8	precision	0.655914	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	8	accuracy	0.669604	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	8	balanced_accuracy	0.663188	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	8	mcc	0.330669	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	8	f1_macro	0.66373	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	8	auroc	0.729675	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	8	auprc	0.699844	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	8	f1	0.619289	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	8	sensitivity	0.586538	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	8	specificity	0.739837	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	8	precision	0.655914	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	8	accuracy	0.678414	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	8	balanced_accuracy	0.678002	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	8	mcc	0.355034	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	8	f1_macro	0.677186	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	8	auroc	0.740697	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	8	auprc	0.722845	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	8	f1	0.657277	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	8	sensitivity	0.673077	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	8	specificity	0.682927	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	8	precision	0.642202	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	8	accuracy	0.678414	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	8	balanced_accuracy	0.678002	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	8	mcc	0.355034	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	8	f1_macro	0.677186	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	8	auroc	0.740697	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	8	auprc	0.722845	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	8	f1	0.657277	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	8	sensitivity	0.673077	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	8	specificity	0.682927	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	8	precision	0.642202	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	8	accuracy	0.660793	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	8	balanced_accuracy	0.655058	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	8	mcc	0.313216	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	8	f1_macro	0.655552	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	8	auroc	0.718183	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	8	auprc	0.694241	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	8	f1	0.613065	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	8	sensitivity	0.586538	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	8	specificity	0.723577	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	8	precision	0.642105	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	9	accuracy	0.674009	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	9	balanced_accuracy	0.665768	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	9	mcc	0.33904	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	9	f1_macro	0.66607	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	9	auroc	0.732098	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	9	auprc	0.701728	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	9	f1	0.614583	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	9	sensitivity	0.567308	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	9	specificity	0.764228	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	9	precision	0.670455	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	9	accuracy	0.674009	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	9	balanced_accuracy	0.665768	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	9	mcc	0.33904	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	9	f1_macro	0.66607	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	9	auroc	0.732098	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	9	auprc	0.701728	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	9	f1	0.614583	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	9	sensitivity	0.567308	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	9	specificity	0.764228	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	9	precision	0.670455	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	9	accuracy	0.704846	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	9	balanced_accuracy	0.702392	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	9	mcc	0.405101	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	9	f1_macro	0.702537	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	9	auroc	0.760866	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	9	auprc	0.742663	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	9	f1	0.676329	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	9	sensitivity	0.673077	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	9	specificity	0.731707	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	9	precision	0.679612	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	9	accuracy	0.704846	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	9	balanced_accuracy	0.702392	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	9	mcc	0.405101	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	9	f1_macro	0.702537	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	9	auroc	0.760866	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	9	auprc	0.742663	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	9	f1	0.676329	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	9	sensitivity	0.673077	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	9	specificity	0.731707	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	9	precision	0.679612	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	9	accuracy	0.660793	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	9	balanced_accuracy	0.653573	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	9	mcc	0.312265	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	9	f1_macro	0.653915	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	9	auroc	0.724828	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	9	auprc	0.694398	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	9	f1	0.605128	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	9	sensitivity	0.567308	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	9	specificity	0.739837	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	9	precision	0.648352	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	10	accuracy	0.69163	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	10	balanced_accuracy	0.685741	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	10	mcc	0.375766	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	10	f1_macro	0.686514	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	10	auroc	0.73671	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	10	auprc	0.700055	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	10	f1	0.646465	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	10	sensitivity	0.615385	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	10	specificity	0.756098	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	10	precision	0.680851	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	10	accuracy	0.69163	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	10	balanced_accuracy	0.685741	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	10	mcc	0.375766	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	10	f1_macro	0.686514	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	10	auroc	0.73671	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	10	auprc	0.700055	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	10	f1	0.646465	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	10	sensitivity	0.615385	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	10	specificity	0.756098	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	10	precision	0.680851	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	10	accuracy	0.69163	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	10	balanced_accuracy	0.691682	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	10	mcc	0.382201	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	10	f1_macro	0.690615	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	10	auroc	0.767042	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	10	auprc	0.743449	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	10	f1	0.672897	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	10	sensitivity	0.692308	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	10	specificity	0.691057	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	10	precision	0.654545	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	10	accuracy	0.69163	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	10	balanced_accuracy	0.691682	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	10	mcc	0.382201	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	10	f1_macro	0.690615	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	10	auroc	0.767042	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	10	auprc	0.743449	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	10	f1	0.672897	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	10	sensitivity	0.692308	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	10	specificity	0.691057	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	10	precision	0.654545	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	10	accuracy	0.678414	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	10	balanced_accuracy	0.672803	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	10	mcc	0.349062	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	10	f1_macro	0.673446	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	10	auroc	0.731004	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	10	auprc	0.692821	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	10	f1	0.633166	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	10	sensitivity	0.605769	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	10	specificity	0.739837	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	10	precision	0.663158	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	11	accuracy	0.647577	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	11	balanced_accuracy	0.640635	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	11	mcc	0.285451	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	11	f1_macro	0.64088	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	11	auroc	0.71232	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	11	auprc	0.688056	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	11	f1	0.591837	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	11	sensitivity	0.557692	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	11	specificity	0.723577	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	11	precision	0.630435	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	11	accuracy	0.647577	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	11	balanced_accuracy	0.640635	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	11	mcc	0.285451	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	11	f1_macro	0.64088	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	11	auroc	0.71232	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	11	auprc	0.688056	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	11	f1	0.591837	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	11	sensitivity	0.557692	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	11	specificity	0.723577	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	11	precision	0.630435	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	11	accuracy	0.704846	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	11	balanced_accuracy	0.699422	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	11	mcc	0.402831	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	11	f1_macro	0.700286	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	11	auroc	0.768449	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	11	auprc	0.760692	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	11	f1	0.663317	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	11	sensitivity	0.634615	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	11	specificity	0.764228	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	11	precision	0.694737	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	11	accuracy	0.704846	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	11	balanced_accuracy	0.699422	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	11	mcc	0.402831	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	11	f1_macro	0.700286	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	11	auroc	0.768449	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	11	auprc	0.760692	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	11	f1	0.663317	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	11	sensitivity	0.634615	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	11	specificity	0.764228	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	11	precision	0.694737	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	11	accuracy	0.625551	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	11	balanced_accuracy	0.619567	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	11	mcc	0.241525	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	11	f1_macro	0.619765	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	11	auroc	0.701454	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	11	auprc	0.68124	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	11	f1	0.572864	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	11	sensitivity	0.548077	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	11	specificity	0.691057	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	11	precision	0.6	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	12	accuracy	0.651982	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	12	balanced_accuracy	0.646185	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	12	mcc	0.295293	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	12	f1_macro	0.646606	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	12	auroc	0.712555	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	12	auprc	0.68775	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	12	f1	0.603015	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	12	sensitivity	0.576923	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	12	specificity	0.715447	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	12	precision	0.631579	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	12	accuracy	0.651982	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	12	balanced_accuracy	0.646185	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	12	mcc	0.295293	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	12	f1_macro	0.646606	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	12	auroc	0.712555	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	12	auprc	0.68775	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	12	f1	0.603015	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	12	sensitivity	0.576923	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	12	specificity	0.715447	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	12	precision	0.631579	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	12	accuracy	0.69163	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	12	balanced_accuracy	0.686484	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	12	mcc	0.376157	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	12	f1_macro	0.687205	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	12	auroc	0.762508	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	12	auprc	0.763537	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	12	f1	0.65	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	12	sensitivity	0.625	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	12	specificity	0.747967	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	12	precision	0.677083	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	12	accuracy	0.69163	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	12	balanced_accuracy	0.686484	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	12	mcc	0.376157	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	12	f1_macro	0.687205	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	12	auroc	0.762508	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	12	auprc	0.763537	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	12	f1	0.65	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	12	sensitivity	0.625	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	12	specificity	0.747967	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	12	precision	0.677083	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	12	accuracy	0.625551	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	12	balanced_accuracy	0.621052	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	12	mcc	0.243248	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	12	f1_macro	0.621318	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	12	auroc	0.700907	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	12	auprc	0.681139	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	12	f1	0.581281	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	12	sensitivity	0.567308	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	12	specificity	0.674797	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	12	precision	0.59596	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	13	accuracy	0.665198	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	13	balanced_accuracy	0.660608	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	13	mcc	0.323116	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	13	f1_macro	0.661088	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	13	auroc	0.717636	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	13	auprc	0.695019	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	13	f1	0.623762	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	13	sensitivity	0.605769	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	13	specificity	0.715447	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	13	precision	0.642857	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	13	accuracy	0.665198	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	13	balanced_accuracy	0.660608	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	13	mcc	0.323116	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	13	f1_macro	0.661088	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	13	auroc	0.717636	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	13	auprc	0.695019	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	13	f1	0.623762	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	13	sensitivity	0.605769	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	13	specificity	0.715447	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	13	precision	0.642857	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	13	accuracy	0.665198	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	13	balanced_accuracy	0.666549	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	13	mcc	0.331933	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	13	f1_macro	0.664671	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	13	auroc	0.731395	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	13	auprc	0.720364	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	13	f1	0.651376	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	13	sensitivity	0.682692	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	13	specificity	0.650407	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	13	precision	0.622807	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	13	accuracy	0.665198	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	13	balanced_accuracy	0.666549	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	13	mcc	0.331933	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	13	f1_macro	0.664671	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	13	auroc	0.731395	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	13	auprc	0.720364	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	13	f1	0.651376	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	13	sensitivity	0.682692	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	13	specificity	0.650407	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	13	precision	0.622807	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	13	accuracy	0.665198	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	13	balanced_accuracy	0.661351	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	13	mcc	0.323868	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	13	f1_macro	0.661725	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	13	auroc	0.70591	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	13	auprc	0.687615	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	13	f1	0.627451	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	13	sensitivity	0.615385	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	13	specificity	0.707317	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	13	precision	0.64	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	14	accuracy	0.660793	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	14	balanced_accuracy	0.653573	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	14	mcc	0.312265	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	14	f1_macro	0.653915	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	14	auroc	0.713102	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	14	auprc	0.700087	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	14	f1	0.605128	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	14	sensitivity	0.567308	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	14	specificity	0.739837	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	14	precision	0.648352	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	14	accuracy	0.660793	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	14	balanced_accuracy	0.653573	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	14	mcc	0.312265	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	14	f1_macro	0.653915	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	14	auroc	0.713102	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	14	auprc	0.700087	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	14	f1	0.605128	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	14	sensitivity	0.567308	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	14	specificity	0.739837	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	14	precision	0.648352	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	14	accuracy	0.656388	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	14	balanced_accuracy	0.662133	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	14	mcc	0.325105	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	14	f1_macro	0.656328	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	14	auroc	0.712008	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	14	auprc	0.677437	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	14	f1	0.66087	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	14	sensitivity	0.730769	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	14	specificity	0.593496	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	14	precision	0.603175	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	14	accuracy	0.656388	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	14	balanced_accuracy	0.662133	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	14	mcc	0.325105	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	14	f1_macro	0.656328	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	14	auroc	0.712008	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	14	auprc	0.677437	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	14	f1	0.66087	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	14	sensitivity	0.730769	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	14	specificity	0.593496	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	14	precision	0.603175	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	14	accuracy	0.660793	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	14	balanced_accuracy	0.655058	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	14	mcc	0.313216	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	14	f1_macro	0.655552	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	14	auroc	0.707942	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	14	auprc	0.69319	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	14	f1	0.613065	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	14	sensitivity	0.586538	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	14	specificity	0.723577	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	14	precision	0.642105	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	15	accuracy	0.665198	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	15	balanced_accuracy	0.657638	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	15	mcc	0.321127	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	15	f1_macro	0.65797	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	15	auroc	0.731629	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	15	auprc	0.702548	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	15	f1	0.608247	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	15	sensitivity	0.567308	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	15	specificity	0.747967	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	15	precision	0.655556	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	15	accuracy	0.665198	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	15	balanced_accuracy	0.657638	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	15	mcc	0.321127	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	15	f1_macro	0.65797	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	15	auroc	0.731629	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	15	auprc	0.702548	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	15	f1	0.608247	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	15	sensitivity	0.567308	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	15	specificity	0.747967	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	15	precision	0.655556	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	15	accuracy	0.682819	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	15	balanced_accuracy	0.680582	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	15	mcc	0.361163	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	15	f1_macro	0.680582	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	15	auroc	0.748593	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	15	auprc	0.728044	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	15	f1	0.653846	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	15	sensitivity	0.653846	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	15	specificity	0.707317	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	15	precision	0.653846	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	15	accuracy	0.682819	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	15	balanced_accuracy	0.680582	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	15	mcc	0.361163	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	15	f1_macro	0.680582	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	15	auroc	0.748593	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	15	auprc	0.728044	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	15	f1	0.653846	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	15	sensitivity	0.653846	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	15	specificity	0.707317	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	15	precision	0.653846	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	15	accuracy	0.665198	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	15	balanced_accuracy	0.65838	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	15	mcc	0.321469	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	15	f1_macro	0.658836	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	15	auroc	0.724828	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	15	auprc	0.696137	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	15	f1	0.612245	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	15	sensitivity	0.576923	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	15	specificity	0.739837	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	15	precision	0.652174	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	16	accuracy	0.643172	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	16	balanced_accuracy	0.637312	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	16	mcc	0.27737	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	16	f1_macro	0.637659	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	16	auroc	0.724046	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	16	auprc	0.699182	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	16	f1	0.592965	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	16	sensitivity	0.567308	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	16	specificity	0.707317	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	16	precision	0.621053	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	16	accuracy	0.643172	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	16	balanced_accuracy	0.637312	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	16	mcc	0.27737	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	16	f1_macro	0.637659	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	16	auroc	0.724046	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	16	auprc	0.699182	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	16	f1	0.592965	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	16	sensitivity	0.567308	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	16	specificity	0.707317	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	16	precision	0.621053	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	16	accuracy	0.682819	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	16	balanced_accuracy	0.683552	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	16	mcc	0.365848	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	16	f1_macro	0.682073	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	16	auroc	0.749922	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	16	auprc	0.723546	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	16	f1	0.666667	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	16	sensitivity	0.692308	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	16	specificity	0.674797	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	16	precision	0.642857	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	16	accuracy	0.682819	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	16	balanced_accuracy	0.683552	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	16	mcc	0.365848	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	16	f1_macro	0.682073	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	16	auroc	0.749922	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	16	auprc	0.723546	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	16	f1	0.666667	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	16	sensitivity	0.692308	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	16	specificity	0.674797	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	16	precision	0.642857	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	16	accuracy	0.660793	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	16	balanced_accuracy	0.655801	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	16	mcc	0.313842	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	16	f1_macro	0.656284	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	16	auroc	0.718418	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	16	auprc	0.692215	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	16	f1	0.616915	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	16	sensitivity	0.596154	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	16	specificity	0.715447	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	16	precision	0.639175	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	17	accuracy	0.647577	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	17	balanced_accuracy	0.640635	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	17	mcc	0.285451	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	17	f1_macro	0.64088	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	17	auroc	0.707708	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	17	auprc	0.676996	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	17	f1	0.591837	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	17	sensitivity	0.557692	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	17	specificity	0.723577	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	17	precision	0.630435	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	17	accuracy	0.647577	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	17	balanced_accuracy	0.640635	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	17	mcc	0.285451	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	17	f1_macro	0.64088	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	17	auroc	0.707708	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	17	auprc	0.676996	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	17	f1	0.591837	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	17	sensitivity	0.557692	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	17	specificity	0.723577	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	17	precision	0.630435	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	17	accuracy	0.696035	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	17	balanced_accuracy	0.693519	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	17	mcc	0.387342	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	17	f1_macro	0.693657	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	17	auroc	0.745779	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	17	auprc	0.727548	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	17	f1	0.666667	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	17	sensitivity	0.663462	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	17	specificity	0.723577	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	17	precision	0.669903	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	17	accuracy	0.696035	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	17	balanced_accuracy	0.693519	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	17	mcc	0.387342	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	17	f1_macro	0.693657	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	17	auroc	0.745779	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	17	auprc	0.727548	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	17	f1	0.666667	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	17	sensitivity	0.663462	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	17	specificity	0.723577	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	17	precision	0.669903	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	17	accuracy	0.634361	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	17	balanced_accuracy	0.629925	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	17	mcc	0.261077	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	17	f1_macro	0.630228	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	17	auroc	0.696138	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	17	auprc	0.671847	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	17	f1	0.591133	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	17	sensitivity	0.576923	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	17	specificity	0.682927	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	17	precision	0.606061	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	18	accuracy	0.682819	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	18	balanced_accuracy	0.676126	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	18	mcc	0.357488	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	18	f1_macro	0.676792	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	18	auroc	0.731707	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	18	auprc	0.701016	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	18	f1	0.632653	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	18	sensitivity	0.596154	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	18	specificity	0.756098	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	18	precision	0.673913	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	18	accuracy	0.682819	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	18	balanced_accuracy	0.676126	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	18	mcc	0.357488	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	18	f1_macro	0.676792	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	18	auroc	0.731707	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	18	auprc	0.701016	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	18	f1	0.632653	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	18	sensitivity	0.596154	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	18	specificity	0.756098	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	18	precision	0.673913	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	18	accuracy	0.696035	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	18	balanced_accuracy	0.694262	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	18	mcc	0.388251	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	18	f1_macro	0.694112	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	18	auroc	0.75985	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	18	auprc	0.738304	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	18	f1	0.669856	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	18	sensitivity	0.673077	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	18	specificity	0.715447	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	18	precision	0.666667	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	18	accuracy	0.696035	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	18	balanced_accuracy	0.694262	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	18	mcc	0.388251	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	18	f1_macro	0.694112	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	18	auroc	0.75985	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	18	auprc	0.738304	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	18	f1	0.669856	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	18	sensitivity	0.673077	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	18	specificity	0.715447	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	18	precision	0.666667	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	18	accuracy	0.678414	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	18	balanced_accuracy	0.672061	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	18	mcc	0.348648	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	18	f1_macro	0.672697	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	18	auroc	0.725453	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	18	auprc	0.693333	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	18	f1	0.629442	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	18	sensitivity	0.596154	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	18	specificity	0.747967	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	18	precision	0.666667	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	19	accuracy	0.660793	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	19	balanced_accuracy	0.653573	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	19	mcc	0.312265	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	19	f1_macro	0.653915	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	19	auroc	0.713102	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	19	auprc	0.700087	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	19	f1	0.605128	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	19	sensitivity	0.567308	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	19	specificity	0.739837	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	A	19	precision	0.648352	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	19	accuracy	0.660793	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	19	balanced_accuracy	0.653573	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	19	mcc	0.312265	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	19	f1_macro	0.653915	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	19	auroc	0.713102	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	19	auprc	0.700087	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	19	f1	0.605128	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	19	sensitivity	0.567308	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	19	specificity	0.739837	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	K_combat	19	precision	0.648352	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	19	accuracy	0.656388	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	19	balanced_accuracy	0.662133	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	19	mcc	0.325105	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	19	f1_macro	0.656328	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	19	auroc	0.712008	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	19	auprc	0.677437	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	19	f1	0.66087	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	19	sensitivity	0.730769	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	19	specificity	0.593496	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B	19	precision	0.603175	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	19	accuracy	0.656388	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	19	balanced_accuracy	0.662133	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	19	mcc	0.325105	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	19	f1_macro	0.656328	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	19	auroc	0.712008	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	19	auprc	0.677437	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	19	f1	0.66087	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	19	sensitivity	0.730769	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	19	specificity	0.593496	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	C_combat	19	precision	0.603175	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	19	accuracy	0.660793	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	19	balanced_accuracy	0.655058	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	19	mcc	0.313216	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	19	f1_macro	0.655552	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	19	auroc	0.707942	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	19	auprc	0.69319	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	19	f1	0.613065	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	19	sensitivity	0.586538	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	19	specificity	0.723577	binary
+N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	B_self	19	precision	0.642105	binary
+N0252	age+BMI baseline	ElasticNet	D	0	accuracy	0.625551	binary
+N0252	age+BMI baseline	ElasticNet	D	0	balanced_accuracy	0.62031	binary
+N0252	age+BMI baseline	ElasticNet	D	0	mcc	0.242349	binary
+N0252	age+BMI baseline	ElasticNet	D	0	f1_macro	0.620573	binary
+N0252	age+BMI baseline	ElasticNet	D	0	auroc	0.660725	binary
+N0252	age+BMI baseline	ElasticNet	D	0	auprc	0.589335	binary
+N0252	age+BMI baseline	ElasticNet	D	0	f1	0.577114	binary
+N0252	age+BMI baseline	ElasticNet	D	0	sensitivity	0.557692	binary
+N0252	age+BMI baseline	ElasticNet	D	0	specificity	0.682927	binary
+N0252	age+BMI baseline	ElasticNet	D	0	precision	0.597938	binary
+N0252	age+BMI baseline	ElasticNet	D	0	brier	0.231772	binary
+N0252	age+BMI baseline	ElasticNet	D	0	logloss	0.657104	binary
+N0252	age+BMI baseline	ElasticNet	D	1	accuracy	0.634361	binary
+N0252	age+BMI baseline	ElasticNet	D	1	balanced_accuracy	0.633638	binary
+N0252	age+BMI baseline	ElasticNet	D	1	mcc	0.266548	binary
+N0252	age+BMI baseline	ElasticNet	D	1	f1_macro	0.632965	binary
+N0252	age+BMI baseline	ElasticNet	D	1	auroc	0.654472	binary
+N0252	age+BMI baseline	ElasticNet	D	1	auprc	0.591747	binary
+N0252	age+BMI baseline	ElasticNet	D	1	f1	0.610329	binary
+N0252	age+BMI baseline	ElasticNet	D	1	sensitivity	0.625	binary
+N0252	age+BMI baseline	ElasticNet	D	1	specificity	0.642276	binary
+N0252	age+BMI baseline	ElasticNet	D	1	precision	0.59633	binary
+N0252	age+BMI baseline	ElasticNet	D	1	brier	0.233839	binary
+N0252	age+BMI baseline	ElasticNet	D	1	logloss	0.664282	binary
+N0252	age+BMI baseline	ElasticNet	D	2	accuracy	0.651982	binary
+N0252	age+BMI baseline	ElasticNet	D	2	balanced_accuracy	0.649898	binary
+N0252	age+BMI baseline	ElasticNet	D	2	mcc	0.299586	binary
+N0252	age+BMI baseline	ElasticNet	D	2	f1_macro	0.64978	binary
+N0252	age+BMI baseline	ElasticNet	D	2	auroc	0.669637	binary
+N0252	age+BMI baseline	ElasticNet	D	2	auprc	0.584653	binary
+N0252	age+BMI baseline	ElasticNet	D	2	f1	0.62201	binary
+N0252	age+BMI baseline	ElasticNet	D	2	sensitivity	0.625	binary
+N0252	age+BMI baseline	ElasticNet	D	2	specificity	0.674797	binary
+N0252	age+BMI baseline	ElasticNet	D	2	precision	0.619048	binary
+N0252	age+BMI baseline	ElasticNet	D	2	brier	0.22955	binary
+N0252	age+BMI baseline	ElasticNet	D	2	logloss	0.651975	binary
+N0252	age+BMI baseline	ElasticNet	D	3	accuracy	0.647577	binary
+N0252	age+BMI baseline	ElasticNet	D	3	balanced_accuracy	0.642863	binary
+N0252	age+BMI baseline	ElasticNet	D	3	mcc	0.287416	binary
+N0252	age+BMI baseline	ElasticNet	D	3	f1_macro	0.64325	binary
+N0252	age+BMI baseline	ElasticNet	D	3	auroc	0.647983	binary
+N0252	age+BMI baseline	ElasticNet	D	3	auprc	0.550796	binary
+N0252	age+BMI baseline	ElasticNet	D	3	f1	0.60396	binary
+N0252	age+BMI baseline	ElasticNet	D	3	sensitivity	0.586538	binary
+N0252	age+BMI baseline	ElasticNet	D	3	specificity	0.699187	binary
+N0252	age+BMI baseline	ElasticNet	D	3	precision	0.622449	binary
+N0252	age+BMI baseline	ElasticNet	D	4	accuracy	0.647577	binary
+N0252	age+BMI baseline	ElasticNet	D	4	balanced_accuracy	0.641377	binary
+N0252	age+BMI baseline	ElasticNet	D	4	mcc	0.286015	binary
+N0252	age+BMI baseline	ElasticNet	D	4	f1_macro	0.64173	binary
+N0252	age+BMI baseline	ElasticNet	D	4	auroc	0.666588	binary
+N0252	age+BMI baseline	ElasticNet	D	4	auprc	0.572197	binary
+N0252	age+BMI baseline	ElasticNet	D	4	f1	0.59596	binary
+N0252	age+BMI baseline	ElasticNet	D	4	sensitivity	0.567308	binary
+N0252	age+BMI baseline	ElasticNet	D	4	specificity	0.715447	binary
+N0252	age+BMI baseline	ElasticNet	D	4	precision	0.62766	binary
+N0252	age+BMI baseline	ElasticNet	D	4	brier	0.232155	binary
+N0252	age+BMI baseline	ElasticNet	D	4	logloss	0.658222	binary
+N0252	age+BMI baseline	ElasticNet	D	5	accuracy	0.629956	binary
+N0252	age+BMI baseline	ElasticNet	D	5	balanced_accuracy	0.627345	binary
+N0252	age+BMI baseline	ElasticNet	D	5	mcc	0.25469	binary
+N0252	age+BMI baseline	ElasticNet	D	5	f1_macro	0.627345	binary
+N0252	age+BMI baseline	ElasticNet	D	5	auroc	0.656348	binary
+N0252	age+BMI baseline	ElasticNet	D	5	auprc	0.600334	binary
+N0252	age+BMI baseline	ElasticNet	D	5	f1	0.596154	binary
+N0252	age+BMI baseline	ElasticNet	D	5	sensitivity	0.596154	binary
+N0252	age+BMI baseline	ElasticNet	D	5	specificity	0.658537	binary
+N0252	age+BMI baseline	ElasticNet	D	5	precision	0.596154	binary
+N0252	age+BMI baseline	ElasticNet	D	6	accuracy	0.638767	binary
+N0252	age+BMI baseline	ElasticNet	D	6	balanced_accuracy	0.634733	binary
+N0252	age+BMI baseline	ElasticNet	D	6	mcc	0.27044	binary
+N0252	age+BMI baseline	ElasticNet	D	6	f1_macro	0.63502	binary
+N0252	age+BMI baseline	ElasticNet	D	6	auroc	0.650172	binary
+N0252	age+BMI baseline	ElasticNet	D	6	auprc	0.554444	binary
+N0252	age+BMI baseline	ElasticNet	D	6	f1	0.598039	binary
+N0252	age+BMI baseline	ElasticNet	D	6	sensitivity	0.586538	binary
+N0252	age+BMI baseline	ElasticNet	D	6	specificity	0.682927	binary
+N0252	age+BMI baseline	ElasticNet	D	6	precision	0.61	binary
+N0252	age+BMI baseline	ElasticNet	D	7	accuracy	0.669604	binary
+N0252	age+BMI baseline	ElasticNet	D	7	balanced_accuracy	0.664673	binary
+N0252	age+BMI baseline	ElasticNet	D	7	mcc	0.331715	binary
+N0252	age+BMI baseline	ElasticNet	D	7	f1_macro	0.665211	binary
+N0252	age+BMI baseline	ElasticNet	D	7	auroc	0.671435	binary
+N0252	age+BMI baseline	ElasticNet	D	7	auprc	0.582304	binary
+N0252	age+BMI baseline	ElasticNet	D	7	f1	0.626866	binary
+N0252	age+BMI baseline	ElasticNet	D	7	sensitivity	0.605769	binary
+N0252	age+BMI baseline	ElasticNet	D	7	specificity	0.723577	binary
+N0252	age+BMI baseline	ElasticNet	D	7	precision	0.649485	binary
+N0252	age+BMI baseline	ElasticNet	D	7	brier	0.230563	binary
+N0252	age+BMI baseline	ElasticNet	D	7	logloss	0.658251	binary
+N0252	age+BMI baseline	ElasticNet	D	8	accuracy	0.665198	binary
+N0252	age+BMI baseline	ElasticNet	D	8	balanced_accuracy	0.662836	binary
+N0252	age+BMI baseline	ElasticNet	D	8	mcc	0.325672	binary
+N0252	age+BMI baseline	ElasticNet	D	8	f1_macro	0.662836	binary
+N0252	age+BMI baseline	ElasticNet	D	8	auroc	0.681207	binary
+N0252	age+BMI baseline	ElasticNet	D	8	auprc	0.603957	binary
+N0252	age+BMI baseline	ElasticNet	D	8	f1	0.634615	binary
+N0252	age+BMI baseline	ElasticNet	D	8	sensitivity	0.634615	binary
+N0252	age+BMI baseline	ElasticNet	D	8	specificity	0.691057	binary
+N0252	age+BMI baseline	ElasticNet	D	8	precision	0.634615	binary
+N0252	age+BMI baseline	ElasticNet	D	8	brier	0.22715	binary
+N0252	age+BMI baseline	ElasticNet	D	8	logloss	0.646862	binary
+N0252	age+BMI baseline	ElasticNet	D	9	accuracy	0.651982	binary
+N0252	age+BMI baseline	ElasticNet	D	9	balanced_accuracy	0.64767	binary
+N0252	age+BMI baseline	ElasticNet	D	9	mcc	0.296736	binary
+N0252	age+BMI baseline	ElasticNet	D	9	f1_macro	0.648048	binary
+N0252	age+BMI baseline	ElasticNet	D	9	auroc	0.666588	binary
+N0252	age+BMI baseline	ElasticNet	D	9	auprc	0.598167	binary
+N0252	age+BMI baseline	ElasticNet	D	9	f1	0.610837	binary
+N0252	age+BMI baseline	ElasticNet	D	9	sensitivity	0.596154	binary
+N0252	age+BMI baseline	ElasticNet	D	9	specificity	0.699187	binary
+N0252	age+BMI baseline	ElasticNet	D	9	precision	0.626263	binary
+N0252	age+BMI baseline	ElasticNet	D	10	accuracy	0.678414	binary
+N0252	age+BMI baseline	ElasticNet	D	10	balanced_accuracy	0.674289	binary
+N0252	age+BMI baseline	ElasticNet	D	10	mcc	0.350224	binary
+N0252	age+BMI baseline	ElasticNet	D	10	f1_macro	0.674779	binary
+N0252	age+BMI baseline	ElasticNet	D	10	auroc	0.672217	binary
+N0252	age+BMI baseline	ElasticNet	D	10	auprc	0.576347	binary
+N0252	age+BMI baseline	ElasticNet	D	10	f1	0.640394	binary
+N0252	age+BMI baseline	ElasticNet	D	10	sensitivity	0.625	binary
+N0252	age+BMI baseline	ElasticNet	D	10	specificity	0.723577	binary
+N0252	age+BMI baseline	ElasticNet	D	10	precision	0.656566	binary
+N0252	age+BMI baseline	ElasticNet	D	11	accuracy	0.651982	binary
+N0252	age+BMI baseline	ElasticNet	D	11	balanced_accuracy	0.648413	binary
+N0252	age+BMI baseline	ElasticNet	D	11	mcc	0.297595	binary
+N0252	age+BMI baseline	ElasticNet	D	11	f1_macro	0.648683	binary
+N0252	age+BMI baseline	ElasticNet	D	11	auroc	0.662289	binary
+N0252	age+BMI baseline	ElasticNet	D	11	auprc	0.561544	binary
+N0252	age+BMI baseline	ElasticNet	D	11	f1	0.614634	binary
+N0252	age+BMI baseline	ElasticNet	D	11	sensitivity	0.605769	binary
+N0252	age+BMI baseline	ElasticNet	D	11	specificity	0.691057	binary
+N0252	age+BMI baseline	ElasticNet	D	11	precision	0.623762	binary
+N0252	age+BMI baseline	ElasticNet	D	11	brier	0.23253	binary
+N0252	age+BMI baseline	ElasticNet	D	11	logloss	0.659129	binary
+N0252	age+BMI baseline	ElasticNet	D	12	accuracy	0.629956	binary
+N0252	age+BMI baseline	ElasticNet	D	12	balanced_accuracy	0.627345	binary
+N0252	age+BMI baseline	ElasticNet	D	12	mcc	0.25469	binary
+N0252	age+BMI baseline	ElasticNet	D	12	f1_macro	0.627345	binary
+N0252	age+BMI baseline	ElasticNet	D	12	auroc	0.646576	binary
+N0252	age+BMI baseline	ElasticNet	D	12	auprc	0.558135	binary
+N0252	age+BMI baseline	ElasticNet	D	12	f1	0.596154	binary
+N0252	age+BMI baseline	ElasticNet	D	12	sensitivity	0.596154	binary
+N0252	age+BMI baseline	ElasticNet	D	12	specificity	0.658537	binary
+N0252	age+BMI baseline	ElasticNet	D	12	precision	0.596154	binary
+N0252	age+BMI baseline	ElasticNet	D	13	accuracy	0.629956	binary
+N0252	age+BMI baseline	ElasticNet	D	13	balanced_accuracy	0.625117	binary
+N0252	age+BMI baseline	ElasticNet	D	13	mcc	0.251715	binary
+N0252	age+BMI baseline	ElasticNet	D	13	f1_macro	0.625413	binary
+N0252	age+BMI baseline	ElasticNet	D	13	auroc	0.638446	binary
+N0252	age+BMI baseline	ElasticNet	D	13	auprc	0.542932	binary
+N0252	age+BMI baseline	ElasticNet	D	13	f1	0.584158	binary
+N0252	age+BMI baseline	ElasticNet	D	13	sensitivity	0.567308	binary
+N0252	age+BMI baseline	ElasticNet	D	13	specificity	0.682927	binary
+N0252	age+BMI baseline	ElasticNet	D	13	precision	0.602041	binary
+N0252	age+BMI baseline	ElasticNet	D	14	accuracy	0.612335	binary
+N0252	age+BMI baseline	ElasticNet	D	14	balanced_accuracy	0.608114	binary
+N0252	age+BMI baseline	ElasticNet	D	14	mcc	0.217011	binary
+N0252	age+BMI baseline	ElasticNet	D	14	f1_macro	0.608314	binary
+N0252	age+BMI baseline	ElasticNet	D	14	auroc	0.654862	binary
+N0252	age+BMI baseline	ElasticNet	D	14	auprc	0.583349	binary
+N0252	age+BMI baseline	ElasticNet	D	14	f1	0.568627	binary
+N0252	age+BMI baseline	ElasticNet	D	14	sensitivity	0.557692	binary
+N0252	age+BMI baseline	ElasticNet	D	14	specificity	0.658537	binary
+N0252	age+BMI baseline	ElasticNet	D	14	precision	0.58	binary
+N0252	age+BMI baseline	ElasticNet	D	15	accuracy	0.669604	binary
+N0252	age+BMI baseline	ElasticNet	D	15	balanced_accuracy	0.663188	binary
+N0252	age+BMI baseline	ElasticNet	D	15	mcc	0.330669	binary
+N0252	age+BMI baseline	ElasticNet	D	15	f1_macro	0.66373	binary
+N0252	age+BMI baseline	ElasticNet	D	15	auroc	0.677689	binary
+N0252	age+BMI baseline	ElasticNet	D	15	auprc	0.583528	binary
+N0252	age+BMI baseline	ElasticNet	D	15	f1	0.619289	binary
+N0252	age+BMI baseline	ElasticNet	D	15	sensitivity	0.586538	binary
+N0252	age+BMI baseline	ElasticNet	D	15	specificity	0.739837	binary
+N0252	age+BMI baseline	ElasticNet	D	15	precision	0.655914	binary
+N0252	age+BMI baseline	ElasticNet	D	15	brier	0.227622	binary
+N0252	age+BMI baseline	ElasticNet	D	15	logloss	0.648606	binary
+N0252	age+BMI baseline	ElasticNet	D	16	accuracy	0.643172	binary
+N0252	age+BMI baseline	ElasticNet	D	16	balanced_accuracy	0.638055	binary
+N0252	age+BMI baseline	ElasticNet	D	16	mcc	0.278095	binary
+N0252	age+BMI baseline	ElasticNet	D	16	f1_macro	0.638428	binary
+N0252	age+BMI baseline	ElasticNet	D	16	auroc	0.666432	binary
+N0252	age+BMI baseline	ElasticNet	D	16	auprc	0.57919	binary
+N0252	age+BMI baseline	ElasticNet	D	16	f1	0.597015	binary
+N0252	age+BMI baseline	ElasticNet	D	16	sensitivity	0.576923	binary
+N0252	age+BMI baseline	ElasticNet	D	16	specificity	0.699187	binary
+N0252	age+BMI baseline	ElasticNet	D	16	precision	0.618557	binary
+N0252	age+BMI baseline	ElasticNet	D	16	brier	0.230304	binary
+N0252	age+BMI baseline	ElasticNet	D	16	logloss	0.653837	binary
+N0252	age+BMI baseline	ElasticNet	D	17	accuracy	0.638767	binary
+N0252	age+BMI baseline	ElasticNet	D	17	balanced_accuracy	0.636218	binary
+N0252	age+BMI baseline	ElasticNet	D	17	mcc	0.272436	binary
+N0252	age+BMI baseline	ElasticNet	D	17	f1_macro	0.636218	binary
+N0252	age+BMI baseline	ElasticNet	D	17	auroc	0.667292	binary
+N0252	age+BMI baseline	ElasticNet	D	17	auprc	0.612921	binary
+N0252	age+BMI baseline	ElasticNet	D	17	f1	0.605769	binary
+N0252	age+BMI baseline	ElasticNet	D	17	sensitivity	0.605769	binary
+N0252	age+BMI baseline	ElasticNet	D	17	specificity	0.666667	binary
+N0252	age+BMI baseline	ElasticNet	D	17	precision	0.605769	binary
+N0252	age+BMI baseline	ElasticNet	D	17	brier	0.229127	binary
+N0252	age+BMI baseline	ElasticNet	D	17	logloss	0.654151	binary
+N0252	age+BMI baseline	ElasticNet	D	18	accuracy	0.669604	binary
+N0252	age+BMI baseline	ElasticNet	D	18	balanced_accuracy	0.662445	binary
+N0252	age+BMI baseline	ElasticNet	D	18	mcc	0.330306	binary
+N0252	age+BMI baseline	ElasticNet	D	18	f1_macro	0.662905	binary
+N0252	age+BMI baseline	ElasticNet	D	18	auroc	0.667917	binary
+N0252	age+BMI baseline	ElasticNet	D	18	auprc	0.562573	binary
+N0252	age+BMI baseline	ElasticNet	D	18	f1	0.615385	binary
+N0252	age+BMI baseline	ElasticNet	D	18	sensitivity	0.576923	binary
+N0252	age+BMI baseline	ElasticNet	D	18	specificity	0.747967	binary
+N0252	age+BMI baseline	ElasticNet	D	18	precision	0.659341	binary
+N0252	age+BMI baseline	ElasticNet	D	19	accuracy	0.612335	binary
+N0252	age+BMI baseline	ElasticNet	D	19	balanced_accuracy	0.608114	binary
+N0252	age+BMI baseline	ElasticNet	D	19	mcc	0.217011	binary
+N0252	age+BMI baseline	ElasticNet	D	19	f1_macro	0.608314	binary
+N0252	age+BMI baseline	ElasticNet	D	19	auroc	0.654862	binary
+N0252	age+BMI baseline	ElasticNet	D	19	auprc	0.583349	binary
+N0252	age+BMI baseline	ElasticNet	D	19	f1	0.568627	binary
+N0252	age+BMI baseline	ElasticNet	D	19	sensitivity	0.557692	binary
+N0252	age+BMI baseline	ElasticNet	D	19	specificity	0.658537	binary
+N0252	age+BMI baseline	ElasticNet	D	19	precision	0.58	binary

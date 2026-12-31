@@ -95,8 +95,7 @@ def _rank(X, y, n_neighbors):
             return np.load(f)
         except Exception:
             pass
-    from skrebate import ReliefF
-    w = ReliefF(n_neighbors=n_neighbors, n_jobs=1).fit(np.asarray(X, float), np.asarray(y)).feature_importances_
+    w = FastReliefF(n_neighbors=n_neighbors, n_jobs=1).fit(np.asarray(X, float), np.asarray(y)).feature_importances_
     CACHE.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=CACHE, suffix=".npy")
     with os.fdopen(fd, "wb") as fh:

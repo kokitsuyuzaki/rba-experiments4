@@ -109,9 +109,10 @@ reproduction:
     A) gives 0.927.
   conclusion: maintained
   conclusion_basis: >-
-    Delta (A - B) = +2.2 pp of AUROC, below the 5 pp attenuation threshold of analysis_plan section 9; the
-    classifier still separates the classes well above chance in condition B (AUROC 0.905), so the ranking claim
-    against the source study's reported figures is not reversed.
+    Delta (A - B) = +2.2 pp of AUROC with a sample-level paired bootstrap 95 % interval of -0.5 to +5.4 pp that
+    contains zero, below the 5 pp attenuation threshold of analysis_plan section 9; the interval is far narrower
+    than 20 pp, so the result is not inconclusive. The classifier still separates the classes well above chance in
+    condition B (AUROC 0.905), so the ranking claim against the source study's reported figures is not reversed.
   per_step: >-
     SMOTE carries the whole effect (C_smote 0.909, K_smote 0.922); the equal-width binning contributes nothing
     (C_bin 0.922, within 0.5 pp of A). Sensitivity is where the resampling leak shows, 0.879 in A against 0.832

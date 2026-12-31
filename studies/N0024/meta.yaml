@@ -1,0 +1,70 @@
+study_id: N0024
+doi: 10.1186/1471-2105-8-358
+pmid: ""
+pmcid: PMC2213690
+title: Combining classifiers to predict gene function in Arabidopsis thaliana using large-scale gene expression measurements
+year: 2007
+journal: BMC Bioinformatics
+field: transcriptomics
+status: excluded
+data:
+  accession: ""
+  source: https://bar.utoronto.ca/
+  files: >-
+    none obtained. The paper names only the Botany Array Resource at the University of Toronto and the
+    AtGenExpress Consortium data archived at NASCArrays, with no accession, no experiment list and no
+    supplementary matrix.
+  n_samples: 22746 genes (11553 annotated used for supervised learning, 11193 unannotated)
+  n_features: 290
+  target: stress-response GO biological process annotation, TAIR release of 10 March 2007
+code:
+  url: ""
+  note: no code or repository is given
+leakage:
+  classes: [L3]
+  evidence_level: E1
+  quotes:
+    - section: Principal components analysis
+      text: >-
+        We used PCA to reduce the dimensionality of the gene expression data from its original 290 dimensions to
+        p dimensions, for p = 5, 10, 15, 20, 40, 100. During learning, we gave PCA our entire data set of 22,746
+        genes, i.e., the 11,533 annotated genes and the 11,193 unannotated genes.
+    - section: Principal components analysis
+      text: >-
+        It is worth noting that this use of PCA is different from that of many traditional applications of
+        machine learning. This is because we apply PCA to the entire data set during learning, including the
+        prediction data (i.e., the unannotated data).
+  paths:
+    L3: >-
+      the principal components that are the classifiers' features are computed once from all 22,746 rows,
+      including every row held out by the 20-fold cross-validation that the reported ROC50 curves come from
+  framing: >-
+    The authors describe this as deliberate transductive (semi-supervised) inference and say the resulting
+    estimate would likely overstate performance on new data. Only the inputs of the held-out rows are used, not
+    their labels, so per the instructions' section 7 this is recorded, per analysis_plan section 13, as a
+    deviation from the conditions of inductive evaluation rather than as an overestimate. Note also that the
+    rows are genes, not biological samples.
+primary:
+  task: stress-response gene function prediction in Arabidopsis thaliana
+  model: ROC50-weighted voting combination of logistic regression, LDA, QDA, naive Bayes and KNN on p principal components
+  metric: ""
+  published_value: ""
+  published_claim: >-
+    "Using these methods on our data sets, we found that the ROC curve of the combined classifier was usually
+    better than the ROC curves of the basic classifiers, as expected."
+  claim_type: improvement_over_baseline
+reproduction:
+  fidelity: not_attempted
+  verdict: no_published_value_comparison_possible
+  reason_code: METHOD_UNDERSPECIFIED
+  secondary_reason_codes: [NO_CV_METRIC]
+  note: >-
+    No condition was run and no data were downloaded. The 290-column matrix that enters the principal component
+    analysis cannot be rebuilt: Methods says only "From the Toronto data set, we selected 54 features
+    corresponding to experiments conducted primarily to study plant environmental and stress physiology, plant
+    physiology, plant-microbe and plant-insect interactions. From the AtGenExpress data set, we selected 236
+    features", and neither the 54 nor the 236 chosen experiments are listed, so the selection cannot be
+    reproduced from the paper even though both archives still resolve. Independently, no single published
+    performance value exists - the results are ROC50 curves per PCA dimension - so condition P could not be
+    defined either (NO_CV_METRIC). The leak classification above is E1 from the authors' own text and is kept
+    for the prevalence tally.
