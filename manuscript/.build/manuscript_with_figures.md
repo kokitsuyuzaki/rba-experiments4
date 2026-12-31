@@ -268,10 +268,48 @@ repairs a threshold set by the mean importance of a forest grown on 53 samples a
 single protein can earn a stable importance in the first place. The leakage in that paper is real, visible in
 the released code, and the least of what is wrong with the analysis.
 
+
+A fourth case makes the same point about a paper whose preprocessing turned out to be clean. Its released code
+splits before it oversamples, contrary to its own Methods text and its own figure, and the deposited training
+and test matrices settle which is true: the training matrix lies exactly in [0, 1] and the test matrix runs to
+−1.5 and 5.2, which is what a scaler fitted on the training rows alone produces. So the audit's instrument
+finds almost nothing — correcting what remains moves the result by −1.1 points, in the direction of an
+improvement. What it does find, incidentally, is larger: each islet was imaged at two glucose concentrations,
+so the 1,932 rows are 966 cells counted twice, and the pairing is recoverable from the deposited numbering and
+confirmed by a matched-versus-shuffled correlation of 0.981 against −0.036. Splitting by row rather than by
+cell is worth **4.6 points** of the paper's metric, and leaving out whole islets 4.9 — four to five times
+anything the preprocessing was worth. The paper's "area under a ROC curve" is also, on inspection of the
+released code, balanced accuracy computed on hard predictions.
+
 These are not findings about data leakage, and we do not count them as such anywhere in the aggregates. They
 belong here because they bear on how the aggregates should be read. A reader who takes the median correction
 in this paper as the size of the problem with a published number is reading only the part of the problem this
 design was built to measure.
+
+### A leak this instrument cannot measure
+
+One paper in the audit sets a limit on the design itself, and the limit is worth stating rather than hiding.
+Its oversampling procedure does not merely precede the split: it *constructs* it. The method clusters the
+data, resamples within the clusters, and then, in the paper's own words, "the remaining samples are used as
+the testing subset". The test set is therefore an output of the preprocessing. Nothing can be moved inside a
+fold, because there is no fold boundary to move it inside of, and the audit's central measurement confirms
+this in the only way it can: **A − B is 0.0000 on one dataset and −0.004 on the other**, both intervals
+straddling zero. Reading that as "the leak was harmless" would be precisely wrong. The measurement is zero
+because the leak is *substitutive* — it replaces the evaluation rather than contaminating it — and a
+difference between two arms of a contaminated evaluation cannot see it.
+
+What does see it is a different question, asked of the same data: take an honestly fitted model and score it
+separately on each side of the partition the rule itself drew. On one of the two datasets the interior the
+rule keeps is easier than the border it discards by **6.7 points of Matthews correlation** (0.948 against
+0.881) — the procedure hands the evaluation the easier half. On the other it is 1.6 points *harder*, so there
+the damage is not bias but variance: a single draw of 65 samples, 18.5 per cent positive from a dataset that
+is 37 per cent positive, with no repetition at all. One procedure, two datasets, two different failures, and
+neither of them visible in A − B.
+
+We report this because an audit that only ever applies one instrument will only ever find what that
+instrument measures. The A − B construction answers a precise question — what was the order of operations
+worth — and papers of this shape are outside its domain. They are counted in the ledger, their reason is
+recorded, and the diagnostic above is what the finding rests on instead.
 
 ### The papers that do it correctly, and say so
 
