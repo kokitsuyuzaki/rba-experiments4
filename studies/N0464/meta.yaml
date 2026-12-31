@@ -1,0 +1,160 @@
+study_id: N0464
+doi: 10.3390/genes17070830
+pmid: "42510870"
+pmcid: PMC13409607
+title: "Integrated Bioinformatics and Machine Learning Analysis Identifies Inflammation-Related Biomarkers and Immune Infiltration Patterns in Atherosclerosis."
+year: 2026
+journal: "Genes"
+field: transcriptomics
+data:
+  accession: "GSE43292;GSE100927 (training); GSE41571;GSE120521;GSE28829 (external validation)"
+  source: "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE43nnn/GSE43292/matrix/GSE43292_series_matrix.txt.gz"
+  files: >-
+    the two training series matrices (GSE43292 on GPL6244, 33,297 probe sets x 64 arrays; GSE100927 on
+    GPL17077, 47,264 probes x 104 arrays), both already log2 and normalised by their submitters, plus the
+    GPL6244 annotation and the GPL17077 platform table for the probe-to-symbol mapping
+  n_samples: 168
+  n_features: 17574
+  target: "atherosclerotic plaque (101) versus control artery or adjacent intact tissue (67)"
+  download_ok: "yes"
+  download_bytes: 60486282
+code:
+  url: ""
+  note: >-
+    no code is released. The paper names its tools and versions - pandas 2.0.3, sva 3.58.0, limma 3.66.0,
+    glmnet 4.1.8, randomForest 4.7-1, clusterProfiler 4.10.0, GSVA 1.50.0, R 4.5.3 - and sva 3.58.0 and
+    limma 3.66.0 are exactly the versions installed in this repository's R environment, so the two steps that
+    matter were validated against the authors' own packages rather than reimplemented blind.
+leakage:
+  classes: [L1, L2]
+  evidence_level: E1
+  quotes:
+    - section: "Methods - 2.1. Data Acquisition and Batch Effect Correction"
+      text: "Batch effects introduced by different microarray platforms were corrected using the ComBat algorithm implemented in the sva package (version 3.58.0) in R. ComBat employs an empirical Bayes framework to estimate batch-specific effects while incorporating the AS/Control grouping variable as a covariate, thereby minimizing technical variation while preserving biological differences between groups."
+    - section: "Methods - 2.3. Differential Expression Analysis"
+      text: "Differential expression analysis between AS and control samples in the training cohort was performed using the limma package (version 3.66.0) in R."
+    - section: "Methods - 2.3. Differential Expression Analysis"
+      text: "The identified DEGs were subsequently used for GO and KEGG enrichment analyses, LASSO regression, Random Forest feature selection, and all downstream analyses."
+    - section: "Methods - 2.6. LASSO Regression and Random Forest Feature Selection"
+      text: "The optimal regularization parameter (\u03bb) was determined by 5-fold cross-validation, and the lambda.1se criterion was selected to obtain a more parsimonious feature set."
+    - section: "Methods - 2.6. LASSO Regression and Random Forest Feature Selection"
+      text: "The top eight genes ranked by MeanDecreaseGini were retained for further evaluation."
+    - section: "Methods - 2.7. Methods for Diagnostic Model Construction and Evaluation"
+      text: "Model robustness was assessed by 5-fold cross-validation within the training cohort and further validated in three independent validation cohorts"
+    - section: "Results - 3.4. Identification of Hub Genes by Machine Learning"
+      text: "LASSO regression analysis was performed on the 1349 differentially expressed genes (DEGs) to identify robust diagnostic biomarkers for AS."
+  paths:
+    L2: >-
+      ComBat is fitted on the merged 168-sample matrix in one pass, before the 5-fold cross-validation whose
+      mean AUC is the reported figure, so each held-out fold's expression values were standardised with
+      location and scale parameters estimated partly from itself
+    L1: >-
+      two things, and they are separable. (a) The AS/Control label of every one of the 168 samples is a column
+      of ComBat's design matrix, which the Methods state outright, so the outcome enters the harmonisation
+      itself and a held-out sample's own label enters its own standardisation - there is no honest version of
+      that transform for a sample whose label is unknown. (b) The limma moderated t, the cv.glmnet LASSO at
+      lambda.1se and the random-forest Gini ranking that reduce 17,573 genes to seven all use the same 168
+      labelled samples before the same 5-fold split. The three-arm comparison in notes.md separates (a) from
+      the mere scope of the ComBat fit.
+  not_leakage:
+    - >-
+      the principal component analysis of Methods 2.2 is used only to check the batch correction and to show
+      that the AS/Control separation survives it; no prediction is made from the components
+    - >-
+      the log2 transform, probe annotation and gene mapping are per-array or fixed external annotation and
+      carry nothing between samples; the deposited series matrices are already normalised by their submitters,
+      so the paper reads them as given and no cross-sample normalisation of its own precedes ComBat
+    - >-
+      the three external validation cohorts are independent series and their AUCs (1.000, 0.952, 1.000) are
+      not in question here; this audit measures only the 5-fold cross-validation inside the 168-sample
+      training cohort
+    - >-
+      L6 was recorded at triage and is **not established**. The seven hub genes are fixed by the
+      MeanDecreaseGini rank and by one gene being absent from the validation platforms, not by the
+      cross-validated AUC, and no sentence of the paper chooses a model, a feature count or a hyperparameter
+      by the evaluation it then reports.
+pipeline:
+  preprocessing: "merge GSE43292 and GSE100927 on shared gene symbols; ComBat with series as batch and the AS/Control label as a covariate, on all 168 samples"
+  feature_selection: "limma moderated t with |log2FC| > 0.5 and BH FDR < 0.05 (1349 DEGs); cv.glmnet LASSO at lambda.1se (16 candidates); randomForest MeanDecreaseGini top eight, one dropped for platform coverage (7 hub genes) - all on all 168 samples"
+  dimension_reduction: "none in the prediction chain"
+  model: "multivariable logistic regression (glm) on the seven hub genes"
+  cv: "5-fold cross-validation within the 168-sample training cohort, plus three external cohorts"
+primary:
+  task: "atherosclerotic plaque versus control in the merged GSE43292 + GSE100927 training cohort"
+  model: "logistic regression on seven hub genes"
+  metric: "auroc"
+  metric_as_reported: "mean of the five fold AUCs; this audit's primary is the AUROC of the pooled out-of-fold predictions (plan section 6) and the fold mean is saved beside it"
+  published_value: 0.984
+  published_claim: "The model achieved a mean AUC of 0.984 (SD = 0.014), with individual fold AUC values of 0.996, 0.960, 0.993, 0.990, and 0.981."
+  claim_type: metric_value
+  note: >-
+    the abstract's first figure for this model is the in-sample AUC of 0.992; the first cross-validated figure,
+    and the one a corrected arm can be compared with, is the 0.984 above. Both are reproduced.
+reproduction:
+  fidelity: F2
+  condition_a0: 0.9822
+  verdict: reproduced
+  delta_a_minus_b: 0.0229
+  delta_metric: auroc
+  delta_ci: [-0.0184, 0.0597]
+  conclusion: maintained
+  conclusion_rule: >-
+    docs/analysis_plan.md section 9, applied from the top. Not assessable: no - A0 reproduces the published
+    mean 5-fold AUC to 0.18 pp (0.9822 against 0.984) and the in-sample AUC to 0.04 pp (0.9916 against 0.992).
+    Inconclusive: no - A0 is reproduced, and the clause needs BOTH an interval wider than 20 pp AND one
+    containing 0; the paired bootstrap interval is -1.84 to +5.97 points, which does contain 0 but is only
+    7.8 points wide, so the clause does not fire. That the interval contains 0 is recorded plainly: the point
+    estimate is +2.29 points and the paired bootstrap on 168 samples cannot separate it from zero.
+    Reversed: no - the claim is a level of predictive performance, not a ranking, and the corrected arm's AUROC
+    is 0.9473 with a lower bound far above the 0.5 chance level; nor does any comparator overtake, condition D
+    being 0.9271. Attenuated: no - the Delta is 2.29 pp, below the plan's 5 pp, and the paper states no
+    advantage over a named rival whose margin could halve. **Maintained**, by the final clause. Recorded beside
+    it, because the plan's two thresholds differ: 2.29 pp is OUTSIDE the plan's section 8 no-change band of
+    2 pp, so this paper counts as a drop in the pooled percentages and as Maintained in the verdict table, and
+    that is the rule working as written rather than an inconsistency.
+  cohort:
+    identified: 168
+    published: 168
+    detail: >-
+      exact: 32 atheroma plaques and 32 macroscopically intact tissues from the same 32 patients in GSE43292,
+      69 atherosclerotic and 35 control arteries in GSE100927, giving the paper's 101 AS and 67 control. The
+      probe-to-symbol mapping that reproduces the paper's shared-gene count is the one that lets a probe
+      annotated with several symbols count for each: 17,574 shared symbols against the paper's 17,573.
+      Dropping such probes gives 16,433 and keeping only the first symbol 16,911, so the count identifies the
+      rule the paper does not state.
+  checks:
+    combat_against_sva: >-
+      the Python ComBat of studies/N0464/pipeline.py reproduces sva::ComBat 3.58.0 on these 168 samples to a
+      maximum absolute difference of 1.95e-14 with the AS/Control design and 8.9e-15 with design ~1, while the
+      two designs differ from each other by up to 1.52 expression units - so the supervised design is a real
+      change to the matrix and not a formality
+    limma_against_r: >-
+      the Python moderated t gives 1342 DEGs (865 up, 477 down) and R limma 3.66.0 on the same matrix gives
+      1342, 865 and 477 - identical. The paper reports 1349, 870 and 479.
+    published_intermediates: >-
+      IBSP log2FC 2.31 and adjusted p 1.34e-25 against the paper's 2.311 and 1.08e-25. The LASSO at lambda.1se
+      keeps 11 candidates at seed 0 against the paper's 16 (the paper also reports 30 at lambda.min, which is
+      not a contradiction but the other penalty), and ten of the eleven are among the sixteen the paper names;
+      five of the paper's seven hub genes are recovered, plus the SNORD116-4 the paper ranked eighth and then
+      dropped.
+  deviations:
+    - >-
+      the hub-gene rule is "the top seven genes by MeanDecreaseGini", where the paper's is the top eight
+      followed by dropping SNORD116-4 - "Because SNORD116-4 was unavailable across the independent validation
+      datasets due to platform differences, it was excluded from subsequent analyses" - so the two rules differ
+      by one gene. It is identical in every condition, so the Delta is unaffected. It recovers five of the
+      paper's seven hub genes (IBSP, XAF1, SCAMP5, SAMD9L, MYBL1) and puts SNORD116-4, which the paper itself
+      ranked in and then discarded for a platform reason, and TRIM25 where the paper has PCDH12 and CDH19.
+      Condition A0 uses the paper's own seven named genes instead, which is what the published 0.984 is
+      compared against.
+    - >-
+      ComBat's design in every corrected condition is ~1 rather than ~AS/Control, because a held-out sample's
+      own label is needed to apply the supervised transform to it and is not available. Conditions
+      E_all_unsup and E_K_unsup hold the fit at all 168 samples and drop only the label, which is what
+      separates the design from the scope.
+    - >-
+      twenty repetitions of the paper's 5-fold scheme, which meets the plan's floor; eight parallel workers
+      rather than sixteen, because the machine was shared.
+  note: >-
+    Nothing was tuned towards a published value. The probe-mapping rule was chosen by the shared-gene count
+    before any condition was run, and the gene count is reported beside the paper's.

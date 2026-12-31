@@ -149,3 +149,38 @@ def test_deposit_matches_the_papers_cohort():
     assert np.isfinite(d["X"]).all()
     # the deposited values are log2 RMA, which is what the filter and the classifiers see
     assert 2.0 < d["X"].min() < 5.0 and 12.0 < d["X"].max() < 16.0
+
+
+# --------------------------------------------------------------------------- the bootstrap's own metric
+def _run_module():
+    """Load this study's run.py under a name of its own.
+
+    Several studies have a run.py, so a plain `import run` would hand a whole-suite session whichever one
+    was collected first - the same defect tests/conftest.py exists to fix for `pipeline`.
+    """
+    import importlib.util as iu
+    spec = iu.spec_from_file_location("run_N0350", ROOT / "studies/N0350/run.py")
+    m = iu.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def test_the_bootstrap_metric_agrees_with_the_recorded_one():
+    """run.py computes one metric directly inside its bootstrap loops instead of calling
+    rba4.metrics.evaluate two thousand times over; the two must agree exactly on real predictions."""
+    from rba4.metrics import evaluate
+    m = _run_module()
+    g = np.random.default_rng(0)
+    y = np.repeat([0, 1, 2], 20)
+    S = g.random((60, 3))
+    p = np.argmax(S, axis=1)
+    e = evaluate(y, S, p, "multiclass")
+    for k in ("accuracy", "balanced_accuracy", "auroc", "f1_macro"):
+        assert m.metric_value(y, S, p, k) == pytest.approx(e[k], abs=1e-12), k
+
+
+def test_the_bootstrap_metric_refuses_a_one_class_resample():
+    m = _run_module()
+    with pytest.raises(ValueError):
+        m.metric_value(np.array(["a", "a", "a"]), np.array([0.1, 0.2, 0.3]),
+                       np.array(["a", "a", "a"]), "accuracy")

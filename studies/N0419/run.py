@@ -35,6 +35,7 @@ from sklearn.naive_bayes import GaussianNB
 
 from pipeline import J5Select, Rma, j5_scores
 from rba4 import Pipe, Stage, record, run_conditions
+from sklearn import metrics as SKM
 from rba4.metrics import evaluate
 
 D = Path("/data/rba4/processed/N0419")
@@ -99,6 +100,44 @@ def chance(y, n=2000, seed=0):
                 stratified_random_95=[float(np.percentile(draws, 2.5)), float(np.percentile(draws, 97.5))])
 
 
+def metric_value(y, score, pred, metric):
+    """One metric, computed directly.
+
+    rba4.metrics.evaluate computes a dozen metrics in one call, which is what the recorded tables want and
+    exactly wrong inside a bootstrap: two thousand draws times a dozen scikit-learn calls, each with its own
+    input validation, dominated this study's wall clock.  The point estimates below still come from
+    evaluate, and tests/test_<ID>.py checks that the two agree on the real predictions.
+
+    Raises on a resample that came back with fewer than two classes, which is what the callers catch.
+    """
+    y = np.asarray(y)
+    pred = np.asarray(pred)
+    cls = np.unique(y)
+    if len(cls) < 2:
+        raise ValueError("one-class resample")
+    if metric == "accuracy":
+        return float((pred == y).mean())
+    if metric == "balanced_accuracy":
+        return float(np.mean([(pred[y == c] == c).mean() for c in cls]))
+    if metric == "f1_macro":
+        v = []
+        for c in cls:
+            d = int((y == c).sum()) + int((pred == c).sum())
+            v.append(2.0 * float(((y == c) & (pred == c)).sum()) / d if d else 0.0)
+        return float(np.mean(v))
+    if metric == "f1":
+        b, h = y == cls[1], pred == cls[1]
+        d = int(b.sum()) + int(h.sum())
+        return 2.0 * float((b & h).sum()) / d if d else 0.0
+    if metric == "auroc":
+        s = np.asarray(score, float)
+        if s.ndim == 2:
+            t = s / np.where(s.sum(1, keepdims=True) > 0, s.sum(1, keepdims=True), 1.0)
+            return float(SKM.roc_auc_score(y, t, multi_class="ovr", average="macro"))
+        return float(SKM.roc_auc_score((y == cls[1]).astype(int), s))
+    raise KeyError(metric)
+
+
 def paired(runs, metric=METRIC, a="A", b="B", n=2000, seed=0):
     """Sample-level paired bootstrap, as rba4.metrics.paired_ci but tolerant of a one-class resample.
 
@@ -118,7 +157,7 @@ def paired(runs, metric=METRIC, a="A", b="B", n=2000, seed=0):
     A, B = [aligned(d[a, s]) for s in seeds], [aligned(d[b, s]) for s in seeds]
     for x, z in zip(A, B):
         assert np.array_equal(x[0], z[0]), "A and B evaluate different samples"
-    val = lambda R, i: evaluate(R[1][i], R[2][i], R[3][i], TASK)[metric]
+    val = lambda R, i: metric_value(R[1][i], R[2][i], R[3][i], metric)
     point = float(np.mean([val(x, slice(None)) - val(z, slice(None)) for x, z in zip(A, B)]))
     bs, drop = [], 0
     for t in range(n):
@@ -140,7 +179,7 @@ def boot_ci(y, score, pred, metric=METRIC, n=2000, seed=1):
     for _ in range(n):
         i = g.integers(0, len(y), len(y))
         try:
-            v.append(evaluate(y[i], np.asarray(score)[i], np.asarray(pred)[i], TASK)[metric])
+            v.append(metric_value(y[i], np.asarray(score)[i], np.asarray(pred)[i], metric))
         except (ValueError, IndexError):
             continue
     return [float(evaluate(y, score, pred, TASK)[metric]),

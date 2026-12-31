@@ -1,0 +1,132 @@
+{
+ "deposit": [
+  "Nantes_HAP2_DATA_NORM.xlsx",
+  "deidentified_share.zip",
+  "fft_risk_train_predict.R",
+  "MEFISTO_model_figures.R",
+  "MEFISTO_common_features_IBIS_PrevHAP.R",
+  "mixKernel.R",
+  "corr_by_effect_metab_micro.R",
+  "procrustes.R",
+  "microbiome_analysis.R"
+ ],
+ "cohort": {
+  "per_omic": {
+   "metabolome": {
+    "n_samples": 330,
+    "n_features": 1293,
+    "n_patients": 128
+   },
+   "microbiome": {
+    "n_samples": 292,
+    "n_features": 497,
+    "n_patients": 136
+   },
+   "cytometry_mfi": {
+    "n_samples": 204,
+    "n_features": 514,
+    "n_patients": 125
+   },
+   "cytometry_freq": {
+    "n_samples": 204,
+    "n_features": 41,
+    "n_patients": 125
+   },
+   "luminex": {
+    "n_samples": 123,
+    "n_features": 34,
+    "n_patients": 123
+   }
+  },
+  "n_unique_samples": 383,
+  "n_unique_patients": 157,
+  "timepoints": [
+   "D0",
+   "D4",
+   "D7"
+  ],
+  "paper_states_discovery": "157 discovery patients (652 samples)"
+ },
+ "target": {
+  "clinical_ibis_patient_shared_deid.csv": {
+   "columns": [
+    "patient_id",
+    "sex",
+    "age",
+    "Severity",
+    "Death",
+    "Has.HAP",
+    "Has.ARDS",
+    "Day.HAP",
+    "Early.HAP",
+    "Late.HAP",
+    "ICU.length.of.stay",
+    "Length.mech.ventil.",
+    "Treatment.response",
+    "comorbid",
+    "smoking",
+    "cardiac",
+    "alcoholism",
+    "diabetes",
+    "neurological",
+    "cancer",
+    "copd",
+    "immunodeficient"
+   ],
+   "candidate_target_columns": []
+  },
+  "clinical_pvh_patient_shared_deid.csv": {
+   "columns": [
+    "patient_id",
+    "sex",
+    "age",
+    "Severity",
+    "Death",
+    "Has.HAP",
+    "Has.ARDS",
+    "Day.HAP",
+    "Early.HAP",
+    "Late.HAP",
+    "Late.ARDS",
+    "ICU.length.of.stay",
+    "Length.mech.ventil.",
+    "Treatment.response",
+    "comorbid",
+    "smoking",
+    "cardiac",
+    "alcoholism",
+    "diabetes",
+    "neurological",
+    "cancer",
+    "copd",
+    "immunodeficient",
+    "Treatment"
+   ],
+   "candidate_target_columns": []
+  }
+ },
+ "label_source": {
+  "read_in_fft_script": [
+   "clinical <- \"cluster_fac4\"",
+   "sm_ibis = readRDS(file.path(out_dir, \"ibis_common_mefisto_2025_slow_with_clusters.rds\"))"
+  ],
+  "written_in_figures_script": [
+   "saveRDS(sm_tmp4, file.path(out_dir, \"ibis_common_mefisto_2025_slow_with_clusters.rds\"))"
+  ],
+  "object_present_in_deposit": false
+ },
+ "projection": {
+  "n_rows": 204,
+  "n_features_used": 514,
+  "n_components": 4,
+  "max_abs_difference_on_training_rows": 0.0,
+  "held_out_rows_projected": 41,
+  "held_out_scores_finite": true
+ },
+ "cues": [
+  "CXCR5 membrane expression on B cells",
+  "frequencies of transitional B cells",
+  "central memory CD4 T cells",
+  "acetyl tributyl citrate"
+ ]
+}

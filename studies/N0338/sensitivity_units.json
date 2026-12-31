@@ -1,0 +1,54 @@
+{
+ "note": "The paper's segmentation threshold is given in degrees of visual angle -- \"a fixation state is detected when\nthe gaze position remains within a dispersion of 0.5 degrees\" -- but the deposited recordings carry no unit\nand the figshare item does not state one.  Reading the numbers as degrees gives 0.5, which is what\nprepare.py does and what every condition in run.py is built on, because the plan forbids adjusting an\nunstated setting to approach the published value.  The deposit's own geometry argues the unit is finer than\na degree: a line of text spans about 240 units, successive fixation plateaus step by 16 to 20 units, and the\nsample-to-sample distance inside a plateau is about 1 unit, so a 0.5-unit dispersion is near the noise\nfloor and the reading would make a text line 240 degrees wide.",
+ "reps": 5,
+ "readings": {
+  "0.5": {
+   "dispersion": 0.5,
+   "n_subjects": 185,
+   "saccades_per_subject": 109.08648648648648,
+   "fixations_per_subject": 103.04864864864865,
+   "regressive_share": 0.39839452950795307,
+   "transients_per_subject": 6.9837837837837835,
+   "max_accuracy": 0.8518918918918919,
+   "argmax_n_features": 8,
+   "accuracy_at_168": 0.7967567567567567,
+   "mean_accuracy_over_sizes": 0.8032625482625482
+  },
+  "2.0": {
+   "dispersion": 2.0,
+   "n_subjects": 185,
+   "saccades_per_subject": 94.05945945945946,
+   "fixations_per_subject": 90.5027027027027,
+   "regressive_share": 0.39020745934141715,
+   "transients_per_subject": 4.524324324324325,
+   "max_accuracy": 0.8724324324324325,
+   "argmax_n_features": 9,
+   "accuracy_at_168": 0.8043243243243243,
+   "mean_accuracy_over_sizes": 0.8157400257400259
+  },
+  "5.0": {
+   "dispersion": 5.0,
+   "n_subjects": 185,
+   "saccades_per_subject": 75.21621621621621,
+   "fixations_per_subject": 73.62162162162163,
+   "regressive_share": 0.38936399568810637,
+   "transients_per_subject": 2.556756756756757,
+   "max_accuracy": 0.8616216216216216,
+   "argmax_n_features": 2,
+   "accuracy_at_168": 0.8237837837837839,
+   "mean_accuracy_over_sizes": 0.8278700128700129
+  },
+  "10.0": {
+   "dispersion": 10.0,
+   "n_subjects": 185,
+   "saccades_per_subject": 57.097297297297295,
+   "fixations_per_subject": 56.670270270270265,
+   "regressive_share": 0.40556660039761433,
+   "transients_per_subject": 1.4,
+   "max_accuracy": 0.9059459459459461,
+   "argmax_n_features": 5,
+   "accuracy_at_168": 0.8259459459459461,
+   "mean_accuracy_over_sizes": 0.8397104247104249
+  }
+ }
+}

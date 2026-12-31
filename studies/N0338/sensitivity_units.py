@@ -51,7 +51,7 @@ def build(threshold):
     return np.array(X, float), y, counts
 
 
-def curve(X, y, reps=REPS, n_jobs=12):
+def curve(X, y, reps=REPS, n_jobs=6):
     acc = np.zeros(X.shape[1])
     for seed in range(reps):
         folds = splits(y, "stratified", N_FOLDS, seed)

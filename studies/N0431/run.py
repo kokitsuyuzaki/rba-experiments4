@@ -43,6 +43,7 @@ sys.path[:0] = [str(ROOT / "scripts"), str(Path(__file__).parent)]
 warnings.filterwarnings("ignore")
 from pipeline import MedianCentre, Pam, Rma
 from rba4 import Pipe, Stage, record, run_conditions, splits
+from sklearn import metrics as SKM
 from rba4.metrics import evaluate
 
 D = Path("/data/rba4/processed/N0431")
@@ -84,6 +85,44 @@ def pipe(groups, n_sets):
                 Pam(threshold=0.0))
 
 
+def metric_value(y, score, pred, metric):
+    """One metric, computed directly.
+
+    rba4.metrics.evaluate computes a dozen metrics in one call, which is what the recorded tables want and
+    exactly wrong inside a bootstrap: two thousand draws times a dozen scikit-learn calls, each with its own
+    input validation, dominated this study's wall clock.  The point estimates below still come from
+    evaluate, and tests/test_<ID>.py checks that the two agree on the real predictions.
+
+    Raises on a resample that came back with fewer than two classes, which is what the callers catch.
+    """
+    y = np.asarray(y)
+    pred = np.asarray(pred)
+    cls = np.unique(y)
+    if len(cls) < 2:
+        raise ValueError("one-class resample")
+    if metric == "accuracy":
+        return float((pred == y).mean())
+    if metric == "balanced_accuracy":
+        return float(np.mean([(pred[y == c] == c).mean() for c in cls]))
+    if metric == "f1_macro":
+        v = []
+        for c in cls:
+            d = int((y == c).sum()) + int((pred == c).sum())
+            v.append(2.0 * float(((y == c) & (pred == c)).sum()) / d if d else 0.0)
+        return float(np.mean(v))
+    if metric == "f1":
+        b, h = y == cls[1], pred == cls[1]
+        d = int(b.sum()) + int(h.sum())
+        return 2.0 * float((b & h).sum()) / d if d else 0.0
+    if metric == "auroc":
+        s = np.asarray(score, float)
+        if s.ndim == 2:
+            t = s / np.where(s.sum(1, keepdims=True) > 0, s.sum(1, keepdims=True), 1.0)
+            return float(SKM.roc_auc_score(y, t, multi_class="ovr", average="macro"))
+        return float(SKM.roc_auc_score((y == cls[1]).astype(int), s))
+    raise KeyError(metric)
+
+
 def paired(runs, metric=METRIC, a="A", b="B", n=2000, seed=0):
     """Sample-level paired bootstrap; draws that come back one-class carry no two-class metric."""
     d = {(r["condition"], r["seed"]): r for r in runs}
@@ -97,7 +136,7 @@ def paired(runs, metric=METRIC, a="A", b="B", n=2000, seed=0):
     A, B = [aligned(d[a, s]) for s in seeds], [aligned(d[b, s]) for s in seeds]
     for x, z in zip(A, B):
         assert np.array_equal(x[0], z[0]), "A and B evaluate different samples"
-    val = lambda R, i: evaluate(R[1][i], R[2][i], R[3][i], TASK)[metric]
+    val = lambda R, i: metric_value(R[1][i], R[2][i], R[3][i], metric)
     point = float(np.mean([val(x, slice(None)) - val(z, slice(None)) for x, z in zip(A, B)]))
     bs, drop = [], 0
     for t in range(n):
@@ -118,7 +157,7 @@ def boot_ci(y, score, pred, metric=METRIC, n=2000, seed=1):
     for _ in range(n):
         i = g.integers(0, len(y), len(y))
         try:
-            v.append(evaluate(y[i], np.asarray(score)[i], np.asarray(pred)[i], TASK)[metric])
+            v.append(metric_value(y[i], np.asarray(score)[i], np.asarray(pred)[i], metric))
         except (ValueError, IndexError):
             continue
     return [float(evaluate(y, score, pred, TASK)[metric]),
@@ -187,6 +226,15 @@ if __name__ == "__main__":
         ds["interaction_accuracy"] = float((a - b) - sum(a - by[f"C_{s}"][METRIC] for s in ("rma", "centre")))
         out["datasets"][tag] = ds
 
+    # the brief asks every study to say how many features the all-sample step selected.  Nothing is
+    # selected here: the shrinkage threshold is pinned at 0 ("use all the probes under consideration") and
+    # the paper's own 94- and 118-probe-set lists are not served anywhere, so the audited feature set is
+    # every probe set on the array, identical in A and in B.
+    out["n_selected_all_samples"] = int(n_sets)
+    out["n_selected_A"] = int(n_sets)
+    out["feature_set_note"] = ("all 54,675 probe sets, substituted for the paper's PR-A (94) and PR-B (118) "
+                               "lists, which live in Supplementary Tables 2 and 3 and are not served by PMC, "
+                               "Europe PMC or the publisher; identical in every condition")
     out["seconds"] = float(time.time() - t0)
     out["cv"] = "leave-one-out, deterministic (plan section 6: one repetition)"
     (ROOT / "studies/N0431/results.json").write_text(json.dumps(out, indent=1, default=float))

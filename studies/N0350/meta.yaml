@@ -1,0 +1,208 @@
+study_id: N0350
+doi: 10.1371/journal.pntd.0002298
+pmcid: PMC3708824
+title: "Sequential waves of gene expression in patients with clinically defined dengue illnesses reveal subtle disease phases and predict disease severity."
+year: 2013
+journal: "PLoS neglected tropical diseases"
+field: transcriptomics
+data:
+  accession: "GSE43777 (GPL201, HG-Focus)"
+  source: "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE43nnn/GSE43777/matrix/GSE43777-GPL201_series_matrix.txt.gz"
+  files: "the HG-Focus and HG-U133 Plus 2.0 series matrices of the SuperSeries; the HG-Focus one is the audited input"
+  n_samples: 168
+  n_features: 8793
+  target: "early acute / late acute / convalescent dengue phase"
+  download_ok: "yes"
+  download_bytes: 23413243
+  cohort_check: "168 samples and 8,793 probe sets, the paper's own probe-set count for the HG-Focus array;
+    47 early acute, 73 late acute and 48 convalescent, from 50 subjects (44 with three samples, 6 with six)"
+  parse_note: "GEO stores this series' !Sample_characteristics_ch1 blocks in inconsistent order across
+    samples, so a positional parse mislabels silently; prepare.py searches each sample's blocks by field
+    name and prepare_check.json carries the resulting counts"
+code:
+  url: null
+  note: "no code released; the analysis is Partek Genomics Suite 6.6 and its Model Selection tool, and the
+    candidate bank, the filter and the two cross-validation levels are reimplemented from the Methods"
+leakage:
+  classes: [L1, L2, L6]
+  evidence_level: E1
+  quotes:
+    - section: "Materials and Methods > Classification"
+      text: "Following the 2-level cross-validation method, the 1-Level Cross-Validation was used to evaluate multiple models and to select the best model to deploy."
+    - section: "Materials and Methods > Classification"
+      text: "For the 2-level cross-validation, an \"inner\" cross-validation was performed to select predictor variables and optimal model parameters, and an \"outer\" cross-validation was used to produce overall accuracy estimates for the classifier."
+    - section: "Materials and Methods > Classification"
+      text: "In this study, the 2-level nested cross validation process used ANOVA or Shrinking Centroid to filter the data. Multiple groups of variables with specified sizes were evaluated. The best classification model was determined by running the following classifiers: K-nearest neighbors with 1-25 neighbors, Nearest Centroid, Discriminant Analysis, and Support Vector Machine."
+    - section: "Materials and Methods > GeneChip quality control and data normalization"
+      text: "RMA consisted of 3 calculation applications that address background correction, normalization of the quantiles, and median polish summarization."
+  evidence_level_by_path:
+    tuning: "E1: the Methods say the 1-level cross-validation was used to evaluate multiple models and
+      choose the one to deploy, and the Results report that same loop's rate as the headline accuracy"
+    anova: "E2: the Methods name ANOVA as the filter inside the 2-level process but never say what the
+      1-level arm did with it, so the all-sample reading of the filter in condition A is inferred from the
+      1-level arm being described as the same procedure without the inner loop"
+    rma: "E1 for the mechanism and the scope - RMA's quantile normalisation and median polish are
+      cross-array by construction and the paper says the data sets were normalised per platform - but not
+      separated here, see not_done"
+  paths:
+    tuning: "L6: 196 candidate models (7 variable-set sizes x 28 classifiers) are compared on the same
+      cross-validation whose rate is then published as the accuracy of the winner"
+    anova: "L1: the one-way ANOVA variable filter computed over all 168 samples and their phase labels"
+    rma: "L2: RMA fitted across every sample of the platform; not separable here because the deposit is its
+      output"
+  not_leakage:
+    - "the classifiers themselves are refitted inside each outer fold in both arms"
+  noted_not_audited:
+    - "the secondary 7-gene DF-versus-DHF claim of 96% accuracy is built on genes ranked using all samples
+      and carries no cross-validation at all; it is a different task on a different label set and is not
+      audited here"
+pipeline:
+  preprocessing: "RMA over all samples of the platform (already applied in the deposit)"
+  feature_selection: "one-way ANOVA over the three phases, top-k variables, k in {10, 25, 50, 65, 100, 200, 400}"
+  dimension_reduction: "none"
+  model: "the better of 28 candidates: k-nearest neighbours with 1-25 neighbours, nearest centroid, linear discriminant analysis, linear SVM"
+  cv: "10-fold stratified; 20 repetitions for A and B, 5 for the C/K decomposition and the subject-grouped pair"
+primary:
+  task: "early acute versus late acute versus convalescent dengue phase"
+  model: "Partek Model Selection over 196 candidate models"
+  metric: balanced_accuracy
+  metric_note: >-
+    The paper names this quantity Partek's Normalized Correction Rate for the one-level cross-validation and
+    Normalized Accuracy Estimate for the two-level; both are the average of the per-class rates, which is
+    balanced accuracy, and that is the key the results file uses.
+  published_value: 0.91
+  published_claim: "For the classification of dengue disease phases, 2-level cross-validation using all of the data on the HG focus chips returned a Normalized Accuracy Estimate = 88%. The 1-level cross-validation returned a top model which used 65 variables and yielded a Normalized Correction Rate of 91% (Figure 2a)."
+  claim_type: metric_value
+  cv_type: kfold
+  published_value_corrected_arm: 0.88
+  why_this_paper: "the published record contains its own control: the paper states both the leaking
+    (1-level, 91%) and the nested (2-level, 88%) estimate for the same task in consecutive sentences, heads
+    the section with the 91%, repeats it in the next sentence as a finding about the data, and never
+    returns to the 88%. Neither number reaches the abstract. The audit can therefore check a published
+    claim about what the leak is worth rather than only estimate it."
+  secondary_published_values:
+    n_variables_of_the_top_model: 65
+    df_vs_dhf_140_genes: "A total of 140 genes classified DF vs. DHF with a correction rate of 86%"
+    df_vs_dhf_7_genes: "Ranking of the 56 genes revealed 7 genes that differentiated DF from DHF with a 96% accuracy."
+assumptions:
+  - "the fold count is not stated anywhere in the paper and Partek's own default could not be confirmed
+    from a source this audit can cite; 10-fold stratified is used, the plan's convention for an unstated
+    setting (plan section 11). Both arms use the same folds, so the Delta does not depend on the choice."
+  - "the inner fold count is not stated; 5"
+  - "Partek's Normalized Correction Rate and Normalized Accuracy Estimate are read as balanced accuracy,
+    i.e. the mean of the per-class recalls; plain accuracy is recorded for every condition alongside it"
+  - "the ANOVA filter is one-way over the three phases; the paper's differential-expression section uses a
+    multi-way ANOVA for a different purpose and does not say which design the classification filter used"
+reproduction:
+  fidelity: F3
+  fidelity_note: "the authors' data (the HG-Focus series matrix, which is the output of their own RMA) and
+    their own candidate bank and filter reimplemented from the Methods, with the fold counts and the reading
+    of Partek's normalized rates as assumptions (see assumptions)"
+  cohort_check:
+    n_samples: 168
+    n_probesets: 8793
+    published_n_probesets: 8793
+    phases: {early_acute: 47, late_acute: 73, convalescent: 48}
+    n_subjects: 50
+  a0_value: 0.9190
+  a0_note: "A0 is condition A: the paper's own evaluation is the 1-level cross-validation and there is no
+    separate authors' split to reproduce. Balanced accuracy 0.9190 (accuracy 0.9173) over 20 repetitions."
+  verdict: reproduced
+  verdict_note: "0.9190 balanced accuracy against the published 91% is 0.9 pp (plan section 7: reproduced).
+    The corrected arm reproduces the paper's *other* published number just as closely: B gives 0.8853
+    balanced accuracy against the 2-level cross-validation's published 88%, a gap of 0.5 pp. Both arms of a
+    published comparison reproduce, which is what makes the rest of this record checkable."
+  metric: balanced_accuracy
+  n_folds: 10
+  seeds: 20
+  seeds_single_step: 5
+  seeds_reason_code: COMPUTE
+  seeds_note: "A and B at the plan's floor of 20; the four single-step conditions and the subject-grouped
+    pair at 5. One repetition of all six conditions is about 5,900 s of single-threaded work (196 candidate
+    models x 10 folds, and in B x 5 inner folds as well); the decomposition only has to separate the two
+    paths, not carry the headline interval."
+  conditions:
+    A: {accuracy: 0.9173, balanced_accuracy: 0.9190, f1_macro: 0.9187, auroc: 0.9683, mcc: 0.8731,
+        note: "the paper's order: the ANOVA filter and the choice among 196 models both on all 168 samples"}
+    B: {accuracy: 0.8833, balanced_accuracy: 0.8853, f1_macro: 0.8849, auroc: 0.9545, mcc: 0.8212,
+        note: "both inside the outer training set"}
+    C_anova: {accuracy: 0.9155, balanced_accuracy: 0.9162, f1_macro: 0.9165, auroc: 0.9629}
+    C_tuning: {accuracy: 0.8845, balanced_accuracy: 0.8870, f1_macro: 0.8862, auroc: 0.9539}
+    K_anova: {accuracy: 0.8845, balanced_accuracy: 0.8870, f1_macro: 0.8862, auroc: 0.9539}
+    K_tuning: {accuracy: 0.9155, balanced_accuracy: 0.9162, f1_macro: 0.9165, auroc: 0.9629}
+    A_group: {accuracy: 0.9167, balanced_accuracy: 0.9196, f1_macro: 0.9177, auroc: 0.9677,
+        note: "A with the folds grouped by subject"}
+    B_group: {accuracy: 0.8929, balanced_accuracy: 0.8964, f1_macro: 0.8947, auroc: 0.9568}
+  deltas:
+    A_minus_B: {accuracy: [0.0339, -0.0060, 0.0714], balanced_accuracy: [0.0337, -0.0045, 0.0734],
+                f1_macro: [0.0337, -0.0050, 0.0733]}
+    A_minus_C_anova: {accuracy: [0.0024, -0.0179, 0.0238]}
+    A_minus_C_tuning: {accuracy: [0.0333, -0.0060, 0.0714]}
+    K_anova_minus_B: {accuracy: [0.0048, -0.0357, 0.0417]}
+    K_tuning_minus_B: {accuracy: [0.0357, 0.0000, 0.0774]}
+    A_group_minus_B_group: {accuracy: [0.0238, -0.0119, 0.0655], balanced_accuracy: [0.0232, -0.0139, 0.0628]}
+    ci: "point estimate then the 2.5th and 97.5th percentiles of a 1000-draw sample-level paired bootstrap"
+  interaction_accuracy: -0.0006
+  interaction_note: "(A - B) - sum over steps of (A - C_step) = 0.0339 - 0.0345. Additive to within a tenth
+    of a point: the two paths do not interact here."
+  dominant_path: tuning
+  path_attribution: "the selection on the reporting cross-validation accounts for essentially the whole
+    effect - 3.33 of the 3.39 accuracy points - and the all-sample ANOVA filter for 0.24 of a point
+    [-1.8, 2.4]. K_tuning alone (only the model choice leaking) reaches 0.9155, within 0.2 pp of A; K_anova
+    alone (only the filter leaking) gives 0.8845, within 0.2 pp of B. L1 is almost inert in this pipeline
+    because the filter keeps 100 to 400 of 8,793 variables and a strong three-phase signal survives either
+    scope; L6 across 196 candidates is where the optimism is."
+  published_leak_size_check: "the paper's own two numbers differ by 3 pp (91% - 88%); this audit measures
+    3.4 pp [-0.5, 7.3] on the same contrast. The published statement of what its own leak is worth is
+    confirmed independently, and the point of the finding is not the size but that the smaller number was
+    the one computed and the larger the one reported."
+  selection_stability: "condition A lands on one configuration per repetition and the same k for all ten
+    folds of it, as it must - 100 variables in 14 of 20 repetitions, 200 in 5, 400 in 1 - while B's per-fold
+    inner choice spreads over all seven sizes and 21 of the 28 classifiers. The paper's top model used 65
+    variables; this reconstruction prefers 100. Neither arm chose the published 65 as its modal size."
+  chance:
+    majority_class_accuracy: 0.4345
+    stratified_random_accuracy: 0.3486
+    balanced_accuracy_chance: 0.3333
+    accuracy_A: [0.9226, 0.8810, 0.9585]
+    accuracy_B: [0.8690, 0.8155, 0.9167]
+    note: "both arms sit far above chance, which is why the Reversed clause does not apply"
+  repeated_measures_check: "the 168 samples come from 50 subjects, and neither the paper nor the queue
+    raises it. Grouping the folds by subject moves nothing: A_group 0.9196 against A 0.9190 and B_group
+    0.8964 against B 0.8853, with the corrected arm if anything slightly better. The three-phase signal is
+    therefore not a patient-identity signal, and this is a null result worth recording as such - a
+    repeated-measures design is a reason to check, not a reason to assume inflation."
+  conclusion: Maintained
+  conclusion_rule: "plan section 9 applied from the top. Not assessable: no, the claim is recomputable.
+    Inconclusive: no - A0 is reproduced, and although the Delta interval contains zero its width is 7.8 pp,
+    well inside the 20 pp the clause requires (both conditions must hold). Reversed: no - this is a
+    predictability claim, A's 95% lower bound (0.8810 accuracy) is far above the 0.4345 majority-class rate
+    and B's interval [0.8155, 0.9167] does not come near it. Attenuated: no - Delta is 3.4 pp, below 5 pp,
+    and B keeps 94% of A's margin over chance (0.5520 against 0.5857). Maintained is the verdict."
+  conclusion_note: "Maintained is the right verdict and it is not the interesting part. Delta 3.4 pp is
+    outside the plan's 2 pp no-change band, so the leak is measurable; it is simply small relative to a
+    strong biological signal. What this paper demonstrates is a reporting failure rather than a modelling
+    one: the honest estimate existed, was computed, was published in the same paragraph, and lost to the
+    larger number in the section heading, the abstract and the discussion. A reader who takes the 91% at
+    face value is wrong by the paper's own arithmetic."
+  not_done:
+    - "the RMA step is not separated: the deposit is its output and the raw CELs (GSE43777_RAW.tar, 706 MB,
+      both platforms together) were not re-normalised here (COMPUTE). N0419 and N0431 in this slice isolate
+      all-array RMA directly, and N0431 isolates it alone."
+    - "the HG-U133 Plus 2.0 half of the SuperSeries is not audited; the published 91% is explicitly about
+      the HG-Focus chips"
+    - "the secondary 7-gene DF-versus-DHF claim (96%) has no cross-validation at all and is a different task
+      (NO_CV_METRIC)"
+    - "no baseline D: the deposit carries phase, severity and subject but no covariate set that a clinical
+      baseline could be built from without inventing one; the chance rates stand in its place"
+  paths:
+    - studies/N0350/prepare.py
+    - studies/N0350/pipeline.py
+    - studies/N0350/run.py
+    - studies/N0350/results.json
+    - studies/N0350/notes.md
+    - studies/N0350/downloads.tsv
+    - tests/test_N0350.py
+    - results/reproduction/N0350_metrics.tsv
+    - results/predictions/N0350.tsv.gz
+    - results/predictions/N0350_grouped.tsv.gz

@@ -1,0 +1,1215 @@
+{
+ "n_samples": 12,
+ "n_pe": 4,
+ "n_probesets": 54675,
+ "n_pm_probes": 604258,
+ "published": {
+  "accuracy_with_147": 1.0,
+  "sensitivity_with_147": 1.0,
+  "specificity_with_147": 1.0,
+  "accuracy_without_147": 0.9,
+  "j5_threshold_without_147": 8,
+  "n_genes_of_interest": 36,
+  "n_pe": 4,
+  "n_control": 8,
+  "n_probesets_stated": 53613
+ },
+ "rma_reimplementation_vs_affy": {
+  "mean_abs_diff": 0.002847987864431006,
+  "max_abs_diff": 0.11157452882739882,
+  "pearson": 0.9999980301165059,
+  "n_probesets_over_0p05": 83
+ },
+ "j5_all_samples": {
+  "max_abs": 27.63082014921036,
+  "n_at_threshold": {
+   "20.0": 5,
+   "15.0": 6,
+   "12.0": 27,
+   "10.0": 50,
+   "9.0": 77,
+   "8.0": 122,
+   "7.0": 201,
+   "6.0": 310,
+   "5.0": 513,
+   "4.0": 940,
+   "3.0": 2045,
+   "2.0": 5993
+  },
+  "top20": [
+   "206859_s_at",
+   "204580_at",
+   "242868_at",
+   "205302_at",
+   "207509_s_at",
+   "205827_at",
+   "211743_s_at",
+   "210910_s_at",
+   "219014_at",
+   "202917_s_at",
+   "210196_s_at",
+   "235592_at",
+   "219759_at",
+   "204148_s_at",
+   "211018_at",
+   "227462_at",
+   "226482_s_at",
+   "206570_s_at",
+   "232094_at",
+   "230287_at"
+  ]
+ },
+ "n_selected_all_samples": 122,
+ "n_selected_A": 122,
+ "n_selected_by_condition": {
+  "A": {
+   "median": 5.0,
+   "min": 5,
+   "max": 5
+  },
+  "B": {
+   "median": 13.0,
+   "min": 3,
+   "max": 141
+  },
+  "C_rma": {
+   "median": 5.0,
+   "min": 5,
+   "max": 5
+  },
+  "K_rma": {
+   "median": 5.0,
+   "min": 2,
+   "max": 88
+  },
+  "C_j5": {
+   "median": 52.0,
+   "min": 41,
+   "max": 85
+  },
+  "K_j5": {
+   "median": 5.0,
+   "min": 5,
+   "max": 208
+  },
+  "C_tuning": {
+   "median": 5.0,
+   "min": 5,
+   "max": 5
+  },
+  "K_tuning": {
+   "median": 59.0,
+   "min": 48,
+   "max": 97
+  }
+ },
+ "threshold_chosen_by_condition": {
+  "A": [
+   20.0
+  ],
+  "B": [
+   8.0,
+   9.0,
+   10.0,
+   15.0,
+   20.0
+  ],
+  "C_rma": [
+   20.0
+  ],
+  "K_rma": [
+   9.0,
+   12.0,
+   15.0,
+   20.0
+  ],
+  "C_j5": [
+   10.0
+  ],
+  "K_j5": [
+   7.0,
+   12.0,
+   15.0,
+   20.0
+  ],
+  "C_tuning": [
+   20.0
+  ],
+  "K_tuning": [
+   10.0
+  ]
+ },
+ "metrics_by_condition": {
+  "A": {
+   "accuracy": 0.8333333333333334,
+   "auprc": 0.5791666666666666,
+   "auroc": 0.71875,
+   "balanced_accuracy": 0.8125,
+   "brier": 0.16670467533892575,
+   "f1": 0.75,
+   "f1_macro": 0.8125,
+   "logloss": 1.8940731780187157,
+   "mcc": 0.625,
+   "precision": 0.75,
+   "sensitivity": 0.75,
+   "specificity": 0.875
+  },
+  "B": {
+   "accuracy": 0.5833333333333334,
+   "auprc": 0.5270833333333333,
+   "auroc": 0.53125,
+   "balanced_accuracy": 0.5,
+   "brier": 0.41269770515584286,
+   "f1": 0.2857142857142857,
+   "f1_macro": 0.4957983193277311,
+   "logloss": 3.9906301059088,
+   "mcc": 0.0,
+   "precision": 0.3333333333333333,
+   "sensitivity": 0.25,
+   "specificity": 0.75
+  },
+  "C_j5": {
+   "accuracy": 0.6666666666666666,
+   "auprc": 0.5,
+   "auroc": 0.34375,
+   "balanced_accuracy": 0.5625,
+   "brier": 0.3333525459980938,
+   "f1": 0.3333333333333333,
+   "f1_macro": 0.5555555555555556,
+   "logloss": 4.606445803170176,
+   "mcc": 0.15811388300841897,
+   "precision": 0.5,
+   "sensitivity": 0.25,
+   "specificity": 0.875
+  },
+  "C_rma": {
+   "accuracy": 0.8333333333333334,
+   "auprc": 0.6041666666666666,
+   "auroc": 0.78125,
+   "balanced_accuracy": 0.8125,
+   "brier": 0.1666875844584391,
+   "f1": 0.75,
+   "f1_macro": 0.8125,
+   "logloss": 1.8611935844887126,
+   "mcc": 0.625,
+   "precision": 0.75,
+   "sensitivity": 0.75,
+   "specificity": 0.875
+  },
+  "C_tuning": {
+   "accuracy": 0.8333333333333334,
+   "auprc": 0.5791666666666666,
+   "auroc": 0.71875,
+   "balanced_accuracy": 0.8125,
+   "brier": 0.16670467533892575,
+   "f1": 0.75,
+   "f1_macro": 0.8125,
+   "logloss": 1.8940731780187157,
+   "mcc": 0.625,
+   "precision": 0.75,
+   "sensitivity": 0.75,
+   "specificity": 0.875
+  },
+  "K_j5": {
+   "accuracy": 0.8333333333333334,
+   "auprc": 0.7291666666666666,
+   "auroc": 0.8125,
+   "balanced_accuracy": 0.8125,
+   "brier": 0.16648924694139522,
+   "f1": 0.75,
+   "f1_macro": 0.8125,
+   "logloss": 1.7025075589755945,
+   "mcc": 0.625,
+   "precision": 0.75,
+   "sensitivity": 0.75,
+   "specificity": 0.875
+  },
+  "K_rma": {
+   "accuracy": 0.5833333333333334,
+   "auprc": 0.3333333333333333,
+   "auroc": 0.40625,
+   "balanced_accuracy": 0.5,
+   "brier": 0.386483418910198,
+   "f1": 0.2857142857142857,
+   "f1_macro": 0.4957983193277311,
+   "logloss": 3.916620253857045,
+   "mcc": 0.0,
+   "precision": 0.3333333333333333,
+   "sensitivity": 0.25,
+   "specificity": 0.75
+  },
+  "K_tuning": {
+   "accuracy": 0.8333333333333334,
+   "auprc": 0.6770833333333333,
+   "auroc": 0.625,
+   "balanced_accuracy": 0.75,
+   "brier": 0.1691979717391762,
+   "f1": 0.6666666666666666,
+   "f1_macro": 0.7777777777777777,
+   "logloss": 2.3185782772816,
+   "mcc": 0.6324555320336759,
+   "precision": 1.0,
+   "sensitivity": 0.5,
+   "specificity": 1.0
+  }
+ },
+ "accuracy_curve_condition_A": [
+  {
+   "threshold": 20.0,
+   "n_genes_all_samples": 5,
+   "accuracy": 0.8333333333333334,
+   "balanced_accuracy": 0.8125,
+   "mcc": 0.625,
+   "f1_macro": 0.8125,
+   "auroc": 0.71875,
+   "auprc": 0.5791666666666666,
+   "f1": 0.75,
+   "sensitivity": 0.75,
+   "specificity": 0.875,
+   "precision": 0.75,
+   "brier": 0.16670467533892575,
+   "logloss": 1.8940731780187157
+  },
+  {
+   "threshold": 15.0,
+   "n_genes_all_samples": 6,
+   "accuracy": 0.8333333333333334,
+   "balanced_accuracy": 0.8125,
+   "mcc": 0.625,
+   "f1_macro": 0.8125,
+   "auroc": 0.75,
+   "auprc": 0.7041666666666666,
+   "f1": 0.75,
+   "sensitivity": 0.75,
+   "specificity": 0.875,
+   "precision": 0.75,
+   "brier": 0.16676832742911132,
+   "logloss": 1.8524521826598648
+  },
+  {
+   "threshold": 12.0,
+   "n_genes_all_samples": 27,
+   "accuracy": 0.75,
+   "balanced_accuracy": 0.625,
+   "mcc": 0.42640143271122083,
+   "f1_macro": 0.6210526315789473,
+   "auroc": 0.4375,
+   "auprc": 0.4880952380952381,
+   "f1": 0.4,
+   "sensitivity": 0.25,
+   "specificity": 1.0,
+   "precision": 1.0,
+   "brier": 0.25000000003820416,
+   "logloss": 3.45388009001239
+  },
+  {
+   "threshold": 10.0,
+   "n_genes_all_samples": 50,
+   "accuracy": 0.75,
+   "balanced_accuracy": 0.625,
+   "mcc": 0.42640143271122083,
+   "f1_macro": 0.6210526315789473,
+   "auroc": 0.390625,
+   "auprc": 0.5,
+   "f1": 0.4,
+   "sensitivity": 0.25,
+   "specificity": 1.0,
+   "precision": 1.0,
+   "brier": 0.25000000000348993,
+   "logloss": 3.4538788454414218
+  },
+  {
+   "threshold": 9.0,
+   "n_genes_all_samples": 77,
+   "accuracy": 0.75,
+   "balanced_accuracy": 0.625,
+   "mcc": 0.42640143271122083,
+   "f1_macro": 0.6210526315789473,
+   "auroc": 0.484375,
+   "auprc": 0.5,
+   "f1": 0.4,
+   "sensitivity": 0.25,
+   "specificity": 1.0,
+   "precision": 1.0,
+   "brier": 0.25,
+   "logloss": 3.4538783894914435
+  },
+  {
+   "threshold": 8.0,
+   "n_genes_all_samples": 122,
+   "accuracy": 0.75,
+   "balanced_accuracy": 0.625,
+   "mcc": 0.42640143271122083,
+   "f1_macro": 0.6210526315789473,
+   "auroc": 0.484375,
+   "auprc": 0.5,
+   "f1": 0.4,
+   "sensitivity": 0.25,
+   "specificity": 1.0,
+   "precision": 1.0,
+   "brier": 0.25,
+   "logloss": 3.4538783894914435
+  },
+  {
+   "threshold": 7.0,
+   "n_genes_all_samples": 201,
+   "accuracy": 0.6666666666666666,
+   "balanced_accuracy": 0.5,
+   "mcc": 0.0,
+   "f1_macro": 0.4,
+   "auroc": 0.453125,
+   "auprc": 0.375,
+   "f1": 0.0,
+   "sensitivity": 0.0,
+   "specificity": 1.0,
+   "precision": 0.0,
+   "brier": 0.3333333333333333,
+   "logloss": 4.605170852655092
+  },
+  {
+   "threshold": 6.0,
+   "n_genes_all_samples": 310,
+   "accuracy": 0.6666666666666666,
+   "balanced_accuracy": 0.5,
+   "mcc": 0.0,
+   "f1_macro": 0.4,
+   "auroc": 0.390625,
+   "auprc": 0.3125,
+   "f1": 0.0,
+   "sensitivity": 0.0,
+   "specificity": 1.0,
+   "precision": 0.0,
+   "brier": 0.3333333333333333,
+   "logloss": 4.605170852655092
+  },
+  {
+   "threshold": 5.0,
+   "n_genes_all_samples": 513,
+   "accuracy": 0.6666666666666666,
+   "balanced_accuracy": 0.5,
+   "mcc": 0.0,
+   "f1_macro": 0.4,
+   "auroc": 0.4375,
+   "auprc": 0.3333333333333333,
+   "f1": 0.0,
+   "sensitivity": 0.0,
+   "specificity": 1.0,
+   "precision": 0.0,
+   "brier": 0.3333333333333333,
+   "logloss": 4.605170852655092
+  },
+  {
+   "threshold": 4.0,
+   "n_genes_all_samples": 940,
+   "accuracy": 0.6666666666666666,
+   "balanced_accuracy": 0.5,
+   "mcc": 0.0,
+   "f1_macro": 0.4,
+   "auroc": 0.5,
+   "auprc": 0.3333333333333333,
+   "f1": 0.0,
+   "sensitivity": 0.0,
+   "specificity": 1.0,
+   "precision": 0.0,
+   "brier": 0.3333333333333333,
+   "logloss": 4.605170852655092
+  },
+  {
+   "threshold": 3.0,
+   "n_genes_all_samples": 2045,
+   "accuracy": 0.6666666666666666,
+   "balanced_accuracy": 0.5,
+   "mcc": 0.0,
+   "f1_macro": 0.4,
+   "auroc": 0.5,
+   "auprc": 0.3333333333333333,
+   "f1": 0.0,
+   "sensitivity": 0.0,
+   "specificity": 1.0,
+   "precision": 0.0,
+   "brier": 0.3333333333333333,
+   "logloss": 4.605170852655092
+  },
+  {
+   "threshold": 2.0,
+   "n_genes_all_samples": 5993,
+   "accuracy": 0.6666666666666666,
+   "balanced_accuracy": 0.5,
+   "mcc": 0.0,
+   "f1_macro": 0.4,
+   "auroc": 0.5,
+   "auprc": 0.3333333333333333,
+   "f1": 0.0,
+   "sensitivity": 0.0,
+   "specificity": 1.0,
+   "precision": 0.0,
+   "brier": 0.3333333333333333,
+   "logloss": 4.605170852655092
+  }
+ ],
+ "accuracy_curve_condition_A_by_gene_count": [
+  {
+   "n_genes": 1,
+   "j5_cutoff": 27.63082014921036,
+   "accuracy": 0.5,
+   "sensitivity": 0.25,
+   "specificity": 0.625
+  },
+  {
+   "n_genes": 2,
+   "j5_cutoff": 24.633940935051033,
+   "accuracy": 0.75,
+   "sensitivity": 0.75,
+   "specificity": 0.75
+  },
+  {
+   "n_genes": 3,
+   "j5_cutoff": 22.584317346419667,
+   "accuracy": 0.8333333333333334,
+   "sensitivity": 0.75,
+   "specificity": 0.875
+  },
+  {
+   "n_genes": 4,
+   "j5_cutoff": 21.58925532613056,
+   "accuracy": 0.75,
+   "sensitivity": 0.75,
+   "specificity": 0.75
+  },
+  {
+   "n_genes": 5,
+   "j5_cutoff": 20.735379609507028,
+   "accuracy": 0.8333333333333334,
+   "sensitivity": 0.75,
+   "specificity": 0.875
+  },
+  {
+   "n_genes": 6,
+   "j5_cutoff": 15.243341849252868,
+   "accuracy": 0.8333333333333334,
+   "sensitivity": 0.75,
+   "specificity": 0.875
+  },
+  {
+   "n_genes": 7,
+   "j5_cutoff": 14.616379614387965,
+   "accuracy": 0.9166666666666666,
+   "sensitivity": 0.75,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 8,
+   "j5_cutoff": 14.602486910450896,
+   "accuracy": 0.75,
+   "sensitivity": 0.5,
+   "specificity": 0.875
+  },
+  {
+   "n_genes": 9,
+   "j5_cutoff": 14.537247245712365,
+   "accuracy": 0.75,
+   "sensitivity": 0.5,
+   "specificity": 0.875
+  },
+  {
+   "n_genes": 10,
+   "j5_cutoff": 14.213377658434228,
+   "accuracy": 0.75,
+   "sensitivity": 0.5,
+   "specificity": 0.875
+  },
+  {
+   "n_genes": 11,
+   "j5_cutoff": 14.124885980612035,
+   "accuracy": 0.75,
+   "sensitivity": 0.5,
+   "specificity": 0.875
+  },
+  {
+   "n_genes": 12,
+   "j5_cutoff": 14.081738295811366,
+   "accuracy": 0.75,
+   "sensitivity": 0.5,
+   "specificity": 0.875
+  },
+  {
+   "n_genes": 13,
+   "j5_cutoff": 13.833921118924065,
+   "accuracy": 0.75,
+   "sensitivity": 0.5,
+   "specificity": 0.875
+  },
+  {
+   "n_genes": 14,
+   "j5_cutoff": 13.764720155804472,
+   "accuracy": 0.75,
+   "sensitivity": 0.5,
+   "specificity": 0.875
+  },
+  {
+   "n_genes": 15,
+   "j5_cutoff": 13.048401383706942,
+   "accuracy": 0.75,
+   "sensitivity": 0.5,
+   "specificity": 0.875
+  },
+  {
+   "n_genes": 16,
+   "j5_cutoff": 13.036803783591708,
+   "accuracy": 0.8333333333333334,
+   "sensitivity": 0.5,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 17,
+   "j5_cutoff": 12.966608941484042,
+   "accuracy": 0.8333333333333334,
+   "sensitivity": 0.5,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 18,
+   "j5_cutoff": 12.919690810639601,
+   "accuracy": 0.8333333333333334,
+   "sensitivity": 0.5,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 19,
+   "j5_cutoff": 12.82339754393119,
+   "accuracy": 0.8333333333333334,
+   "sensitivity": 0.5,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 20,
+   "j5_cutoff": 12.759664650288098,
+   "accuracy": 0.8333333333333334,
+   "sensitivity": 0.5,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 21,
+   "j5_cutoff": 12.608567644670822,
+   "accuracy": 0.8333333333333334,
+   "sensitivity": 0.5,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 22,
+   "j5_cutoff": 12.45885285514673,
+   "accuracy": 0.8333333333333334,
+   "sensitivity": 0.5,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 23,
+   "j5_cutoff": 12.3908310130893,
+   "accuracy": 0.8333333333333334,
+   "sensitivity": 0.5,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 24,
+   "j5_cutoff": 12.357428224655427,
+   "accuracy": 0.8333333333333334,
+   "sensitivity": 0.5,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 25,
+   "j5_cutoff": 12.251145689432624,
+   "accuracy": 0.8333333333333334,
+   "sensitivity": 0.5,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 26,
+   "j5_cutoff": 12.24850046111752,
+   "accuracy": 0.75,
+   "sensitivity": 0.5,
+   "specificity": 0.875
+  },
+  {
+   "n_genes": 27,
+   "j5_cutoff": 12.181309537740807,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 28,
+   "j5_cutoff": 11.848303426715516,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 29,
+   "j5_cutoff": 11.716107336140176,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 30,
+   "j5_cutoff": 11.695443772054949,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 31,
+   "j5_cutoff": 11.65825367074843,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 32,
+   "j5_cutoff": 11.624045328955544,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 33,
+   "j5_cutoff": 11.276373612669431,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 34,
+   "j5_cutoff": 11.164459388663335,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 35,
+   "j5_cutoff": 11.10170181389064,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 36,
+   "j5_cutoff": 11.091572802022922,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 37,
+   "j5_cutoff": 11.001429602768514,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 38,
+   "j5_cutoff": 10.935930225588075,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 39,
+   "j5_cutoff": 10.935602389895125,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 40,
+   "j5_cutoff": 10.793259643879095,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 41,
+   "j5_cutoff": 10.596467818761873,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 42,
+   "j5_cutoff": 10.522152023516396,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 43,
+   "j5_cutoff": 10.47180718497145,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 44,
+   "j5_cutoff": 10.278778139654408,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 45,
+   "j5_cutoff": 10.245418824464148,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 46,
+   "j5_cutoff": 10.241970965199512,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 47,
+   "j5_cutoff": 10.150888594398385,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 48,
+   "j5_cutoff": 10.14156936530999,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 49,
+   "j5_cutoff": 10.116869844161274,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 50,
+   "j5_cutoff": 10.098763373038555,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 51,
+   "j5_cutoff": 9.96679996865554,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 52,
+   "j5_cutoff": 9.950796567633976,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 53,
+   "j5_cutoff": 9.91965673396156,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 54,
+   "j5_cutoff": 9.890839022534182,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 55,
+   "j5_cutoff": 9.870562145666167,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 56,
+   "j5_cutoff": 9.8628480526004,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 57,
+   "j5_cutoff": 9.860433590876392,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 58,
+   "j5_cutoff": 9.857977917972056,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 59,
+   "j5_cutoff": 9.770310082980384,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 60,
+   "j5_cutoff": 9.641757962776571,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 70,
+   "j5_cutoff": 9.248949457040387,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 80,
+   "j5_cutoff": 8.890599547446518,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 90,
+   "j5_cutoff": 8.576254131390174,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 100,
+   "j5_cutoff": 8.359076491708738,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 122,
+   "j5_cutoff": 8.000732184196865,
+   "accuracy": 0.75,
+   "sensitivity": 0.25,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 150,
+   "j5_cutoff": 7.577708504967728,
+   "accuracy": 0.6666666666666666,
+   "sensitivity": 0.0,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 200,
+   "j5_cutoff": 7.048059194271125,
+   "accuracy": 0.6666666666666666,
+   "sensitivity": 0.0,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 300,
+   "j5_cutoff": 6.082111459596528,
+   "accuracy": 0.6666666666666666,
+   "sensitivity": 0.0,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 500,
+   "j5_cutoff": 5.039365959690125,
+   "accuracy": 0.6666666666666666,
+   "sensitivity": 0.0,
+   "specificity": 1.0
+  },
+  {
+   "n_genes": 1000,
+   "j5_cutoff": 3.9325510758940223,
+   "accuracy": 0.6666666666666666,
+   "sensitivity": 0.0,
+   "specificity": 1.0
+  }
+ ],
+ "best_point_of_the_A_curve": {
+  "n_genes": 7,
+  "j5_cutoff": 14.616379614387965,
+  "accuracy": 0.9166666666666666,
+  "sensitivity": 0.75,
+  "specificity": 1.0
+ },
+ "table2_j5_check": {
+  "n": 36,
+  "pearson": 0.6886914168920539,
+  "ratio_median": 1.0444577387538017,
+  "sign_agreement": 0.8611111111111112,
+  "n_in_my_top_200": 24,
+  "n_in_my_top_36": 15,
+  "my_rank": {
+   "205827_at": 6,
+   "215141_at": 6404,
+   "202917_s_at": 10,
+   "215733_x_at": 194,
+   "234601_x_at": 20862,
+   "227238_at": 46,
+   "239010_at": 4333,
+   "214702_at": 27,
+   "1553319_at": 29,
+   "235592_at": 12,
+   "229839_at": 44,
+   "230748_at": 43,
+   "203789_s_at": 138,
+   "226482_s_at": 17,
+   "215388_s_at": 139,
+   "1562053_at": 41918,
+   "219911_s_at": 22,
+   "209351_at": 58,
+   "1552858_at": 14298,
+   "215108_x_at": 54269,
+   "226403_at": 172,
+   "207607_at": 3855,
+   "228293_at": 35,
+   "210251_s_at": 3531,
+   "1561318_at": 28023,
+   "241036_at": 55,
+   "219759_at": 13,
+   "203592_s_at": 23,
+   "205302_at": 4,
+   "1568554_x_at": 38223,
+   "1554276_at": 49095,
+   "242842_at": 14381,
+   "242868_at": 3,
+   "206859_s_at": 1,
+   "204580_at": 2,
+   "207509_s_at": 5
+  },
+  "my_j5": {
+   "205827_at": 15.24,
+   "215141_at": -1.95,
+   "202917_s_at": 14.21,
+   "215733_x_at": 7.14,
+   "234601_x_at": 0.98,
+   "227238_at": -10.24,
+   "239010_at": -2.28,
+   "214702_at": -12.18,
+   "1553319_at": -11.72,
+   "235592_at": -14.08,
+   "229839_at": -10.28,
+   "230748_at": -10.47,
+   "203789_s_at": -7.7,
+   "226482_s_at": -12.97,
+   "215388_s_at": -7.7,
+   "1562053_at": -0.32,
+   "219911_s_at": -12.46,
+   "209351_at": -9.86,
+   "1552858_at": -1.3,
+   "215108_x_at": 0.01,
+   "226403_at": -7.37,
+   "207607_at": -2.38,
+   "228293_at": -11.1,
+   "210251_s_at": 2.46,
+   "1561318_at": -0.72,
+   "241036_at": -9.87,
+   "219759_at": -13.83,
+   "203592_s_at": -12.39,
+   "205302_at": -21.59,
+   "1568554_x_at": -0.42,
+   "1554276_at": 0.14,
+   "242842_at": 1.29,
+   "242868_at": -22.58,
+   "206859_s_at": -27.63,
+   "204580_at": -24.63,
+   "207509_s_at": -20.74
+  },
+  "loocv_accuracy_on_the_published_36": 0.6666666666666666
+ },
+ "resubstitution_condition_A": {
+  "8.0": {
+   "n_genes": 122,
+   "accuracy": 1.0
+  },
+  "12.0": {
+   "n_genes": 27,
+   "accuracy": 1.0
+  },
+  "20.0": {
+   "n_genes": 5,
+   "accuracy": 0.9166666666666666
+  }
+ },
+ "delta_A_minus_B": {
+  "accuracy": [
+   0.25,
+   0.0,
+   0.5,
+   {
+    "draws": 1987,
+    "dropped_one_class_draws": 13
+   }
+  ],
+  "balanced_accuracy": [
+   0.3125,
+   0.0,
+   0.6,
+   {
+    "draws": 1987,
+    "dropped_one_class_draws": 13
+   }
+  ],
+  "auroc": [
+   0.1875,
+   -0.19999999999999996,
+   0.6918749999999988,
+   {
+    "draws": 1987,
+    "dropped_one_class_draws": 13
+   }
+  ],
+  "f1": [
+   0.4642857142857143,
+   0.0,
+   1.0,
+   {
+    "draws": 1987,
+    "dropped_one_class_draws": 13
+   }
+  ]
+ },
+ "delta_A_minus_C": {
+  "C_rma": [
+   0.0,
+   0.0,
+   0.0,
+   {
+    "draws": 1987,
+    "dropped_one_class_draws": 13
+   }
+  ],
+  "C_j5": [
+   0.16666666666666674,
+   -0.16666666666666663,
+   0.49999999999999994,
+   {
+    "draws": 1987,
+    "dropped_one_class_draws": 13
+   }
+  ],
+  "C_tuning": [
+   0.0,
+   0.0,
+   0.0,
+   {
+    "draws": 1987,
+    "dropped_one_class_draws": 13
+   }
+  ]
+ },
+ "delta_K_minus_B": {
+  "K_rma": [
+   0.0,
+   -0.3333333333333333,
+   0.3333333333333333,
+   {
+    "draws": 1987,
+    "dropped_one_class_draws": 13
+   }
+  ],
+  "K_j5": [
+   0.25,
+   0.0,
+   0.5,
+   {
+    "draws": 1987,
+    "dropped_one_class_draws": 13
+   }
+  ],
+  "K_tuning": [
+   0.25,
+   0.0,
+   0.5,
+   {
+    "draws": 1987,
+    "dropped_one_class_draws": 13
+   }
+  ]
+ },
+ "per_condition_accuracy_ci": {
+  "A": [
+   0.8333333333333334,
+   0.5833333333333334,
+   1.0
+  ],
+  "B": [
+   0.5833333333333334,
+   0.3333333333333333,
+   0.8333333333333334
+  ],
+  "C_rma": [
+   0.8333333333333334,
+   0.5833333333333334,
+   1.0
+  ],
+  "K_rma": [
+   0.5833333333333334,
+   0.3333333333333333,
+   0.8333333333333334
+  ],
+  "C_j5": [
+   0.6666666666666666,
+   0.4166666666666667,
+   0.9166666666666666
+  ],
+  "K_j5": [
+   0.8333333333333334,
+   0.5833333333333334,
+   1.0
+  ],
+  "C_tuning": [
+   0.8333333333333334,
+   0.5833333333333334,
+   1.0
+  ],
+  "K_tuning": [
+   0.8333333333333334,
+   0.5833333333333334,
+   1.0
+  ]
+ },
+ "chance": {
+  "majority_class_accuracy": 0.6666666666666666,
+  "stratified_random_accuracy": 0.5537083333333332,
+  "stratified_random_95": [
+   0.25,
+   0.8333333333333334
+  ]
+ },
+ "array_mean_correlation": {
+  "GSM320282": 0.9879502649690235,
+  "GSM320283": 0.9902477600036417,
+  "GSM320284": 0.9904549332289082,
+  "GSM320285": 0.9879381013315434,
+  "GSM320286": 0.9895704299565132,
+  "GSM320287": 0.9893503659179081,
+  "GSM320288": 0.9872286479426511,
+  "GSM320289": 0.9894314280470881,
+  "GSM320290": 0.9895151493780812,
+  "GSM320291": 0.9893138540835099,
+  "GSM320292": 0.9832903110932611,
+  "GSM320293": 0.990263047952983
+ },
+ "seeds": [
+  0
+ ],
+ "cv": "leave-one-out, deterministic (plan section 6: one repetition)",
+ "seconds": 2160.0207788944244,
+ "delta_A_minus_B_accuracy": 0.25,
+ "interaction_accuracy": 0.08333333333333326
+}

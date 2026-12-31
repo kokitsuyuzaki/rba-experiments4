@@ -195,6 +195,11 @@ that is the arm named `B` below, in `results/reproduction/N0280_metrics.tsv`, an
 | C_genes | 0.6819 | 0.6881 | 0.6291 | 0.6196 |
 | C_zscore | 0.6938 | 0.7329 | 0.6683 | 0.6357 |
 | C_tuning | 0.5775 | 0.5874 | 0.5765 | 0.5479 |
+| K_batch | 0.5849 | 0.5779 | 0.5946 | 0.5511 |
+| K_gsva | 0.5925 | 0.5928 | 0.5559 | 0.5649 |
+| K_subtype | 0.5964 | 0.6099 | 0.5838 | 0.5669 |
+| K_genes | 0.6229 | 0.6466 | 0.6520 | 0.5768 |
+| K_zscore | 0.6123 | 0.6289 | 0.5557 | 0.5826 |
 | K_tuning | 0.6703 | 0.6933 | 0.6360 | 0.6220 |
 
 **A − B = 0.0839 [−0.0113, 0.1814]** on the paper's own metric, 0.1119 [−0.0197, 0.2293] at three years,
@@ -259,15 +264,46 @@ back on the reported folds, and it is worth **6.0 points** of one-year AUC over 
 the same path, measured from the corrected end, and the largest single move in the whole grid from either
 direction.
 
-**`zscore` is worth exactly zero, and that is informative.** C_zscore equals A, and Kp_zscore equals
+### The same answer from the corrected corner
+
+The C conditions ask what one correction costs starting from the paper's arrangement. The K conditions ask
+the reverse — what one *leak* buys starting from condition B — and because the model choice is nested in all
+six of them, they are the cleaner test of each preprocessing step on its own. Measured against B:
+
+| step put back on all the data | K_step − B on auc_1y |
+|---|---|
+| `batch` | **−0.0250** |
+| `gsva` | **−0.0174** |
+| `subtype` | **−0.0135** |
+| `zscore` | +0.0024 |
+| `genes` | +0.0130 |
+| `tuning` | **+0.0604** |
+
+Only the model choice buys anything. Leaking the batch correction, the GSVA kernel or the clustering makes
+the arm slightly *worse* than B. That is not a broken grid: an all-sample ComBat or an all-sample kernel is
+a different representation, not a privileged one, and paired with an honestly chosen model it carries no
+advantage — it merely adds a little variance. The two directions agree, which is the useful part. From A,
+correcting a preprocessing step changes almost nothing; from B, leaking one changes almost nothing. The gap
+between A and B lives in the sixth step.
+
+This also means the A_minus_K_<step> intervals in `meta.yaml` should not be read as that step's effect: they
+are large (0.07 to 0.11) only because every K_<step> sits down near B. Read the K family against B.
+
+**`zscore` is worth exactly zero — but only because of the model.** C_zscore equals A, and Kp_zscore equals
 B_preproc, to every digit, for a structural reason: a random survival forest splits on ranks, so an affine
 rescaling of each feature cannot change a single split. One of the two leaks the paper's own sentence states
-therefore cannot affect this result at all, whatever the authors or a reader might assume. A paper can state
+therefore cannot affect its result at all, whatever the authors or a reader might assume. A paper can state
 a leak truthfully and have it be worth nothing because of the model class it chose.
 
-The decomposition is mildly **sub-additive**: (A − B) − Σ(A − C_step) over all six paths = 0.0839 − 0.1000 =
-**−0.0161** on auc_1y. Taken one at a time the six paths almost account for the whole gap, but only because
-one of them accounts for nearly all of it; the five preprocessing paths sum to −0.0163 between them.
+The nested arms show the other half of that: once the algorithm is chosen honestly, a penalised Cox model is
+picked in most folds, and those *are* scale-sensitive, so the Z-score stops being a no-op — K_zscore sits
+0.0024 above B rather than exactly on it. The step is harmless here because of a choice the authors made
+elsewhere in the pipeline, not because standardising across all samples is safe in general.
+
+The decomposition is mildly **sub-additive**: (A − B) − Σ(A − C_step) over all six paths = 0.0839 − 0.0999 =
+**−0.016** on auc_1y, and 0.0556 − 0.1031 = −0.0474 on the C-index. Taken one at a time the six paths almost
+account for the whole gap on the paper's own metric, but only because one of them accounts for nearly all of
+it; the five preprocessing paths sum to −0.0163 between them.
 
 ## The signature does not survive refitting
 
@@ -338,9 +374,12 @@ the plan's section 8 no-change band, and the two steps the paper states in its o
 −0.0114 and exactly 0.0000. What drives the arm down to the edge of chance is the sixth path: the algorithm
 chosen on the reported cross-validation. The authors' Limitations section names neither.
 
-The sharpest piece of evidence for that is not an AUC at all. Across the 25 outer folds of condition B, the
-inner search picked RSF — the paper's own winner — in a minority, preferring a penalised Cox model most of
-the time. So "the RSF model performs best with a C-index of 0.804" is not a finding that survives being
-chosen without looking at the cohort it is reported on.
+The sharpest piece of evidence for that is not an AUC at all. Wherever the algorithm is chosen inside the
+fold, the paper's own winner loses. In condition B it was picked in **3 of the 10** outer folds this run
+refitted — LASSO Cox took 5, ridge and GBM one each — and across all six nested arms, 135 folds in total, it
+was picked **40 times against LASSO Cox's 57**. (The other 15 folds of B were resumed from the predictions
+file, which stores scores but not which algorithm produced them.) So "the RSF model performs best with a
+C-index of 0.804" is not a finding that survives being chosen without looking at the cohort it is reported
+on. It is the winner of a competition judged on its own results.
 
 

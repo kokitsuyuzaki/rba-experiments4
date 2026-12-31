@@ -1,0 +1,141 @@
+study_id: N0513
+doi: 10.1016/j.xcrm.2026.102919
+pmid: ""
+pmcid: PMC13522790
+title: "Alterations of the host-lung microbiome metasystem in systemic inflammatory response syndrome is associated with secondary pneumonia."
+year: 2026
+journal: "Cell Reports Medicine"
+field: microbiome
+data:
+  accession: "Zenodo 10.5281/zenodo.18768243; NCBI SRA PRJNA1109383 (respiratory microbiome reads)"
+  source: "https://zenodo.org/records/18768243"
+  files: >-
+    all nine files of the Zenodo record were downloaded and parsed: deidentified_share.zip (five discovery
+    per-omic matrices, five validation matrices and two clinical tables), the "Nantes HAP2 DATA NORM.xlsx"
+    cytometry workbook, and seven analysis scripts including fft_risk_train_predict.R and
+    MEFISTO_model_figures.R
+  n_samples: 383
+  n_features: 2379
+  target: "cluster 1 of MEFISTO Factor 4 (the \"highRisk\" host-lung microbiome endotype) versus clusters 2-3"
+  download_ok: "yes"
+  download_bytes: 13974121
+code:
+  url: "https://doi.org/10.5281/zenodo.18768243"
+  note: >-
+    the scripts are deposited but the two objects they read are not: `ibis_common_mefisto_2025_slow_with_clusters.rds`
+    and `ph_common_mefisto_2025_slow.rds`, the trained MEFISTO models that carry the factor scores, the denoised
+    matrices and the cluster assignments. `fft_risk_train_predict.R` also reads a sample-to-patient mapping from
+    a directory the deposit calls `private_mapping`.
+leakage:
+  classes: [L1, L2, L3, L4, L6]
+  evidence_level: E1
+  quotes:
+    - section: "STAR Methods - Method details - Multi-omic integration (MEFISTO)"
+      text: "Standard Z score normalization was performed on each omics input data matrix to resemble a Gaussian-like distribution"
+    - section: "STAR Methods - Method details - Multi-omic integration (MEFISTO)"
+      text: "Factor were stratified using consensus k-means clustering repeated 500 times (ComplexHeatmap in R) with optimal k set to 3 clusters."
+    - section: "STAR Methods - Method details - Cluster differential analysis"
+      text: "These de-noised expression data from each omics were used to perform differential analysis between unfavourable outcome-associated cluster samples versus the rest pooled from other clusters."
+    - section: "STAR Methods - Method details - Module score computation"
+      text: "Cluster-specific differential features were selected per omic by differential testing (padj <0.05 and |avgC| > 0) and their denoised feature values were extracted from the specified view."
+    - section: "STAR Methods - Method details - Flow cytometry acquisition"
+      text: "To balance the influence of markers with different dynamic ranges, we performed background subtraction and channel-based percentile normalisation using the 99.9th percentile of each marker across the whole dataset"
+    - section: "STAR Methods - Method details - Fast-and-frugal tree modeling"
+      text: "Trees were fit with the denoised data from the discovery cohort, optimizing the \u201cgoal\u201d metric set to balanced accuracy. The best-performing tree on the training set\u2014according to balanced accuracy\u2014was selected, predictions were derived from that tree, and the corresponding balanced accuracy was reported."
+    - section: "STAR Methods - Method details - External cohort validation"
+      text: "The external validation cohort underwent MEFISTO modeling to obtain denoised multi-omic data."
+    - section: "Results - A simplified signature for assessing the severity of host-microbiome interaction alterations"
+      text: "We applied a 5-fold cross-validation scheme to assess the model's accuracy for cluster 1 identification and calculated a mean classification area under the curve of 0.951"
+  quotes_code:
+    - section: "released code, fft_risk_train_predict.R (Zenodo 10.5281/zenodo.18768243), lines 22 and 59"
+      text: "clinical <- \"cluster_fac4\" ... sm_ibis = readRDS(file.path(out_dir, \"ibis_common_mefisto_2025_slow_with_clusters.rds\"))"
+    - section: "released code, fft_risk_train_predict.R, the 5-fold cross-validation block"
+      text: "tree_id <- fft$trees$best$train ; def <- fft$trees$definitions[fft$trees$definitions$tree == tree_id, ] ... for (i in seq_len(K)) { ... leaf_trn <- route_to_leaf(train_df, def) ; leaf_val <- route_to_leaf(val_df, def) ; scorer <- make_leaf_prevalence_scorer(leaf_trn, y_trn) }"
+  paths:
+    L3: >-
+      MEFISTO is factorised over every discovery sample, and the features the tree is scored on are that
+      model's denoised values, so the held-out samples helped define both the latent space and the values of
+      their own features
+    L4: >-
+      Factor 4 is one of fifteen factors and is chosen, together with its cluster 1, because that cluster is
+      the one associated with unfavourable outcome - a choice made with every sample's outcome in hand
+    L1: >-
+      the four cues of the published tree come from per-omic differential testing of cluster 1 against the
+      rest, over all samples
+    L2: >-
+      the cytometry channels are scaled to the 99.9th percentile of each marker across the whole dataset and
+      each omic block is Z-scored before the factorisation
+    L6: >-
+      the released code's own cross-validation holds the tree FIXED: the cues, their directions and their
+      thresholds are those of `fft$trees$best$train`, the tree chosen by balanced accuracy on all of the
+      training data, and only the leaf-prevalence scorer is refitted inside each fold. The reported 0.951 is
+      therefore a cross-validation of a calibration around a structure that has already seen every fold.
+  structural_problem: >-
+    The target of the reported figure is not an outcome but a product of the leaking steps. Cluster 1 of
+    Factor 4 exists only relative to a MEFISTO model fitted on all discovery samples; refitting that model
+    inside a fold produces a different Factor 4, different clusters and therefore a different label, so a
+    corrected arm cannot be scored against the same target. This is the same structure as studies/S001, where
+    the tensor's modes were the outcome, and it is not repaired by an out-of-sample projection.
+  oos_extension: >-
+    For the linear part of a MOFA-family model the projection of an unseen sample is the least-squares map
+    Z_new = Y_new W (W'W)^-1 onto the fixed weight matrix, which is what rba4.steps.ProjPCA implements;
+    studies/N0513/pipeline.py verifies on the deposited cytometry matrix that this map returns the fitting
+    rows' own scores unchanged (maximum absolute difference 0.0 over four components). The projection is
+    therefore well defined for a model of this family. It is not what the paper does - the validation cohort
+    is given its own MEFISTO model - and it cannot be applied to the published model, because no weight
+    matrix is deposited.
+  not_leakage:
+    - "the arcsinh transform of the cytometry channels is applied per event within a sample"
+    - >-
+      the PLS-DA of Figure 4B and the Procrustes and mixKernel analyses are descriptive; no predictive
+      performance is reported from them
+pipeline:
+  preprocessing: "per-marker 99.9th-percentile cytometry normalisation across the whole dataset; per-omic Z-scoring"
+  feature_selection: "per-omic differential testing of Factor 4 cluster 1 against clusters 2-3 on the denoised data"
+  dimension_reduction: "MEFISTO (MOFA with a temporal Gaussian-process prior), 15 factors, over all discovery samples"
+  model: "fast-and-frugal decision tree (FFTrees 2.0.0), four cues, goal = balanced accuracy"
+  cv: "5-fold cross-validation inside the discovery cohort with the tree structure held fixed, plus an independent validation cohort that receives its own MEFISTO model"
+primary:
+  task: "identification of cluster 1 of MEFISTO Factor 4 in the IBIS discovery cohort"
+  model: "fast-and-frugal decision tree"
+  metric: "auroc"
+  published_value: 0.951
+  published_claim: "We applied a 5-fold cross-validation scheme to assess the model's accuracy for cluster 1 identification and calculated a mean classification area under the curve of 0.951"
+  claim_type: metric_value
+reproduction:
+  fidelity: ""
+  verdict: not_assessable
+  reason_code: LABEL_MISSING
+  secondary_reason_code: CODE_MISSING
+  further_reason_codes: [RAW_MISSING]
+  cohort:
+    identified: 157
+    published: 157
+    detail: >-
+      the deposited discovery matrices cover exactly the paper's 157 patients, over 383 unique
+      patient-by-timepoint samples at D0, D4 and D7 (metabolome 330 x 1293, microbiome 292 x 497, cytometry
+      MFI 204 x 514, cytometry frequency 204 x 41, Luminex 123 x 34). The paper's "652 samples" matches
+      neither the 383 unique samples nor the 1153 omic-by-sample rows, and is recorded as unexplained.
+  blocker: >-
+    The label the reported 0.951 is scored against is not deposited and cannot be derived. It is read by the
+    released script from `ibis_common_mefisto_2025_slow_with_clusters.rds`, a trained MEFISTO model that the
+    Zenodo record does not contain, and neither deposited clinical table has any column naming a cluster, a
+    factor, an endotype or a risk class - studies/N0513/pipeline.py lists all 22 and all 24 of their columns and
+    finds none. Refitting MEFISTO would yield a different Factor 4 and hence a different target, so condition
+    A0 cannot be reproduced and conditions A and B could not be scored on the same labels. Secondary blockers:
+    the denoised feature values the tree reads are also the missing model's output (CODE_MISSING), and the
+    input to the quoted 99.9th-percentile cytometry normalisation is not retrievable because the deposited
+    matrix is that step's output - the companion workbook is distributed as "Nantes HAP2 DATA NORM.xlsx"
+    (RAW_MISSING). MOFA2/mofapy2 is in any case not installed in either environment.
+  note: >-
+    No condition was run and no number was tuned towards the published 0.951. What this study contributes is
+    the classification, which is strong and quoted, and a structural finding that an additive correction
+    cannot reach: the quantity being predicted is itself an output of the steps under test.
+  conclusion: Not_assessable
+  conclusion_rule: >-
+    docs/analysis_plan.md section 9, applied from the top. **Not assessable: YES** - the first clause, "the
+    claim cannot be recomputed". The claim is a 5-fold cross-validated AUC for identifying cluster 1 of
+    Factor 4, and that cluster assignment is not obtainable from any deposited file; no later clause is
+    reached. Recorded so that the ground is visible: this is a missing-label stop and not a judgement that the
+    paper's biology is wrong, and the leak classification above stands on the paper's own sentences
+    independently of it.

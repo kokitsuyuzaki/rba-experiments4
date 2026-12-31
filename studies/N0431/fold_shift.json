@@ -1,0 +1,82 @@
+{
+ "n_folds_sampled": 8,
+ "n_folds_total": 37,
+ "n_probesets": 54675,
+ "per_fold": [
+  {
+   "array": 0,
+   "label": "FTE",
+   "mean_abs": 0.02866543613508333,
+   "max_abs": 0.3213945744831328,
+   "n_probesets_over_0p1": 1749,
+   "pearson": 0.9998534525601128
+  },
+  {
+   "array": 5,
+   "label": "FTE",
+   "mean_abs": 0.034673512291541767,
+   "max_abs": 0.6981851481892365,
+   "n_probesets_over_0p1": 2365,
+   "pearson": 0.999838422826715
+  },
+  {
+   "array": 10,
+   "label": "FTE",
+   "mean_abs": 0.038833349650533505,
+   "max_abs": 0.33720934179364725,
+   "n_probesets_over_0p1": 2822,
+   "pearson": 0.9998169419336507
+  },
+  {
+   "array": 15,
+   "label": "FTE",
+   "mean_abs": 0.029427616147341934,
+   "max_abs": 0.370428278031107,
+   "n_probesets_over_0p1": 1764,
+   "pearson": 0.9998564390845162
+  },
+  {
+   "array": 20,
+   "label": "FTE",
+   "mean_abs": 0.029143909197786647,
+   "max_abs": 0.42972997712703975,
+   "n_probesets_over_0p1": 1681,
+   "pearson": 0.9998567203013572
+  },
+  {
+   "array": 25,
+   "label": "HGSC",
+   "mean_abs": 0.03694048190956176,
+   "max_abs": 0.39939468457765326,
+   "n_probesets_over_0p1": 2538,
+   "pearson": 0.9998367109658179
+  },
+  {
+   "array": 30,
+   "label": "HGSC",
+   "mean_abs": 0.029010648861589536,
+   "max_abs": 0.39335650487254537,
+   "n_probesets_over_0p1": 1615,
+   "pearson": 0.9998614442450121
+  },
+  {
+   "array": 36,
+   "label": "HGSC",
+   "mean_abs": 0.028237930866569328,
+   "max_abs": 0.48573828615208026,
+   "n_probesets_over_0p1": 1668,
+   "pearson": 0.999860129220935
+  }
+ ],
+ "held_out_array_shift": {
+  "mean_abs_log2": 0.03186661063250098,
+  "max_abs_log2": 0.6981851481892365,
+  "median_n_probesets_over_0p1": 1756.5
+ },
+ "pam_centroid_max_shift": {
+  "mean": 0.34272522514088277,
+  "max": 0.3924595717571391
+ },
+ "note": "every value the classifier sees does move when the normalisation is refitted without the held-out array; what does not move is any prediction, because PAM at shrinkage threshold 0 over 54,675 probe sets is decided by distances far larger than this shift",
+ "seconds": 175.54604530334473
+}

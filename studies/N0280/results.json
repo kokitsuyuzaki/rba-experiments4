@@ -159,70 +159,160 @@
    "auc_3y": 0.7329,
    "auc_5y": 0.6683,
    "auc_mean": 0.7146,
-   "cindex": 0.6357
+   "cindex": 0.6357,
+   "n_seeds": 5
+  },
+  "B": {
+   "auc_1y": 0.6099,
+   "auc_3y": 0.621,
+   "auc_5y": 0.5553,
+   "auc_mean": 0.6114,
+   "cindex": 0.5801,
+   "n_seeds": 5
   },
   "B_preproc": {
    "auc_1y": 0.6667,
    "auc_3y": 0.6624,
    "auc_5y": 0.6091,
    "auc_mean": 0.6587,
-   "cindex": 0.6113
+   "cindex": 0.6113,
+   "n_seeds": 5
   },
   "C_batch": {
    "auc_1y": 0.7052,
    "auc_3y": 0.7186,
    "auc_5y": 0.6547,
    "auc_mean": 0.7084,
-   "cindex": 0.6369
+   "cindex": 0.6369,
+   "n_seeds": 5
   },
   "C_genes": {
    "auc_1y": 0.6819,
    "auc_3y": 0.6881,
    "auc_5y": 0.6291,
    "auc_mean": 0.6806,
-   "cindex": 0.6196
+   "cindex": 0.6196,
+   "n_seeds": 5
   },
   "C_gsva": {
    "auc_1y": 0.7104,
    "auc_3y": 0.7277,
    "auc_5y": 0.6721,
    "auc_mean": 0.7171,
-   "cindex": 0.6403
+   "cindex": 0.6403,
+   "n_seeds": 5
   },
   "C_subtype": {
    "auc_1y": 0.694,
    "auc_3y": 0.7106,
    "auc_5y": 0.6516,
    "auc_mean": 0.6999,
-   "cindex": 0.6307
+   "cindex": 0.6307,
+   "n_seeds": 5
   },
   "C_tuning": {
    "auc_1y": 0.5775,
    "auc_3y": 0.5874,
    "auc_5y": 0.5765,
    "auc_mean": 0.5833,
-   "cindex": 0.5479
+   "cindex": 0.5479,
+   "n_seeds": 5
   },
   "C_zscore": {
    "auc_1y": 0.6938,
    "auc_3y": 0.7329,
    "auc_5y": 0.6683,
    "auc_mean": 0.7146,
-   "cindex": 0.6357
+   "cindex": 0.6357,
+   "n_seeds": 5
+  },
+  "K_batch": {
+   "auc_1y": 0.5849,
+   "auc_3y": 0.5779,
+   "auc_5y": 0.5946,
+   "auc_mean": 0.5816,
+   "cindex": 0.5511,
+   "n_seeds": 5
+  },
+  "K_genes": {
+   "auc_1y": 0.6229,
+   "auc_3y": 0.6466,
+   "auc_5y": 0.652,
+   "auc_mean": 0.6397,
+   "cindex": 0.5768,
+   "n_seeds": 5
+  },
+  "K_gsva": {
+   "auc_1y": 0.5925,
+   "auc_3y": 0.5928,
+   "auc_5y": 0.5559,
+   "auc_mean": 0.5893,
+   "cindex": 0.5649,
+   "n_seeds": 5
+  },
+  "K_subtype": {
+   "auc_1y": 0.5964,
+   "auc_3y": 0.6099,
+   "auc_5y": 0.5838,
+   "auc_mean": 0.6032,
+   "cindex": 0.5669,
+   "n_seeds": 5
   },
   "K_tuning": {
    "auc_1y": 0.6703,
    "auc_3y": 0.6933,
    "auc_5y": 0.636,
    "auc_mean": 0.6807,
-   "cindex": 0.622
+   "cindex": 0.622,
+   "n_seeds": 5
   },
-  "B": {
-   "auc_1y": 0.6015,
-   "auc_3y": 0.6065,
-   "auc_5y": 0.5339,
-   "auc_mean": 0.5982,
-   "cindex": 0.5702
+  "K_zscore": {
+   "auc_1y": 0.6123,
+   "auc_3y": 0.6289,
+   "auc_5y": 0.5557,
+   "auc_mean": 0.6168,
+   "cindex": 0.5826,
+   "n_seeds": 5
+  },
+  "Kp_batch": {
+   "auc_1y": 0.6645,
+   "auc_3y": 0.6896,
+   "auc_5y": 0.6333,
+   "auc_mean": 0.6765,
+   "cindex": 0.6118,
+   "n_seeds": 5
+  },
+  "Kp_genes": {
+   "auc_1y": 0.6946,
+   "auc_3y": 0.7192,
+   "auc_5y": 0.6739,
+   "auc_mean": 0.7072,
+   "cindex": 0.632,
+   "n_seeds": 5
+  },
+  "Kp_gsva": {
+   "auc_1y": 0.6611,
+   "auc_3y": 0.6758,
+   "auc_5y": 0.6468,
+   "auc_mean": 0.6685,
+   "cindex": 0.6139,
+   "n_seeds": 5
+  },
+  "Kp_subtype": {
+   "auc_1y": 0.6678,
+   "auc_3y": 0.6761,
+   "auc_5y": 0.6174,
+   "auc_mean": 0.6681,
+   "cindex": 0.614,
+   "n_seeds": 5
+  },
+  "Kp_zscore": {
+   "auc_1y": 0.6667,
+   "auc_3y": 0.6624,
+   "auc_5y": 0.6091,
+   "auc_mean": 0.6587,
+   "cindex": 0.6113,
+   "n_seeds": 5
   }
  },
  "ci": {
@@ -364,19 +454,104 @@
   },
   "A_vs_B": {
    "auc_1y": [
-    0.0811,
-    -0.0193,
-    0.1756
+    0.0839,
+    -0.0113,
+    0.1814
    ],
    "auc_3y": [
-    0.1179,
-    -0.0114,
-    0.2558
+    0.1119,
+    -0.0197,
+    0.2293
    ],
    "cindex": [
-    0.0595,
-    -0.005,
-    0.1156
+    0.0556,
+    -0.0084,
+    0.1114
+   ]
+  },
+  "A_vs_K_batch": {
+   "auc_1y": [
+    0.1089,
+    0.0026,
+    0.1981
+   ],
+   "auc_3y": [
+    0.155,
+    0.0296,
+    0.2962
+   ],
+   "cindex": [
+    0.0846,
+    0.0282,
+    0.1355
+   ]
+  },
+  "A_vs_K_gsva": {
+   "auc_1y": [
+    0.1013,
+    0.0087,
+    0.2022
+   ],
+   "auc_3y": [
+    0.1401,
+    0.0015,
+    0.326
+   ],
+   "cindex": [
+    0.0708,
+    0.0111,
+    0.1455
+   ]
+  },
+  "A_vs_K_subtype": {
+   "auc_1y": [
+    0.0974,
+    -0.0192,
+    0.1893
+   ],
+   "auc_3y": [
+    0.123,
+    -0.0145,
+    0.2622
+   ],
+   "cindex": [
+    0.0688,
+    0.0057,
+    0.1237
+   ]
+  },
+  "A_vs_K_genes": {
+   "auc_1y": [
+    0.0709,
+    -0.012,
+    0.1578
+   ],
+   "auc_3y": [
+    0.0863,
+    -0.0524,
+    0.233
+   ],
+   "cindex": [
+    0.0589,
+    0.0043,
+    0.1158
+   ]
+  },
+  "A_vs_K_zscore": {
+   "auc_1y": [
+    0.0815,
+    -0.0131,
+    0.1813
+   ],
+   "auc_3y": [
+    0.1041,
+    -0.0231,
+    0.2257
+   ],
+   "cindex": [
+    0.0531,
+    -0.0087,
+    0.11
    ]
   }
  },
@@ -445,276 +620,387 @@
  },
  "interaction": {
   "auc_1y": {
-   "A_minus_B": 0.0271,
+   "A_minus_B": 0.0839,
    "sum_A_minus_C": 0.0999,
-   "interaction": -0.0728
+   "interaction": -0.016
   },
   "cindex": {
-   "A_minus_B": 0.0244,
+   "A_minus_B": 0.0556,
    "sum_A_minus_C": 0.1031,
-   "interaction": -0.0786
+   "interaction": -0.0474
   }
  },
  "runtime_seconds": 3966,
  "chance": {
   "n_draws": 2000,
+  "n_draws_precise": 20000,
+  "precise": [
+   "A",
+   "B"
+  ],
   "chance_level": 0.5,
-  "note": "each condition on its own, 2000 sample-level draws per repetition, pooled over seeds",
+  "note": "each condition on its own, sample-level draws per repetition, pooled over seeds. The draws for each condition and metric come from their own seeded generator, so a value does not depend on how many other conditions were scored before it.",
+  "source": "studies/N0280/chance.py and chance.json",
   "per_condition": {
    "A": {
     "auc_1y": [
      0.6938,
-     0.6157,
-     0.7698
+     0.6115,
+     0.7707
     ],
     "auc_3y": [
      0.7329,
-     0.619,
-     0.843
-    ],
-    "cindex": [
-     0.6357,
-     0.5811,
-     0.687
-    ]
-   },
-   "B": {
-    "auc_1y": [
-     0.6667,
-     0.5813,
-     0.7508
-    ],
-    "auc_3y": [
-     0.6624,
-     0.5166,
-     0.791
-    ],
-    "cindex": [
-     0.6113,
-     0.5582,
-     0.6639
-    ]
-   },
-   "B_nested": {
-    "auc_1y": [
-     0.6015,
-     0.4942,
-     0.7051
-    ],
-    "auc_3y": [
-     0.6065,
-     0.461,
-     0.7522
-    ],
-    "cindex": [
-     0.5702,
-     0.5033,
-     0.6411
-    ]
-   },
-   "C_batch": {
-    "auc_1y": [
-     0.7052,
-     0.6231,
-     0.7917
-    ],
-    "auc_3y": [
-     0.7186,
-     0.6009,
-     0.8312
-    ],
-    "cindex": [
-     0.6369,
-     0.5837,
-     0.6914
-    ]
-   },
-   "C_genes": {
-    "auc_1y": [
-     0.6819,
-     0.5937,
-     0.758
-    ],
-    "auc_3y": [
-     0.6881,
-     0.5529,
-     0.808
-    ],
-    "cindex": [
-     0.6196,
-     0.5644,
-     0.6695
-    ]
-   },
-   "C_gsva": {
-    "auc_1y": [
-     0.7104,
-     0.634,
-     0.7802
-    ],
-    "auc_3y": [
-     0.7277,
-     0.6038,
-     0.8369
-    ],
-    "cindex": [
-     0.6403,
-     0.5898,
-     0.6874
-    ]
-   },
-   "C_subtype": {
-    "auc_1y": [
-     0.694,
-     0.6005,
-     0.7768
-    ],
-    "auc_3y": [
-     0.7106,
-     0.5841,
-     0.8198
-    ],
-    "cindex": [
-     0.6307,
-     0.5729,
-     0.6878
-    ]
-   },
-   "C_tuning": {
-    "auc_1y": [
-     0.5775,
-     0.4499,
-     0.7062
-    ],
-    "auc_3y": [
-     0.5874,
-     0.4429,
-     0.7255
-    ],
-    "cindex": [
-     0.5479,
-     0.4704,
-     0.6188
-    ]
-   },
-   "C_zscore": {
-    "auc_1y": [
-     0.6938,
-     0.6132,
-     0.7679
-    ],
-    "auc_3y": [
-     0.7329,
-     0.6034,
-     0.8461
+     0.6108,
+     0.8419
     ],
     "cindex": [
      0.6357,
      0.5828,
-     0.6891
-    ]
+     0.6878
+    ],
+    "n_draws": 20000
+   },
+   "B": {
+    "auc_1y": [
+     0.6099,
+     0.5033,
+     0.7084
+    ],
+    "auc_3y": [
+     0.621,
+     0.4723,
+     0.7633
+    ],
+    "cindex": [
+     0.5801,
+     0.5105,
+     0.6494
+    ],
+    "n_draws": 20000
+   },
+   "B_preproc": {
+    "auc_1y": [
+     0.6667,
+     0.5818,
+     0.7458
+    ],
+    "auc_3y": [
+     0.6624,
+     0.5109,
+     0.7853
+    ],
+    "cindex": [
+     0.6113,
+     0.5594,
+     0.6652
+    ],
+    "n_draws": 2000
+   },
+   "C_batch": {
+    "auc_1y": [
+     0.7052,
+     0.6192,
+     0.7962
+    ],
+    "auc_3y": [
+     0.7186,
+     0.6028,
+     0.8321
+    ],
+    "cindex": [
+     0.6369,
+     0.5857,
+     0.69
+    ],
+    "n_draws": 2000
+   },
+   "C_genes": {
+    "auc_1y": [
+     0.6819,
+     0.5894,
+     0.7645
+    ],
+    "auc_3y": [
+     0.6881,
+     0.5556,
+     0.8061
+    ],
+    "cindex": [
+     0.6196,
+     0.567,
+     0.6725
+    ],
+    "n_draws": 2000
+   },
+   "C_gsva": {
+    "auc_1y": [
+     0.7104,
+     0.6333,
+     0.7815
+    ],
+    "auc_3y": [
+     0.7277,
+     0.6049,
+     0.8302
+    ],
+    "cindex": [
+     0.6403,
+     0.5911,
+     0.6885
+    ],
+    "n_draws": 2000
+   },
+   "C_subtype": {
+    "auc_1y": [
+     0.694,
+     0.6023,
+     0.7803
+    ],
+    "auc_3y": [
+     0.7106,
+     0.5866,
+     0.8206
+    ],
+    "cindex": [
+     0.6307,
+     0.5709,
+     0.6854
+    ],
+    "n_draws": 2000
+   },
+   "C_tuning": {
+    "auc_1y": [
+     0.5775,
+     0.4528,
+     0.6957
+    ],
+    "auc_3y": [
+     0.5874,
+     0.4288,
+     0.7254
+    ],
+    "cindex": [
+     0.5479,
+     0.4634,
+     0.6196
+    ],
+    "n_draws": 2000
+   },
+   "C_zscore": {
+    "auc_1y": [
+     0.6938,
+     0.6139,
+     0.7677
+    ],
+    "auc_3y": [
+     0.7329,
+     0.6134,
+     0.8436
+    ],
+    "cindex": [
+     0.6357,
+     0.5823,
+     0.6873
+    ],
+    "n_draws": 2000
    },
    "K_batch": {
     "auc_1y": [
-     0.6645,
-     0.5731,
-     0.7489
+     0.5849,
+     0.4821,
+     0.6914
     ],
     "auc_3y": [
-     0.6896,
-     0.544,
-     0.819
+     0.5779,
+     0.4371,
+     0.7158
     ],
     "cindex": [
-     0.6118,
-     0.5577,
-     0.6624
-    ]
+     0.5511,
+     0.4907,
+     0.6092
+    ],
+    "n_draws": 2000
    },
    "K_genes": {
     "auc_1y": [
-     0.6946,
-     0.6151,
-     0.7717
+     0.6229,
+     0.5259,
+     0.7109
     ],
     "auc_3y": [
-     0.7192,
-     0.5977,
-     0.8292
+     0.6466,
+     0.5098,
+     0.7965
     ],
     "cindex": [
-     0.632,
-     0.579,
-     0.6785
-    ]
+     0.5768,
+     0.5171,
+     0.6372
+    ],
+    "n_draws": 2000
    },
    "K_gsva": {
     "auc_1y": [
-     0.6611,
-     0.5701,
-     0.7527
+     0.5925,
+     0.4669,
+     0.694
     ],
     "auc_3y": [
-     0.6758,
-     0.5269,
-     0.8205
+     0.5928,
+     0.418,
+     0.7481
     ],
     "cindex": [
-     0.6139,
-     0.5549,
-     0.6719
-    ]
+     0.5649,
+     0.4761,
+     0.6325
+    ],
+    "n_draws": 2000
    },
    "K_subtype": {
     "auc_1y": [
-     0.6678,
-     0.5784,
-     0.7484
+     0.5964,
+     0.4987,
+     0.6959
     ],
     "auc_3y": [
-     0.6761,
-     0.5363,
-     0.7974
+     0.6099,
+     0.48,
+     0.7364
     ],
     "cindex": [
-     0.614,
-     0.5596,
-     0.6689
-    ]
+     0.5669,
+     0.5064,
+     0.6271
+    ],
+    "n_draws": 2000
    },
    "K_tuning": {
     "auc_1y": [
      0.6703,
-     0.5702,
-     0.7621
+     0.5689,
+     0.7565
     ],
     "auc_3y": [
      0.6933,
-     0.5561,
-     0.8076
+     0.5632,
+     0.8132
     ],
     "cindex": [
      0.622,
-     0.5664,
-     0.678
-    ]
+     0.5642,
+     0.6789
+    ],
+    "n_draws": 2000
    },
    "K_zscore": {
     "auc_1y": [
+     0.6123,
+     0.501,
+     0.7095
+    ],
+    "auc_3y": [
+     0.6289,
+     0.4879,
+     0.7672
+    ],
+    "cindex": [
+     0.5826,
+     0.5104,
+     0.6542
+    ],
+    "n_draws": 2000
+   },
+   "Kp_batch": {
+    "auc_1y": [
+     0.6645,
+     0.57,
+     0.7495
+    ],
+    "auc_3y": [
+     0.6896,
+     0.5463,
+     0.8188
+    ],
+    "cindex": [
+     0.6118,
+     0.5565,
+     0.6615
+    ],
+    "n_draws": 2000
+   },
+   "Kp_genes": {
+    "auc_1y": [
+     0.6946,
+     0.6115,
+     0.7702
+    ],
+    "auc_3y": [
+     0.7192,
+     0.5974,
+     0.8304
+    ],
+    "cindex": [
+     0.632,
+     0.5809,
+     0.6802
+    ],
+    "n_draws": 2000
+   },
+   "Kp_gsva": {
+    "auc_1y": [
+     0.6611,
+     0.5644,
+     0.7528
+    ],
+    "auc_3y": [
+     0.6758,
+     0.5303,
+     0.8137
+    ],
+    "cindex": [
+     0.6139,
+     0.5532,
+     0.6695
+    ],
+    "n_draws": 2000
+   },
+   "Kp_subtype": {
+    "auc_1y": [
+     0.6678,
+     0.575,
+     0.7539
+    ],
+    "auc_3y": [
+     0.6761,
+     0.5474,
+     0.7943
+    ],
+    "cindex": [
+     0.614,
+     0.5598,
+     0.6688
+    ],
+    "n_draws": 2000
+   },
+   "Kp_zscore": {
+    "auc_1y": [
      0.6667,
-     0.5773,
-     0.7504
+     0.5794,
+     0.748
     ],
     "auc_3y": [
      0.6624,
-     0.5128,
-     0.7942
+     0.5074,
+     0.7951
     ],
     "cindex": [
      0.6113,
-     0.5556,
-     0.6631
-    ]
+     0.5599,
+     0.6651
+    ],
+    "n_draws": 2000
    }
   }
  },
@@ -739,7 +1025,56 @@
   "note": "only the maximally selected cutpoint with an uncorrected p reproduces the reported count; this is what survminer::surv_cutpoint does. The screen sits inside the 'subtype' stage and is therefore refitted inside each training fold in condition B, not held fixed across conditions."
  },
  "reproduction_verdict": "reproduced",
- "conclusion_verdict": "Reversed",
- "conclusion_rule": "plan section 9 from the top. Not assessable: no. Inconclusive: no (A0 reproduced; Delta interval 19.49 pp wide, inside the 20 pp limit). Reversed: yes - A auc_1y [0.6157, 0.7698] is above the 0.5 chance level and the plan condition B (B_nested) is [0.4942, 0.7051], which contains it. Attenuated would also have fired (Delta 8.11 pp) but the rule stops at Reversed.",
- "dominant_path": "tuning"
+ "conclusion_verdict": "Attenuated",
+ "conclusion_rule": "plan section 9 from the top, on the declared primary metric auc_1y. (1) Not assessable: no. (2) Inconclusive: no -- A0 reproduced, and although the Delta interval contains zero its width is 19.27 pp, inside the 20 pp limit, and the trigger needs both. (3) Reversed: no -- A's lower bound 0.6115 clears chance, but B's interval [0.5033, 0.7084] does not contain chance, so the second half of the test fails. (4) Attenuated: yes, Delta 8.39 pp >= 5 pp. The margin-halved trigger does not fire on its own: the margin over chance falls from 0.1938 to 0.1099, which is 57 per cent.",
+ "dominant_path": "tuning",
+ "nested_arms": {
+  "definition": "condition B and the K_<step> family: all five preprocessing stages inside the fold except the one K names, and in every arm the algorithm chosen by a 3-fold inner search over rsf, lasso, ridge, gbm",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "conditions": [
+   "B",
+   "K_batch",
+   "K_genes",
+   "K_gsva",
+   "K_subtype",
+   "K_zscore"
+  ],
+  "algorithms_picked_by_the_inner_search": {
+   "B:lasso": 5,
+   "B:gbm": 1,
+   "B:rsf": 3,
+   "B:ridge": 1,
+   "K_batch:lasso": 6,
+   "K_batch:rsf": 5,
+   "K_batch:ridge": 6,
+   "K_batch:gbm": 8,
+   "K_gsva:lasso": 16,
+   "K_gsva:ridge": 1,
+   "K_gsva:rsf": 7,
+   "K_gsva:gbm": 1,
+   "K_subtype:rsf": 8,
+   "K_subtype:lasso": 7,
+   "K_subtype:gbm": 6,
+   "K_subtype:ridge": 4,
+   "K_genes:lasso": 11,
+   "K_genes:rsf": 10,
+   "K_genes:gbm": 4,
+   "K_zscore:rsf": 7,
+   "K_zscore:ridge": 3,
+   "K_zscore:lasso": 12,
+   "K_zscore:gbm": 3
+  },
+  "runtime_seconds": 9312
+ },
+ "corrected_arm": "B",
+ "corrected_arm_note": "The arm named B is the plan's condition B: all five preprocessing stages inside the fold AND the algorithm chosen by a 3-fold inner search. It is what the plan's section 10 aggregation should read as the corrected arm, and what the Delta and the verdict are taken from. B_preproc and the Kp_<step> family pin the algorithm to the paper's own RSF and are NOT plan conditions; they are named so that the aggregation, which reads the arm literally named B and every C_*/K_*, cannot pick them up.",
+ "conclusion_note": "The verdict sits within a point of two section 9 boundaries. B clears chance by 0.33 pp on the primary metric; on the three-year AUC its interval [0.4723, 0.7633] does contain chance, so Reversed would fire there. The Delta interval is 19.27 pp wide against a 20 pp Inconclusive limit, with zero inside. Both margins were measured, not chosen: the chance intervals for A and B are drawn 20000 times so the call does not rest on bootstrap noise, and the seed count was fixed at the plan's section 6 reduction of 5 by the requirement that A and B share seeds, before these intervals were read. An earlier draft read Reversed from a three-seed nested arm; the two extra repetitions moved B's lower bound from 0.4942 to 0.5033, across the chance level.",
+ "k_family_note": "K_<step> is B with that one step back on all the data, model choice nested throughout. Against B: batch -0.0250, gsva -0.0174, subtype -0.0135, zscore +0.0024, genes +0.0130, tuning +0.0604. Only the model choice buys anything. The A_vs_K_<step> intervals are large only because every K_<step> sits near B; read the K family against B, not against A.",
+ "conclusion_scope": "Not a verdict on the 0.976, which is a resubstitution value: condition A, the paper's own order of operations merely scored out of sample, is 0.6938, and the plan forbids treating P minus B as an effect. Not a verdict on the batch correction either: the five preprocessing paths are worth -0.0163 between them, and from the corrected corner three of them (batch, gsva, subtype) make the arm slightly worse than B. The gap lives in the sixth path, the model choice, which the paper never acknowledges."
 }

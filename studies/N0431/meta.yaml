@@ -1,0 +1,232 @@
+study_id: N0431
+doi: 10.1530/erc-10-0235
+pmcid: PMC3043379
+title: "Decreased progesterone receptor isoform expression in luteal phase fallopian tube epithelium and high-grade serous carcinoma."
+year: 2011
+journal: "Endocrine-related cancer"
+field: transcriptomics
+data:
+  accession: "GSE10971"
+  source: "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE10nnn/GSE10971/suppl/GSE10971_RAW.tar"
+  files: "37 HG-U133 Plus 2.0 CEL files, the series matrix and filelist.txt"
+  n_samples: 37
+  n_features: 54675
+  target: "non-malignant fallopian tube epithelium versus high-grade serous carcinoma, BRCA mutation status, and ovarian cycle stage"
+  download_ok: "yes"
+  download_bytes: 171918784
+  cohort_check: "exactly 37 CEL files; the GEO sample characteristics give 13 HGSC and 24 non-malignant FTE
+    (dataset A), 12 FTEn and 12 FTEb (dataset B) and 12 luteal and 12 follicular FTE (dataset C), matching
+    the paper's stated n of 37, 24 and 24"
+code:
+  url: null
+  note: "no code released; the classifier is pamr v1.44 at shrinkage threshold 0 and the normalisation is
+    GeneSpring GX's RMA, both reimplemented from their published descriptions and checked against
+    affy::rma()"
+leakage:
+  classes: [L2]
+  evidence_level: E1
+  quotes:
+    - section: "Materials and methods > Gene expression analysis"
+      text: "Expression data for each set of patients under consideration were normalised in GeneSpringGX independently using the RMA algorithm as well as to the median expression value of each gene across all samples."
+    - section: "Materials and methods > Gene expression analysis"
+      text: "In order to use all the probes under consideration in this prediction method, a fixed threshold of 0 for the shrinkage factor was used."
+    - section: "Materials and methods > Gene expression analysis"
+      text: "Model building and prediction was done using a leave-one-out cross-validation, with the number of cross validation folds equal to the smallest number of samples in one of the classes under consideration."
+    - section: "Materials and methods > Gene expression analysis"
+      text: "Classification accuracy of subsets of PR isoform-specific genes was assessed using the supervised, shrunken centroid class prediction method (prediction analysis of microarrays (PAM); Tibshirani et al. 2002) found in the pamr (v1.44) package of R (v2.10.0, R Foundation for Statistical Computing, Vienna, Austria)."
+  evidence_level_by_path:
+    rma: "E1: the sentence says the data were normalised per analysis set with RMA, and RMA's quantile
+      normalisation and median-polish summarisation are fitted across whatever arrays they are given"
+    centre: "E1: the same sentence says the normalisation is to the median expression value of each gene
+      across all samples"
+  paths:
+    rma: "L2: the quantile reference and the probe affinities come from every array of the analysis set,
+      including the one the leave-one-out then scores"
+    centre: "L2: the per-gene median is taken over every sample of the analysis set"
+  not_leakage:
+    - "the feature set is fixed in advance by an external publication (Jacobsen et al. 2005) and the
+      shrinkage threshold is pinned at 0, so nothing is selected and nothing is tuned"
+    - "the PAM fit itself is inside the fold in every condition"
+    - "per-array RMA background correction acts within one array"
+  unsupervised_only: "both fitted steps are label-free, which tests/test_N0431.py checks by refitting them
+    on flipped labels; this study therefore isolates unsupervised preprocessing with no supervised path
+    attached, which is why it is in the audit even though its delta turns out to be zero"
+pipeline:
+  preprocessing: "RMA over every array of the analysis set, then per-gene median centring over every sample
+    of that set"
+  feature_selection: "none; an external gene list at shrinkage threshold 0"
+  dimension_reduction: "none"
+  model: "PAM nearest shrunken centroids (pamr v1.44, offset.percent 50, threshold 0)"
+  cv: "leave-one-out, deterministic (plan section 6: one repetition)"
+primary:
+  task: "non-malignant fallopian tube epithelium versus high-grade serous carcinoma (the paper's dataset A)"
+  model: "PAM nearest shrunken centroids at threshold 0"
+  metric: "accuracy"
+  published_value: 0.973
+  published_claim: "Consistent with unsupervised clustering, PR-dependent genes were predictive of whether a particular sample was non-malignant FTE or HGSC (as indicated by a high sample prediction accuracy for each list using dataset A, total n =37 samples)."
+  published_value_note: "Table 1, PR-A list, dataset A: 24/24 (100%) non-malignant and 12/13 (92.3%) cancer,
+    i.e. 36 of 37 overall. The paper reports accuracy per class, not pooled; 0.973 is the arithmetic
+    consequence of its own two fractions and is not a number the paper prints."
+  claim_type: metric_value
+  cv_type: loocv
+  secondary_published_values:
+    dataset_B: "6/12 (50%) FTEn and 7/12 (58.3%) FTEb, i.e. 13 of 24 - the paper's own evidence for a
+      negative claim, that BRCA mutation status is not predictable from PR-dependent genes"
+    dataset_C: "9/12 (75%) luteal and 11/12 (91.7%) follicular, i.e. 20 of 24"
+    dataset_D: "3/4 (75%) FTEb(S) and 7/8 other luteal - not reconstructed, the FTEb(S) subgroup is defined
+      by position in the paper's own clustering and not by anything in the deposit (LABEL_MISSING)"
+  secondary_claims:
+    dataset_B_is_a_negative_claim:
+      claim_quote: "In contrast, none of the PR-dependent subsets (particularly probe sets corresponding to PR-A ligand-independent genes) were successful at predicting whether a particular non-malignant sample was obtained from a BRCA1/2 mutation carrier or control patient (as indicated by a low sample prediction accuracy for dataset B, total n =24 samples), indicating that the overall PR response is not altered due to BRCA mutation status."
+      note: "dataset B's published 13/24 is the paper's evidence for an *absence* of signal, so moving the
+        normalisation inside the fold can only support the claim further, never undermine it; the direction
+        of the correction's effect matters for what a paper can claim, not just its size"
+assumptions:
+  - "the paper's PR-A (94) and PR-B (118) probe-set lists are not served anywhere (PMC has no
+    supplementary-material element for this article, Europe PMC returns 404, and both bioscientifica hosts
+    return 403 to every automated request including the PDF Unpaywall lists; the cited source's list,
+    Jacobsen et al. 2005, is not retrievable either). The paper's own threshold-0 rule - 'use all the probes
+    under consideration' - is therefore applied to the whole array: all 54,675 probe sets. The substitution
+    is identical in every condition, so A - B is unaffected; the published per-class counts are not a
+    like-for-like target."
+  - "pamr's offset.percent default of 50 gives s0 = median(s), the per-gene pooled within-class standard
+    deviation's median; at threshold 0 the shrunken centroids are the class means"
+  - "class priors are the training-fold class frequencies, pamr's default"
+  - "true leave-one-out is run rather than the paper's own fold count (see deviation below)"
+  - "dataset D (FTEb(S) versus other luteal) is not reconstructed: the FTEb(S) subgroup is defined by where
+    samples fell in the paper's own clustering, not by anything in the deposit (LABEL_MISSING)"
+deviation:
+  folds: "the paper writes 'leave-one-out cross-validation, with the number of cross validation folds equal
+    to the smallest number of samples in one of the classes under consideration', which describes pamr.cv's
+    default nfold = min(table(y)) - 13 folds on dataset A, 12 on B and C - and is k-fold, not leave-one-out,
+    whatever the sentence calls it. This audit runs true leave-one-out, the finer and deterministic reading
+    of the same sentence. It is the conservative choice: smaller held-out sets give the leaking arm less to
+    gain, and it removes the need for repetitions over random fold draws."
+reproduction:
+  fidelity: F3
+  fidelity_note: "the authors' data (all 37 CEL files) and their own order of operations reimplemented from
+    the text; RMA checked against affy::rma(), PAM reimplemented from Tibshirani et al. 2002 and pamr's
+    defaults, with the feature-set substitution and the assumptions above"
+  cohort_check:
+    n_arrays: 37
+    dataset_A: {FTE: 24, HGSC: 13}
+    dataset_B: {FTEn: 12, FTEb: 12}
+    dataset_C: {Luteal: 12, Follicular: 12}
+    n_probesets: 54675
+  rma_fidelity:
+    mean_abs_diff_vs_affy: 0.00386
+    max_abs_diff_vs_affy: 0.1374
+    pearson: 0.999997
+    n_probesets_over_0p05: 72
+  a0_value: 1.0000
+  a0_note: "A0 is condition A on dataset A: leave-one-out is deterministic and so is PAM at threshold 0, so
+    there is no authors' split to reproduce and one repetition is the plan's floor"
+  verdict: reproduced
+  verdict_note: "1.0000 against the published 36/37 = 0.9730 is 2.7 pp (plan section 7: reproduced), on a
+    substituted feature set - all 54,675 probe sets instead of the paper's 94 - which is stated rather than
+    smoothed over. Dataset C also reproduces: 0.8750 against the published 20/24 = 0.8333, 4.2 pp. Dataset B
+    does not: 0.2917 against the published 13/24 = 0.5417, 25 pp. See datasets below for why that is the
+    expected direction rather than a failure."
+  metric: accuracy
+  n_folds: "37 (dataset A), 24 (datasets B and C)"
+  seeds: 1
+  datasets:
+    A:
+      label: "non-malignant FTE versus HGSC"
+      published: 0.9730
+      verdict: reproduced
+      conditions: {A: 1.0000, B: 1.0000, C_rma: 1.0000, C_centre: 1.0000, K_rma: 1.0000, K_centre: 1.0000}
+      delta_A_minus_B: [0.0000, 0.0000, 0.0000]
+      chance: {majority_class_accuracy: 0.6486, stratified_random_accuracy: 0.5452}
+      ci_A: [1.0000, 1.0000, 1.0000]
+    B:
+      label: "FTEn versus FTEb, i.e. BRCA mutation status"
+      published: 0.5417
+      verdict: not_reproduced
+      conditions: {A: 0.2917, B: 0.2917, C_rma: 0.2917, C_centre: 0.2917, K_rma: 0.2917, K_centre: 0.2917}
+      delta_A_minus_B: [0.0000, 0.0000, 0.0000]
+      chance: {majority_class_accuracy: 0.5000, stratified_random_accuracy: 0.5005}
+      ci_A: [0.2917, 0.1250, 0.4583]
+      note: "0.2917 is below chance - this classifier is worse than guessing - where the paper reports 0.5417,
+        also at chance. Both say the same thing: BRCA mutation status is not predictable from these genes,
+        which is the paper's own claim for this dataset. The 25 pp gap belongs to the substituted feature
+        set, whose effect is largest exactly where there is no signal to drown it. A correction can only
+        lower an accuracy or leave it, so a leak can never have manufactured this negative result, and the
+        audit supports the paper's claim here more strongly than the paper's own number does."
+    C:
+      label: "luteal versus follicular FTE"
+      published: 0.8333
+      verdict: reproduced
+      conditions: {A: 0.8750, B: 0.8750, C_rma: 0.8750, C_centre: 0.8750, K_rma: 0.8750, K_centre: 0.8750}
+      delta_A_minus_B: [0.0000, 0.0000, 0.0000]
+      chance: {majority_class_accuracy: 0.5000, stratified_random_accuracy: 0.5049}
+      ci_A: [0.8750, 0.7083, 1.0000]
+    D:
+      label: "FTEb(S) versus other luteal"
+      published: 0.8333
+      verdict: null
+      reason_code: LABEL_MISSING
+  deltas:
+    A_minus_B: {accuracy: [0.0000, 0.0000, 0.0000], balanced_accuracy: [0.0000, 0.0000, 0.0000],
+                auroc: [0.0000, 0.0000, 0.0000]}
+    A_minus_C_rma: {accuracy: [0.0000, 0.0000, 0.0000]}
+    A_minus_C_centre: {accuracy: [0.0000, 0.0000, 0.0000]}
+    K_rma_minus_B: {accuracy: [0.0000, 0.0000, 0.0000]}
+    K_centre_minus_B: {accuracy: [0.0000, 0.0000, 0.0000]}
+    ci: "point estimate then the 2.5th and 97.5th percentiles of a 2000-draw sample-level paired bootstrap;
+      the interval is degenerate because the two arms predict identically on every sample"
+    note: "identical on all three datasets, and not approximately: run.py's identical_predictions check
+      confirms A and B emit byte-identical predictions for every sample, as do A against C_centre and B
+      against K_centre"
+  interaction_accuracy: 0.0000
+  dominant_path: none
+  path_attribution: "neither path moves anything. One of the two cannot, by algebra: subtracting a per-gene
+    constant shifts every observation and every class centroid by the same amount and leaves the pooled
+    within-class standard deviations alone, so PAM's discriminant is unchanged whichever rows the medians
+    came from. tests/test_N0431.py checks that over three different fitting-row sets. The other, RMA, does
+    change the numbers the classifier sees - studies/N0431/fold_shift.json measures by how much - and still
+    changes no prediction, because quantile normalisation and median polish over 36 arrays give nearly what
+    they give over 37, and because PAM at threshold 0 over 54,675 probe sets decides on distances orders of
+    magnitude larger than that shift."
+  zero_delta_is_not_a_null_run: "a delta of exactly zero invites the question whether the conditions really
+    differed. Three things answer it: the fit scopes are checked directly against the rows each condition
+    allows (tests/test_N0431.py), the leave-one-out arms were run as six separate condition sets through the
+    same machinery that produces non-zero deltas elsewhere in this audit, and fold_shift.json quantifies the
+    expression shift the correction produces. The arms differed; the predictions did not."
+  conclusion: Maintained
+  conclusion_rule: "plan section 9 applied from the top, on the paper's primary task (dataset A). Not
+    assessable: no, the claim is recomputable. Inconclusive: no - A0 is reproduced (2.7 pp) and the Delta
+    95% interval has width 0 pp, far inside the 20 pp bar. Reversed: no - this is a predictability claim,
+    A's 95% lower bound is 1.0000 against a 0.6486 majority-class rate, and B's interval [1.0000, 1.0000]
+    does not contain chance. Attenuated: no - Delta is 0.0 pp and B keeps all of A's margin. Maintained."
+  conclusion_note: "Maintained here is a real result and not a shrug. This is the audit's cleanest
+    unsupervised-only case: two label-free preprocessing steps, nothing selected, nothing tuned, a fixed
+    external feature space, and a classifier already refitted honestly inside each fold. Refitting the
+    normalisation inside the fold changes not one prediction out of 85 across three datasets. Papers whose
+    only leak is an all-sample normalisation of this kind are not thereby wrong - and that conclusion is
+    worth having precisely because it was measured rather than assumed. It does not generalise to
+    normalisations that use the labels, to screens, or to tuning: in this slice alone, N0419's all-sample
+    J5 screen is worth 16.7 pp on its own and N0350's model selection 3.3 pp."
+  not_done:
+    - "the paper's own PR-A, PR-A LD, PR-A LI and PR-B gene lists: Supplementary Tables 2 and 3 are not
+      served by any route (RAW_MISSING for the lists; the expression data themselves are complete)"
+    - "dataset D (LABEL_MISSING)"
+    - "the paper's own fold count, pamr.cv's nfold = min(table(y)); true leave-one-out is run instead and
+      the deviation is recorded above"
+    - "no baseline D: the GEO characteristics carry BRCA status and cycle stage, which are the labels of
+      datasets B and C rather than covariates for a baseline; the chance rates stand in its place"
+  paths:
+    - studies/N0431/prepare.R
+    - studies/N0431/prepare.py
+    - studies/N0431/pipeline.py
+    - studies/N0431/run.py
+    - studies/N0431/fold_shift.py
+    - studies/N0431/fold_shift.json
+    - studies/N0431/results.json
+    - studies/N0431/notes.md
+    - studies/N0431/downloads.tsv
+    - tests/test_N0431.py
+    - results/reproduction/N0431_metrics.tsv
+    - results/predictions/N0431_A.tsv.gz
+    - results/predictions/N0431_B.tsv.gz
+    - results/predictions/N0431_C.tsv.gz

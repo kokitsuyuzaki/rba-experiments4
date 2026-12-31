@@ -413,3 +413,113 @@ and falls to last under B at 0.7116, beaten by all eigengenes at 0.8569 — but 
 wide and straddles zero on 71 libraries, and **Inconclusive is applied before Reversed**, so inconclusive is
 what is recorded for it and for the oocyte arm. Neither reading is suppressed; neither is promoted to a
 verdict the plan's clauses do not give.
+
+## Batch of 2026-12-31: N0464, N0453, N0516, N0513
+
+**N0464 (10.3390/genes17070830).** The third paper in the audit whose ComBat design matrix contains the
+outcome, and the one that was commissioned to separate the design from the scope. Two conditions were added
+beyond the plan's scheme for that purpose: `E_all_unsup` (condition A with the labels removed from ComBat's
+design, the fit still over all 168 samples) and `E_K_unsup` (condition B with only ComBat moved to all samples,
+design `~1`). They are not C or K conditions, because what they move is not a step's *scope* but its *content*,
+which the plan's `leaky` mechanism cannot express; the condition table in `studies/N0464/run.py` is therefore
+written out by hand. The result repeats N0061's: with everything else in-fold, labels in the design 0.9579 >
+in-fold 0.9473 > all-sample design `~1` 0.9445, so the unsupervised all-sample fit is **worse** than the
+in-fold fit and the design carries the whole effect.
+1. **The probe-to-symbol rule is not stated and was fixed by the paper's own gene count.** A probe annotated
+   with several symbols is expanded to each of them, giving 17,574 shared symbols against the paper's 17,573;
+   dropping such probes gives 16,433 and keeping only the first 16,911. Chosen before any condition was run.
+2. The hub-gene rule is the top seven by `MeanDecreaseGini`; the paper's is the top eight followed by dropping
+   SNORD116-4 for absence from the validation platforms. The two differ by one gene, held identical in every
+   condition. The reconstruction recovers five of the paper's seven hub genes and independently ranks
+   SNORD116-4 in, which is corroboration of the ranking rather than of the final list. Condition A0 fixes the
+   paper's own seven named genes.
+3. **The triage's L6 is withdrawn.** The seven genes are fixed by the Gini rank and by platform coverage, the
+   classifier is `glm` with no tuned parameter, and no sentence chooses anything by the reported AUC.
+4. ComBat and limma were validated against the authors' own package versions rather than reimplemented blind:
+   agreement with `sva::ComBat` 3.58.0 to 1.95e-14, and identical DEG counts to `limma` 3.66.0.
+
+**N0453 (10.1155/2019/7294582).** A new leak shape for this audit, and the amendment is the distinction
+itself. **The leaking step is the evaluation protocol**: K-means is fitted on every sample, the samples far
+from their centroid become the training set and, in the paper's words, "The remaining samples are used as the
+testing subset". Moving the step inside a fold cannot correct the published number, because the published
+number is not a cross-validated score. This is recorded as a **substitutive** rather than additive leak, and
+the study reports two things that must not be conflated: A0 on the paper's own constructed split, never
+differenced against B; and a genuine same-sample A/B/D triple under stratified 10-fold cross-validation in
+which only the border rule's fit scope changes. The size of the substitutive part is reported as the
+composition of the split, not as a delta.
+1. **METHOD_UNDERSPECIFIED, two internal contradictions.** The prose keeps the samples *far* from the centroid
+   and Step 6 of Algorithm 1 writes the inequality the other way; the prose says "the cluster average distance"
+   while Equation (2) divides by N. Four readings were enumerated at six values of eta before any condition was
+   run. The prose's reading is used, and the evidence that it is right is Bcwo, where it reproduces the
+   published accuracy, MCC, sensitivity and specificity to three decimals (0.9747 / 0.9361 / 0.9909 / 0.9691
+   against 0.975 / 0.936 / 0.991 / 0.969). Wbcd's published row is internally consistent and implies a
+   55-sample test set with 16 positives; this reading gives 65 with 12, and the gap is left open rather than
+   closed by searching eta.
+2. `rba4.core`'s leaky-resampler path asserts that the first n returned rows are the input rows, which only an
+   *over*-sampler satisfies, so a leaky K-means *under*-sampler cannot go through it. The A/B/D triple is
+   hand-rolled in `studies/N0453/run.py`; `oof` is used only for the SMOTE comparator pair.
+3. `A0_refit` carries a caveat: re-estimating the border rule inside the paper's own training set applies the
+   same rule a second time (Bcwo 249 training rows to 91), which measures the rule compounding, not a
+   correction.
+4. eta is set per dataset with no stated criterion and the Conclusion says its effects remain to be explored.
+   Recorded as a selection concern under METHOD_UNDERSPECIFIED, **not** as an established L6, because no
+   sentence says it was chosen on the reported score.
+
+**N0516 (10.1038/s41598-024-65161-7).** The triage's L5 and L2 are **withdrawn**, and the withdrawal is the
+finding. The paper's text and Figure 5 legend say the dataset is rebalanced by SMOTE and then split; the
+released `celltype_classification.py` splits first, treats outliers on the training rows with the test-set
+line commented out, fits the scaler on the training rows, and oversamples afterwards. Section 7 requires the
+version matching the published result to be identified, and the paper's own arithmetic identifies it - the same
+Results paragraph says the test set is "216 cells (real data)", which the text's order cannot produce, and
+216 = 162 beta + 54 alpha is exactly a stratified 25% of the cleaned 647/214, with 970 = 485 + 485 after SMOTE,
+matching the authors' deposited `Y_train.csv` and `Y_test.csv` row for row. The deposit settles it a second
+time value by value: `released_X_train.csv` lies exactly in [0, 1] while `released_X_test.csv` runs to
+[-1.5000, 5.1957], which only a scaler fitted on the training rows produces, and this audit's reconstruction
+matches both to 1.8e-15 and 4.4e-16 in the authors' own row order.
+1. **What is established at E1 instead is L6**, on the authors' own `test_OptimalNumberOfFeatures.xlsx`: five
+   feature cutoffs, five scores on the same 216 test cells (0.83, 0.85, 0.86, 0.85, 0.81), and the largest of
+   them is the published 0.86.
+2. **The published "area under a ROC curve" is balanced accuracy.** The released `performance_scores()`
+   computes `roc_auc_score(y, Y_predict)` from hard class predictions, which for two classes is identically
+   (sensitivity + specificity) / 2. The primary metric for this paper is therefore recorded as
+   `balanced_accuracy` against the published 0.86, with the genuine probability-based AUROC (about 0.94)
+   carried beside it. The same pattern was found in N0453, whose "AUC" of 0.969 is likewise (0.9375 + 1) / 2.
+3. **F3, for one assumption.** The published feature-count curve comes from the Optuna-optimised XGBoost whose
+   parameters are in an undeposited `.pkl`, while the released main pipeline uses library defaults, so neither
+   is available as "the paper's setting". One fixed setting is used in every condition. With the defaults the
+   five cutoffs score 0.812/0.812/0.840/0.840/0.793 and with the setting used here 0.858/0.855/0.846/0.821/
+   0.812, against the published 0.83/0.85/0.86/0.85/0.81 - every value within a few points, neither putting the
+   maximum at 116. That the peak is not reproduced is stated rather than smoothed over, and nothing in the L6
+   finding depends on it.
+4. The released `DataTransform` loops over `x.iloc[:, 5:]`, so five real features (glucose, age, BMI,
+   insulin_SI, g_barycenter) get no outlier handling at all. Reproducing that is what makes the match to the
+   deposited matrices exact - with the loop starting at column 0 the disagreement is 0.51 on a 0-1 scale - so
+   it is kept, identically in every condition, and pinned by a test.
+5. Three inner folds rather than five for the feature-count selection, and the outlier step fitted with
+   `novelty=True` in every corrected condition because the released `fit_predict` form has no out-of-sample
+   version. Condition A0 keeps the released form, including that the commented-out line leaves the test rows
+   with no outlier handling at all.
+6. **Two grouping defects are reported beside the result and not inside A - B.** Each islet was imaged twice,
+   at 2.2 mM and again at 16.7 mM glucose, so the 1932 rows are 966 cells twice over; the pairs are
+   recoverable from the deposited numbering and the recovery is verified (`cell_area` across the pair
+   r = 0.981 against r = -0.036 shuffled), leaving 431 physical cells behind the 861 cleaned rows, 430 of them
+   present twice and split at the row level. Separately the 861 cells come from 7 islets of 3 donors, also
+   split without regard to either. Neither is a preprocessing step, so neither is something the correction
+   could repair; both are measured.
+
+**N0513 (10.1016/j.xcrm.2026.102919).** Not run. **LABEL_MISSING**, with CODE_MISSING and RAW_MISSING
+secondary. The reported 0.951 is a cross-validated AUC for identifying cluster 1 of MEFISTO Factor 4, and that
+cluster assignment is read by the released script from `ibis_common_mefisto_2025_slow_with_clusters.rds`, a
+trained model object the Zenodo record does not contain; neither deposited clinical table has any column naming
+a cluster, factor, endotype or risk class. Refitting MEFISTO would give a different Factor 4 and therefore a
+different target, so A and B could not be scored against the same labels - **the quantity being predicted is
+itself an output of the steps under test**, the same structure as `studies/S001`. Section 9's projection
+question is answered rather than waved at: for a MOFA-family model the out-of-sample map is least squares onto
+the fixed weights, and `studies/N0513/pipeline.py` verifies it returns the fitting rows' own scores to 0.0 on
+the deposited cytometry matrix - it exists, the paper simply does not use it ("The external validation cohort
+underwent MEFISTO modeling to obtain denoised multi-omic data"), and it cannot be applied here because no
+weight matrix is deposited. One finding needs no data at all: the released cross-validation holds the tree
+structure fixed, taking `fft$trees$best$train` - chosen on all the training data - and refitting only a leaf
+scorer inside each fold, so the cues, directions and thresholds had already seen every fold. The brief for this
+study described N0513 as a pan-cancer BIDIFAC+ paper; the triage row, the implementation queue and the deposit
+all agree it is this one, and the accession was followed.

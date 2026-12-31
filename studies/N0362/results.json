@@ -1,0 +1,147 @@
+{
+ "published": {
+  "pearson_gdsc": 0.88,
+  "r2_gdsc": 0.77,
+  "pearson_ctrpv2": 0.84,
+  "r2_ctrpv2": 0.7,
+  "pearson_kinker_scrna": 0.85,
+  "r2_kinker_scrna": 0.73,
+  "cadrres_sc_gdsc_pearson": 0.88,
+  "cadrres_sc_ctrpv2_pearson": 0.83,
+  "n_cell_lines": 550,
+  "n_drugs": 173,
+  "n_pairs": 80056,
+  "n_train_pairs": 72262,
+  "n_test_pairs": 7794
+ },
+ "n_pairs": 80056,
+ "n_cell_lines": 550,
+ "n_drugs": 173,
+ "n_pathways": 1327,
+ "seeds": [
+  0,
+  1
+ ],
+ "n_architectures": 5,
+ "split_sizes": {
+  "0": {
+   "train_cells": 495,
+   "test_cells": 55,
+   "train_pairs": 72095,
+   "test_pairs": 7961
+  },
+  "1": {
+   "train_cells": 495,
+   "test_cells": 55,
+   "train_pairs": 72179,
+   "test_pairs": 7877
+  },
+  "2": {
+   "train_cells": 495,
+   "test_cells": 55,
+   "train_pairs": 71783,
+   "test_pairs": 8273
+  },
+  "3": {
+   "train_cells": 495,
+   "test_cells": 55,
+   "train_pairs": 72156,
+   "test_pairs": 7900
+  },
+  "4": {
+   "train_cells": 495,
+   "test_cells": 55,
+   "train_pairs": 71875,
+   "test_pairs": 8181
+  }
+ },
+ "gsva_feature_drift": {
+  "0": {
+   "overall_r": 0.9996350222784758,
+   "median_abs_diff": 0.0042867958545684814,
+   "median_abs_diff_test_cells": 0.004207633435726166,
+   "median_abs_diff_train_cells": 0.004296392202377319
+  },
+  "1": {
+   "overall_r": 0.999598606375387,
+   "median_abs_diff": 0.004500299692153931,
+   "median_abs_diff_test_cells": 0.004478961229324341,
+   "median_abs_diff_train_cells": 0.004503369331359863
+  },
+  "2": {
+   "overall_r": 0.9996379036305856,
+   "median_abs_diff": 0.004484768956899643,
+   "median_abs_diff_test_cells": 0.004511639475822449,
+   "median_abs_diff_train_cells": 0.004481501877307892
+  },
+  "3": {
+   "overall_r": 0.9995245399536973,
+   "median_abs_diff": 0.005121678113937378,
+   "median_abs_diff_test_cells": 0.004980713129043579,
+   "median_abs_diff_train_cells": 0.005137354135513306
+  },
+  "4": {
+   "overall_r": 0.9995522624505415,
+   "median_abs_diff": 0.004759043455123901,
+   "median_abs_diff_test_cells": 0.004731260240077972,
+   "median_abs_diff_train_cells": 0.004762125201523304
+  }
+ },
+ "metrics_by_condition": {},
+ "per_architecture_pearson": {},
+ "per_drug_pearson": {},
+ "dnn_repetitions_complete": [],
+ "delta_A_minus_B_pearson": null,
+ "delta_A_minus_B_r2": null,
+ "ci_pearson": {},
+ "ridge": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "metrics_by_condition": {
+   "A": {
+    "mae": 1.5665441207889381,
+    "medae": 1.2877757654998778,
+    "pearson": 0.712571846199957,
+    "r2": 0.4892884982158071,
+    "rmse": 1.994900605794486,
+    "spearman": 0.6562420592297362
+   },
+   "B": {
+    "mae": 1.5499889883414875,
+    "medae": 1.275766906713104,
+    "pearson": 0.7164246169355741,
+    "r2": 0.4967039203008182,
+    "rmse": 1.9807337041006783,
+    "spearman": 0.6619813775832616
+   },
+   "D": {
+    "mae": 1.181431870346709,
+    "medae": 0.9302909184824323,
+    "pearson": 0.8303501424779143,
+    "r2": 0.6880691527470788,
+    "rmse": 1.5590636138399137,
+    "spearman": 0.7812656338020214
+   }
+  },
+  "delta_A_minus_B_pearson": -0.0038527707356171836,
+  "ci_pearson": {
+   "A_minus_B": [
+    -0.003852770735617228,
+    -0.02641762955565069,
+    0.021548449097591266
+   ],
+   "A_minus_D": [
+    -0.1177782962779574,
+    -0.16620550895563954,
+    -0.06431726504190685
+   ]
+  }
+ },
+ "interaction": "not applicable: one fitted step differs between A and B, so C_gsva == B and K_gsva == A",
+ "seconds": 21.793168544769287
+}

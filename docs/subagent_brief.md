@@ -63,3 +63,20 @@ number it keeps inside each fold if you measure that too. The aggregation reads 
 key like `n_genes` usually holds the size of the input matrix and reading it as a selection count would put a
 wrong number on Figure 4. A study that records neither is counted as not reporting it, and the figure panel
 says so rather than guessing.
+
+## Two defects found in finished studies, which you must not repeat
+
+**The arm named `B` is the one the audit reports.** `scripts/statistics/aggregate.py` reads the conditions
+named exactly `A` and `B` and reports their difference as the correction effect, and your verdict is checked
+against that difference. One study was found with a preprocessing-only arm named `B` while the plan's fully
+corrected arm was named `B_nested`; the table would have carried a 2.7-point difference beside a verdict
+derived from 8.4 points, and re-running it cost hours. If you run more than one corrected arm, the plan's
+B — every step that learns from data fitted inside the training part of each outer fold, with nothing left
+outside — wears the name `B`, and each extra arm is named and explained in `meta.yaml`, `notes.md` or the
+script that builds it. `tests/test_arms.py` refuses an arm that is explained nowhere.
+
+**`primary.metric` is a key, not a description.** It must be the exact string the metrics file uses
+(`auroc`, `balanced_accuracy`, `cindex`, …), not `AUC`, not the paper's own name for the quantity, and not a
+sentence describing it. Four studies in a row failed `tests/test_studies.py` on this. Where the paper calls
+the quantity something else, put its own words in `metric_note` beside the key — `studies/N0089` and
+`studies/N0350` show the pattern — so that both the paper's name and the audit's key are on the record.

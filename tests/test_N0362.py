@@ -97,7 +97,10 @@ def test_network_input_width_matches_the_papers_1429_and_the_first_two_layers_ar
     assert m[2].in_features == 1429 and m[2].out_features == 512
     assert m[-1].out_features == 1
     for a in ARCHS:
-        assert 2 <= len(a["units"]) + 2 <= 6, a            # "the number of layers varied between 2 and 6"
+        # "the number of layers varied between 2 and 6" counts the searched layers: the released weights
+        # have 2, 5, 2, 3 and 4 of them on top of the two fixed ones (1429 and 512), so the range is over
+        # what Hyperband searched, not over the depth of the whole network.
+        assert 2 <= len(a["units"]) <= 6, a
         assert all(128 <= u <= 256 and u % 4 == 0 for u in a["units"]), a
         assert a["dropout"] in (0.1, 0.2, 0.3, 0.4, 0.5) and a["lr"] in (1e-3, 1e-4, 1e-5)
     assert EPOCHS == 50 and len(ARCHS) == 5

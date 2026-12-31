@@ -1,0 +1,181 @@
+study_id: N0453
+doi: 10.1155/2019/7294582
+pmid: "31737241"
+pmcid: PMC6817921
+title: "Prediction of Breast Cancer from Imbalance Respect Using Cluster-Based Undersampling Method."
+year: 2019
+journal: "Journal of Healthcare Engineering"
+field: clinical
+data:
+  accession: "UCI Breast Cancer Wisconsin (Diagnostic) [Wbcd]; UCI Breast Cancer Wisconsin (Original) [Bcwo]"
+  source: "https://archive.ics.uci.edu/static/public/17/breast+cancer+wisconsin+diagnostic.zip"
+  files: "wdbc.data (569 x 30 with M/B diagnosis) and breast-cancer-wisconsin.data (699 x 9 with 16 '?' rows, leaving 683)"
+  n_samples: 1252
+  n_features: 39
+  target: "malignant versus benign"
+  download_ok: "yes"
+  download_bytes: 137825
+code:
+  url: ""
+  note: >-
+    no code is released. The paper names the R packages it used - "C50", "e1071" and "kernlab" - and this
+    audit's classifier is C50::C5.0 with the paper's own 10 boosting trials, so the classifier is the authors'
+    and only the selection rule had to be reimplemented from the text.
+leakage:
+  classes: [L5]
+  evidence_level: E1
+  quotes:
+    - section: "2.1. Clustering-Based Undersampling"
+      text: "Finally, the sample whose distance to the central point is greater than the cluster average distance is merged, resulting in a modified balanced data set. The remaining samples are used as the testing subset."
+    - section: "2.1. Clustering-Based Undersampling"
+      text: "The clustering-based undersampling method is employed to select the border samples in the majority and minority classes."
+    - section: "2.1. Clustering-Based Undersampling, Algorithm 1"
+      text: "Step 6: create the final training data set \u3008 X \u2032\u3009, by appending the point x i to X \u2032 if J ( c k )\u227a \u03b7d avg ."
+    - section: "2.1. Clustering-Based Undersampling"
+      text: "It should be pointed out that if the obtained subset is an imbalance dataset after performing instance selection algorithm, we should change the selection condition that the samples whose distance to the cluster central points are greater than half of the average distance of the clusters are selected and added to the training space."
+    - section: "2.1. Clustering-Based Undersampling"
+      text: "The number of clusters was set to two for binary-class datasets."
+    - section: "3. Experimental Results and Analysis"
+      text: "The value of \u03b7 is set to 0.25 and 1 in Wbcd and Bcwo datasets."
+    - section: "3. Experimental Results and Analysis"
+      text: "As for boosted C5.0, we use 10 trails for boosting."
+    - section: "3. Experimental Results and Analysis"
+      text: "Note that in the SMOTE-Boosted C5.0, we first generate data by SMOTE and then classify the samples by boosted C5.0 algorithms based on the 10 fold-cross validation sample selection method."
+    - section: "4. Discussion"
+      text: "A comparison between using K-Boosted C5.0 and SMOTE-Boosted C5.0 over small-scale datasets shows that the proposed clustering-based undersampling method is better than SMOTE."
+    - section: "5. Conclusion and Future Work"
+      text: "In future, we would like to explore what are the effects of \u03b7 , the parameter that can lead to improving the performance, in order to realize the importance of the number of instances in the training set that should be in consideration."
+  paths:
+    L5: >-
+      The undersampling is not applied to a training set: it **creates** the training set, and the evaluation
+      set is its complement. K-means is fitted on all 569 (or 683) samples, each sample's distance to its
+      centroid is compared with the clusters' average distance, the far samples become the training set and,
+      in the paper's own words, "The remaining samples are used as the testing subset". So every test sample
+      was placed in the test set by a procedure fitted on itself and on every sample it is scored against.
+  substitutive_not_additive: >-
+    This is the finding that distinguishes N0453 from the rest of the audit. The usual leak is additive: a
+    preprocessing step sees the test rows, and moving it inside the split repairs it while the evaluation
+    stays put. Here the leaking step IS the evaluation protocol. Moving the selection inside a fold does not
+    correct the reported number, because the reported number is not a cross-validated score at all - there is
+    no resampling, no repetition and no held-out set that was held out before the selection ran. Accordingly
+    this study reports two things that must not be confused. (a) A0 and A0_refit, on the paper's own
+    constructed split, which reproduce the published figures and are NEVER differenced against B. (b) A, B and
+    D, a genuine same-sample pair under stratified 10-fold cross-validation in which the border rule is fitted
+    on all samples (A) or inside the training part of each fold (B) and everything else is identical. The
+    A-minus-B of (b) measures the only additive part of the leak - the scope of the rule's fit - and it is
+    small by construction, because what the rule does in (b) is reduce the training set rather than choose the
+    test set. The size of the substitutive part is not expressible as a delta, and is reported as the
+    composition of the split instead.
+  what_the_split_actually_is: >-
+    Measured on the deposited data with the paper's own eta. Wbcd, eta = 0.25, one average per cluster: 504
+    training samples of which 200 cancer, and a test set of 65 samples of which only 12 cancer - the method
+    sold as a cure for class imbalance hands the evaluation an 18% positive rate from a 37% dataset. Bcwo,
+    eta = 1.0: 248-249 training samples, genuinely balanced at 129 cancer to 119 benign, and a test set of
+    434-435 samples with 110 cancer. The Wbcd partition was identical across seeds 0, 1 and 2, so the
+    published figure is not an average over anything.
+  method_underspecified: >-
+    Two internal contradictions, both recorded rather than resolved in the paper's favour. (1) The prose says
+    the sample "whose distance to the central point is greater than the cluster average distance is merged",
+    which is also what the stated purpose requires - border samples are the informative ones - but Step 6 of
+    Algorithm 1 writes the inequality the other way, appending x_i if J(c_k) < eta*d_avg, which would keep the
+    interior. (2) The prose says "the cluster average distance", one value per cluster, while Equation (2)
+    divides a double sum over all clusters by N, one value overall. Four readings were enumerated and scored
+    at six values of eta before any condition was run; none reproduces the published Wbcd confusion table
+    exactly, and the reading used here is the prose's (border samples train, one average per cluster) because
+    it is the one the paper's own argument requires. On Bcwo that reading reproduces the published accuracy,
+    MCC, sensitivity and specificity to three decimals, which is the evidence that it is the right one.
+  not_leakage:
+    - >-
+      the K-means fit itself uses no labels; the leak is in what is done with its output, not in supervision
+      of the clustering. The tests in tests/test_N0453.py check that relabelling leaves the partition
+      unchanged.
+    - >-
+      eta is set per dataset - 0.25 and 1 here, and ten further values for the ten other datasets - with no
+      stated selection criterion, and the Conclusion says its effects remain to be explored. A free parameter
+      per dataset chosen by an unstated rule is a selection concern, but no sentence says it was chosen on the
+      reported score, so it is recorded as METHOD_UNDERSPECIFIED and not as an established L6.
+    - >-
+      the comparator the paper runs itself, SMOTE-Boosted C5.0, oversamples before its 10-fold
+      cross-validation by the authors' own description, which is an ordinary additive L5; it is run here as a
+      separate same-sample pair (A_smote, B_smote) because whether the paper's ranking claim survives depends
+      on it.
+pipeline:
+  preprocessing: "none beyond dropping the 16 incomplete Bcwo rows"
+  feature_selection: "none; all 30 (Wbcd) or 9 (Bcwo) features are used"
+  dimension_reduction: "none"
+  model: "boosted C5.0 with 10 trials (R package C50)"
+  cv: >-
+    none for the proposed method: the training set is the clustering's border samples and the test set is the
+    remainder, evaluated once. The SMOTE comparator uses 10-fold cross-validation.
+primary:
+  task: "malignant versus benign breast cancer"
+  model: "K-Boosted C5.0"
+  metric: "mcc"
+  published_value: 0.956
+  published_claim: "The extensive experimental results show that our proposed hybrid method outperforms most of the competitive algorithms in terms of Matthews' correlation coefficient (MCC) and accuracy indices."
+  claim_type: ranking
+  note: >-
+    the abstract names MCC first and no number, so the primary value is Table 3's Wbcd MCC of 0.956
+    (accuracy 0.982, sensitivity 0.9375, specificity 1, G-mean 0.9682, "AUC" 0.969); Bcwo's is 0.936
+    (accuracy 0.975). The published comparators on Wbcd are SMOTEBoost 0.924 and RUSBoost 0.886. The paper's
+    "AUC" of 0.969 is (sensitivity + specificity) / 2 computed from hard predictions, not an area under any
+    curve, which is why MCC rather than AUC is the figure this audit tracks.
+reproduction:
+  fidelity: F2
+  cohort:
+    identified: 1252
+    published: 1252
+    detail: >-
+      Wbcd 569 samples (212 malignant, 357 benign) with 30 features, Bcwo 683 of 699 after the 16 rows with a
+      missing nucleoli value are dropped (239 malignant, 444 benign) with 9 features. Both match the paper's
+      Table 1.
+  checks:
+    bcwo_is_an_exact_reproduction: >-
+      on the paper's own split at eta = 1.0, boosted C5.0 with 10 trials gives accuracy 0.9747, MCC 0.9361,
+      sensitivity 0.9909 and specificity 0.9691 against the published 0.975, 0.936, 0.991 and 0.969 - all four
+      figures to three decimals. That is what identifies the reading of the rule.
+    wbcd_confusion_table: >-
+      the published Wbcd row is reproduced arithmetically by TP = 15, FN = 1, TN = 39, FP = 0, which gives
+      accuracy 0.9818, MCC 0.9560, G-mean 0.9682 and "AUC" 0.96875 - every figure in the row - and implies a
+      55-cell test set with 16 positives. The reading used here gives 65 test samples with 12 positives at the
+      same eta, so the exact partition behind the Wbcd row is not recovered; the Bcwo row is.
+  primary_dataset: wbcd
+  condition_a0: 0.8978
+  verdict: partial
+  delta_a_minus_b: 0.0000
+  delta_metric: mcc
+  conclusion: maintained
+  conclusion_rule: >-
+    docs/analysis_plan.md section 9, applied from the top, on the primary (Wbcd) arm. **Not assessable: no** -
+    the claim is recomputable and was recomputed. **Inconclusive: no** - A0 is partial (MCC 0.8978 against the
+    published 0.956, a gap of 5.8 points, inside the plan's 10-point band) and not not_reproduced, and the
+    clause's other limb needs an interval both wider than 20 points and containing 0, which this one is not.
+    **Reversed: no, and this is where the rule and the reading part company.** The clause asks whether the
+    proposed method is best under A and overtaken by a comparator under B. It is not best under A: the paper's
+    own comparator, SMOTE-Boosted C5.0, beats it under A on both datasets (0.9227 against 0.9048 on Wbcd,
+    0.9352 against 0.9262 on Bcwo) and still beats it under B on Wbcd (0.9141 against 0.9048), and on Wbcd
+    plain boosted C5.0 with no resampling beats it too (0.9201). So the paper's comparative claim - "the
+    proposed clustering-based undersampling method is better than SMOTE" - does not hold at all, but it fails
+    *under A*, which makes it a reproduction result and not something the correction did. The clause as written
+    does not fire, and per requirement 7 the rule is applied rather than stretched. **Attenuated: no** - Delta
+    is 0.0000 on Wbcd and -0.0038 on Bcwo, both far below the plan's 5 points, and there is no advantage over a
+    named rival whose margin could halve because the advantage is negative to begin with. **Maintained**, by
+    the final clause. Recorded plainly: Maintained here means "the correction changed nothing", and the reason
+    it changed nothing is that this paper's leak is substitutive - the clustering IS the evaluation split, so
+    there is nothing additive for A - B to remove. That is the finding, and it is not the same as the paper's
+    claim surviving.
+  second_arm_bcwo:
+    condition_a0: 0.9361
+    verdict: reproduced
+    delta_a_minus_b: -0.0038
+    conclusion: maintained
+    conclusion_rule: >-
+      the same clause order gives the same answer, with Not assessable and Inconclusive failing more clearly
+      still: A0 reproduces the published MCC of 0.936 to four decimals. Reversed does not fire - the proposed
+      method is not best under A (SMOTE-Boosted C5.0 is, 0.9352 against 0.9262) - and Attenuated does not fire
+      on a Delta of -0.38 points. Maintained, by the final clause.
+  note: >-
+    Nothing was tuned towards a published value. The reading of the selection rule was fixed from the paper's
+    prose before any condition was run and is corroborated, not chosen, by the Bcwo reproduction. The
+    substitutive part of the leak is reported as the composition of the split and as the interior-versus-border
+    diagnostic, never as a delta.

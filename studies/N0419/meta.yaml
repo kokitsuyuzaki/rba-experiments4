@@ -1,0 +1,240 @@
+study_id: N0419
+doi: 10.1016/j.placenta.2008.09.015
+pmcid: PMC2667803
+title: "Altered global gene expression in first trimester placentas of women destined to develop preeclampsia."
+year: 2009
+journal: "Placenta"
+field: transcriptomics
+data:
+  accession: "GSE12767"
+  source: "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE12nnn/GSE12767/suppl/GSE12767_RAW.tar"
+  files: "12 HG-U133 Plus 2.0 CEL files (GSM320282-GSM320293) and the series matrix"
+  n_samples: 12
+  n_features: 54675
+  target: "later preeclampsia from first-trimester chorionic villus sampling tissue"
+  download_ok: "yes"
+  download_bytes: 58460886
+  cohort_check: "the series matrix titles the twelve arrays Case 1-4 and Control 1-8, matching the paper's
+    4 preeclampsia and 8 control; the audited input is the probe-level background-corrected PM intensities,
+    604,258 probes over 54,675 probe sets, which is the matrix that exists before the first audited step"
+code:
+  url: null
+  note: "no code released; caGEDA is a web application and BRB-ArrayTools a spreadsheet add-in, so the
+    reimplementation is from the papers' and the tools' published descriptions"
+leakage:
+  classes: [L1, L2, L6]
+  evidence_level: E1
+  quotes:
+    - section: "Results > Microarray results"
+      text: "Robust Multi-array Average (RMA) normalization in RMA-BRB-Array Tools resulted in a coefficient of variation of 0.001."
+    - section: "Materials and methods > Microarray data collection > Prediction Modeling"
+      text: "The models with lowest achieved classification error (ACE) found at the highest threshold (smallest number of genes) were preferred."
+    - section: "Materials and methods > Microarray data collection > Prediction Modeling"
+      text: "Naïve Bayes prediction models were evaluated using leave-one-out cross-validation (LOOCV) in caGEDA with the J5 test used for feature selection (detailed in Supplement)."
+    - section: "Materials and methods > Microarray data collection > Finding Differentially Expressed Genes"
+      text: "The genes found to be differentially expressed with the most efficient test, whether #147 was included or excluded, were considered further."
+    - section: "Materials and methods > Microarray data collection > Prediction Modeling"
+      text: "Given the small data set size, and the possibility of optimism in estimates of the classifier prediction model's performance with LOOCV with small data sets, the prediction modeling was conducted primarily to further inform on feature selection"
+  evidence_level_by_path:
+    rma: "E1: the Results name RMA explicitly, and RMA is by construction fitted across the arrays it is
+      given - the quantile reference is their average sorted intensity and the probe affinities are the
+      median-polish row effects over them"
+    tuning: "E1: the threshold is chosen by the lowest achieved classification error of the leave-one-out
+      loop that is then reported, which the Methods state as a preference rule"
+    j5: "E2: the Methods say the J5 test was used for feature selection inside caGEDA but never say whether
+      the screen was re-run per leave-one-out fold, and the supplement that would settle it is not served;
+      the all-sample reading is taken because the surrounding text builds the models on the same J5 scores
+      that Table 2's 36 genes of interest come from"
+  paths:
+    rma: "L2: quantile normalisation and median-polish summarisation fitted on all twelve arrays at once, so
+      every held-out array has contributed to the scale on which it is scored"
+    j5: "L1: the J5 differential-expression screen computed from all twelve samples and their labels"
+    tuning: "L6: the J5 threshold, and hence the gene count, read off the same leave-one-out error curve
+      that reports the accuracy, with ties broken towards the highest threshold as the paper prefers"
+  not_leakage:
+    - "per-array RMA background correction acts within one array and is held fixed in every condition"
+    - "the Gaussian naive Bayes fit itself is inside the fold in every condition"
+  noted_not_audited:
+    - "the paper's quality-assurance decision about sample #147 precedes everything and is identical in
+      every condition here; which array it is cannot be determined from the deposit"
+pipeline:
+  preprocessing: "RMA (per-array background correction, cross-array quantile normalisation, median-polish
+    summarisation) over all twelve arrays"
+  feature_selection: "caGEDA's J5 test, signed (mean_case - mean_control) / mean_g |mean difference|,
+    thresholded on |J5|"
+  dimension_reduction: "none"
+  model: "Gaussian naive Bayes"
+  cv: "leave-one-out over twelve arrays, deterministic (plan section 6: one repetition)"
+primary:
+  task: "preeclampsia versus control from first-trimester chorionic villus sampling"
+  model: "Gaussian naive Bayes"
+  metric: "accuracy"
+  published_value: 1.00
+  published_claim: "The modeling that included #147 exhibited perfect accuracy, equaling sensitivity and specificity (SN=SP=ACC=1.0)."
+  claim_type: metric_value
+  cv_type: loocv
+  secondary_published_values:
+    without_sample_147: "The model with a J5 score of 8, which excluded #147, led to the lowest ACE for potential genomic biomarkers of preeclampsia with 90% accuracy."
+assumptions:
+  - "caGEDA's naive Bayes for continuous expression is Gaussian; sklearn's GaussianNB stands in for it"
+  - "the J5 threshold grid is 20, 15, 12, 10, 9, 8, 7, 6, 5, 4, 3, 2, swept in descending order so that a
+    tie is broken towards the highest threshold, which is the paper's stated preference"
+  - "the J5 screen's scope relative to the leave-one-out loop is not stated; condition A takes it as
+    all-sample (see evidence_level_by_path) and the C/K decomposition separates the two readings"
+  - "at least one gene is always kept: if a threshold selects none, the top |J5| gene is used (the fallback
+    fires only above threshold 20 and never inside the reported grid)"
+reproduction:
+  fidelity: F3
+  fidelity_note: "the authors' data (all twelve CEL files) and their own order of operations reimplemented
+    from the text; RMA checked against affy::rma(), the J5 statistic checked against the paper's own Table 2
+    scores, with the assumptions above"
+  cohort_check:
+    n_arrays: 12
+    n_pe: 4
+    n_control: 8
+    n_probesets: 54675
+    n_probesets_stated_in_paper: 53613
+    probeset_count_note: "the paper's 53,613 is the HG-U133 Plus 2.0 gene-level count often quoted from the
+      array's datasheet; the CDF this audit reads holds 54,675 probe sets including controls"
+  rma_fidelity:
+    mean_abs_diff_vs_affy: 0.00285
+    max_abs_diff_vs_affy: 0.1116
+    pearson: 0.999998
+    n_probesets_over_0p05: 83
+    note: "the residual is median polish's stopping rule, which affy freezes per probe set at
+      |1 - old/new| < 0.01; the reimplementation copies it, and the frozen out-of-sample extension
+      reproduces the in-sample chip effect exactly"
+  j5_fidelity:
+    n_table2_genes: 36
+    pearson_vs_published_j5: 0.689
+    median_ratio: 1.044
+    sign_agreement: 0.861
+    n_in_top_200: 24
+    n_in_top_36: 15
+    note: "the scale and the sign of the statistic are right; the ranks are not expected to agree because
+      the published 36 are the overlap of the gene sets found with and without sample #147, not what a
+      single |J5| cutoff over twelve arrays returns"
+  a0_value: 0.8333
+  a0_ci: [0.5833, 1.0000]
+  a0_note: "A0 is condition A: leave-one-out over all twelve arrays is deterministic and so is the
+    classifier, so there is no separate authors' split and one repetition is the plan's floor"
+  verdict: reproduced
+  verdict_note: "This is the plan's parenthetical and not its first clause, and it should be read for what
+    it is. |0.8333 - 1.00| is 16.7 pp, which on the point estimate alone is not_reproduced; but plan
+    section 7 also calls a value reproduced when P lies inside A0's 95% interval, and A0's sample-level
+    bootstrap interval is [0.5833, 1.0000], whose upper end is 1.00 - 10 of 12 correct cannot be
+    distinguished from 12 of 12 at this sample size (a bootstrap draw of twelve samples misses both errors
+    11% of the time). The honest statement is that the published 1.00 and this reconstruction's 0.8333 are
+    the same number as far as twelve arrays can tell, which is also the authors' own warning: 'Given the
+    small data set size, and the possibility of optimism in estimates of the classifier prediction model's
+    performance with LOOCV with small data sets, the prediction modeling was conducted primarily to further
+    inform on feature selection'."
+  verdict_sensitivity: "on the point-estimate clause alone the verdict is not_reproduced (16.7 pp > 10 pp);
+    the conclusion verdict below is Inconclusive under either reading, so nothing downstream turns on it"
+  published_without_147: null
+  published_without_147_reason_code: METHOD_UNDERSPECIFIED
+  published_without_147_note: "the 90% figure needs to know which array is sample #147 and the deposit does
+    not say: GEO titles the twelve Case 1-4 and Control 1-8 with no internal identifiers. GSM320292, a case,
+    has the lowest mean inter-array correlation of the twelve (0.9833 against 0.987-0.990 for the rest),
+    which is consistent with 'QA/QC of sample #147 included many outliers' but is not decisive, so no
+    eleven-array arm is claimed."
+  metric: accuracy
+  n_folds: 12
+  seeds: 1
+  conditions:
+    A: {accuracy: 0.8333, balanced_accuracy: 0.8125, sensitivity: 0.750, specificity: 0.875, auroc: 0.719,
+        mcc: 0.625, threshold_chosen: 20.0, n_genes: 5,
+        note: "the paper's order: RMA, the J5 screen and the threshold all on all twelve arrays"}
+    B: {accuracy: 0.5833, balanced_accuracy: 0.5000, sensitivity: 0.250, specificity: 0.750, auroc: 0.531,
+        mcc: 0.000, threshold_chosen: "8, 9, 10, 15 or 20 depending on the fold", n_genes_median: 13,
+        note: "all three inside the fold; balanced accuracy is exactly 0.5 and MCC exactly 0"}
+    C_rma: {accuracy: 0.8333, balanced_accuracy: 0.8125, auroc: 0.781}
+    C_j5: {accuracy: 0.6667, balanced_accuracy: 0.5625, auroc: 0.344, n_genes_median: 52}
+    C_tuning: {accuracy: 0.8333, balanced_accuracy: 0.8125, auroc: 0.719}
+    K_rma: {accuracy: 0.5833, balanced_accuracy: 0.5000, auroc: 0.406}
+    K_j5: {accuracy: 0.8333, balanced_accuracy: 0.8125, auroc: 0.812}
+    K_tuning: {accuracy: 0.8333, balanced_accuracy: 0.7500, auroc: 0.625}
+  deltas:
+    A_minus_B: {accuracy: [0.2500, 0.0000, 0.5000], balanced_accuracy: [0.3125, 0.0000, 0.6000],
+                f1: [0.4643, 0.0000, 1.0000], auroc: [0.1875, -0.2000, 0.6919]}
+    A_minus_C_rma: {accuracy: [0.0000, 0.0000, 0.0000]}
+    A_minus_C_j5: {accuracy: [0.1667, -0.1667, 0.5000]}
+    A_minus_C_tuning: {accuracy: [0.0000, 0.0000, 0.0000]}
+    K_rma_minus_B: {accuracy: [0.0000, -0.3333, 0.3333]}
+    K_j5_minus_B: {accuracy: [0.2500, 0.0000, 0.5000]}
+    K_tuning_minus_B: {accuracy: [0.2500, 0.0000, 0.5000]}
+    ci: "point estimate then the 2.5th and 97.5th percentiles of a 2000-draw sample-level paired bootstrap;
+      13 of 2000 draws came back one-class and were dropped"
+  interaction_accuracy: 0.0833
+  interaction_note: "(A - B) - sum over steps of (A - C_step) = 0.2500 - 0.1667. Super-additive, and
+    strikingly so: correcting RMA alone costs nothing, correcting the threshold choice alone costs nothing,
+    correcting the J5 screen alone costs 16.7 pp, and correcting all three costs 25 pp. Read the other way,
+    K_j5 alone and K_tuning alone each recover the whole of A's 0.8333 from B's 0.5833. With four cases and
+    eight controls any one of the three paths is enough on its own to carry the optimism, so no single
+    correction is sufficient - a decomposition that matters more for practice than the headline delta does."
+  dominant_path: "no single one; j5 is the only path whose correction alone changes anything, but tuning
+    and j5 each suffice on their own to restore the leaking estimate"
+  n_selected_all_samples: 122
+  selection_note: "the J5 screen on all twelve arrays keeps 5, 6, 27, 50, 77, 122, 201, 310, 513, 940, 2045
+    and 5993 probe sets at thresholds 20 down to 2; at the threshold 8 the paper names it keeps 122, not the
+    36 'genes of interest' of Table 2, which the paper itself describes as the overlap of two gene sets.
+    Condition A chose threshold 20 (5 genes) in every fold - the paper's own tie-break towards the highest
+    threshold - while condition B's per-fold inner choice ranged from 3 to 141 genes."
+  curve:
+    threshold_grid_max_accuracy: 0.8333
+    fine_gene_count_max_accuracy: 0.9167
+    fine_gene_count_argmax: 7
+    fine_gene_count_argmax_j5_cutoff: 14.62
+    note: "sweeping every gene count from 1 to 60 and then to 1000 traces the whole curve the paper read its
+      preferred model off, at a resolution its twelve-value threshold grid cannot reach. The best point
+      anywhere on it is 0.9167 at seven genes. No gene count reaches 1.00."
+  resubstitution_diagnostic:
+    at_threshold_8: {n_genes: 122, accuracy: 1.0}
+    at_threshold_12: {n_genes: 27, accuracy: 1.0}
+    at_threshold_20: {n_genes: 5, accuracy: 0.9167}
+    note: "this is the one estimate that does reach the published 1.00: the same model scored on the twelve
+      samples it was fitted on. It is reported as a diagnostic, not as a claim about what the paper did."
+  published_36_diagnostic: "scoring the 36 Table 2 probe sets as a fixed list by leave-one-out is recorded
+    in results.json; it has no honest counterpart, because the list was published after seeing every sample
+    and cannot be refitted inside a fold, so it is a diagnostic only"
+  chance:
+    majority_class_accuracy: 0.6667
+    stratified_random_accuracy: 0.5537
+    stratified_random_95: [0.2500, 0.8333]
+    accuracy_A: [0.8333, 0.5833, 1.0000]
+    accuracy_B: [0.5833, 0.3333, 0.8333]
+    note: "eight of twelve arrays are controls, so always calling control scores 0.6667 - above condition B's
+      0.5833. B's balanced accuracy is exactly 0.5000 and its MCC exactly 0: with the preprocessing and the
+      screen inside the fold, nothing is left."
+  conclusion: Inconclusive
+  conclusion_rule: "plan section 9 applied from the top. Not assessable: no, the claim is recomputable.
+    Inconclusive: yes, by the clause's second limb - the Delta 95% interval is [0.0000, 0.5000], 50 pp wide
+    and containing zero at its lower end, where the clause's bar is 20 pp. (The first limb does not fire:
+    A0 is reproduced under section 7's parenthetical.) The rule stops here; Reversed, Attenuated and
+    Maintained are not reached."
+  conclusion_rule_note: "The rule and a plain reading of the numbers disagree here, and the rule is what is
+    recorded. A reader looking at 0.8333 against 0.5833, at a corrected arm whose balanced accuracy is
+    exactly 0.5000 and whose MCC is exactly 0, and at a reconstruction whose best achievable leave-one-out
+    accuracy over every gene count is 0.9167 against a published 1.00, would say the claim does not survive.
+    Inconclusive is nonetheless correct and is not a technicality: twelve arrays with four cases cannot
+    separate a 25 pp difference from zero, and that is itself the finding. The paper's conclusion cannot be
+    assessed on the data the paper deposited - not because the audit fell short, but because the design was
+    never large enough to carry the claim, which the authors said themselves."
+  not_done:
+    - "the eleven-array arm without sample #147, and its published 90% (METHOD_UNDERSPECIFIED)"
+    - "the paper's exact 36 probe sets cannot be re-derived: they are the overlap of the with- and
+      without-#147 gene sets and the second of those is unobtainable"
+    - "the supplement, which would settle whether caGEDA re-ran the J5 screen per fold, is not served"
+    - "no baseline D: the deposit carries no covariates; the chance rates stand in its place"
+  paths:
+    - studies/N0419/prepare.R
+    - studies/N0419/prepare.py
+    - studies/N0419/pipeline.py
+    - studies/N0419/run.py
+    - studies/N0419/table2_j5.tsv
+    - studies/N0419/results.json
+    - studies/N0419/notes.md
+    - studies/N0419/downloads.tsv
+    - tests/test_N0419.py
+    - results/reproduction/N0419_metrics.tsv
+    - results/predictions/N0419.tsv.gz

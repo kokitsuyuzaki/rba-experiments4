@@ -11,7 +11,7 @@ field: transcriptomics
 data:
   accession: CuMiDa GSE9476 (Leukemia_GSE9476)
   source: https://sbcb.inf.ufrgs.br/cumida
-  files: Leukemia_GSE9476.csv (5,738,845 bytes)
+  files: Leukemia_GSE9476.csv (24,330,519 bytes)
   n_samples: 64
   n_features: 22283
   target: five leukaemia sample types (AML, Bone_Marrow, Bone_Marrow_CD34, PB, PBSC_CD34)
@@ -151,6 +151,21 @@ reproduction:
     fitted on the 64 samples, then stratified 10-fold cross-validation, then the maximum cell reported.
   verdict: partial
   verdict_note: FILLED_BY_RUN
+  deviations:
+    repetitions: >-
+      The fixed SVM-SMOTE + random forests model runs at the plan's full floor of 20 repetitions. The
+      model-choice arm, in which the 36-cell table is a fitted step, runs at 2. One repetition of its
+      corrected condition is a 36-configuration inner selection inside each of ten outer folds - about
+      110,000 estimator fits per repetition across the ten conditions - and on this shared machine that is
+      well over an hour, so section 6's ten-minute rule is exceeded by two orders of magnitude; the reduction
+      goes below the section's own floor of 5 and that is recorded here rather than left implicit. The
+      precision of the grid Delta comes from the sample-level paired bootstrap over all 64 samples, which is
+      the same in both repetitions, not from the repetition count.
+    inner_folds: >-
+      the nested model choice of condition B uses 3 inner folds, not 10. The minority class has eight samples
+      in all, so a 10-fold inner split inside a 10-fold outer training part would leave folds with no
+      minority sample at all; 3 is the largest value that keeps every class present in every inner fold. The
+      same inner scheme is used in every nested condition.
   discrepancies:
     - >-
       the paper's Results text and its abstract disagree about which classifier reached 100%. The Results

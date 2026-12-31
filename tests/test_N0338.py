@@ -23,8 +23,23 @@ from sklearn.svm import SVC  # noqa: E402
 
 STUDY = ROOT / "studies/N0338"
 PROC = Path("/data/rba4/processed/N0338")
-sys.path.insert(0, str(STUDY))
-import prepare as PREP  # noqa: E402  the feature builder is part of what this study had to write
+
+
+def _load(name, path):
+    """Load a study-local module under a name of its own.
+
+    The feature builder is part of what this study had to write, so it is tested here; but several studies
+    have a prepare.py, and a plain `import prepare` would hand a whole-suite session whichever one was
+    collected first - the defect tests/conftest.py exists to fix for `pipeline`.
+    """
+    import importlib.util as iu
+    spec = iu.spec_from_file_location(name, path)
+    m = iu.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+PREP = _load("prepare_N0338", STUDY / "prepare.py")   # noqa: E402
 
 
 def toy(n=80, p=30, n_signal=5, seed=0):
@@ -233,3 +248,38 @@ def test_cohort_matches_the_paper():
     assert np.isfinite(d["X"]).all()
     # the labels come from the deposited code key, not from any ordering of the files
     assert all((i[-1] in "12") == (lab == "HR") for i, lab in zip(d["ids"], d["y"]))
+
+
+# --------------------------------------------------------------------------- the bootstrap's own metric
+def _run_module():
+    """Load this study's run.py under a name of its own.
+
+    Several studies have a run.py, so a plain `import run` would hand a whole-suite session whichever one
+    was collected first - the same defect tests/conftest.py exists to fix for `pipeline`.
+    """
+    import importlib.util as iu
+    spec = iu.spec_from_file_location("run_N0338", ROOT / "studies/N0338/run.py")
+    m = iu.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def test_the_bootstrap_metric_agrees_with_the_recorded_one():
+    """run.py computes one metric directly inside its bootstrap loops instead of calling
+    rba4.metrics.evaluate two thousand times over; the two must agree exactly on real predictions."""
+    from rba4.metrics import evaluate
+    m = _run_module()
+    g = np.random.default_rng(0)
+    y = np.array(["HR"] * 20 + ["LR"] * 12)
+    s = g.random(32)
+    p = np.where(s > 0.5, "LR", "HR")
+    e = evaluate(y, s, p, "binary")
+    for k in ("accuracy", "balanced_accuracy", "auroc", "f1"):
+        assert m.metric_value(y, s, p, k) == pytest.approx(e[k], abs=1e-12), k
+
+
+def test_the_bootstrap_metric_refuses_a_one_class_resample():
+    m = _run_module()
+    with pytest.raises(ValueError):
+        m.metric_value(np.array(["a", "a", "a"]), np.array([0.1, 0.2, 0.3]),
+                       np.array(["a", "a", "a"]), "accuracy")

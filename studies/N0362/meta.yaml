@@ -1,0 +1,254 @@
+study_id: N0362
+doi: 10.1038/s41467-022-33291-z
+pmid: 36171208
+pmcid: PMC9515171
+title: >-
+  Deep learning based prediction of drug response in cancer cell lines using pathway activity scores and drug
+  descriptors
+year: 2022
+journal: Nature Communications
+field: transcriptomics
+data:
+  accession: CCLE RNA-seq (RSEM TPM), GDSC2, MSigDB c2.cp v6.1
+  source: https://github.com/SmritiChawla/Precily
+  files: >-
+    the released repository (4.8 GB, cloned to /data/rba4/src/N0362) holds Data/CCLE_GDSC_Training_data.zip,
+    whose Complete_Training_data_for_DNN.csv carries the 80,056 cell line-drug pairs with their 1,329 released
+    pathway columns, their 100 SMILESVec descriptor columns and LN IC50; Data/CCLE_GSVA_SCORES.RData holds the
+    released 1,329 x 550 GSVA matrix; Fig2/Fig2b/c2.cp.v6.1.symbols.gmt holds the 1,329 gene sets; and
+    Fig1/Fig1c/Fig1c_Precily_pathways/Model{1..5}.hdf5 hold the five trained networks. CCLE expression
+    (CCLE_RNAseq_rsem_genes_tpm.txt.gz, 57,820 Ensembl ids), GDSC2_fitted_dose_response.xlsx and the HGNC
+    complete set are listed in downloads.tsv.
+  n_samples: 80056
+  n_features: 1429
+  target: natural-log IC50 of a cell line-drug pair (GDSC2)
+  verified: >-
+    The rebuilt pair table is exactly the paper's: 80,056 cell line-drug combinations over 550 cell lines and
+    173 compounds, matching "our final CCLE cell line training dataset constituted 80056 cell line-drug
+    combinations in rows and 1429 features entailing 1329 pathways and drug features of vector size 100 for
+    each molecular compound as the explanatory variable and LN IC50 as the response variable in columns". The
+    GSVA scores recomputed here from log2(TPM + 1) reproduce the released CCLE_GSVA_SCORES matrix at an
+    overall Pearson r of 0.983 and a median per-pathway r of 0.994 over 1,327 of the 1,329 pathways.
+  assumptions:
+    - >-
+      the Ensembl-to-symbol map is the HGNC complete set, and TPM is summed within a symbol before the
+      log2(TPM + 1) transform. The paper names neither the map nor the within-symbol rule; this choice
+      reproduces the released scores to r = 0.983 and 550 of 550 cell lines, so it is close to what was done
+      but is not identical.
+    - >-
+      the 100 drug-descriptor columns are read from the released training file rather than regenerated with
+      SMILESVec, because they are a fixed external representation (embeddings trained on PubChem by a third
+      party) and are identical in both arms.
+    - >-
+      the five network architectures, dropout rates and learning rates are read out of the five released
+      Model*.hdf5 files rather than re-found with Hyperband. See reproduction.fidelity_note.
+code:
+  url: https://github.com/SmritiChawla/Precily
+  note: >-
+    cloned to /data/rba4/src/N0362. Fig1/Fig1c/Fig1c_Precily_pathways/Precily_pathways.py is the Keras
+    training script and Fig1/Fig1d/Fig1d.R is the panel that reports the 0.88 and the 0.77: it averages the
+    five models' predictions and takes R2 and the correlation of that average against the labels.
+leakage:
+  classes: [L2, L3]
+  evidence_level: E2
+  evidence_note: >-
+    E2. The Methods describe one GSVA computation over one expression matrix for all 550 cell lines, and the
+    split into training, validation and test sets is described as a split "of the dataset" that follows. The
+    released CCLE_GSVA_SCORES.RData is a single 1,329 x 550 matrix, which settles it, but the text alone
+    determines the order.
+  quotes:
+    - section: "Methods > Pathway activity scores"
+      text: "We used the Gene Set Variation Analysis (GSVA) R software package to compute GSVA scores based on the log 2 (TPM + 1) gene expression matrix for selected gene sets from Molecular Signatures Database (MSigDB) with min.sz set as 5."
+    - section: "Methods > Pathway activity scores"
+      text: "We integrated the pathway score matrix with the vector embeddings of the drug features. Our final CCLE cell line training dataset constituted 80056 cell line-drug combinations in rows and 1429 features entailing 1329 pathways and drug features of vector size 100 for each molecular compound as the explanatory variable and LN IC50 as the response variable in columns."
+    - section: "Results > Precily: a framework to predict therapeutic response"
+      text: "To this end, we split the dataset based on the cell lines so that no cell line is common among the training, validation, and test sets."
+    - section: "Results > Precily: a framework to predict therapeutic response"
+      text: "For a global picture, we pooled our predictions across drugs and cell lines and obtained a Pearson's correlation coefficient value of 0.88 (R 2 = 0.77; P -value < 2.2e-16)"
+    - section: "Methods > Deep learning model"
+      text: "We employed Hyperband with 5-folds cross-validation on training data to find the best hyper-parameters based on validation loss."
+    - section: "Methods > Deep learning model"
+      text: "Finally, five models were trained on the entire dataset with fold-specific tuned hyper-parameters for 50 epochs with a batch size of 128. These models were used for reporting performance on independent test data."
+  paths:
+    L2: >-
+      GSVA's only cross-sample component is the per-gene kernel estimate of that gene's expression CDF across
+      the samples it is handed. Computing it once over all 550 cell lines makes every held-out cell line's
+      pathway score a function of the held-out cell lines' own expression distributions. This is unsupervised
+      preprocessing fitted outside the split.
+    L3: >-
+      the same step read as a representation: the 1,329 pathway scores are the entire cell-line half of the
+      feature vector, and they are a learnt transform of the expression matrix rather than a fixed external
+      encoding. L2 and L3 are two readings of one step, not two steps.
+  not_leakage:
+    - >-
+      the split is careful and the paper argues for it explicitly: cell-line disjoint, so that no cell line
+      appears in two parts, introduced precisely to prevent a different leak ("a model trained on such
+      training data becomes privy to cell line gene expression profiles and its sensitivity to some drugs,
+      thereby making it rather easy to predict its sensitivity for a new drug").
+    - >-
+      the hyperparameter search is correct: Hyperband with 5-fold cross-validation inside the 90% training
+      set, not on the reported test set. There is no L6 path here.
+    - >-
+      the 100 drug descriptors are a fixed external representation - SMILESVec embeddings trained on PubChem
+      by a third party, applied to SMILES retrieved from PubChem - and nothing about them is fitted to this
+      dataset.
+    - >-
+      the log2(TPM + 1) transform is per-value and fits nothing across samples.
+  group_structure: >-
+    80,056 rows are 550 cell lines x 173 drugs, so a cell line appears in up to 173 rows. The paper handles
+    this correctly by splitting on cell lines; the audit uses the same cell-line-disjoint split and bootstraps
+    over cell lines rather than over rows.
+  out_of_sample_extension: >-
+    Defined and verified exactly, so NO_OOS_EXTENSION does not apply. GSVA's C routine matrix_density_R
+    already takes the density samples and the test samples as separate arguments; condition B passes the 495
+    training cell lines as the density samples and all 550 as the test samples, and derives the constant-row
+    filter, the gene-set-to-row mapping and the minSize filter from the training columns too, so that nothing
+    about which pathways exist or which genes are in them depends on a held-out cell line. `gsva.R check`
+    reports three numbers, all exact - with every column in the fit the reimplementation equals gsva() to max
+    |diff| 0; the training columns scored through the training-fitted CDF equal gsva() run on the training
+    submatrix to max |diff| 0; and perturbing the other held-out cell lines moves a held-out cell line's
+    scores by 0 under B while moving them by 0.33 under A. The third is the leak itself, measured.
+    tests/test_N0362.py runs that script and asserts those three numbers.
+pipeline:
+  preprocessing: >-
+    Ensembl ids mapped to HGNC symbols, TPM summed within symbol, log2(TPM + 1); GSVA over the 1,329 c2.cp
+    v6.1 canonical pathways with min.sz = 5 and a Gaussian kernel
+  feature_selection: none
+  dimension_reduction: >-
+    GSVA itself: 39,859 gene rows to 1,327 pathway scores. This is the step under test.
+  model: >-
+    the Precily network - Dense(1429, relu), Dense(512, relu), dropout, then two to five further relu layers
+    each followed by dropout, then a linear output - trained with Adam on mean squared error for 50 epochs at
+    batch size 128. The five released architectures are fitted and their predictions averaged, as the
+    released Fig1d.R does.
+  cv: >-
+    a 90/10 cell-line-disjoint split (495 training and 55 held-out cell lines), repeated over 5 seeds
+primary:
+  task: predicting LN IC50 for cell line-drug pairs whose cell line was never seen in training
+  model: Ridge regression on the same pathway and drug features
+  dataset: CCLE/GDSC2 (550 cell lines x 173 drugs, 80056 pairs)
+  metric: pearson
+  published_value: 0.88
+  published_value_source: >-
+    The abstract reports no performance number, so by section 5 of the plan the primary target is the first
+    task of the Results and its summary statistic: the pooled Pearson correlation of predicted against
+    measured LN IC50 on the 10% cell-line-disjoint test set.
+  published_claim: "For a global picture, we pooled our predictions across drugs and cell lines and obtained a Pearson's correlation coefficient value of 0.88 (R 2 = 0.77; P -value < 2.2e-16)"
+  claim_type: discrimination_level
+  secondary_published_values:
+    r2_gdsc: 0.77
+    pearson_ctrpv2: 0.84
+    r2_ctrpv2: 0.70
+    pearson_kinker_scrna: 0.85
+    r2_kinker_scrna: 0.73
+    n_cell_lines: 550
+    n_drugs: 173
+    n_pairs: 80056
+  metric_note: >-
+    Pearson correlation of predicted against measured LN IC50, pooled over every test pair, which is what the
+    quoted sentence computes. R2 and RMSE are recorded beside it. The pooled correlation is dominated by
+    between-drug variance rather than by between-cell-line variance, which this audit measured rather than
+    assumed: condition D, in which every pair is predicted by its drug's mean LN IC50 over the training cell
+    lines and nothing about the cell line is used at all, reaches a pooled Pearson of 0.830 (R2 = 0.688).
+    See findings.pooled_metric_is_mostly_the_drug.
+  ranking_comparable: true
+reproduction:
+  fidelity: F2
+  fidelity_note: >-
+    original data, re-implemented in PyTorch from the Methods with the released code and the released weights
+    read alongside. Two things are taken from the release rather than re-derived, and both are identical in
+    the two arms: the 100 drug-descriptor columns, and the five architectures with their dropout rates and
+    learning rates (read out of Model{1..5}.hdf5 - 140/200, 196/196/200/148/144, 204/204, 156/156/168 and
+    160/152/212/200 units, dropout 0.1 except 0.2 for the third, learning rate 1e-4 except 1e-3 for the
+    fifth). Re-running Hyperband was not affordable, and the consequence is stated plainly: those
+    architectures were chosen by the authors on features that came from the all-sample GSVA, so condition B
+    inherits a hyperparameter choice made under condition A's feature set. That dependency can only work
+    against B, which matters for how a near-zero Delta should be read.
+  a0: >-
+    not produced. The Precily network itself could not be trained here; see reason_codes.COMPUTE. What was
+    run in its place is a second model on identical features, folds and seeds - ridge regression - which gives
+    a pooled Pearson of 0.713 under the paper's own order of operations, against the published 0.88 for the
+    network.
+  verdict: not_reproduced
+  verdict_note: >-
+    The published 0.88 is the five-model Precily average and is not reproduced, because that model was not
+    trained; the ridge row standing in its place reaches 0.713, which is 16.7 pp below it and well outside
+    every band in section 7. This is a failure to run, not a failed reproduction of a leaky result, and the
+    reason code says so. Two facts stand independently of it: the recomputed GSVA matrix reproduces the
+    released CCLE_GSVA_SCORES at r = 0.983 over 1,327 of 1,329 pathways, and the rebuilt pair table matches
+    the paper's 80,056 pairs, 550 cell lines and 173 compounds exactly.
+  discrepancies:
+    - >-
+      1,327 of the 1,329 released pathways are reproduced. REACTOME_RNA_POL_I_PROMOTER_OPENING and
+      REACTOME_FORMATION_OF_ATP_BY_CHEMIOSMOTIC_COUPLING fall below min.sz = 5 under the 39,859-symbol gene
+      universe this reconstruction produces, because most of their members are histone or mitochondrially
+      encoded genes that the HGNC map does not carry over. Both arms use the same 1,327, so the two are not a
+      difference between the arms.
+    - >-
+      the recomputed GSVA matrix agrees with the released one at r = 0.983 overall and a median per-pathway r
+      of 0.994, not exactly. The residual is in the gene universe: the paper does not name the Ensembl-to-
+      symbol map or the within-symbol aggregation rule.
+  deviations:
+    repetitions: >-
+      5 repetitions, the floor section 6 permits when one repetition exceeds ten minutes. It does here by a
+      wide margin for the deep arm; the ridge row that was actually completed runs at those same 5
+      repetitions on the same splits, so that the two rows are comparable.
+    model: >-
+      the model of the completed row is ridge regression, not the Precily network. The elastic net the paper
+      benchmarks on these same features was tried first and abandoned: coordinate descent over 72,000 rows and
+      1,429 columns takes about half an hour a fit on this machine, against seconds for one normal-equation
+      solve. Ridge is a penalised linear model on exactly the paper's feature matrix, applied identically in
+      both arms; it is a second model row, not a stand-in for the network's performance, and the primary
+      reproduction verdict records the network as not reproduced.
+    hyperparameter_search: >-
+      Hyperband is not re-run; see fidelity_note. The same five architectures are used in both arms, so the
+      search cannot favour either, but the architectures themselves were selected under condition A.
+  conclusion_verdict: Inconclusive
+  conclusion_verdict_note: >-
+    The plan's clauses in order. Not assessable does not fire: the claim is recomputable in principle, the
+    data are in hand, the leaking step is identified exactly and its corrected form is implemented and
+    verified. Inconclusive fires on its first condition - A0 is not_reproduced, because the Precily network
+    was not trained. That is where the adjudication stops, and no later clause is reached. What the ridge row
+    shows is recorded beside it rather than in place of it: on identical features, folds and seeds, A - B is
+    -0.0039 Pearson (95% CI -0.026 to +0.022), that is, the corrected arm is very slightly *better*, with an
+    interval comfortably containing zero and well inside the plan's 2 pp no-change band. The mechanism agrees:
+    with 495 of 550 cell lines still in the per-gene kernel estimate, the two feature matrices differ at
+    r = 0.9996 and the median absolute difference on the held-out cell lines (0.0045) is no larger than on
+    the training cell lines (0.0045), so the leak does not concentrate where it would have to in order to
+    matter.
+  conclusion_rule_note: >-
+    The rule and this auditor's reading disagree, and the rule is applied. On the evidence actually gathered -
+    an exactly verified out-of-sample extension, a feature drift of r = 0.9996 that is not concentrated on the
+    held-out cell lines, and a near-zero, slightly negative Delta on a second model run on identical splits -
+    the reading would be Maintained. The plan's first applicable clause is Inconclusive because A0 was not
+    reproduced, so Inconclusive is what is recorded. Nothing here should be read as evidence that the Precily
+    result would move under correction; nor as evidence that it would not.
+  reason_codes:
+    COMPUTE: >-
+      one Precily network is 2.88 M parameters over 72,000 training pairs for 50 epochs. Measured on this
+      shared machine under load from other work, it runs at 713 ms per 128-row batch, which is about 5.5 hours
+      per network against roughly 26 minutes on an idle machine; one repetition is ten networks (five
+      architectures x two arms). No GPU is reachable from this environment - nvidia-smi reports a driver and
+      library version mismatch and the installed torch is CPU-only - so the deep arm was stopped after the
+      ridge row was complete, with every finished network's predictions cached on disk so that it can be
+      resumed rather than restarted.
+findings:
+  pooled_metric_is_mostly_the_drug: >-
+    The headline statistic is a Pearson correlation pooled across drugs and cell lines. LN IC50 varies far
+    more between compounds than between cell lines, so a pooled correlation is mostly a measure of knowing
+    which compound a row refers to. Condition D makes that concrete: predicting every test pair by its drug's
+    mean LN IC50 over the training cell lines, using nothing whatever about the cell line, gives a pooled
+    Pearson of 0.830 and an R2 of 0.688 - against the published 0.88 and 0.77 for the network, and above the
+    0.713 the ridge model on all 1,429 features achieves (A - D = -0.118, 95% CI -0.166 to -0.064; the ridge
+    model is significantly *worse* than the drug-mean baseline on this metric). The paper is not unaware of
+    the issue and gives per-drug correlations in Fig. 1c for exactly this reason, but the number the Results
+    lead with, and the number a reader takes away, is the pooled one. Whatever the GSVA leak is worth, a
+    framework whose stated purpose is to use cell-line pathway activity should be judged against a baseline
+    that uses none, and on this metric that baseline is within 5 pp of it.
+  gsva_is_not_the_only_cross_sample_step: >-
+    Moving the kernel CDF to the training cell lines is not sufficient. gsvaParam also drops uninformative
+    rows, and does so before it maps gene sets to row positions, and the min.sz filter then decides which
+    pathways exist at all - both computed across whatever samples are handed in. Substituting a rank matrix
+    without accounting for the row filter silently shifts every gene-set index; that was a real defect in the
+    first version of gsva.R and the section 9 verification is what caught it. Anyone correcting this step in
+    another study needs to move all three, and `gsva.R check` is the test that tells them whether they have.

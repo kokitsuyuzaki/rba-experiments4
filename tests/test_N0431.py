@@ -179,3 +179,38 @@ def test_deposit_is_the_input_to_the_normalisation():
     assert (d["cycle"] == "Luteal").sum() == 12 and (d["cycle"] == "Follicular").sum() == 12
     assert d["counts"].sum() == d["X"].shape[1]
     assert (d["X"] > 0).all()
+
+
+# --------------------------------------------------------------------------- the bootstrap's own metric
+def _run_module():
+    """Load this study's run.py under a name of its own.
+
+    Several studies have a run.py, so a plain `import run` would hand a whole-suite session whichever one
+    was collected first - the same defect tests/conftest.py exists to fix for `pipeline`.
+    """
+    import importlib.util as iu
+    spec = iu.spec_from_file_location("run_N0431", ROOT / "studies/N0431/run.py")
+    m = iu.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def test_the_bootstrap_metric_agrees_with_the_recorded_one():
+    """run.py computes one metric directly inside its bootstrap loops instead of calling
+    rba4.metrics.evaluate two thousand times over; the two must agree exactly on real predictions."""
+    from rba4.metrics import evaluate
+    m = _run_module()
+    g = np.random.default_rng(0)
+    y = np.array(["FTE"] * 20 + ["HGSC"] * 12)
+    s = g.random(32)
+    p = np.where(s > 0.5, "HGSC", "FTE")
+    e = evaluate(y, s, p, "binary")
+    for k in ("accuracy", "balanced_accuracy", "auroc", "f1"):
+        assert m.metric_value(y, s, p, k) == pytest.approx(e[k], abs=1e-12), k
+
+
+def test_the_bootstrap_metric_refuses_a_one_class_resample():
+    m = _run_module()
+    with pytest.raises(ValueError):
+        m.metric_value(np.array(["a", "a", "a"]), np.array([0.1, 0.2, 0.3]),
+                       np.array(["a", "a", "a"]), "accuracy")

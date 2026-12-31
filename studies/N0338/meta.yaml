@@ -1,0 +1,82 @@
+study_id: N0338
+doi: 10.1371/journal.pone.0165508
+pmcid: PMC5147795
+title: "Screening for Dyslexia Using Eye Tracking during Reading."
+year: 2016
+journal: "PloS one"
+field: psychophysics
+data:
+  accession: "figshare 3521379 (collection), item 4204824; Recording_Data.zip"
+  source: "https://ndownloader.figshare.com/files/6861996"
+  files: "raw binocular gaze recordings at 50 Hz (T, LX, LY, RX, RY) for 185 subjects, plus the subject code key"
+  n_samples: 185
+  n_features: 168
+  target: "high risk versus low risk of dyslexia from eye movements during reading"
+  download_ok: "yes"
+  download_bytes: 3744901
+  cohort_check: "185 recordings; the deposit's subject code key (codes ending 1 or 2 are reading-disabled,
+    3 or 4 are controls) gives 97 high-risk and 88 low-risk, exactly the paper's counts, and the rebuilt
+    feature matrix is exactly 168 wide"
+code:
+  url: null
+  note: "no code released; the four-state dispersion segmentation and all 168 features were rebuilt from the
+    Methods in studies/N0338/prepare.py"
+leakage:
+  classes: [L6]
+  evidence_level: E1
+  quotes:
+    - section: "Materials and Methods > Classification and Feature Selection"
+      text: "In order to find the best classification model we then evaluated the classification accuracy of all possible classifiers as a function of the number of top-ranked features selected during training."
+    - section: "Results > Classification Accuracy"
+      text: "Among all classifiers, the best classification accuracy observed was 95.6% ± 4.5%, obtained by using SVM-RFE to select 48 features from the original feature space"
+    - section: "Materials and Methods > Classification and Feature Selection"
+      text: "Importantly, however, if the feature selection process is invoked on the whole dataset in one single step prior to training, it would result in a biased and overly optimistic estimate of the predictive performance. To avoid such a situation, the feature selection algorithm was executed within each training fold, thus repeated in its entirety 10 × 100 times."
+    - section: "Materials and Methods > Classification and Feature Selection"
+      text: "we initiated the process with the full set of features, built the classifier on the training data and ranked the features by the square of the weight assigned by the SVM. The lowest-ranked feature was then removed and the training process repeated, eliminating one feature at a time until all features were exhausted and a complete ranking of the original feature set was obtained."
+    - section: "Materials and Methods > Eye Movement Analysis"
+      text: "A transient state is detected if the horizontal and vertical position is within a threshold distance of 0.5 degrees + signal noise (2.5 × RMS error of the last 25 samples) from the average of the samples in the current state. A fixation state is detected when the eyes have remained stable for at least 50 ms, and a saccade state when the eyes have moved beyond the threshold distance."
+  evidence_level_by_path:
+    tuning: "E1: the Methods say the accuracy of every model size was evaluated on the reported
+      cross-validation and the Results take the maximum of that function as the headline"
+  paths:
+    tuning: "L6: the number of top-ranked features the reported classifier keeps is read off the same
+      10 x 100 cross-validation that reports its accuracy, and the published 95.6% is the maximum over 168
+      candidate sizes"
+  not_leakage:
+    - "the recursive feature elimination is fitted inside every training fold, which the authors state and
+      give the reason for; tests/test_N0338.py checks it cannot see the held-out rows"
+    - "the per-feature standardisation is fitted inside every training fold in every condition"
+  isolation: "this is the audit's clean L6 case: no all-sample screen, no all-sample scaling, no resampling
+    before the split, so the whole of A - B is the choice of operating point and nothing else"
+pipeline:
+  preprocessing: "per-feature standardisation inside each training fold"
+  feature_selection: "SVM-RFE inside each training fold; the number kept is the audited choice"
+  dimension_reduction: "none"
+  model: "linear SVM (the paper's sequential minimal optimization, i.e. libsvm/SVC(kernel=\"linear\"))"
+  cv: "10-fold stratified, 100 repetitions (the paper's own, above the plan's floor of 20)"
+primary:
+  task: "high risk versus low risk of dyslexia"
+  model: "linear SVM with SVM-RFE inside each training fold"
+  metric: "accuracy"
+  published_value: 0.956
+  published_claim: "This model also produced the smallest sample standard deviation and an optimal balance between sensitivity (95.5% ± 4.6%) and specificity (95.7% ± 4.5%), which means that the classifier performed as well in identifying HR subjects as it did in excluding LR subjects."
+  claim_type: metric_value
+  cv_type: kfold
+  secondary_published_values:
+    best_n_features: 48
+    random_feature_selection_at_48: "Random feature selection: 91.1% ± 6.1%, corrected resample t-test, p < 0.05"
+    random_feature_selection_best: "Using random feature selection, the best classification accuracy achieved was 95.3% ± 4.6% (Sensitivity 95.2% ± 4.7%; Specificity 95.5% ± 4.5%), obtained by selecting 126 features randomly in each training fold"
+    chance: "Chance: 49.1% ± 13%"
+    chance_mean_over_sizes: "Performance at chance level, averaged over the feature subset sizes, is 49.3%."
+assumptions:
+  - "the SVM cost parameter is not stated and takes scikit-learn's default C = 1 (plan section 11); C = 0.1
+    scores several points higher on this reconstruction and choosing it on that basis would be tuning toward
+    the published value"
+  - "the features are standardised per fold; the paper does not say whether they were scaled, and a
+    maximum-margin classifier on features mixing milliseconds with position units is not meaningful without
+    it. The step is inside the fold in every condition, so it is not a leaking path"
+  - "a saccade event is taken from the last sample of the preceding state through the first sample of the
+    following one, because at 50 Hz a saccade can occupy a single sample and would otherwise have neither a
+    direction nor a spanning distance"
+  - "the deposited gaze signal's unit is not recorded; the threshold is applied as 0.5 in the deposit's own
+    units, the literal reading, with sensitivity_units.json reporting three other readings"

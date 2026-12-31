@@ -39,6 +39,7 @@ from sklearn.svm import SVC
 
 from pipeline import RandomSelect, SvmRfe, rfe_ranking
 from rba4 import Pipe, Stage, record, run_conditions, splits
+from sklearn import metrics as SKM
 from rba4.metrics import evaluate
 
 D = Path("/data/rba4/processed/N0338")
@@ -75,6 +76,44 @@ def pipe():
                 scorer=acc_scorer, inner=5)
 
 
+def metric_value(y, score, pred, metric):
+    """One metric, computed directly.
+
+    rba4.metrics.evaluate computes a dozen metrics in one call, which is what the recorded tables want and
+    exactly wrong inside a bootstrap: two thousand draws times a dozen scikit-learn calls, each with its own
+    input validation, dominated this study's wall clock.  The point estimates below still come from
+    evaluate, and tests/test_<ID>.py checks that the two agree on the real predictions.
+
+    Raises on a resample that came back with fewer than two classes, which is what the callers catch.
+    """
+    y = np.asarray(y)
+    pred = np.asarray(pred)
+    cls = np.unique(y)
+    if len(cls) < 2:
+        raise ValueError("one-class resample")
+    if metric == "accuracy":
+        return float((pred == y).mean())
+    if metric == "balanced_accuracy":
+        return float(np.mean([(pred[y == c] == c).mean() for c in cls]))
+    if metric == "f1_macro":
+        v = []
+        for c in cls:
+            d = int((y == c).sum()) + int((pred == c).sum())
+            v.append(2.0 * float(((y == c) & (pred == c)).sum()) / d if d else 0.0)
+        return float(np.mean(v))
+    if metric == "f1":
+        b, h = y == cls[1], pred == cls[1]
+        d = int(b.sum()) + int(h.sum())
+        return 2.0 * float((b & h).sum()) / d if d else 0.0
+    if metric == "auroc":
+        s = np.asarray(score, float)
+        if s.ndim == 2:
+            t = s / np.where(s.sum(1, keepdims=True) > 0, s.sum(1, keepdims=True), 1.0)
+            return float(SKM.roc_auc_score(y, t, multi_class="ovr", average="macro"))
+        return float(SKM.roc_auc_score((y == cls[1]).astype(int), s))
+    raise KeyError(metric)
+
+
 def paired(runs, metric=METRIC, a="A", b="B", n=2000, seed=0):
     d = {(r["condition"], r["seed"]): r for r in runs}
     seeds = sorted({s for c, s in d if c == a})
@@ -87,7 +126,7 @@ def paired(runs, metric=METRIC, a="A", b="B", n=2000, seed=0):
     A, B = [aligned(d[a, s]) for s in seeds], [aligned(d[b, s]) for s in seeds]
     for x, z in zip(A, B):
         assert np.array_equal(x[0], z[0]), "A and B evaluate different samples"
-    val = lambda R, i: evaluate(R[1][i], R[2][i], R[3][i], TASK)[metric]
+    val = lambda R, i: metric_value(R[1][i], R[2][i], R[3][i], metric)
     point = float(np.mean([val(x, slice(None)) - val(z, slice(None)) for x, z in zip(A, B)]))
     bs, drop = [], 0
     for t in range(n):
@@ -108,7 +147,7 @@ def boot_ci(y, score, pred, metric=METRIC, n=2000, seed=1):
     for _ in range(n):
         i = g.integers(0, len(y), len(y))
         try:
-            v.append(evaluate(y[i], np.asarray(score)[i], np.asarray(pred)[i], TASK)[metric])
+            v.append(metric_value(y[i], np.asarray(score)[i], np.asarray(pred)[i], metric))
         except (ValueError, IndexError):
             continue
     return [float(evaluate(y, score, pred, TASK)[metric]),
@@ -122,11 +161,18 @@ def one_fold_curves(X, y, tr, te, seed):
     Xtr, Xte = sc.transform(X[tr]), sc.transform(X[te])
     rank = rfe_ranking(Xtr, y[tr])
     g = np.random.default_rng(seed * 1000 + int(tr[0]))
-    yr = y[tr].copy()                      # Y-randomisation: half of each class swaps places
-    for c in np.unique(yr):
-        idx = np.flatnonzero(yr == c)
-        pick = g.choice(idx, len(idx) // 2, replace=False)
-        yr[pick] = [c2 for c2 in np.unique(yr) if c2 != c][0]
+    # Y-randomisation, the paper's own chance arm: "we let half of the subjects in the HR and LR group in
+    # the current training fold swap places".  Both halves are drawn from the ORIGINAL labels: drawing the
+    # second class's half after the first has already been written back lets flipped subjects flip again,
+    # which leaves the labels correlated with the truth and puts the chance curve near 0.63 instead of the
+    # published 0.49.
+    y0 = y[tr]
+    yr = y0.copy()
+    cls = np.unique(y0)
+    assert len(cls) == 2
+    for a, b in ((0, 1), (1, 0)):
+        idx = np.flatnonzero(y0 == cls[a])
+        yr[g.choice(idx, len(idx) // 2, replace=False)] = cls[b]
     out = {}
     for arm in ("rfe", "random", "chance"):
         P = []

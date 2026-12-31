@@ -1,0 +1,198 @@
+study_id: N0346
+doi: 10.3233/jad-191163
+pmid: 32310175
+pmcid: PMC7175937
+title: >-
+  Improving the Diagnosis of Alzheimer's Disease Using a Machine Learning Approach Incorporating Multiple
+  Related Disorders
+year: 2020
+journal: Journal of Alzheimer's Disease
+field: transcriptomics
+data:
+  accession: >-
+    GSE63060, GSE63061, GSE6613, GSE72267, GSE24427, GSE16214, GSE41890, GSE38484, GSE27383, GSE38481,
+    GSE46449, GSE23848, GSE46097, GSE59867, GSE12288, GSE74143, GSE54629, GSE42296, GSE54837, GSE42057,
+    E-TABM-940
+  source: https://www.ncbi.nlm.nih.gov/geo/
+  files: >-
+    twenty GEO series matrices, listed with their sizes and checksums in downloads.tsv. Table 1 of the paper
+    describes twenty-two dataset rows over these accessions, because GSE6613 is split into an Alzheimer's row
+    and a Parkinson's row and GSE24427 is split by platform.
+  n_samples: 2740
+  n_features: null
+  target: >-
+    Alzheimer's disease against cognitively healthy controls, and separately against a mixed control group of
+    nine other disorders; evaluated in an independent cohort of 127 AD and 687 mixed-control subjects
+  verified: >-
+    Nineteen of the twenty fetched series matrices carry exactly the probe count Table 1 records as that
+    dataset's "No. probes" before quality control - GSE63060 38,323; GSE63061 32,049; GSE38484 48,743;
+    GSE38481 24,526; GSE23848 48,701; GSE24427 (GPL96) 22,283; GSE59867 33,297; GSE6613 22,283; GSE12288
+    22,283; GSE72267 22,277; GSE46097 22,277; GSE16214 54,675; GSE27383 54,675; GSE46449 54,675; GSE54837
+    54,675; GSE41890 33,297; GSE42296 33,297; GSE54629 33,297; GSE74143 54,715 - so the fetched files are the
+    same arrays the paper processed. Sample counts per series exceed the paper's, because the paper divides a
+    series by disorder and drops subjects at several quality-control steps.
+  assumptions: []
+  missing:
+    - >-
+      E-TABM-940, the amyotrophic lateral sclerosis training dataset, is ArrayExpress-native with no GEO
+      mirror and was not retrieved.
+    - >-
+      GSE42057's series matrix carries 12,531 of its platform's 54,675 probes: the submitters deposited a
+      filtered table, and Table 1 records 54,675, so the paper processed the raw CEL files. The raw archive
+      was not processed here.
+code:
+  url: null
+  note: >-
+    No code was released. The Data Availability statement names only the public repositories the expression
+    data came from.
+leakage:
+  classes: [L2]
+  evidence_level: E1
+  evidence_note: >-
+    E1 on the paper's own words. The Methods state in consecutive sentences that the detection filter is
+    computed within each dataset and that the probes carried forward are those common to all processed
+    datasets - and the paper's own Figure 1 and Table 1 identify ten of those processed datasets as the
+    independent testing cohort. Nothing had to be inferred about the order; what the text does not supply is
+    the threshold, which is why the paper is not reproducible (see reason_codes).
+  quotes:
+    - section: "Methods > Data processing"
+      text: "Then, within each gender and disease diagnosis group of a dataset, probes above the \"X\" percentile of the log2 expression scale in over 80% of the samples were deemed \"reliably detected\"."
+    - section: "Methods > Data processing"
+      text: "To account for the variation of redundant probes across different BeadArrays, the \"X\" percentile threshold value was manually adjusted until a variety of robust literature defined house-keeping genes were correctly defined as expressed or unexpressed in their corresponding gender groups"
+    - section: "Methods > Data processing"
+      text: "Any probe labelled as \"reliably detected\" in any group (based on gender and diagnosis) was taken forward for further analysis from all samples within that dataset."
+    - section: "Methods > Data processing"
+      text: "New subjects could be independently processed and predicted through the same classification models without using any prior knowledge on gene expression variation of the data used to develop the classification model and without making any alteration to the classification models itself."
+    - section: "Methods > Classification model development"
+      text: "The least two variable important features were then iteratively removed, classification models re-built, and logloss performance measures re-evaluated. This process was repeated through all available baseline features, with the minimum logloss from all iterations used to determine the most predictive genes."
+  paths:
+    L2: >-
+      the 'reliably detected' filter is unsupervised - it reads expression level only, never a label - but its
+      output is intersected across every processed dataset, and ten of those datasets are the independent
+      testing cohort. A probe the testing cohort does not reliably detect is therefore removed from the
+      training data before any model is built, and a probe the testing cohort does detect survives into the
+      feature space. The feature space of the published models is a function of the held-out subjects'
+      expression distributions.
+  not_leakage:
+    - >-
+      the YuGene transform is a per-sample cumulative-proportion rescaling: each sample's values are ranked
+      and rescaled against that sample alone, with nothing fitted across samples. It is the step the paper
+      introduces precisely so that a new subject can be processed on its own, and it is not a leak.
+    - >-
+      the training and testing cohorts are disjoint at the dataset level, not merely at the subject level,
+      and the testing cohort deliberately contains disorders absent from training. The split itself is
+      stronger than most studies in this audit.
+    - >-
+      the recursive feature elimination and the eight-dimensional hyperparameter sweep are described as
+      running inside a cross-validation on the training data, not on the testing cohort.
+  group_structure: >-
+    subjects are nested in datasets and datasets in platforms; the paper respects this by assigning whole
+    datasets to the training or the testing cohort. The leak crosses that boundary through the feature space
+    only.
+  out_of_sample_extension: >-
+    The honest form of the step is well defined: compute the detection filter on the training datasets alone
+    and intersect over those only. It raises one question the paper never has to answer, because it never
+    corrects the step - a probe common to the training datasets may not be reliably detected, or even
+    present, on a testing platform, so condition B needs a stated rule for a feature a new platform does not
+    measure. That rule is part of why a faithful corrected arm cannot be assembled from the text.
+pipeline:
+  preprocessing: >-
+    normexp background correction, log2 transform and quantile normalisation (limma); sex prediction by
+    massiR with mismatched subjects removed; the 'reliably detected' percentile filter; iterative
+    network-based outlier removal; annotation of probes to Entrez gene IDs; intersection of the reliably
+    detected probes across all processed datasets; YuGene transform
+  feature_selection: recursive feature elimination on XGBoost variable importance, inside the training data
+  dimension_reduction: none
+  model: XGBoost, one thousand models per control definition
+  cv: >-
+    cross-validation within the training cohort for feature elimination and hyperparameter tuning; the
+    reported figures come from an independent testing cohort of whole datasets
+primary:
+  task: Alzheimer's disease against cognitively healthy controls, evaluated in the independent cohort
+  model: XGBoost, AD versus Healthy Control
+  metric: sensitivity
+  published_value: 0.487
+  published_value_source: >-
+    the abstract's first performance figure, for the first of the two models the paper develops
+  published_claim: "The AD versus healthy control models resulted in an average 48.7% sensitivity (95% CI = 34.7-64.6), 41.9% specificity (95% CI = 26.8-54.3), 13.6% PPV (95% CI = 9.9-18.5), and 81.1% NPV (95% CI = 73.3-87.7)."
+  claim_type: discrimination_level
+  secondary_published_values:
+    ad_vs_hc_specificity: 0.419
+    ad_vs_hc_ppv: 0.136
+    ad_vs_hc_npv: 0.811
+    ad_vs_hc_sensitivity_ci: [0.347, 0.646]
+    ad_vs_mixed_sensitivity: 0.408
+    ad_vs_mixed_specificity: 0.953
+    ad_vs_mixed_ppv: 0.614
+    ad_vs_mixed_npv: 0.897
+  metric_note: >-
+    sensitivity in the independent testing cohort of 127 AD subjects, averaged over the thousand models.
+  ranking_comparable: false
+reproduction:
+  fidelity: null
+  fidelity_note: >-
+    not attempted. The data were fetched and verified against Table 1, and the leaking step's footprint on
+    the feature space was measured (studies/N0346/footprint.py, footprint.json), but no model was fitted and
+    no condition A or B exists for this study.
+  a0: null
+  verdict: no_published_value
+  verdict_note: >-
+    There is a published value - 48.7% sensitivity - but no reproduction of it was produced, so no
+    reproduction verdict is taken. The plan's verdict vocabulary has no entry for "not attempted"; this row
+    is recorded as no_published_value so that the aggregation does not read it as a failed reproduction, and
+    the real state is the reason codes below.
+  discrepancies: []
+  conclusion_verdict: Not assessable
+  conclusion_verdict_note: >-
+    The plan's first clause fires: the paper's claim cannot be recomputed here, for four independent reasons,
+    any one of which would be enough. METHOD_UNDERSPECIFIED is the binding one - the threshold that defines
+    the leaking step is written as the letter "X" and was, by the paper's own account, hand-adjusted per
+    platform against an unnamed set of housekeeping genes with unnamed expected calls, so neither arm of the
+    comparison can be constructed without inventing it. ENV_FAIL: lumi, massiR and YuGene, and the five
+    platform annotation packages the pipeline needs, are not installed in this environment and the
+    network-based outlier removal is described only by citation. COMPUTE: recursive feature elimination that
+    removes two features at a time through every baseline feature, for each of a thousand models, followed by
+    an eight-dimensional hyperparameter sweep, is several orders of magnitude outside the budget - at roughly
+    five thousand features that is on the order of a million XGBoost fits per control definition before any
+    tuning. RAW_MISSING: one of the twenty-two dataset rows (E-TABM-940) was not retrievable and one
+    (GSE42057) is served with 12,531 of its 54,675 probes. Per the brief, this is reported as a documented
+    failure rather than as a number.
+  conclusion_rule_note: >-
+    The rule and this auditor's reading agree here, and the verdict says nothing about whether the paper's
+    conclusion is right. The paper's conclusion is in fact a negative one - that AD-versus-control models
+    generalise poorly - and a leak that inflates apparent performance would, if anything, have made that
+    negative conclusion harder to reach, not easier.
+  reason_codes:
+    METHOD_UNDERSPECIFIED: >-
+      the "X" percentile that defines the leaking step is not reported and was manually adjusted per platform
+      against an unnamed set of housekeeping genes
+    ENV_FAIL: >-
+      lumi, massiR, YuGene, hgu133plus2.db, hgu133a.db, hugene10sttranscriptcluster.db, illuminaHumanv4.db
+      and illuminaHumanv3.db are not installed, and the network-based outlier removal is given by citation
+      only
+    COMPUTE: >-
+      recursive feature elimination over every baseline feature for each of 1000 models, plus an
+      eight-dimensional hyperparameter sweep, is far outside the budget
+    RAW_MISSING: >-
+      E-TABM-940 was not retrieved, and GSE42057's series matrix carries 12,531 of its platform's 54,675
+      probes
+findings:
+  feature_space_footprint: >-
+    What was measurable without the model was measured. Within each microarray platform family, where probe
+    identifiers are directly comparable without the annotation packages that are missing, the probes common
+    to every dataset of that family were compared with the probes common to the family's training datasets
+    alone, over a sweep of the unreported threshold. The held-out datasets remove between 1.8% and 25.1% of
+    the probes the training datasets alone would have supplied, depending on the family and the threshold:
+    4.4% to 2.1% on GPL570, 4.9% to 17.1% on GPL571, 3.9% to 25.1% on GPL6244, and 8.6% to 20.3% on GPL96 as
+    the threshold moves from the 10th to the 60th percentile. Restricting to one platform family understates
+    the published pipeline, which intersects across all twenty-two datasets in gene space, so a testing
+    dataset on one platform also constrains the features available from a training dataset on another; these
+    are lower bounds. No performance figure follows from them.
+  contradiction: >-
+    The paper states as a design property that "New subjects could be independently processed and predicted
+    through the same classification models without using any prior knowledge on gene expression variation of
+    the data used to develop the classification model". The all-dataset intersection is prior knowledge of
+    exactly that kind, drawn from the testing cohort rather than the training cohort, and it is the one step
+    of this otherwise carefully separated pipeline that a genuinely new subject could not reproduce. The
+    stated design goal and the implemented filter are inconsistent, and the inconsistency is visible in the
+    Methods without any code.

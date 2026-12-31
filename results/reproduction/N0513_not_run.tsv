@@ -1,0 +1,2 @@
+study_id	dataset	model	condition	metric	value	task	reason_code	secondary_reason_code	detail
+N0513	IBIS discovery cohort (157 patients, 383 samples, five omics)	fast-and-frugal decision tree	none	auroc		binary	LABEL_MISSING	CODE_MISSING	the target of the reported 0.951 is cluster 1 of MEFISTO Factor 4, read by the released script from a trained model object that the Zenodo deposit does not contain; no deposited clinical table carries any cluster, factor, endotype or risk column
