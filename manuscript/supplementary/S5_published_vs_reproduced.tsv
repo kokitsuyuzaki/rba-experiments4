@@ -23,7 +23,7 @@ N0110	10.3389/fbinf.2026.1794098	2026	Frontiers in Bioinformatics	AUROC	0.932
 N0119	10.1016/j.xcrm.2021.100323	2021	Cell Reports Medicine	pearson	0.83	F3	0.813329	0.771179
 N0123	10.1136/jitc-2020-002226	2021	Journal for ImmunoTherapy of Cancer	accuracy	0.895			
 N0124	10.3389/fmicb.2023.1125676	2023	Frontiers in Microbiology	accuracy at patient level, by majority vote over 5 spectra with the feedback loop	1.0			
-N0150	10.3390/diagnostics12040821	2022	Diagnostics	accuracy	0.9884			
+N0150	10.3390/diagnostics12040821	2022	Diagnostics	accuracy	0.9884		0.980472	0.980687
 N0163	10.1016/j.tranon.2024.101889	2024	Translational Oncology	AUROC				
 N0187	10.3390/cimb48101039	2026	Current Issues in Molecular Biology	AUC	0.98			
 N0203	10.3390/genes15030312	2024	Genes	accuracy	1.0	F3	0.922591	0.578073

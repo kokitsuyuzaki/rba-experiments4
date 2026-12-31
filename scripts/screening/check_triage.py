@@ -79,8 +79,16 @@ for i, r in enumerate(rows, 1):
             got = re.sub(r"[^0-9]", "", d["download_bytes"] or "")
             if not got:
                 print(f"{rid}: download_ok={d['download_ok']} but download_bytes empty (ok-total {tot})"); bad += 1
-            elif int(got) != tot and int(got) not in per:
-                print(f"{rid}: download_bytes {got} is neither the ok-total {tot} nor any single file"); bad += 1
+            else:
+                # downloads.tsv is appended to as a study fetches more, so a figure recorded at triage time is
+                # the total of the rows that existed then: the prefixes are the totals this record has held.
+                # Prefix sums, not arbitrary subsets, so the check still rejects a number that was made up.
+                run, prefixes = 0, set()
+                for x in recs:
+                    run += int(x["bytes"]); prefixes.add(run)
+                if int(got) != tot and int(got) not in per and int(got) not in prefixes:
+                    print(f"{rid}: download_bytes {got} is neither the ok-total {tot}, any single file, "
+                          f"nor any earlier total of this record"); bad += 1
     if d["download_ok"] == "yes" and not d["accession"] and not d["data_url"]:
         print(f"{rid}: download_ok=yes with no accession or data_url"); bad += 1
 print(f"-- {len(rows)} rows, {bad} problems")

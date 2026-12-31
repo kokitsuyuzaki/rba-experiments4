@@ -115,6 +115,8 @@ def main():
 
     # how often the ordering of methods moves, over the papers that compare two or more on one dataset and metric
     Pr = P[P.study_id.isin(D.study_id)]
+    if "models_are_methods" in S:                  # see aggregate.py: segments are not competing methods
+        Pr = Pr[Pr.study_id.isin(S.loc[S.models_are_methods != False, "study_id"])]
     rank_rows, pairs, reversed_pairs, winners = [], 0, 0, []
     for (sid, ds, metric), g in Pr.groupby(["study_id", "dataset", "metric"]):
         if g.model.nunique() < 2:

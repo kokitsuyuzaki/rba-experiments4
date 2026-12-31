@@ -81,4 +81,10 @@ results:
     one. Maintained. This is a negative result about this dataset, where one retention-time window carries the
     discrimination unambiguously, and not a finding that an all-sample tensor decomposition or a maximum over
     77 candidates is safe in general.
+  ranking_comparable: false
+  ranking_note: >-
+    The 77 model rows of this study are one method applied to 77 retention-time segments of the same
+    chromatogram, not 77 competing methods. There is no ranking of methods for the correction to
+    reverse, so this paper is left out of the ranking statistics. Which segment ranks first is itself
+    measured, under both conditions, in results.json and notes.md.
   n_selected_all_samples: 7

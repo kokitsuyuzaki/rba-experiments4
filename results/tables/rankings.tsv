@@ -36,6 +36,3 @@ P0085	GSE31210+GSE13213+GSE72094	auroc	auroc	2	1	0	False
 P0085	GSE31210+GSE13213+GSE72094	balanced_accuracy	accuracy	2	1	0	False
 P0085	GSE31210+GSE13213+GSE72094	f1_macro	accuracy	2	1	0	False
 P0085	GSE31210+GSE13213+GSE72094	mcc	mcc	2	1	1	True
-P1221	wine	accuracy	accuracy	78	2772	191	False
-P1221	wine	auroc_micro	auroc	78	2996	234	False
-P1221	wine	pr_max_class	other	78	3001	333	True

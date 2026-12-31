@@ -259,6 +259,18 @@ N0119	GSE149440 DREAM sub-challenge 1	ridge regression on SVD-ranked genes (M_GA
 N0119	GSE149440 DREAM sub-challenge 1	ridge regression on SVD-ranked genes (M_GA_Team1)	r2	correlation	0.633652	0.518496	0.115156	1	0
 N0119	GSE149440 DREAM sub-challenge 1	ridge regression on SVD-ranked genes (M_GA_Team1)	rmse	error	4.90205	5.61993	0.71788	1	0
 N0119	GSE149440 DREAM sub-challenge 1	ridge regression on SVD-ranked genes (M_GA_Team1)	spearman	correlation	0.818271	0.775194	0.043077	1	0
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest	accuracy	accuracy	0.980472	0.980687	-0.0002146	20	1
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest	auprc	auroc	0.999576	0.999515	6.095e-05	20	0
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest	auroc	auroc	0.998331	0.998069	0.00026125	20	0
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest	balanced_accuracy	accuracy	0.987899	0.987549	0.00034995	20	0
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest	brier	error	0.0153541	0.015598	0.000243948	20	0
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest	f1	accuracy	0.987747	0.987885	-0.0001385	20	0
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest	f1_macro	accuracy	0.969843	0.970145	-0.00030225	20	0
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest	logloss	error	0.0521818	0.0533233	0.00114152	20	0
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest	mcc	mcc	0.941476	0.941993	-0.0005172	20	0
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest	precision	accuracy	1	0.999692	0.0003077	20	0
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest	sensitivity	accuracy	0.975798	0.976368	-0.0005699	20	0
+N0150	Kaggle COVID-19 Symptoms and Presence (n=5434)	random forest	specificity	accuracy	1	0.99873	0.00126985	20	0
 N0203	TCGA CESC/UCEC/SARC uterine samples, 3 classes	kNN on the gene signature	accuracy	accuracy	0.922591	0.578073	0.344518	5	1
 N0203	TCGA CESC/UCEC/SARC uterine samples, 3 classes	kNN on the gene signature	auroc	auroc	0.947739	0.673942	0.273798	5	0
 N0203	TCGA CESC/UCEC/SARC uterine samples, 3 classes	kNN on the gene signature	balanced_accuracy	accuracy	0.793233	0.543531	0.249703	5	0

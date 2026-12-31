@@ -176,6 +176,11 @@ def main():
                               feature_selection=pl.get("feature_selection", ""),
                               dimension_reduction=pl.get("dimension_reduction", ""),
                               n_selected=pl.get("n_selected", "") or selected_count(m["dir"]),
+                              # a study whose several "models" are one method applied to different slices of
+                              # the same data (per-segment, per-window, per-region) has no ranking of methods
+                              # to reverse; it says so here and the ranking analysis leaves it out
+                              models_are_methods=bool((m.get("results") or m.get("result") or {})
+                                                      .get("ranking_comparable", True)),
                               target=dt.get("target", ""), has_results=p.exists()))
         metric_of[sid] = pr.get("metric", ""); model_of[sid] = pr.get("model", "")
         dataset_of[sid] = pr.get("dataset", "")
