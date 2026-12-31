@@ -287,3 +287,47 @@ reassurance its own authors decline to give it.
 **Still outstanding** and recorded as such: twelve papers run below the plan's repetition floor and only two
 were recorded; the computed sensitivity analyses are not yet reported in the text; and the Methods promises
 that papers settled only by released code are counted separately throughout, which the text does not yet do.
+
+## 2026-12-31, later — four further corrections, and one deviation put on the record
+
+**Every quotation in every study file is now checked against its paper.** `scripts/screening/check_triage.py`
+had enforced verbatim quotation for the triage tables since the beginning; the study files, which carry the
+evidence the per-paper sections rest on, were never checked. `scripts/screening/check_quotes.py` now does it
+for all 308 article quotations in 60 studies, and `tests/test_quotes.py` fails the suite rather than leaving
+it to a reader. Three quotations were not the paper's own words: one summarised a sentence into a different
+claim ("three genes were selected" for "a reduced gene signature was proposed as the final feature selection
+for this classification task") in the study the manuscript's label-visibility section rests on most heavily;
+one added a word ("the predictive accuracy of the model" for "the accuracy of the model"); and two carried a
+section pointer inside the quotation marks. All are corrected. Everything else that failed was typography —
+an interposed citation number, an XML entity, lost superscript markup, Greek spelled out in ASCII — or was
+not a quotation of the article at all but of released code, installed package source, supplementary material
+or a table. Where a quotation comes from is now declared in the record rather than guessed from its text, and
+figures read from a table are recorded under their own key instead of inside a quotation.
+
+**A verdict recorded earlier in the plan's clause order must now name the clause it rests on.** The previous
+pass established that such a verdict is consistent with the rule, because the clauses above the one the
+aggregated tables reach are checked in the study's own record. That defence is only worth anything if the
+study says *which* clause. Five verdicts were flagged, of which three named their clause and two did not; the
+audit now reports an unexplained early verdict as a contradiction, and `tests/test_verdicts.py` enforces it.
+Both gaps were closed by writing the clause out, not by relaxing the check. One of the two is worth naming:
+the ADHD paper's corrected AUROC interval is [0.426, 0.490], which lies *entirely below* the 0.5 chance level,
+whereas the Reversed clause is written for an interval that *includes* chance. Reversed stands, and the record
+now says in terms that the clause's wording does not reach this case and that the plan has not been amended to
+make it fit. The other rests on condition D, this audit's own simple baseline, overtaking the paper's pipeline
+by 15.5 accuracy points once every step is confined to the fold; that the overtaking comparator is a condition
+of our design rather than a method the paper published numbers for is now stated beside the verdict.
+
+**The rankings result is no longer one paper's.** At 47 papers, all nine reversals and both changes of winner
+come from two papers, and the eight pairs contributed by the other six do not reverse. Both editions said "all
+from a single paper" and now say what is true. The second of the two is worth its own sentence, and has one:
+three of its four methods score *higher* after correction, and the change of winner is a reordering inside a
+four-point band. A change of winner does not require anyone's performance to fall.
+
+**Deviation on the record**: section 11 of the instructions asks for about 100 repetitions per simulation cell.
+The grid was run at 50, across 175 cells covering every axis the section names — sample size, feature count,
+signal strength, class balance, feature correlation, number of features selected, and all of the listed leak
+kinds including NMF. Both editions print the cell and repetition counts from the data rather than from the
+plan, so the figure a reader sees is the figure that was run. The reduction was made because the section also
+directs that the real-data reanalysis takes priority over exhausting the grid, and the confidence intervals at
+50 repetitions already separate the positive and negative controls by a wide margin; it is recorded here
+because a deviation nobody wrote down is indistinguishable from one nobody noticed.
