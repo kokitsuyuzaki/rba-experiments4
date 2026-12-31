@@ -1,5 +1,8 @@
 """Reproduce P1287 (HCC mRNA, GSE45114) and move its fitting steps inside the cross-validation.
 
+The out-of-fold predictions of every condition are cached in /data/rba4/processed/P1287/runs.pkl, so the
+summary can be rebuilt without rerunning the conditions (delete the file to force a rerun).
+
 Conditions (leave-one-out, deterministic, one seed):
   A0  the published analysis: both PCAs and the choice of Omega on all 49 samples, L fixed at the
       published 4, class priors fixed at 1/2 (prior = rep(1/2,2) in Section 3.5)
@@ -65,13 +68,18 @@ def main():
     X, probes, ids = Z.values, np.array(Z.columns), np.array(Z.index)
     folds = splits(y, "loo")
 
-    runs = []
-    for name, (p, leaky, nested) in CONDS.items():
-        r = oof(p, X, y, folds, leaky, seed=0, nested=nested, n_jobs=N_JOBS)
-        r.update(condition=name, seed=0)
-        runs.append(r)
-        print(f"{name:10s} correct={int((r['pred'] == r['y']).sum())}/{len(y)} "
-              f"L={sorted({c.get('feat__n_components', L_PUBLISHED) for c in r['params']})}", flush=True)
+    cache = D / "runs.pkl"
+    if cache.exists():
+        runs = pd.read_pickle(cache)
+    else:
+        runs = []
+        for name, (p, leaky, nested) in CONDS.items():
+            r = oof(p, X, y, folds, leaky, seed=0, nested=nested, n_jobs=N_JOBS)
+            r.update(condition=name, seed=0)
+            runs.append(r)
+            print(f"{name:10s} correct={int((r['pred'] == r['y']).sum())}/{len(y)} "
+                  f"L={sorted({c.get('feat__n_components', L_PUBLISHED) for c in r['params']})}", flush=True)
+        pd.to_pickle(runs, cache)
 
     record("P1287", runs, "binary", dataset=DATASET, model=MODEL, ids=ids)
 

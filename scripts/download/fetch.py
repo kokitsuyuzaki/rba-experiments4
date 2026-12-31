@@ -12,6 +12,10 @@ def one(r):
         p = subprocess.run(["curl", "-sSL", "--fail", "-C", "-", "--connect-timeout", "30", "--speed-limit", "1000", "--speed-time", "60", "-o", str(f), r["url"]], capture_output=True, text=True)
         if p.returncode == 0 and not want: break
     ok = f.exists() and f.stat().st_size > 0 and (not want or f.stat().st_size == want)
+    if ok and f.suffix.lower() not in (".html", ".htm"):
+        head = f.open("rb").read(400).lstrip().lower()
+        if head.startswith((b"<!doctype html", b"<html", b"<?xml version=\"1.0\" encoding=\"utf-8\"?><!doctype html")):
+            return [sid, r["name"], r["url"], f.stat().st_size, "", datetime.datetime.now(datetime.UTC).isoformat(timespec="seconds"), "HTML_NOT_DATA"]
     h = hashlib.sha256(f.read_bytes()).hexdigest() if ok else ""
     return [sid, r["name"], r["url"], f.stat().st_size if f.exists() else 0, h, datetime.datetime.now(datetime.UTC).isoformat(timespec="seconds"), "ok" if ok else "FAILED"]
 rows = list(csv.DictReader(open(man), delimiter="\t"))

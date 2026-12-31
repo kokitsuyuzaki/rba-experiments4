@@ -1,0 +1,7 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0100	README_data.md	https://zenodo.org/api/records/17238217/files/README_data.md/content	6252	e77be3769dfb4c5f96dfe6c430f98692621961eb491c70b23e40fab3c797b87e	2026-12-31T00:47:32+00:00	ok
+N0100	df_reformat_10_20240306.csv	https://zenodo.org/api/records/17238217/files/data.zip/content#data/a1_20230726/26441580/df_reformat_10_20240306.csv	2582457467	5c370b839265ff5192caa72970e6868e1b8d868583abeb1177d74ab429df41d4	2026-12-31T00:47:32+00:00	ok
+N0100	df_tca_model_45_20240306.csv	https://zenodo.org/api/records/17238217/files/data.zip/content#data/a1_20230726/26441580/df_tca_model_45_20240306.csv	20461947	edbd16954206ce0296fcf51a0649ba805d0f153353271f1800ab07a8971cda8c	2026-12-31T00:47:32+00:00	ok
+N0100	df_factor1_tca_45_W_20230812.csv	https://zenodo.org/api/records/17238217/files/data.zip/content#data/a1_20230726/26441580/df_factor1_tca_45_W_20230812.csv	95992	5c3bd2327a8b9b14504c0f345b31168d45398c589ca027121658423169d7019e	2026-12-31T00:47:32+00:00	ok
+N0100	df_factor2_tca_45_W_20230812.csv	https://zenodo.org/api/records/17238217/files/data.zip/content#data/a1_20230726/26441580/df_factor2_tca_45_W_20230812.csv	47348	e8d88cc9c6aa1eb4dec2f014701f357d1efbc7e7e7c88ae6d9d96abe3af60aa0	2026-12-31T00:47:32+00:00	ok
+N0100	df_tca_45_lifestage.csv	https://zenodo.org/api/records/17238217/files/data.zip/content#data/a1_20230726/26441580/df_tca_45_lifestage.csv	23294056	23e683453cf7cf58fa0d3e217defb0296bc8937f182f3167175a12a0e3a352d2	2026-12-31T00:47:32+00:00	ok

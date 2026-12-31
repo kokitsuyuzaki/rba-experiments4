@@ -1,0 +1,52 @@
+study_id: N0119
+doi: 10.1016/j.xcrm.2021.100323
+pmid: 34195686
+pmcid: PMC8233692
+title: Crowdsourcing assessment of maternal blood multi-omics for predicting gestational age and preterm birth
+year: 2021
+journal: Cell Reports Medicine
+field: transcriptomics
+data:
+  accession: GSE149440
+  source: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149440
+  files: GSE149440_RAW.tar (735 Affymetrix HTA 2.0 CEL files plus the GPL28460 brainarray ENTREZG CDF) and GSE149440_series_matrix.txt.gz
+  n_samples: 735
+  n_features: 32830
+  target: gestational age at blood draw in weeks, from the "gestational age" characteristic of each GEO sample; the "train" characteristic carries the challenge split (367 training, 368 test)
+code:
+  url: https://www.synapse.org/pretermbirth
+  note: the challenge site hosts the participating teams' write-ups and code and R vignettes; the organisers' own preprocessing script is referenced there, and the paper names oligo, RMA with brainarray chip definition files, limma removeBatchEffect, glmnet and scikit-learn ridge regression
+leakage:
+  classes: [L2]
+  evidence_level: E2
+  quotes:
+    - section: Quantification and statistical analysis / Transcriptomics data preprocessing
+      text: "CEL files from this study and those for the Calgary cohort were preprocessed separately for each platform."
+    - section: Quantification and statistical analysis / Transcriptomics data preprocessing
+      text: "Cross-study/platform analyses were performed on a combined dataset after quantile normalizing data across all samples for the set of common genes, followed by platform effect-removal."
+    - section: Results / Prediction of gestational age by maternal whole-blood transcriptomics
+      text: "The research community was challenged to use data from the training set to develop gene expression prediction models for gestational age, as defined by the LMP and ultrasound fetal biometry, and to make predictions based only on gene expression in the test set."
+    - section: Method details / Sub-challenge 1 organization
+      text: "Transcriptomic gene expression data were made available to participants for both the training and test sets."
+  paths:
+    L2: RMA is a multi-array summarisation, so the quantile reference and the probe-level median-polish fit are estimated across all 735 arrays at once, and the limma removeBatchEffect fit spans the Detroit batches; both were computed before the 367/368 split, so the held-out arrays' intensities entered the preprocessing that produced the training matrix
+  not_leakage:
+    - the gestational ages of the test samples were blinded to the challenge participants, so no label information reached the fitted steps; this is a deviation from the conditions of inductive evaluation, not label leakage
+    - team 1's gene ranking by singular value decomposition and its selection of about 6000 genes were carried out on the training samples only
+    - log2 transformation and the per-array scanner adjustments are per-sample transforms
+pipeline:
+  preprocessing: RMA summarisation of all CEL files with the brainarray ENTREZG chip definition file; limma removeBatchEffect across the Detroit batches; standardisation of each gene within each microarray experiment batch by team 1
+  feature_selection: genes ranked by their dot products with the leading singular vectors across the training samples; about 6000 genes retained, the count chosen by cross-validation on the training set
+  dimension_reduction: principal-component meta-genes built from the retained genes
+  model: ridge regression (scikit-learn)
+  cv: holdout, 367 training and 368 test transcriptomes, split by patient so that no woman contributes to both
+primary:
+  task: gestational age at blood draw in the blinded DREAM sub-challenge 1 test set of GSE149440
+  model: M_GA_Team1, ridge regression on PCA meta-genes
+  metric: Pearson correlation between predicted and actual gestational age
+  published_value: 0.83
+  published_claim: "The findings indicate that whole-blood gene expression predicts ultrasound-based gestational ages in normal and complicated pregnancies (r = 0.83)"
+  claim_type: correlation_level
+reproduction:
+  fidelity: ""
+  note: "to be filled in after the pipeline is written"
