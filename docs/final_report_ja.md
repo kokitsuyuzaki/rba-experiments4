@@ -28,14 +28,14 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 
 ## 5. 原著を再現できた論文数
 
-組み直して評価まで到達した 32 報の忠実度は、著者コードから再現できたもの（F1）が
+組み直して評価まで到達した 33 報の忠実度は、著者コードから再現できたもの（F1）が
 7 報、本文のみから再現したもの（F2）が 10 報、部分的再現（F3）が
 14 報。公表値と再現値の対照は補足表 S5。
 
 ## 6. リーケージ除去後まで実験できた論文数
 
-32 報。うち代表比較を定義できたのは 30 報で、分野は 13 に
-わたる。単一工程条件は 1,592 件（43 工程名、
+33 報。うち代表比較を定義できたのは 31 報で、分野は 14 に
+わたる。単一工程条件は 1,640 件（44 工程名、
 10 族）。
 
 ## 7. 前処理ごとの性能低下量
@@ -59,16 +59,16 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | model selection | cindex | 1 | +0.25 | +0.25 | +0.25 |
 | resampling | accuracy | 5 | +1.76 | -0.60 | +30.54 |
 | resampling | auroc | 5 | +1.51 | +0.10 | +6.75 |
-| scaling | accuracy | 9 | +0.00 | -12.50 | +5.88 |
-| scaling | auroc | 8 | +0.00 | -2.08 | +3.10 |
+| scaling | accuracy | 10 | +0.00 | -12.50 | +5.88 |
+| scaling | auroc | 9 | +0.00 | -2.94 | +3.10 |
 | scaling | cindex | 2 | +0.03 | -0.04 | +0.03 |
 | scaling | correlation | 3 | +0.39 | -0.73 | +11.36 |
 | supervised selection | accuracy | 8 | +0.00 | -36.84 | +88.89 |
 | supervised selection | auroc | 8 | +1.16 | -1.06 | +38.10 |
 | supervised selection | cindex | 3 | +1.04 | -0.87 | +12.52 |
 | supervised selection | correlation | 1 | +4.46 | +1.15 | +4.84 |
-| unsupervised filter | accuracy | 7 | +0.00 | -0.10 | +1.76 |
-| unsupervised filter | auroc | 7 | +0.00 | -0.23 | +0.10 |
+| unsupervised filter | accuracy | 8 | +0.00 | -0.10 | +7.22 |
+| unsupervised filter | auroc | 8 | +0.00 | -0.23 | +1.39 |
 | unsupervised modules | auroc | 1 | +0.55 | +0.10 | +1.13 |
 | unsupervised modules | cindex | 1 | +0.18 | +0.18 | +0.18 |
 
@@ -120,6 +120,8 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | five-PR-lncRNA Cox risk score | cindex | 1 | +0.18 |
 | kNN on the gene signature | accuracy | 1 | +20.98 |
 | kNN on the gene signature | auroc | 1 | +15.89 |
+| logistic regression | accuracy | 1 | +3.83 |
+| logistic regression | auroc | 1 | -0.04 |
 | radial-kernel SVM on IFN + TNF induced g | accuracy | 1 | +0.18 |
 | radial-kernel SVM on IFN + TNF induced g | auroc | 1 | -0.31 |
 | ridge regression on SVD-ranked genes (M_ | correlation | 1 | +0.00 |

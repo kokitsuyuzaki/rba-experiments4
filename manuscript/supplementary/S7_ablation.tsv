@@ -1019,6 +1019,54 @@ N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	sensit
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	sensitivity	K_combat	0.575481	0.0	-0.10625
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	specificity	C_combat	0.673984	0.0569103	0.0
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	specificity	K_combat	0.730894	0.0	0.0569103
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	accuracy	C_qnorm	0.843137	2e-07	0.0196076
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	accuracy	C_sdfilter	0.862745	-0.0196078	0.0392156
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	accuracy	K_qnorm	0.862745	-0.0196078	0.0392156
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	accuracy	K_sdfilter	0.843137	2e-07	0.0196076
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	auprc	C_qnorm	0.894332	0.0129654	0.004086
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	auprc	C_sdfilter	0.885334	0.0219636	-0.0049122
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	auprc	K_qnorm	0.885334	0.0219636	-0.0049122
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	auprc	K_sdfilter	0.894332	0.0129654	0.004086
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	auroc	C_qnorm	0.676304	0.0286334	0.0139012
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	auroc	C_sdfilter	0.633041	0.0718962	-0.0293616
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	auroc	K_qnorm	0.633041	0.0718962	-0.0293616
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	auroc	K_sdfilter	0.676304	0.0286334	0.0139012
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	balanced_accuracy	C_qnorm	0.660783	-0.0103404	0.0408176
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	balanced_accuracy	C_sdfilter	0.662237	-0.011794	0.0422712
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	balanced_accuracy	K_qnorm	0.662237	-0.011794	0.0422712
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	balanced_accuracy	K_sdfilter	0.660783	-0.0103404	0.0408176
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	brier	C_qnorm	0.1344	0.00956602	0.00352908
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	brier	C_sdfilter	0.122357	-0.00247734	0.0155724
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	brier	K_qnorm	0.122357	-0.00247734	0.0155724
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	brier	K_sdfilter	0.1344	0.00956602	0.00352908
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	f1	C_qnorm	0.908476	7.08e-05	0.0109976
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	f1	C_sdfilter	0.921268	-0.012722	0.0237904
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	f1	K_qnorm	0.921268	-0.012722	0.0237904
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	f1	K_sdfilter	0.908476	7.08e-05	0.0109976
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	f1_macro	C_qnorm	0.673851	-0.0048258	0.0441592
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	f1_macro	C_sdfilter	0.687647	-0.0186222	0.0579556
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	f1_macro	K_qnorm	0.687647	-0.0186222	0.0579556
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	f1_macro	K_sdfilter	0.673851	-0.0048258	0.0441592
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	logloss	C_qnorm	0.5966	0.053617	-0.0121198
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	logloss	C_sdfilter	0.586248	0.0432644	-0.0017672
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	logloss	K_qnorm	0.586248	0.0432644	-0.0017672
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	logloss	K_sdfilter	0.5966	0.053617	-0.0121198
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	mcc	C_qnorm	0.365123	-0.0081028	0.0961805
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	mcc	C_sdfilter	0.406911	-0.0498904	0.137968
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	mcc	K_qnorm	0.406911	-0.0498904	0.137968
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	mcc	K_sdfilter	0.365123	-0.0081028	0.0961805
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	precision	C_qnorm	0.888882	-0.0040958	0.0129998
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	precision	C_sdfilter	0.887778	-0.0029918	0.0118958
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	precision	K_qnorm	0.887778	-0.0029918	0.0118958
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	precision	K_sdfilter	0.888882	-0.0040958	0.0129998
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	sensitivity	C_qnorm	0.9299	0.0043188	0.009413
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	sensitivity	C_sdfilter	0.957807	-0.0235878	0.0373196
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	sensitivity	K_qnorm	0.957807	-0.0235878	0.0373196
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	sensitivity	K_sdfilter	0.9299	0.0043188	0.009413
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	specificity	C_qnorm	0.391667	-0.025	0.0722222
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	specificity	C_sdfilter	0.366667	0.0	0.0472222
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	specificity	K_qnorm	0.366667	0.0	0.0472222
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	specificity	K_sdfilter	0.391667	-0.025	0.0722222
 P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	cindex	C_scale	0.735525	-0.0009114	0.111773
 P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	cindex	C_screen	0.624094	0.11052	0.0003418
 P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	cindex	K_scale	0.624094	0.11052	0.0003418

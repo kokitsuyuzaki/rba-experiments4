@@ -130,6 +130,28 @@ def collect() -> dict:
                  rev_bd=f"{bd[0]:+.3f}", rev_bd_lo=f"{bd[1]:+.3f}", rev_bd_hi=f"{bd[2]:+.3f}")
     except Exception as e:
         print(f"P0040 reversal facts not read: {type(e).__name__}")
+    # the simulation's controls, read from its own summary so the text cannot drift from the grid that ran
+    sim = R / "results/tables/simulation_summary.tsv"
+    if sim.exists():
+        sm = pd.read_csv(sim, sep="\t")
+        null = sm[sm.n_informative == 0]
+        if len(null):
+            d["sim_reps"] = ints(sm.reps.max())
+            d["sim_cells"] = ints(len(sm))
+            top = null.nlargest(1, "delta").iloc[0]
+            d.update(sim_null_a=f"{top.A:.3f}", sim_null_b=f"{top.B:.3f}",
+                     sim_null_n=ints(top.n), sim_null_p=f"{int(top.p):,}",
+                     sim_null_lo=f"{null.B.min():.3f}", sim_null_hi=f"{null.B.max():.3f}")
+            byk = null.groupby("kind").delta.median()
+            if "pca" in byk.index:
+                d["sim_null_pca"] = f"{byk['pca']:+.3f}"
+        real = sm[sm.n_informative > 0]
+        if len(real):
+            r = real.groupby("kind").delta.median()
+            for key, name in (("sel", "selection_ttest"), ("smote", "smote"), ("pca", "pca"),
+                              ("scale", "standardise")):
+                if name in r.index:
+                    d[f"sim_real_{key}"] = f"{r[name]:+.3f}"
     ca = s.get("conclusion_audit") or {}
     if ca.get("n_recorded"):
         d.update(verdict_recorded=ints(ca["n_recorded"]), verdict_checked=ints(ca["n_checked"]),

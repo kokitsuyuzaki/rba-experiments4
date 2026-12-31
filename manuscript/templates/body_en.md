@@ -147,6 +147,26 @@ each, as Figure 3d shows, and should be read as a description of what has been m
 estimate. Where several paths coexist their effects are not additive, so the single-step conditions are
 reported alongside the joint difference and never summed.
 
+### What the simulations confirm
+
+The real-data comparison cannot say what would have happened had there been no signal at all, so a grid of
+{{sim_cells}} synthetic settings was run at {{sim_reps}} repetitions each, varying the sample size, the number
+of features, the class balance, the correlation between features and the number of features kept. In the
+settings built with **no informative feature whatever**, selecting features on all samples and then
+cross-validating the model alone reaches an area under the ROC curve of {{sim_null_a}} at
+{{sim_null_n}} samples and {{sim_null_p}} features — a perfect classifier of noise — while the same pipeline
+with the selection inside each fold returns {{sim_null_b}}. Across every null setting the corrected arm stays
+between {{sim_null_lo}} and {{sim_null_hi}}: it reports chance, which is the correct answer, and this is the
+negative control the design requires.
+
+Two things in that grid match what the rebuilt papers show. Fitting a principal-component decomposition on all
+samples manufactures nothing when there is nothing to find ({{sim_null_pca}} on the null settings), which is
+the simulated counterpart of inputs-only steps costing close to zero in the real analyses. And where a real
+signal is present the ordering of the steps is the same as in the papers: supervised selection
+{{sim_real_sel}}, synthetic over-sampling {{sim_real_smote}}, decomposition {{sim_real_pca}}, standardisation
+{{sim_real_scale}}. Supplementary Figure S1 gives the full grid. The simulation is a check on the machinery and
+on the direction of each mechanism; the size of the effect in any real dataset is not read off it.
+
 ### Whether the same features are chosen
 
 A paper's number can survive the correction while the features it names do not. Where the rebuilt analysis has

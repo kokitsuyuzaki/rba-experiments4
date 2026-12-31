@@ -41,7 +41,7 @@ N0252	10.1016/j.xcrm.2021.100369	2021	Cell reports. Medicine	auroc	0.72	F1	0.718
 N0263	10.1186/s12575-025-00308-y	2025	Biological procedures online	C-index				
 N0265	10.3390/cells9081820	2020	Cells	accuracy	0.98			
 N0266	10.1155/2022/5878460	2022	Genetics research	accuracy	0.9339			
-N0272	10.1186/s13148-022-01347-y	2022	Clinical epigenetics	balanced_accuracy	0.74			
+N0272	10.1186/s13148-022-01347-y	2022	Clinical epigenetics	balanced_accuracy	0.74		0.650443	0.619966
 N0280	10.1097/js9.0000000000005038	2026	International journal of surgery (London, England)	AUC	0.976			
 P0040	10.1186/s12920-026-02418-2	2026	BMC Medical Genomics	cindex	0.8	F3	0.734614	0.623752
 P0085	10.3390/diagnostics16203413	2026	Diagnostics	f1_macro	0.7364	F2	0.716823	0.695061

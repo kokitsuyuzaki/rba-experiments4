@@ -308,6 +308,18 @@ N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	mcc	mc
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	precision	accuracy	0.643989	0.641875	0.00211475	20	0	1.0	1.0
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	sensitivity	accuracy	0.575481	0.681731	-0.10625	20	0	1.0	1.0
 N0252	covid_19_analysis QTof-B1-8 pre-ComBat, d0 COV+ patients	ElasticNet	specificity	accuracy	0.730894	0.673984	0.0569103	20	0	1.0	1.0
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	accuracy	accuracy	0.843137	0.823529	0.0196078	5	0	1.0	1.0
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	auprc	auroc	0.907298	0.890246	0.0170514	5	0	1.0	1.0
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	auroc	auroc	0.704938	0.662403	0.0425346	5	0	1.0	1.0
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	balanced_accuracy	accuracy	0.650443	0.619966	0.0304772	5	1	1.0	1.0
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	brier	error	0.124834	0.137929	0.0130951	5	0	1.0	1.0
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	f1	accuracy	0.908546	0.897478	0.0110684	5	0	1.0	1.0
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	f1_macro	accuracy	0.669025	0.629692	0.0393334	5	0	1.0	1.0
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	logloss	error	0.542983	0.584481	0.0414972	5	0	1.0	1.0
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	mcc	mcc	0.35702	0.268943	0.0880777	5	0	1.0	1.0
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	precision	accuracy	0.884786	0.875882	0.008904	5	0	1.0	1.0
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	sensitivity	accuracy	0.934219	0.920487	0.0137318	5	0	1.0	1.0
+N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	specificity	accuracy	0.366667	0.319444	0.0472222	5	0	1.0	1.0
 P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	cindex	cindex	0.734614	0.623752	0.110862	5	1	1.0	1.0
 P0040	nodisease	ElasticNet-Cox (6% FDR screen)	cindex	cindex	0.757122	0.630792	0.126329	5	0	1.0	1.0
 P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	accuracy	accuracy	0.719638	0.700258	0.01938	1	0	2.0	2.0
