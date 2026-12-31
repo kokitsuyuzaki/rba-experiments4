@@ -189,17 +189,17 @@ papers is not between named techniques but between what a step is allowed to see
 
 A step fitted on the inputs alone — scaling, normalisation, filtering, imputation, a decomposition, a batch
 correction told only which batch each sample came from — never learns anything about the outcome. Over
-56 such conditions in 36 papers the median effect is
+55 such conditions in 35 papers the median effect is
 0.00 points and **the largest is 4.2**. A step that is allowed to see the
 labels — feature selection, the choice of a threshold, a feature count, an epoch or a model on the reported
 folds, and a batch correction whose design matrix was handed the outcome — has a median of
-2.16 over 37 conditions in 27 papers and
+1.73 over 38 conditions in 28 papers and
 **a largest of 41.5**. Synthetic resampling, which manufactures rows from the labelled
 training set, sits between them at a median of 1.40 with a largest of
 18.8. Points of one metric are not points of another, so the same split within the
 accuracy family alone gives 0.00 against 1.41 at the median and
 4.2 against 41.5 at the maximum, and within the AUROC family
-0.01 against 1.30 and 1.3 against
+-0.01 against 1.18 and 1.3 against
 20.1; the pooled figures are given only where all three groups are pooled the same way.
 
 Two cautions belong with that result rather than after it. The first is that a median is a statement about the
@@ -373,8 +373,8 @@ fit every step inside the fold.
 
 ### A correction that is told the answer
 
-Two of the papers rebuilt here share a mechanism that the usual framing of this problem does not cover. In
-both, a batch correction was fitted across every sample — the ordinary leak — but it was also handed the
+Three of the papers rebuilt here share a mechanism that the usual framing of this problem does not cover. In
+each, a batch correction was fitted across every sample — the ordinary leak — but it was also handed the
 outcome as a covariate of its own design matrix, so the correction was told, for every sample including the
 held-out ones, which class it belonged to. In the first, surrogate variable analysis was run over all samples
 with a design of the class labels; the published accuracy is 1.00, the faithful reproduction
@@ -387,12 +387,23 @@ alone, and the two figures are reported side by side rather than summed. In the 
 reproduction reproduces it, and correcting that step alone gives 15.0 points of error out of
 the 15.8 total.
 
-The second paper separates the two mechanisms, because its correction can also be run across all samples
-*without* the labels. Done that way it gives a worse result than fitting inside the fold, not a better one. So
-what inflated the published number was not the scope of the fit but the design: a correction that is told the
-answer will remove the variation that does not agree with it. This matters practically because neither
-analysis wrote the design matrix itself. Both called a published convenience wrapper whose documented
-interface takes the class labels as an ordinary argument, and in both the leak is one keyword deep.
+The second and third papers separate the two mechanisms, because their corrections can also be run across all
+samples *without* the labels. Done that way, in both, the result is **worse** than fitting inside the fold, not
+better. The ordering is the same each time: labels and all samples above in-fold, and all samples without
+labels below it. So what inflated the published numbers was not the scope of the fit but the design: a
+correction that is told the answer will remove the variation that does not agree with it.
+
+The third paper is also the one that keeps the finding honest about its size. There the three arms are 0.958
+with the labels, 0.947 in-fold, and 0.944 all-sample without them: the design is worth 1.3 points of AUROC,
+against 34.5 accuracy points in the first paper. The mechanism is therefore not a fixed quantity of
+inflation. What it is, consistently across three independent papers, is a *direction* — and in this third one
+the corrected arm already stands at 0.947, so there is almost no room above it for a leak to occupy. That is
+the same quantity, room, that governs the selection steps above. This matters practically because neither
+analysis wrote the design matrix itself. All three called a published convenience wrapper whose documented
+interface takes the class labels as an ordinary argument, and in each the leak is one keyword deep. In the
+third the Methods state it outright — the correction was run "incorporating the AS/Control grouping variable
+as a covariate" — so the step is not hidden; what is missing is any sign that its consequence for the
+cross-validation was considered.
 
 ### What the simulations confirm
 
@@ -444,7 +455,7 @@ Figure 4 relates each paper's difference to the number of samples, the number of
 fraction of features kept by the selection step, and the number of coexisting leakage paths. The analysis plan, fixed before any paper was rebuilt and deposited with this report, requires
 at least ten papers before an association is estimated at all; panels that clear it carry a rank correlation and
 panels that do not state the count instead. The panel for the fraction of features kept by the selection step
-carries only the papers whose own results file records that count unambiguously — 18 of them,
+carries only the papers whose own results file records that count unambiguously — 19 of them,
 which clears the floor; a count inferred from the size of a paper's input matrix would not be
 the same quantity, so it is left out rather than estimated, and the panel is the sparsest of the four for that
 reason rather than because fewer papers select features. At this size every one of these estimates is provisional, and none

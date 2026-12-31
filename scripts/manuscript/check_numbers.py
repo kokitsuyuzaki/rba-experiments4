@@ -41,6 +41,18 @@ def squeeze(text: str) -> str:
     return re.sub(r"\s+", "", text)
 
 
+def unpaginate(text: str) -> str:
+    """The same text with bare page numbers taken out, then squeezed.
+
+    A PDF page break lands wherever it lands, and in a language that breaks lines inside a word it can land
+    inside one: the Japanese edition splits a value across pages as "...満たし / 14 / ている". By the time this
+    runs the newlines are already collapsed to spaces, so the page number shows as a bare numeric token, and
+    dropping those rejoins the word. Only a value with no digit in it is compared this way -- for a numeric
+    value the same step would delete the thing being looked for and the check would pass on nothing.
+    """
+    return squeeze(re.sub(r"(?<![\d.,%-])\d{1,4}(?![\d.,%])", " ", text))
+
+
 def recompute() -> dict:
     """Derive the headline values straight from the per-study result files.
 
@@ -109,7 +121,10 @@ def main() -> int:
             # of whitespace runs as a space the source does not have. Comparing again with all whitespace
             # removed catches that without weakening the check: a value absent from the document is still
             # absent once the spaces are gone.
-            if v not in text and squeeze(v) not in squeeze(text):
+            found = v in text or squeeze(v) in squeeze(text)
+            if not found and not any(c.isdigit() for c in v):
+                found = squeeze(v) in unpaginate(text)     # a word split across a page break
+            if not found:
                 bad.append(f"{name}: {key} = {v} does not appear")
     # an independent recomputation of the per-paper differences, as a check on the aggregation code
     try:

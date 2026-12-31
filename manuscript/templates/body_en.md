@@ -373,8 +373,8 @@ fit every step inside the fold.
 
 ### A correction that is told the answer
 
-Two of the papers rebuilt here share a mechanism that the usual framing of this problem does not cover. In
-both, a batch correction was fitted across every sample — the ordinary leak — but it was also handed the
+Three of the papers rebuilt here share a mechanism that the usual framing of this problem does not cover. In
+each, a batch correction was fitted across every sample — the ordinary leak — but it was also handed the
 outcome as a covariate of its own design matrix, so the correction was told, for every sample including the
 held-out ones, which class it belonged to. In the first, surrogate variable analysis was run over all samples
 with a design of the class labels; the published accuracy is 1.00, the faithful reproduction
@@ -387,12 +387,23 @@ alone, and the two figures are reported side by side rather than summed. In the 
 reproduction reproduces it, and correcting that step alone gives {{design_small_step}} points of error out of
 the {{design_small_delta}} total.
 
-The second paper separates the two mechanisms, because its correction can also be run across all samples
-*without* the labels. Done that way it gives a worse result than fitting inside the fold, not a better one. So
-what inflated the published number was not the scope of the fit but the design: a correction that is told the
-answer will remove the variation that does not agree with it. This matters practically because neither
-analysis wrote the design matrix itself. Both called a published convenience wrapper whose documented
-interface takes the class labels as an ordinary argument, and in both the leak is one keyword deep.
+The second and third papers separate the two mechanisms, because their corrections can also be run across all
+samples *without* the labels. Done that way, in both, the result is **worse** than fitting inside the fold, not
+better. The ordering is the same each time: labels and all samples above in-fold, and all samples without
+labels below it. So what inflated the published numbers was not the scope of the fit but the design: a
+correction that is told the answer will remove the variation that does not agree with it.
+
+The third paper is also the one that keeps the finding honest about its size. There the three arms are 0.958
+with the labels, 0.947 in-fold, and 0.944 all-sample without them: the design is worth 1.3 points of AUROC,
+against 34.5 accuracy points in the first paper. The mechanism is therefore not a fixed quantity of
+inflation. What it is, consistently across three independent papers, is a *direction* — and in this third one
+the corrected arm already stands at 0.947, so there is almost no room above it for a leak to occupy. That is
+the same quantity, room, that governs the selection steps above. This matters practically because neither
+analysis wrote the design matrix itself. All three called a published convenience wrapper whose documented
+interface takes the class labels as an ordinary argument, and in each the leak is one keyword deep. In the
+third the Methods state it outright — the correction was run "incorporating the AS/Control grouping variable
+as a covariate" — so the step is not hidden; what is missing is any sign that its consequence for the
+cross-validation was considered.
 
 ### What the simulations confirm
 

@@ -59,7 +59,12 @@ MULTI = {"several steps at once"}
 #:   N0061  sva::ComBat(..., mod = model.matrix(~subtype_group)) over all 378 samples; the study also runs the
 #:          same correction over all samples WITHOUT the labels, which is worse than fitting in-fold, so the
 #:          label in the design and not the scope of the fit is what the effect is.
-LABEL_AWARE = {("N0203", "sva"), ("N0061", "combat")}
+#:   N0464  sva::ComBat with the AS/Control grouping variable as a covariate over all 168 merged samples, which
+#:          the Methods state outright. This study runs the same three arms and gets the same ordering: 0.958
+#:          with the labels, 0.947 in-fold, 0.944 all-sample without them. The effect is 1.3 AUROC points
+#:          rather than tens, because the corrected arm is already at 0.947 -- the direction repeats across
+#:          all three papers, the size does not.
+LABEL_AWARE = {("N0203", "sva"), ("N0061", "combat"), ("N0464", "combat")}
 
 
 def sees_labels(study_id: str, step: str, family: str) -> bool:

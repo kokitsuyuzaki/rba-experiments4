@@ -219,15 +219,22 @@ reproduction:
     Nothing was tuned towards 0.86. The split, the cohort counts and the five-cutoff table were reproduced from
     the deposited artefacts before any condition was run.
   condition_a0: 0.8438
+  condition_a0_on_the_published_split: 0.8549
   delta_a_minus_b: -0.0105
+  delta_ci: [-0.0587, 0.0286]
   delta_metric: balanced_accuracy
+  delta_a_minus_b_auroc: 0.0020
+  delta_ci_auroc: [-0.0059, 0.0110]
+  delta_a0_minus_b: -0.0025
+  delta_ci_a0_minus_b: [-0.0522, 0.0588]
   delta_a_text_minus_b: 0.0623
+  delta_ci_a_text_minus_b: [0.0074, 0.1312]
   conclusion: maintained
   conclusion_rule: >-
     docs/analysis_plan.md section 9, applied from the top. **Not assessable: no** - A0, the released code run
     verbatim, gives a balanced accuracy of 0.8438 against the published 0.86, a gap of 1.6 points.
-    **Inconclusive: no** - A0 is reproduced and the clause's other limb needs an interval both wider than
-    20 points and containing 0. **Reversed: no** - the claim is a level of performance rather than a ranking,
+    **Inconclusive: no** - A0 is reproduced, and the clause's other limb needs an interval both wider than
+    20 points and containing 0; this one is -5.87 to +2.86, which contains 0 but is 8.7 points wide. **Reversed: no** - the claim is a level of performance rather than a ranking,
     and the corrected arm's balanced accuracy of 0.8463 is nowhere near the 0.5 chance level; no comparator
     overtakes either, condition D being 0.8451. **Attenuated: no** - Delta is **-0.0105**, that is, correcting
     the one leak this paper's published pipeline commits makes the result very slightly BETTER, and -1.05
@@ -237,14 +244,31 @@ reproduction:
     and on this data that choice is worth nothing measurable. The counterfactual A_text - the order the paper's
     text describes - gives +0.0623, and that number is reported as what the paper would have gained had it done
     what it says, never as its correction effect.
+  grouping_defects_measured:
+    note: >-
+      reported beside the main result, never inside A - B, because neither is a preprocessing step. AUROC,
+      against condition B's 0.9354 on the same data.
+    grouped_by_cell_4fold: 0.8892
+    grouped_by_cell_4fold_per_fold: [0.9122, 0.8822, 0.8728, 0.8897]
+    leave_one_islet_out: 0.8864
+    leave_one_islet_out_per_islet: [0.875, 0.805, 0.9106, 0.8893, 0.8686, 0.9485, 0.9079]
+    reading: >-
+      keeping each cell's two glucose images on the same side of the split costs **4.6 AUROC points** (0.8892
+      against 0.9354), and splitting by islet costs **4.9** (0.8864). Both are larger than anything the
+      published preprocessing pipeline's leak is worth - A - B is -1.05 points of balanced accuracy and +0.20
+      of AUROC - and larger than the L6 feature-count choice. The honest summary of this paper is therefore
+      that its preprocessing is clean, its one selection leak is worth about nothing, and the thing that most
+      inflates its number is a split that separates images rather than cells or donors.
   per_step:
     note: >-
       the C_ and K_ conditions decompose A_text (the text's order), not A, because A has only one leaking step.
       Balanced accuracy, five repetitions.
       A_text - C_outliers +0.0055, - C_scale +0.0024, - C_smote +0.0580, - C_topk +0.0055, - C_tuning +0.0037;
       K_outliers - B -0.0130, K_scale - B -0.0031, K_smote - B +0.0531, K_topk - B +0.0043,
-      K_tuning - B -0.0105. The single-step contributions sum to +0.0751 against A_text - B of +0.0623, so the
-      interaction is -0.0128 and the steps are mildly sub-additive. **Oversampling before the split is the
+      K_tuning - B -0.0105. The single-step contributions sum to +0.0754 against A_text - B of +0.0623, so the
+      interaction is -0.0130 and the steps are mildly sub-additive. Only two of the twenty intervals exclude
+      zero and both are the same step: K_smote - B is +0.0531 (+0.0079 to +0.1073) and A_text - B itself is
+      +0.0623 (+0.0074 to +0.1312); A_text - C_smote is +0.0580 (-0.0009 to +0.1197), which just touches it. **Oversampling before the split is the
       whole of it**; the outlier handling, the scaling and the feature ranking contribute nothing
       distinguishable from zero, which is worth saying because the triage recorded the scaling and the outlier
       step as leaks of their own.

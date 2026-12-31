@@ -162,12 +162,19 @@ against **r = −0.036** for a shuffled pairing, and `cell_perimeter` and `cell_
 Behind the 861 cleaned rows there are **431 physical cells, 430 of them present twice**. The glucose condition
 is itself one of the 151 features. Since the split is at the row level, three quarters of the time a test
 row's own twin — same cell, same donor, essentially the same morphology — is in the training set. A
-cell-grouped four-fold split, with each cell's two rows kept on the same side, is run and reported beside the
-main result.
+cell-grouped four-fold split, with each cell's two rows kept on the same side, gives **AUROC 0.8892** (per fold
+0.9122, 0.8822, 0.8728, 0.8897) against condition B's 0.9354 on the same cells: **a cost of 4.6 points.**
 
 **The donor and the islet.** The 861 cells come from 7 islets of 3 donors (P1H1 50, P1H2 178, P1H3 90,
-P2H1 190, P2H2 214, P2H3 38, P3H1 101), split without regard to either. Leave-one-islet-out is run and
-reported.
+P2H1 190, P2H2 214, P2H3 38, P3H1 101), split without regard to either. Leave-one-islet-out gives **AUROC
+0.8864** (0.805 to 0.9485 across islets) against the same 0.9354: **a cost of 4.9 points.**
+
+Both of these are larger than anything the published preprocessing is worth — A − B is −1.05 points of balanced
+accuracy and +0.20 of AUROC — and larger than the feature-count choice. So the honest ordering of this paper's
+problems is: the split separates *images* rather than cells or donors (about 5 points), the feature count was
+chosen on the test set (about 1 to 2 points by the authors' own table, nothing measurable as a condition), and
+the preprocessing order that its text describes and its code does not commit (6.2 points, counterfactual). The
+audit's own instrument, A − B, is the one that finds the least here, and saying so is the point.
 
 ## 5. What came out
 
@@ -190,16 +197,21 @@ Balanced accuracy — the quantity the paper calls ROC_AUC — with the genuine 
 | **`A`** | **0.8358** | 0.9375 | the paper's **published** order: only the feature count unconfined |
 | `K_outliers` | 0.8333 | 0.9313 | only the outlier step on all cells |
 
-**A − B = −0.0105.** Correcting the one leak the published pipeline commits makes the result very slightly
-*better*. A0, the released code run line for line, lands at 0.8438, within 0.25 points of the fully corrected
-arm and 1.6 points below the published 0.86. That is the whole story of this paper in three numbers: what the
-authors did leaks essentially nothing.
+**A − B = −0.0105, 95% CI −0.0587 to +0.0286** (on AUROC, +0.0020, −0.0059 to +0.0110). Correcting the one
+leak the published pipeline commits makes the result very slightly *better*. A0, the released code run line for
+line, lands at 0.8438 — **A0 − B = −0.0025 (−0.0522 to +0.0588)**, indistinguishable from the fully corrected
+arm — and on the paper's own `random_state=42` split it gives 0.8549 against the published 0.86, a gap of half
+a point, with precision 0.936 for β and 0.721 for α against the published 0.94 and 0.75. That is the whole
+story of this paper in three numbers: what the authors did leaks essentially nothing.
 
-**A_text − B = +0.0623**, and the decomposition says where every point of it comes from. Against `A_text`:
+**A_text − B = +0.0623, 95% CI +0.0074 to +0.1312** — the one comparison in this study whose interval excludes
+zero, on AUROC too (+0.0335, +0.0146 to +0.0612). The decomposition says where every point of it comes from. Against `A_text`:
 SMOTE +0.0580, the outlier step +0.0055, the ranking +0.0055, the feature count +0.0037, the scaler +0.0024.
 Against `B`: SMOTE +0.0531, the ranking +0.0043, the scaler −0.0031, the feature count −0.0105, the outlier
-step −0.0130. The single-step contributions sum to +0.0751 against +0.0623, so the interaction is −0.0128 and
-the steps are mildly sub-additive. **Oversampling before the split is the entire effect.** Scaling on all cells
+step −0.0130. The single-step contributions sum to +0.0754 against +0.0623, so the interaction is −0.0130 and
+the steps are mildly sub-additive. Of the twenty intervals computed, exactly two exclude zero, and both are the
+same step: `K_smote − B = +0.0531 (+0.0079 to +0.1073)` and `A_text − B` itself. **Oversampling before the
+split is the entire effect.** Scaling on all cells
 is worth a quarter of a point, outlier handling on all cells is worth nothing or less, and the feature ranking —
 which the triage flagged as a selection leak — is worth nothing either. That matters beyond this paper: the
 step that leaks in a resample-then-split pipeline is the resampler, and the rest of the chain can be moved
@@ -211,7 +223,10 @@ the authors' own spreadsheet the same choice is worth about 2 points (0.86 again
 and in this audit's reconstruction of that scan about 1 point. The honest summary is that the mechanism is real
 and documented at E1 on the authors' own numbers, and that its size on this data is somewhere between one and
 two points and not separable from zero in a five-repetition design. `K_tuning` also reproduces condition A to
-four decimals in every metric, which is the internal check that the condition machinery did what it was told.
+four decimals in every metric (0.8358 and 0.8358 balanced accuracy, 0.9375 and 0.9375 AUROC), which is the
+internal check that the condition machinery did what it was told. One detail is worth keeping: under `A_text`
+the selection lands on **116 features in four of five repetitions**, which is the paper's own published choice,
+while under `A` and `B` it lands on 149. The published cutoff is what the leaky-everything arm picks.
 
 ## 6. Verdict
 
@@ -221,10 +236,12 @@ the interval is not 20 points wide, the claim is a performance level rather than
 arm is nowhere near chance, and Delta is −1.05 points, inside even the plan's 2-point no-change band. The
 reason is not luck: the published pipeline splits before it preprocesses.
 
-What remains to be said against the paper is therefore narrower than the triage expected, and it is three
-things — a text that describes a 6-point leak the code does not commit, a headline metric that is not the
-quantity it is named after, and a feature count chosen on the test set. None of them is fatal; all three are
-the kind of thing a reader cannot check without the deposit, and this paper has one.
+What remains to be said against the paper is therefore different from what the triage expected, and it is four
+things — a split that separates images rather than cells or donors, worth about 5 AUROC points; a text that
+describes a 6-point leak the code does not commit; a headline metric that is not the quantity it is named
+after; and a feature count chosen on the test set. None of them is fatal. Three of the four are the kind of
+thing a reader cannot check without the deposit, and this paper has one — which is also why the fourth, the
+grouping, could be measured at all.
 
 ## 7. What the paper does that this audit should say plainly
 
