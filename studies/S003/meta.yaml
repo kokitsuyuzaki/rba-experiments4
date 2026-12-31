@@ -176,6 +176,7 @@ primary:
   claim_type: accuracy_level
 reproduction:
   fidelity: not_attempted
+  reason_code: LEAK_ABSENT
   note: >-
     No reproduction was attempted and none is needed for this study's purpose: the question put to it was
     whether the decomposition is refitted per split, and both the text and the released code answer yes. The

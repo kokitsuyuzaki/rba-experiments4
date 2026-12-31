@@ -75,7 +75,10 @@ against the algebra of a two-level tensor mode (`studies/S001/structure_check.py
    paper does not mention it) is applied to the lateralisation and diffusion tasks, where without it a site
    contributes a single participant or misses the training split altogether and parametric ComBat has nothing to
    estimate. The primary structural task is reported both without the filter — the paper's own 336 + 336 — and
-   with it, as separate dataset rows.
+   with it, as separate dataset rows. The filter was chosen on the site-coverage diagnostic that
+   `results.json:site_coverage` records (smallest site in the cohort, smallest site in the training split, sites
+   absent from the training split), never on any accuracy; on the primary task, where it is not needed, it moves
+   the Delta by 0.4 pp.
 5. `ComBatSite.fit` in `studies/S002/pipeline.py` substitutes the unshrunk gamma and delta for a batch holding a
    single row, where `rba4.steps.ComBat` divides by zero and returns NaN (the within-batch variance estimate is
    then the constant 1 for every feature, so its variance across features is zero and the empirical-Bayes prior

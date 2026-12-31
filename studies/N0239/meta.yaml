@@ -9,15 +9,21 @@ field: transcriptomics
 data:
   accession: "GSE124688;GSE79362;GSE84152;GSE94438;GSE116014"
   source: "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE124nnn/GSE124688/matrix/GSE124688_series_matrix.txt.gz"
-  files: "five GEO series matrices (GSE124688 mouse, GSE84152 and GSE94438 macaque, GSE79362 and GSE116014 human)"
+  files: >-
+    GSE124688 series matrix (26 mouse arrays, 45281 probes) and GSE124688_non-normalized.txt.gz, which carries
+    the per-probe Detection P values that the released code needs; the macaque (GSE84152) and human
+    (GSE79362, GSE94438, GSE116014) series were fetched during triage but are not used by the primary target
   n_samples: 26
   n_features: 45281
-  target: "early versus late stage of Mycobacterium tuberculosis infection in mouse blood"
-  download_ok: "partial"
-  download_bytes: 117060523
+  target: "early (30-60 days) versus late (90-150 days) M.tb infection in mouse blood; 8 early and 12 late infected mice, plus 6 naive"
+  download_ok: "yes"
+  download_bytes: 121981392
 code:
   url: "https://github.com/remi10001/TB"
-  note: "published analysis scripts"
+  note: >-
+    the notebook "Time Since Infection_Submission_Streamlinedcode.ipynb" contains the mouse analysis; cell 15
+    is the preprocessing and cell 23 is randomForest(stage ~ .) with default parameters, cell 24 takes the AUC
+    of the forest's own out-of-bag votes.  Cloned to /data/rba4/src/N0239/TB-master.
 leakage:
   classes: [L2]
   evidence_level: E1
@@ -25,25 +31,63 @@ leakage:
     - section: "Methods > Microarray data pre-processing"
       text: "Illumina BeadStudio/GenomeStudio software was used to subtract background and scale average signal intensity for each sample to the global median average intensity across all samples."
     - section: "Methods > Microarray data pre-processing"
-      text: "Thereafter R scripts were used to quantile normalize the data"
+      text: "Probes with a detection P value <= 0.01 in at least 10% of mice were filtered for analysis. Thereafter R scripts were used to quantile normalize the data, set all values < 10 to 10 and log2 transform the data. Probes were filtered by two-fold change in expression from the median in at least 10% of samples."
+    - section: "Methods > Machine learning predictions"
+      text: "For predicting time since infection in mice, we used the Random Forest algorithm in R with default parameter values. Out-of-bag predictions were used to estimate model accuracy, which corresponds approximately to threefold cross-validation."
   paths:
-    L2: "the global median used for scaling and the quantile reference distribution are both computed across all samples, so held-out animals contribute to the normalisation of the training samples"
+    L2: >-
+      the global median that each array is scaled to, the quantile reference distribution, the detection-P
+      filter and the two-fold-from-median variability filter are all computed over all 26 arrays at once; the
+      released code confirms it (normalize.quantiles over the whole matrix, cell 15)
   not_leakage:
     - "background subtraction is per-array"
-    - "probe selection is restricted to the training set"
+    - "the log2 transform and the floor at 10 are per-value transforms"
+  note: >-
+    the triage row recorded 'probe selection restricted to the training set'; that is not the case for the
+    mouse analysis.  There is no training set: the probe filters run over all 26 arrays and the forest is
+    grown on all 20 infected mice.  Neither filter uses the labels, so the step is L2, not L1.
 pipeline:
-  preprocessing: "global-median scaling and then quantile normalisation computed across all samples before the split (probe selection, by contrast, is train-only)"
-  feature_selection: "probe selection restricted to the training set"
+  preprocessing: "global-median (BeadStudio average) scaling across all arrays, detection-P filter, quantile normalisation across all arrays, floor at 10, two-fold-from-median variability filter, log2"
+  feature_selection: "none: the forest is grown on all 1650 surviving probes"
   dimension_reduction: "none"
-  model: "Random Forest (out-of-bag)"
-  cv: "out-of-bag, approximately 3-fold"
+  model: "Random Forest with R defaults (500 trees, mtry = sqrt(p)), out-of-bag votes"
+  cv: "none; the reported estimate is the forest's own out-of-bag vote AUC"
 primary:
   task: "early versus late stage of M. tuberculosis infection in mouse blood"
-  model: "Random Forest (out-of-bag)"
+  model: "Random Forest, out-of-bag votes"
   metric: "AUC"
   published_value: 0.99
-  published_claim: "AUC of 0.99"
+  published_claim: "we could predict early versus late infection time period with 0.99 area under the curve (AUC) (95% CI 0.96-1.00, P = 1.6 x 10-5; 87.5% sensitivity, 91.7% specificity for early infection; Fig. 1C)"
   claim_type: metric_value
 reproduction:
-  fidelity: ""
-  note: "not yet reproduced; triage only"
+  fidelity: F2
+  verdict: reproduced
+  reason_code: NO_CV_METRIC
+  a0_value: 0.9906
+  a0_detail: >-
+    mean over 10 forests (0.9896-1.0000); sensitivity 0.888 and specificity 0.950 against the published 0.875
+    and 0.917; 1650 probes survive the two filters.  Re-implemented in Python from the released R notebook
+    (preprocessCore::normalize.quantiles reimplemented as the mean of the sorted columns, randomForest
+    defaults as RandomForestClassifier(500, max_features='sqrt', min_samples_leaf=1, oob_score=True)).
+  delta_a_minus_b: null
+  note: >-
+    No A, B, C or K condition is defined for this target.  The only out-of-sample estimate the paper gives for
+    it is the Random Forest's own out-of-bag vote AUC: there is no held-out set and no cross-validation of the
+    pipeline, so the fit scope of the normalisation cannot be varied against held-out samples without
+    inventing a split the authors did not use.  Recorded as NO_CV_METRIC.
+  other_targets_considered:
+    - task: "macaque early versus late infection (Fig. 2A)"
+      why_not: >-
+        it does have a 70/30 macaque split with ninefold grouped cross-validation, but the paper says only
+        'For the macaque data (GSE84152), microarray data pre-processing was performed as previously
+        described [ref 25]', so the order of operations for that cohort is fixed by another publication and
+        the deposited GSE84152 matrix is already normalised: the input to the step in question is not
+        retrievable (RAW_MISSING, METHOD_UNDERSPECIFIED).
+    - task: "human GC6-74 baseline versus 6 months (Fig. 3C)"
+      why_not: >-
+        this task does have a training/test split with tenfold grouped cross-validation and its quantile
+        normalisation spans the split, so it is an assessable L2 path.  It is not the representative target
+        under section 5 of the analysis plan (the abstract reports no performance value, so the target is the
+        first task in Results, which is the mouse cohort), and the plan allows moving to the next task only
+        when the data cannot be obtained, not when the metric is unsuitable.  Recorded here so that the
+        coordinator can commission it separately if the plan is amended.

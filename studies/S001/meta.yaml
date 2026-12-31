@@ -124,6 +124,7 @@ primary:
     the Metascape enrichment of the selected regions, not on the cross-validated accuracy.
 reproduction:
   fidelity: not_attempted
+  reason_code: NO_OOS_EXTENSION
   note: >-
     No condition A or B exists, so there is nothing for a reproduction verdict to compare. The published Table 8
     is checked for internal consistency instead: its entries sum to 144, its row sums match the sample counts

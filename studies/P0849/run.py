@@ -96,10 +96,9 @@ def one(name, append):
 
 if __name__ == "__main__":
     names = sys.argv[1:] or ["pima", "diab2019", "dpd"]
-    res = {}
-    for i, n in enumerate(names):
-        res[n] = one(n, append=True)   # replaces only this dataset's rows, so each dataset can be rerun alone
-        print(json.dumps(res[n], indent=1), flush=True)
     f = ROOT / "studies/P0849/results.json"
-    old = json.loads(f.read_text()) if f.exists() else {}
-    f.write_text(json.dumps({**old, **res}, indent=1))
+    for n in names:
+        r = one(n, append=True)        # replaces only this dataset's rows, so each dataset can be rerun alone
+        print(json.dumps(r, indent=1), flush=True)
+        old = json.loads(f.read_text()) if f.exists() else {}
+        f.write_text(json.dumps({**old, n: r}, indent=1))     # written per dataset, so a later one cannot lose it

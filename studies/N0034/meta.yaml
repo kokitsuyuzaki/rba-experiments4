@@ -115,6 +115,30 @@ primary:
     n_probes_hu6_v2: 40
 reproduction:
   fidelity: F3
+  verdict: partial
+  verdict_note: >-
+    Condition A0 (the paper's order of operations on the 14 R5 arrays) gets 13 of 14 correct, 0.929 against the
+    published 1.00: a 7.1 pp gap, which is "partial" by section 7 of the plan (|difference| <= 10 pp). One
+    patient is 7.1 pp at n = 14, so the gap is a single misclassified melioidosis sample. Condition A0_table5,
+    which uses the paper's own published 37-classifier list instead of refitting the selection, gets 12 of 14
+    (0.857, a 14.3 pp gap), so the shortfall is not explained by disagreement with the selection rule. The
+    residual is attributed to GeneSpring's undescribed predictor-ranking step and to its "P-value ratio cutoff
+    = 0.9", which lets its classifier decline to call a sample while KNeighborsClassifier always calls one.
+    Nothing was tuned to close the gap.
+  conclusion: Inconclusive
+  conclusion_note: >-
+    By section 9 of the plan, Inconclusive applies on two counts at once: A0 is not reproduced as "reproduced",
+    and the 95% paired bootstrap interval of A - B on accuracy, [0.0, +21.4] pp, is more than 20 pp wide and
+    contains zero. The point estimate A - B = +7.1 pp is one patient. The paper's independent validations (78%
+    in region R9, 80% in the second test set, signature fixed) are not affected by the L1 path and are not part
+    of this verdict.
+  reason_code: METHOD_UNDERSPECIFIED
+  reason_code_scope: >-
+    Applies only to the 37-classifier list: GeneSpring GX 7.3's k-nearest-neighbour predictor-ranking step,
+    which turned the documented P < 0.01 / 1.5-fold starting point into the 37 classifiers (40 probes) of Table
+    5, is not described anywhere in the paper. The leak itself is E1 from the paper's own text, the pre-selection
+    input is public and parses, and the 14 evaluated samples are determined by the deposited data, so all
+    conditions were run.
   assumptions:
     - >-
       GeneSpring GX 7.3's predictor-ranking step, which cut the P < 0.01 / 1.5-fold starting point down to the 37
