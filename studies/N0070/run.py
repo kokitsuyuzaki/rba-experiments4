@@ -149,7 +149,7 @@ def main():
     if "--assemble" not in want:
         sel = selection_report(X, y, all_genes)
         print("all-sample DEGs", len(sel["all"]["degs"]), "| after filter", len(sel["all"]["after_corfilter"]))
-        (here / "_frag_selection.json").write_text(json.dumps(sel))
+        (D / "selection_report.json").write_text(json.dumps(sel))
 
         for name, est in models().items():
             if name not in want:
@@ -167,7 +167,7 @@ def main():
             g = t.groupby(["condition", "metric"]).value.mean().unstack()
             print(name, {c: round(float(v), 4) for c, v in g["auroc"].items()}, flush=True)
 
-    sel = json.loads((here / "_frag_selection.json").read_text())
+    sel = json.loads((D / "selection_report.json").read_text())
     res = {"cohort": {"n": int(len(y)), "EMs": int((y == 0).sum()), "control": int((y == 1).sum()),
                       "datasets": meta.dataset.value_counts().to_dict()},
            "selection": sel,

@@ -112,10 +112,48 @@ def test_feedback_loop_follows_the_stated_rule():
 
 @pytest.mark.skipif(not (ROOT / "results/predictions/N0124.tsv.gz").exists(), reason="run.py not run")
 def test_A_and_B_cover_the_same_samples():
+    """`index` is the per-spectrum key (a row of the 115,129-row matrix). The `sample` column is the
+    measurement batch (instrument + isolate + replicate, 272 of them), so it is not unique per row and
+    cannot carry this guarantee on its own."""
     import pandas as pd
     d = pd.read_csv(ROOT / "results/predictions/N0124.tsv.gz", sep="\t")
     assert {"A", "B"} <= set(d.condition)
     for s in sorted(d.seed.unique()):
-        a = d[(d.condition == "A") & (d.seed == s)].sort_values("index")["index"].tolist()
-        b = d[(d.condition == "B") & (d.seed == s)].sort_values("index")["index"].tolist()
+        key = ["fold", "index"]
+        a = d[(d.condition == "A") & (d.seed == s)].sort_values(key)[key].to_numpy().tolist()
+        b = d[(d.condition == "B") & (d.seed == s)].sort_values(key)[key].to_numpy().tolist()
         assert a == b, f"A and B evaluate different spectra at seed {s}"
+        # No spectrum is scored twice *within* a fold. Across the ten folds of one repetition a
+        # spectrum can recur, because 10 folds x 14 held-out isolates over 94 isolates must repeat
+        # isolates ("so that all patients have entered the train or test set for at least once"), and
+        # two draws of 50 spectra from the same isolate may overlap. A and B score the identical
+        # multiset of (fold, spectrum) pairs, which is what the pairing needs; paper_metric.py takes
+        # each isolate's first held-out fold so the paper's 94-patient denominator is not inflated.
+        g = d[(d.condition == "A") & (d.seed == s)]
+        assert not g.duplicated(["fold", "index"]).any(), "a spectrum is scored twice inside one fold"
+
+
+@pytest.mark.skipif(not (ROOT / "results/reproduction/N0124_metrics.tsv").exists(), reason="run.py not run")
+def test_metrics_tsv_carries_the_papers_own_statistic():
+    """plan section 10 aggregates from this file, and the comparison has to be on the paper's own
+    statistic: patient-level accuracy by majority vote, not the spectrum-pooled accuracy."""
+    import pandas as pd
+    sys.path.insert(0, str(ROOT / "studies/N0124"))
+    import run as R
+
+    d = pd.read_csv(ROOT / "results/reproduction/N0124_metrics.tsv", sep="\t")
+    conds = set(d.condition.unique())
+    assert {"A", "B"} <= conds
+    for m in R.PAPER_METRICS:
+        got = set(d.loc[d.metric == m, "condition"].unique())
+        assert got == conds, f"{m} missing for {conds - got}"
+        n = d[d.metric == m].groupby("condition").size()
+        assert n.nunique() == 1 and n.iloc[0] == d.seed.nunique(), \
+            f"{m} must have one row per repetition for every condition"
+        v = d.loc[d.metric == m, "value"]
+        assert v.between(0, 1).all()
+    # the headline metric must be the one meta.yaml names as primary
+    import yaml
+    meta = yaml.safe_load((ROOT / "studies/N0124/meta.yaml").read_text())
+    assert meta["primary"]["metric"] in set(d.metric.unique()), \
+        "meta.yaml primary.metric is not a metric column value in the TSV"

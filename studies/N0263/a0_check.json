@@ -1,0 +1,124 @@
+{
+ "genes_present": [
+  "IGFBP2",
+  "MEOX2",
+  "GLB1",
+  "SLC5A6",
+  "C1QB",
+  "RPN1",
+  "HEATR3",
+  "MYO1B"
+ ],
+ "n_present": 8,
+ "stage1_stepcox": {
+  "genes_retained": [
+   "IGFBP2",
+   "MEOX2",
+   "GLB1",
+   "SLC5A6",
+   "C1QB",
+   "RPN1",
+   "HEATR3",
+   "MYO1B"
+  ],
+  "n_retained": 8,
+  "retains_all_eight": true,
+  "my_coefficients": {
+   "IGFBP2": 0.429087,
+   "MEOX2": 0.179182,
+   "GLB1": 0.176582,
+   "SLC5A6": 0.21953,
+   "C1QB": 0.244665,
+   "RPN1": -0.154967,
+   "HEATR3": -0.193542,
+   "MYO1B": -0.202618
+  },
+  "published_coefficients": {
+   "IGFBP2": 0.453015,
+   "MEOX2": 0.160009,
+   "GLB1": 0.193976,
+   "SLC5A6": 0.269361,
+   "C1QB": 0.253016,
+   "RPN1": -0.187818,
+   "HEATR3": -0.218946,
+   "MYO1B": -0.228384
+  },
+  "pearson": 0.9974,
+  "spearman": 0.9524,
+  "sign_agreement": 1.0,
+  "n_sign_agree": 8
+ },
+ "stage2_superpc_importance": {
+  "my_scores": {
+   "IGFBP2": 8.9548,
+   "MEOX2": 8.9423,
+   "GLB1": 5.8577,
+   "SLC5A6": 5.0063,
+   "C1QB": 3.7724,
+   "RPN1": 3.8901,
+   "HEATR3": 2.4808,
+   "MYO1B": 2.4153
+  },
+  "published_scores": {
+   "IGFBP2": 4.4998,
+   "MEOX2": 4.1378,
+   "GLB1": 2.8693,
+   "SLC5A6": 2.6521,
+   "C1QB": 2.0175,
+   "RPN1": 1.9897,
+   "HEATR3": 1.4681,
+   "MYO1B": 1.4103
+  },
+  "pearson": 0.9956,
+  "spearman": 0.9762,
+  "my_rank_order": [
+   "IGFBP2",
+   "MEOX2",
+   "GLB1",
+   "SLC5A6",
+   "RPN1",
+   "C1QB",
+   "HEATR3",
+   "MYO1B"
+  ],
+  "published_rank_order": [
+   "IGFBP2",
+   "MEOX2",
+   "GLB1",
+   "SLC5A6",
+   "C1QB",
+   "RPN1",
+   "HEATR3",
+   "MYO1B"
+  ]
+ },
+ "published_signature_performance": {
+  "superpc_threshold": 4.2919,
+  "superpc_components": 3,
+  "per_cohort_cindex": {
+   "TCGA": 0.6888,
+   "GSE16011": 0.7195,
+   "GSE43378": 0.7327
+  },
+  "external_pooled_cindex": 0.7209,
+  "plain_cox_on_eight_genes": {
+   "per_cohort_cindex": {
+    "TCGA": 0.6947,
+    "GSE16011": 0.7093,
+    "GSE43378": 0.7268
+   },
+   "coefficients": {
+    "IGFBP2": 0.429087,
+    "MEOX2": 0.179182,
+    "GLB1": 0.176582,
+    "SLC5A6": 0.21953,
+    "C1QB": 0.244665,
+    "RPN1": -0.154967,
+    "HEATR3": -0.193542,
+    "MYO1B": -0.202618
+   },
+   "pearson_vs_published": 0.9974,
+   "sign_agreement_vs_published": 1.0
+  }
+ }
+}

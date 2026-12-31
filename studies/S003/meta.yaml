@@ -60,7 +60,7 @@ leakage:
     - section: "Results / DeCET yields a robust epigenomic predictor of healthy and disease conditions"
       text: "For each of the 21 patients with matched leiomyoma and myometrium data, we removed the selected patient and performed the HOSVD of the reduced data tensor; a new STM classifier was then trained on the 20 patients and tested on the left-out patient and 7 additional tumor samples (STAR Methods). The training and test accuracies were 100% for each of the 21 CV steps, demonstrating that the discriminatory epigenomic features were generalizable across patients."
     - section: "STAR Methods / Tissue sample classification"
-      text: "For each condition, patient, and assay, the vector consisting of the projections onto the first 10 location vectors from the HOSVD was scaled to unit l2-norm. This same standardization was applied to both the tissue samples used in the tensor for the HOSVD and the additional test samples that were projected onto the obtained location vectors."
+      text: "For each condition, patient, and assay, the vector consisting of the projections onto the first 10 location vectors from the HOSVD was scaled to unit ℓ2-norm. This same standardization was applied to both the tissue samples used in the tensor for the HOSVD and the additional test samples that were projected onto the obtained location vectors."
   code_evidence:
     - file: DeCET_downstream_analysis/classification_cross_validation.py
       lines: "216-229"

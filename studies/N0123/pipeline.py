@@ -25,8 +25,6 @@ every condition, as are the model, the grid, the search budget and the metric.
 """
 from __future__ import annotations
 
-import json
-import shutil
 import subprocess
 from pathlib import Path
 

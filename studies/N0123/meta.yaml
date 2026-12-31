@@ -275,9 +275,13 @@ results:
     docs/analysis_plan.md section 9, applied from the top. Not assessable: no, the claim is a metric value
     for a named task and it was recomputed. Inconclusive: YES, and the rule stops here - A0 is reproduced so
     not on that ground, but the A-minus-B accuracy interval is [-0.0615, 0.2000], 26.2 pp wide and containing
-    zero, which is exactly the plan's condition. Reversed, Attenuated and Maintained are not reached; for the
-    record, A-minus-B accuracy is +5.5 pp, which would have crossed the Attenuated threshold, and both arms
-    stay above the majority-class rate, so Reversed would not have fired.
+    zero, which is exactly the plan's condition. Reversed, Attenuated and Maintained are not reached. For the
+    record of what they would have given: on the primary metric Reversed WOULD have fired, since A's accuracy
+    interval is [0.8462, 0.9846], whose lower bound is above the 0.8000 majority-class rate, while B's is
+    [0.7538, 0.9538], which contains it (chance.json); on balanced accuracy it would not, because B's interval
+    [0.6361, 0.9289] excludes 0.5. A-minus-B accuracy of +5.5 pp would also have crossed the Attenuated
+    threshold. That these three rules disagree with each other is itself a sign of how little weight the
+    verdict mechanics carry here next to the structural finding.
   conclusion_note: >-
     Neither verdict is the result. The quantity under audit is not a prediction measurement: the classifier's
     target is computed from the classifier's input, in every condition, and the external outcome the
@@ -327,6 +331,25 @@ results:
     against 0.4981 and 0.2621 for a label permuted to the same marginal and 0.5000 for the majority baseline.
     Refitting the chain on training samples changes which function of the input the target is, not the fact
     that it is one.
+  chance:
+    source: >-
+      studies/N0123/chance.py and chance.json: 2000 sample-level bootstrap draws per repetition over the saved
+      out-of-fold predictions, each condition on its own, which is what the plan's section 9 Reversed test
+      needs and is not what run.py's paired A-minus-B intervals measure.
+    majority_class_accuracy: 0.8000
+    balanced_accuracy_chance: 0.5
+    accuracy_A: [0.9292, 0.8462, 0.9846]
+    accuracy_B: [0.8738, 0.7538, 0.9538]
+    accuracy_C_varsel: [0.9323, 0.8615, 0.9846]
+    accuracy_C_label: [0.8338, 0.7231, 0.9231]
+    accuracy_D_permuted: [0.7969, 0.6923, 0.8923]
+    balanced_accuracy_A: [0.8404, 0.6667, 0.9896]
+    balanced_accuracy_B: [0.8011, 0.6361, 0.9289]
+    balanced_accuracy_D_permuted: [0.4981, 0.4792, 0.5]
+    note: >-
+      B's accuracy interval contains the majority-class rate while A's lower bound is above it, which is the
+      plan's Reversed condition on the primary metric; B's balanced-accuracy interval excludes 0.5, which is
+      not. The verdict is Inconclusive regardless, because the Inconclusive rule is reached first.
   secondary_irecist_arm:
     task: "iRECIST disease control versus progressive disease, the external outcome, on the 61 patients with radiological follow-up"
     n: 61

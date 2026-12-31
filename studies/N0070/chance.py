@@ -31,7 +31,8 @@ def boot(d, metric, rng):
             i = rng.integers(0, len(y), len(y))
             try:
                 vals.append(evaluate(y[i], s[i], p[i])[metric])
-            except (ValueError, KeyError):
+            except (ValueError, KeyError, IndexError):
+                # a 25-sample resample can come out single-class; that draw simply carries no AUROC
                 continue
     return float(np.mean(pts)), *(float(x) for x in np.nanpercentile(vals, [2.5, 97.5]))
 
@@ -69,7 +70,7 @@ def main():
             for c, g in t.groupby("condition")}
     (Path(__file__).resolve().parent / "chance.json").write_text(json.dumps(out, indent=1))
     for m, v in out.items():
-        print(m, {c: [round(x, 4) for x in r["auroc"]] for c, r in v.items() if c != "_chance"})
+        print(m, {c: [round(x, 4) for x in r["auroc"]] for c, r in v.items() if not c.startswith("_")})
         print("   chance", v["_chance"])
 
 

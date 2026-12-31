@@ -49,7 +49,7 @@ leakage:
     - section: "Methods > Bioinformatics and statistics"
       text: "Data were normalized using the stratified quantile normalization procedure implemented in the 'preprocessQuantile' minfi function"
     - section: "Methods > Bioinformatics and statistics"
-      text: "a detected batch effect (Slide) was corrected using the 'ComBat' method"
+      text: "a detected batch effect (Slide) was corrected using the “ComBat” method"
     - section: "Methods > Bioinformatics and statistics"
       text: "For each comparison, training (80%) and validation (20%) samples were randomly selected"
   paths:

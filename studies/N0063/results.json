@@ -1,0 +1,554 @@
+{
+  "n_samples": 283,
+  "n_genes": 17730,
+  "n_PA": 155,
+  "n_control": 128,
+  "n_imrg_in_matrix": 166,
+  "published": {
+    "auc": 0.69,
+    "svm_cv_accuracy_at_4_genes": 0.6835,
+    "svm_cv_error_at_4_genes": 0.365,
+    "n_deg_up": 775,
+    "n_deg_down": 771,
+    "n_imrdeg": 15,
+    "imrdeg": [
+      "ABAT",
+      "ACO1",
+      "C19orf12",
+      "PANK2",
+      "PIEZO1",
+      "GDF15",
+      "MTOR",
+      "ALDH1L1",
+      "XK",
+      "ISCU",
+      "MIOX",
+      "KCNJ11",
+      "SST",
+      "IREB2",
+      "KLHL3"
+    ],
+    "model_genes": [
+      "C19orf12",
+      "IREB2",
+      "XK",
+      "GDF15"
+    ]
+  },
+  "cascade_on_all_samples": {
+    "n_deg_threshold_rule": 26,
+    "n_deg_up": 24,
+    "n_deg_down": 2,
+    "n_imrdeg_threshold_rule": 0,
+    "imrdeg_threshold_rule": [
+      "ABAT",
+      "C19orf12",
+      "GDF15",
+      "XK"
+    ],
+    "imrdeg_rank_rule": [
+      "ABAT",
+      "ACO1",
+      "ALDH1L1",
+      "ATP13A2",
+      "C19orf12",
+      "GDF15",
+      "ISCU",
+      "KCNJ11",
+      "MIOX",
+      "MTOR",
+      "PANK2",
+      "PIEZO1",
+      "SST",
+      "WNK4",
+      "XK"
+    ],
+    "n_overlap_with_published_15": 13
+  },
+  "n_selected_all_samples": 15,
+  "A0_resubstitution_curve": {
+    "1": {
+      "resub_auc": 0.6303175403225807,
+      "resub_accuracy": 0.6042402826855123,
+      "genes": [
+        "ABAT"
+      ]
+    },
+    "2": {
+      "resub_auc": 0.6537298387096774,
+      "resub_accuracy": 0.607773851590106,
+      "genes": [
+        "ABAT",
+        "ATP13A2"
+      ]
+    },
+    "3": {
+      "resub_auc": 0.6830645161290323,
+      "resub_accuracy": 0.6360424028268551,
+      "genes": [
+        "ABAT",
+        "ATP13A2",
+        "C19orf12"
+      ]
+    },
+    "4": {
+      "resub_auc": 0.6857862903225805,
+      "resub_accuracy": 0.6360424028268551,
+      "genes": [
+        "ABAT",
+        "ATP13A2",
+        "C19orf12",
+        "GDF15"
+      ]
+    },
+    "5": {
+      "resub_auc": 0.6958669354838709,
+      "resub_accuracy": 0.6466431095406361,
+      "genes": [
+        "ABAT",
+        "ATP13A2",
+        "C19orf12",
+        "GDF15",
+        "XK"
+      ]
+    },
+    "6": {
+      "resub_auc": 0.7005544354838711,
+      "resub_accuracy": 0.6431095406360424,
+      "genes": [
+        "ABAT",
+        "ATP13A2",
+        "C19orf12",
+        "GDF15",
+        "WNK4",
+        "XK"
+      ]
+    },
+    "7": {
+      "resub_auc": 0.7055443548387097,
+      "resub_accuracy": 0.6643109540636042,
+      "genes": [
+        "ABAT",
+        "ATP13A2",
+        "C19orf12",
+        "GDF15",
+        "KCNJ11",
+        "WNK4",
+        "XK"
+      ]
+    },
+    "8": {
+      "resub_auc": 0.7052923387096774,
+      "resub_accuracy": 0.6466431095406361,
+      "genes": [
+        "ABAT",
+        "ALDH1L1",
+        "ATP13A2",
+        "C19orf12",
+        "GDF15",
+        "KCNJ11",
+        "WNK4",
+        "XK"
+      ]
+    },
+    "9": {
+      "resub_auc": 0.7084173387096773,
+      "resub_accuracy": 0.6466431095406361,
+      "genes": [
+        "ABAT",
+        "ALDH1L1",
+        "ATP13A2",
+        "C19orf12",
+        "GDF15",
+        "KCNJ11",
+        "PANK2",
+        "WNK4",
+        "XK"
+      ]
+    },
+    "10": {
+      "resub_auc": 0.708266129032258,
+      "resub_accuracy": 0.6643109540636042,
+      "genes": [
+        "ABAT",
+        "ACO1",
+        "ALDH1L1",
+        "ATP13A2",
+        "C19orf12",
+        "GDF15",
+        "KCNJ11",
+        "PANK2",
+        "WNK4",
+        "XK"
+      ]
+    },
+    "11": {
+      "resub_auc": 0.7064516129032258,
+      "resub_accuracy": 0.6501766784452296,
+      "genes": [
+        "ABAT",
+        "ACO1",
+        "ALDH1L1",
+        "ATP13A2",
+        "C19orf12",
+        "GDF15",
+        "KCNJ11",
+        "PANK2",
+        "PIEZO1",
+        "WNK4",
+        "XK"
+      ]
+    },
+    "12": {
+      "resub_auc": 0.7074596774193548,
+      "resub_accuracy": 0.6537102473498233,
+      "genes": [
+        "ABAT",
+        "ACO1",
+        "ALDH1L1",
+        "ATP13A2",
+        "C19orf12",
+        "GDF15",
+        "ISCU",
+        "KCNJ11",
+        "PANK2",
+        "PIEZO1",
+        "WNK4",
+        "XK"
+      ]
+    },
+    "13": {
+      "resub_auc": 0.7080141129032258,
+      "resub_accuracy": 0.6501766784452296,
+      "genes": [
+        "ABAT",
+        "ACO1",
+        "ALDH1L1",
+        "ATP13A2",
+        "C19orf12",
+        "GDF15",
+        "ISCU",
+        "KCNJ11",
+        "MIOX",
+        "PANK2",
+        "PIEZO1",
+        "WNK4",
+        "XK"
+      ]
+    },
+    "14": {
+      "resub_auc": 0.7076108870967742,
+      "resub_accuracy": 0.6501766784452296,
+      "genes": [
+        "ABAT",
+        "ACO1",
+        "ALDH1L1",
+        "ATP13A2",
+        "C19orf12",
+        "GDF15",
+        "ISCU",
+        "KCNJ11",
+        "MIOX",
+        "MTOR",
+        "PANK2",
+        "PIEZO1",
+        "WNK4",
+        "XK"
+      ]
+    },
+    "15": {
+      "resub_auc": 0.7075604838709677,
+      "resub_accuracy": 0.6501766784452296,
+      "genes": [
+        "ABAT",
+        "ACO1",
+        "ALDH1L1",
+        "ATP13A2",
+        "C19orf12",
+        "GDF15",
+        "ISCU",
+        "KCNJ11",
+        "MIOX",
+        "MTOR",
+        "PANK2",
+        "PIEZO1",
+        "SST",
+        "WNK4",
+        "XK"
+      ]
+    }
+  },
+  "A0": {
+    "auc_at_4_genes": 0.6857862903225805,
+    "accuracy_at_4_genes": 0.6360424028268551,
+    "genes_at_4": [
+      "ABAT",
+      "ATP13A2",
+      "C19orf12",
+      "GDF15"
+    ],
+    "note": "the published AUC 0.69 is the ROC of the LASSO risk score computed on the same 283 samples that every fitted step saw, i.e. a resubstitution figure (Fig 8D); this is A0"
+  },
+  "n_selected_all_samples_after_rfe": 4,
+  "combat_with_label_in_design": {
+    "max_abs_diff_vs_batch_only": 0.7291477079181341,
+    "note": "the paper names only `combat` from sva and gives no design matrix, so the label-bearing form is not attributed to it; it is bounded here, see conditions_auroc_combat_with_label"
+  },
+  "per_fold_selection": {
+    "imrdeg_jaccard_mean": 0.6130462854998459,
+    "imrdeg_jaccard_min": 0.36363636363636365,
+    "n_median": 15.0
+  },
+  "conditions_auroc": {
+    "A": {
+      "mean": 0.6177860383064516,
+      "sd": 0.005558576565142116
+    },
+    "B": {
+      "mean": 0.5469241431451612,
+      "sd": 0.027166549348306573
+    },
+    "C_combat": {
+      "mean": 0.619695060483871,
+      "sd": 0.01852451003256566
+    },
+    "C_deg": {
+      "mean": 0.6292099294354838,
+      "sd": 0.015758722590841177
+    },
+    "C_quantile": {
+      "mean": 0.6178112399193548,
+      "sd": 0.005537772436123331
+    },
+    "C_svmrfe": {
+      "mean": 0.5395413306451613,
+      "sd": 0.02505600710891184
+    },
+    "C_tuning": {
+      "mean": 0.6177860383064516,
+      "sd": 0.005558576565142116
+    },
+    "K_combat": {
+      "mean": 0.5459400201612903,
+      "sd": 0.03003024592047388
+    },
+    "K_deg": {
+      "mean": 0.5395199092741936,
+      "sd": 0.02504255071050488
+    },
+    "K_quantile": {
+      "mean": 0.546460433467742,
+      "sd": 0.027046624573324636
+    },
+    "K_svmrfe": {
+      "mean": 0.6266570060483871,
+      "sd": 0.016832194950917798
+    },
+    "K_tuning": {
+      "mean": 0.5469241431451612,
+      "sd": 0.027166549348306573
+    }
+  },
+  "conditions_all_metrics": {
+    "auroc": {
+      "A": 0.6177860383064516,
+      "B": 0.5469241431451612,
+      "C_combat": 0.619695060483871,
+      "C_deg": 0.6292099294354838,
+      "C_quantile": 0.6178112399193548,
+      "C_svmrfe": 0.5395413306451613,
+      "C_tuning": 0.6177860383064516,
+      "K_combat": 0.5459400201612903,
+      "K_deg": 0.5395199092741936,
+      "K_quantile": 0.546460433467742,
+      "K_svmrfe": 0.6266570060483871,
+      "K_tuning": 0.5469241431451612
+    },
+    "accuracy": {
+      "A": 0.6003533568904593,
+      "B": 0.5363957597173145,
+      "C_combat": 0.5955830388692579,
+      "C_deg": 0.603886925795053,
+      "C_quantile": 0.600530035335689,
+      "C_svmrfe": 0.5303886925795053,
+      "C_tuning": 0.6003533568904593,
+      "K_combat": 0.5367491166077738,
+      "K_deg": 0.5330388692579505,
+      "K_quantile": 0.5363957597173145,
+      "K_svmrfe": 0.6014134275618375,
+      "K_tuning": 0.5363957597173145
+    },
+    "balanced_accuracy": {
+      "A": 0.5999483366935484,
+      "B": 0.5313205645161291,
+      "C_combat": 0.5930418346774193,
+      "C_deg": 0.6010987903225806,
+      "C_quantile": 0.6001436491935485,
+      "C_svmrfe": 0.5259387600806451,
+      "C_tuning": 0.5999483366935484,
+      "K_combat": 0.5324936995967742,
+      "K_deg": 0.529038558467742,
+      "K_quantile": 0.531218497983871,
+      "K_svmrfe": 0.5989087701612903,
+      "K_tuning": 0.5313205645161291
+    },
+    "f1": {
+      "A": 0.6234976223040464,
+      "B": 0.5795212691511058,
+      "C_combat": 0.6264466442836361,
+      "C_deg": 0.6352457557242172,
+      "C_quantile": 0.6236017197569811,
+      "C_svmrfe": 0.5716307509888262,
+      "C_tuning": 0.6234976223040464,
+      "K_combat": 0.5765532490581424,
+      "K_deg": 0.5721688512058039,
+      "K_quantile": 0.5799474282718722,
+      "K_svmrfe": 0.6318447111447438,
+      "K_tuning": 0.5795212691511058
+    },
+    "auprc": {
+      "A": 0.6183259850698097,
+      "B": 0.5850163044770497,
+      "C_combat": 0.6383749743382748,
+      "C_deg": 0.6396221117671675,
+      "C_quantile": 0.6183487634422924,
+      "C_svmrfe": 0.5834659208037483,
+      "C_tuning": 0.6183259850698097,
+      "K_combat": 0.5868324687135915,
+      "K_deg": 0.5781027918535495,
+      "K_quantile": 0.5845994226037684,
+      "K_svmrfe": 0.6404012401974288,
+      "K_tuning": 0.5850163044770497
+    }
+  },
+  "gene_count_chosen": {
+    "A": {
+      "1": 200
+    },
+    "B": {
+      "1": 200
+    },
+    "C_quantile": {
+      "1": 200
+    },
+    "K_quantile": {
+      "1": 200
+    },
+    "C_combat": {
+      "1": 200
+    },
+    "K_combat": {
+      "1": 200
+    },
+    "C_deg": {
+      "1": 200
+    },
+    "K_deg": {
+      "1": 200
+    },
+    "C_svmrfe": {
+      "1": 200
+    },
+    "K_svmrfe": {
+      "1": 200
+    },
+    "C_tuning": {
+      "1": 200
+    },
+    "K_tuning": {
+      "1": 200
+    }
+  },
+  "delta": {
+    "A_minus_B": [
+      0.07086189516129031,
+      -0.00623171847811034,
+      0.15181577620967746
+    ],
+    "A_minus_C_combat": [
+      -0.0019090221774193783,
+      -0.059591195924729924,
+      0.05703407694761318
+    ],
+    "A_minus_C_deg": [
+      -0.011423891129032294,
+      -0.06952111966408282,
+      0.04265737247386777
+    ],
+    "A_minus_C_quantile": [
+      -2.5201612903241744e-05,
+      -0.0005101794107650575,
+      0.00035536155712747843
+    ],
+    "A_minus_C_svmrfe": [
+      0.07824470766129032,
+      0.014549276945579687,
+      0.15504270462384365
+    ],
+    "A_minus_C_tuning": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "A_minus_K_combat": [
+      0.07184601814516127,
+      -0.003711330951319649,
+      0.15156269841096082
+    ],
+    "K_combat_minus_B": [
+      -0.0009841229838709665,
+      -0.058203499242822226,
+      0.055326863902008756
+    ],
+    "A_minus_K_deg": [
+      0.07826612903225805,
+      0.01328459333377523,
+      0.15268425521752388
+    ],
+    "K_deg_minus_B": [
+      -0.0074042338709677386,
+      -0.08446121854017383,
+      0.06678950092171768
+    ],
+    "A_minus_K_quantile": [
+      0.07132560483870967,
+      -0.004615444501266072,
+      0.1520522317813857
+    ],
+    "K_quantile_minus_B": [
+      -0.00046370967741936054,
+      -0.007758044982121003,
+      0.0005022730946915701
+    ],
+    "A_minus_K_svmrfe": [
+      -0.00887096774193551,
+      -0.07167554607654592,
+      0.04867039975893931
+    ],
+    "K_svmrfe_minus_B": [
+      0.07973286290322582,
+      0.000751232151847559,
+      0.17322999193051222
+    ],
+    "A_minus_K_tuning": [
+      0.07086189516129031,
+      -0.00623171847811034,
+      0.15181577620967746
+    ],
+    "K_tuning_minus_B": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "label_design_A_minus_B": [
+      0.04764238911290324,
+      -0.0394335974429746,
+      0.14634451114979352
+    ]
+  },
+  "interaction_auroc": 0.0059753024193549,
+  "conditions_auroc_combat_with_label": {
+    "A": 0.5962928427419355,
+    "B": 0.5486504536290322
+  }
+}

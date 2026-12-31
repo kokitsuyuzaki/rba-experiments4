@@ -169,3 +169,33 @@ noted_not_audited:
   - "the per-cohort z-scoring that puts the three platforms on a common scale"
   - "the consensus clustering and the subtype DEG comparison, which here are a surrogate (see above) and are held identical across all conditions"
   - "the drug-sensitivity, molecular-docking and U87 cell-line experiments, which are not prediction claims"
+
+results:
+  reproduction_verdict: no_published_value
+  conclusion_verdict: Reversed
+  conclusion_note: >-
+    No C-index is printed anywhere in the article, its tables or either supplementary file, so the
+    primary metric has no published value to be checked against; what Supplementary Table 2 does give
+    is the eight signature genes with one column per stage of the chosen combination, and those
+    reproduce closely (StepCox[both] retains all eight, coefficients Pearson 0.997 with 8/8 sign
+    agreement, SuperPC importances Pearson 0.996 in near-identical rank order).
+    Confining both fitted steps to the training cohort costs 9.9 points of C-index on the 311
+    external samples (A 0.677 -> B 0.578, paired bootstrap 95% CI [0.028, 0.150]), well outside the
+    2 pp no-change band. The two audited steps are very unequal: correcting the 101-combination
+    choice alone costs 4.6 pp [0.013, 0.080], while correcting the all-cohort univariate Cox filter
+    alone costs 1.5 pp [-0.022, 0.044], an interval spanning zero. The model-selection step carries
+    the effect; the gene filter that the triage row had missed is real but nearly free on its own.
+    Their interaction is +3.8 pp, so the two are super-additive and neither alone accounts for the gap.
+    The verdict is Reversed on plan section 9's ranking clause, applied in order: Not assessable and
+    Inconclusive both fail to fire (the delta interval is 12.1 pp wide and excludes zero), and then,
+    scored honestly, the combination the paper's own selection rule picks here ranks 127th of 134 and
+    sits below the mean of its comparators (0.646 against 0.693) - the proposed method stops beating
+    the average once the choice can no longer see the cohorts it is judged on. The chance clause does
+    not fire; B stays above 0.5.
+    Read this as a verdict on the selection PROCEDURE as reconstructed, not as a finding that the
+    authors' named model is below average: StepCox[both] + SuperPC itself ranks 46th of 134 honestly
+    (0.703), above the comparator median. Two of the five cohorts (CGGA, HTTP 503) and the authors'
+    CIBERSORT-derived gene pool could not be reproduced, and either could change which combination the
+    rule selects. Because the surviving intersection spans three cohorts rather than five, condition A
+    admits a looser filter than the authors' own, so the leak measured here is the conservative
+    version of theirs.

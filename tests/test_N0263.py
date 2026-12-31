@@ -15,6 +15,12 @@ HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE / "studies/N0263"))
 sys.path.insert(0, str(HERE / "scripts"))
 
+# Bind this study's pipeline at module import time. tests/conftest.py only restores a study's own
+# `pipeline` module for tests whose file imported one during collection; the tests below import it
+# lazily inside their bodies, so without this line a whole-suite run leaves another study's
+# pipeline.py cached under the name `pipeline` and they fail with ImportError instead of running.
+import pipeline  # noqa: E402,F401
+
 PROC = Path("/data/rba4/processed/N0263")
 needs_data = pytest.mark.skipif(not (PROC / "X.npy").exists(),
                                 reason="run studies/N0263/prepare.py first")
@@ -140,6 +146,23 @@ def test_every_combination_is_fittable_inside_a_fold():
         m = Combo(n, 0, cache, "t").fit(X, time, event)
         r = m.risk(X)
         assert r.shape == (len(X),) and np.all(np.isfinite(r)), n
+
+
+def test_every_algorithm_is_oriented_as_a_risk():
+    """No algorithm may be anti-concordant on data with a known risk direction.
+
+    survival-SVM was negated here at first, which put all seven of its combinations at a C-index
+    near 0.31 - the mirror image of the 0.69 they belong at - and dragged the comparator mean that
+    the Reversed test reads. A sign error of that kind is invisible in a ranking (the broken arm
+    simply always loses), so it is asserted directly.
+    """
+    from coxfast import cindex
+    from pipeline import ALGORITHMS
+    X, time, event = _toy(5, 400, 6)
+    for name, make in ALGORITHMS().items():
+        m = make(0).fit(X, time, event)
+        c = cindex(time, event, m.risk(X))
+        assert c > 0.5, f"{name} is anti-concordant on its own training data (C-index {c:.3f})"
 
 
 def test_screen_cache_agrees_with_no_cache():

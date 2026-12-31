@@ -205,9 +205,68 @@ reproduction:
     to 5. 25 folds of paired out-of-fold predictions over all 148 subjects remain.
   reason_codes: [METHOD_UNDERSPECIFIED, COMPUTE]
 results:
-  reproduction_verdict: PENDING
-  conclusion_verdict: PENDING
-  note: "filled in by studies/N0211/run.py; see results.json and notes.md"
+  reproduction_verdict: not_reproduced
+  conclusion_verdict: Inconclusive
+  metric: accuracy
+  statistic: "mean of the per-fold values, the paper's own (2.5.1)"
+  n_folds: 25
+  seeds: 5
+  primary_target: "accuracy in the Cautious-analogue stratum, Random Forest"
+  A: 0.6801
+  B: 0.6634
+  published: 0.89
+  delta_primary: [0.0125, -0.0938, 0.1258]
+  delta_unstratified: [0.0054, -0.0473, 0.0608]
+  unstratified_A: 0.7193
+  unstratified_B: 0.7138
+  interaction_accuracy: 0.0108
+  dominant_path: none
+  path_attribution: >-
+    no step carries the effect, and the two the paper states verbatim carry exactly nothing. A minus
+    C_impute is 0.0000 with a degenerate interval - the 31 imputed cells move no prediction across a
+    Random Forest's decision boundary. A minus C_scale is 0.0000 [-0.0270, 0.0270], because a Random
+    Forest is invariant to monotone per-feature rescaling. The two steps that move anything move in
+    opposite directions and by less than the plan's 2 pp no-change threshold: confining the tuning to the
+    folds costs 0.95 pp and is the only positive contribution of any size, while confining the phenotype
+    clustering to the folds raises accuracy by 1.49 pp. K_tuning (0.7354) is the highest condition and
+    K_phenotype (0.7071) near the lowest. Every interval contains zero.
+  reproduction_rule: >-
+    plan section 7 on the primary metric: A gives 0.6801 in the Cautious analogue against the published
+    0.89, a shortfall of 21.0 pp, and 0.89 lies outside A's own 95 per cent interval for that stratum
+    [0.5312, 0.8438]. That is not_reproduced. `no_published_value` was considered and rejected: it would
+    apply only if no stratum answered to the paper's Cautious group, and one does, identified by two
+    independent rules that agree (see results.json stratum_map), so there is a value to compare against
+    and the mismatch is a failure to reproduce rather than an absence.
+  conclusion_rule: >-
+    plan section 9 applied from the top. Not assessable: no, the claim is recalculable - a profile-matched
+    Cautious stratum exists and an accuracy for it is computable in every condition. Inconclusive: yes, and
+    both triggers fire independently. A0 is not_reproduced (first trigger); and the Delta interval on the
+    primary target is 21.96 pp wide, [-0.0938, 0.1258] on 32 subjects, which exceeds 20 pp and contains
+    zero (second trigger). The rule stops there; Reversed, Attenuated and Maintained are not reached. On
+    the better-powered unstratified metric the width trigger would not fire (interval 10.8 pp wide), so the
+    small stratum drives the second trigger while the first stands on its own.
+  conclusion_note: >-
+    had A0 reproduced, the unstratified Delta of +0.55 pp [-0.0473, 0.0608] would have sat inside the
+    section 8 no-change band and the verdict would have been Maintained. That is what the leak is worth
+    here - close to nothing - but it is not the verdict, because the published number could not be
+    reproduced in the first place.
+  chance_finding: >-
+    in the two strata whose prevalence is most lopsided the classifier does worse than the trivial rule, in
+    the published order of operations as well as the corrected one. The Cautious analogue is 78.1 per cent
+    fallers, so predicting faller for everyone scores 0.7812, against A's 0.6801 and B's 0.6634; the Robust
+    analogue is 84.4 per cent non-fallers, against A's 0.7916 and B's 0.7933. A per-phenotype accuracy of
+    0.89 in a group that is 68 per cent fallers stands about 11 pp above its own majority-class floor.
+  phenotype_stability: >-
+    the in-fold partition assigns 89.3 per cent of held-out subjects to the matched counterpart of their
+    all-sample phenotype, mean Jaccard 0.838 over the four matched clusters, so refitting the clustering
+    inside the fold changes membership for about one subject in ten.
+  not_done:
+    - "the cohort of 146: 148 analysed, two subjects and six fallers unexplained (METHOD_UNDERSPECIFIED)"
+    - "the published phenotype partition: not deposited and not derivable from the Methods (METHOD_UNDERSPECIFIED)"
+    - "20 repetitions: 5 were run (COMPUTE)"
+    - "per-phenotype hyperparameter tuning: one configuration shared by the four models, same grid and budget in both arms (assumption, F3)"
+    - "the clustering-configuration choice: held fixed at the published configuration in all conditions"
+    - "the other three classifiers (XGBoost, Decision Tree, ANN) and the Table 6 TUG threshold analysis are not audited"
 paths:
   - studies/N0211/prepare.py
   - studies/N0211/pipeline.py

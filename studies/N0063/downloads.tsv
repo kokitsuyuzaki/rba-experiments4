@@ -1,4 +1,7 @@
 study_id	file	url	bytes	sha256	retrieved_utc	status
-N0063	GSE27011_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE27nnn/GSE27011/matrix/GSE27011_series_matrix.txt.gz	12142907	8d8721300f915343e6e04e29dcaab88d645d8ba892ffd83c8d2e9ffda8352d98	2026-12-31T00:37:40+00:00	ok
-N0063	GSE40888_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE40nnn/GSE40888/matrix/GSE40888_series_matrix.txt.gz	18543350	a769663ceb16d918b7c495780d5a829a12bf577c93f5bb77078d3078282fe286	2026-12-31T00:37:40+00:00	ok
-N0063	GSE40732_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE40nnn/GSE40732/matrix/GSE40732_series_matrix.txt.gz	24421955	5f62bc4c8d092dfc5ab8effc92f8e7e4e2ffb319345c53024b5f03291e319b3c	2026-12-31T00:37:40+00:00	ok
+N0063	GSE27011_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE27nnn/GSE27011/matrix/GSE27011_series_matrix.txt.gz	12142907	8d8721300f915343e6e04e29dcaab88d645d8ba892ffd83c8d2e9ffda8352d98	2026-12-31T08:34:37+00:00	ok
+N0063	GSE40888_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE40nnn/GSE40888/matrix/GSE40888_series_matrix.txt.gz	18543350	a769663ceb16d918b7c495780d5a829a12bf577c93f5bb77078d3078282fe286	2026-12-31T08:34:37+00:00	ok
+N0063	GSE40732_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE40nnn/GSE40732/matrix/GSE40732_series_matrix.txt.gz	24421955	5f62bc4c8d092dfc5ab8effc92f8e7e4e2ffb319345c53024b5f03291e319b3c	2026-12-31T08:34:37+00:00	ok
+N0063	GPL6244.annot.gz	https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL6nnn/GPL6244/annot/GPL6244.annot.gz	7193437	99ee70f87e02c75ff1c8dc57b6c40c0482c7ef2760e004301315ac34344ac6dc	2026-12-31T08:34:39+00:00	ok
+N0063	GPL16025_full.txt	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL16025&targ=self&form=text&view=full	2726697	abfd0daba3182d87021292f8d6bb31316e2bcdc05b53a1f9608d3474016d14dd	2026-12-31T08:34:39+00:00	ok
+N0063	pone.0346063.s001.rar	https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0346063.s001&type=supplementary	44822	6601fc2038c2b386509dde1021fb381d73abceccaa371591e603911078246162	2026-12-31T08:34:38+00:00	ok

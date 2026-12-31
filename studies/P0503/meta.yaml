@@ -63,7 +63,7 @@ leakage:
       text: "No independent hold-out test set was used; performance estimates therefore reflect internal cross-validation within the full dataset."
       path: L6
     - section: "Methods - Data sources and preprocessing"
-      text: "Predictor variables were coerced to numeric values; non-finite values (+/-inf) were treated as missing and replaced using median imputation to ensure finite inputs for XGBoost."
+      text: "Predictor variables were coerced to numeric values; non-finite values (±∞) were treated as missing and replaced using median imputation to ensure finite inputs for XGBoost."
       path: L2
     - section: "Results - Feature importance ranking and SHAP interpretation"
       text: "The tuned XGBoost model demonstrated stable predictive performance under five-fold cross-validation, achieving a mean RMSE of 0.89 +/- 0.04 and mean R2 of 0.62 +/- 0.03."

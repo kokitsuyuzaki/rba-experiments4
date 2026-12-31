@@ -250,11 +250,16 @@ def main():
 
     res["A0"] = a0(X_all, genes_all, s, cohorts)
     res["prepare_check"] = json.loads((HERE / "prepare_check.json").read_text())
-    res["combination_scores_A"] = {sd: aux["A"][sd]["scores"] for sd in [min(SEEDS)]}
+    res["combination_scores"] = {c: aux[c][min(SEEDS)]["scores"] for c in distinct}
+
+    # the paper reports a per-cohort C-index, not a pooled one, so the per-cohort and cohort-mean
+    # rows are appended to the metrics file from the predictions just written (plan section 6)
+    from metrics_rows import append_rows
+    append_rows()
 
     (HERE / "results.json").write_text(json.dumps(res, indent=1, default=str))
     print(json.dumps({k: v for k, v in res.items()
-                      if k not in ("combination_scores_A", "prepare_check")}, indent=1, default=str))
+                      if k not in ("combination_scores", "prepare_check")}, indent=1, default=str))
 
 
 if __name__ == "__main__":

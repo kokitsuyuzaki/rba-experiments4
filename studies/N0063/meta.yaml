@@ -44,11 +44,69 @@ pipeline:
 primary:
   task: pediatric asthma versus control in the combined GSE27011 + GSE40888 + GSE40732 dataset
   model: LASSO risk score on C19orf12, IREB2, XK and GDF15
-  metric: AUC
+  metric: auroc
   published_value: 0.69
   published_claim: "A discrimination model based on machine learning algorithms isolated four key genes, with an area under the receiver operating characteristic curve of 0.69, indicating moderate diagnostic discrimination."
   claim_type: discrimination_level
   note: the published 0.69 is an apparent ROC of the risk score on the whole combined dataset; the only cross-validated figure in the paper is the SVM 10-fold accuracy 0.6835 (error 0.365) at four genes
 reproduction:
-  fidelity: ""
-  note: "to be filled in after the pipeline is written"
+  fidelity: F3
+  reason_code: METHOD_UNDERSPECIFIED
+  note: >-
+    Two assumptions had to be made and both are recorded in notes.md. First, the paper says only that it used
+    GSE40888 and gives 22 PA and 13 control children; the series deposits 105 arrays, and only its 35
+    unstimulated ("M (no stimulation)") arrays give those counts, so that is the subset used. Second, the
+    paper's own differential-expression threshold does not reproduce: at BH < 0.05 the correctly merged,
+    batch-corrected matrix yields 26 genes, not the reported 775 up and 771 down, and the same is true per
+    series and under Welch as under limma. The selection rule was therefore changed from the threshold to the
+    rank at the paper's own reported count - the top 15 iron-metabolism genes by limma p-value - which
+    recovers 13 of the paper's 15 named IMRDEGs. The search budget was also reduced from the paper's scan of
+    1..15 genes to the grid 1, 2, 4, 8, 15 with a 3-fold inner loop, identically in every condition; the
+    chosen count was 1 in all 200 folds of all twelve conditions, so the reduction cannot have changed the
+    comparison.
+results:
+  reproduction_verdict: reproduced
+  conclusion_verdict: attenuated
+  primary_metric: auroc
+  A0: 0.6858
+  P: 0.69
+  A: 0.6178
+  B: 0.5469
+  delta: 0.0709
+  delta_ci: [-0.0062, 0.1518]
+  n_selected_all_samples: 15
+  n_selected_all_samples_after_rfe: 4
+  delta_structural_zero: false
+  conclusion_note: >-
+    A0 reproduces the headline almost exactly: the LASSO risk score on four genes, scored on the same 283
+    samples every fitted step saw, gives AUC 0.6858 against the published 0.69. The published figure is a
+    resubstitution value, which is recorded separately below. Confining the quantile step, ComBat, the
+    iron-metabolism differential-expression filter and SVM-RFE to the training folds of the paper's own
+    10-fold scheme costs 7.09 points of AUROC, 0.6178 to 0.5469, 95 % CI -0.6 to +15.2. Delta exceeds 5
+    points, so the rule gives attenuated.
+  conclusion_rule_note: >-
+    The Reversed clause was checked and misses by one thousandth. The claim is a discrimination claim, A's
+    bootstrap lower bound is 0.549 and clears chance, and B's interval is 0.502 to 0.593 - its lower bound sits
+    0.002 above 0.5, so the clause does not fire and the verdict stays attenuated (studies/N0063/chance.json).
+    Read plainly, the corrected model is at the edge of chance: a 95 % interval whose floor is 0.502 is not
+    evidence of "moderate diagnostic discrimination" in a 283-child cohort.
+  carrying_step: svmrfe
+  step_decomposition_auroc:
+    A_minus_C_quantile: -0.000025
+    A_minus_C_combat: -0.0019
+    A_minus_C_deg: -0.0114
+    A_minus_C_svmrfe: 0.0782
+    A_minus_C_tuning: 0.0
+    interaction: 0.0060
+  published_value_is_resubstitution: true
+  published_value_note: >-
+    The 0.69 of Fig 8D is the ROC of the risk score on the whole combined dataset, not a cross-validated
+    figure; the paper's only cross-validated number is the SVM 10-fold accuracy 0.6835 at four genes. This is
+    recorded separately from the leakage result, per the brief.
+  batch_correction_kind: scope_of_fit_only
+  batch_correction_evidence: >-
+    The paper names only `combat` from sva and gives no design matrix, so the label-bearing form is not
+    attributed to it. It was run anyway as a bound, as a second A/B pair on the same samples, folds and seeds:
+    with the outcome in the design, A falls to 0.5963 and B is 0.5487, a delta of 4.76 points - smaller than
+    the batch-only delta, not larger. On this cohort the content of the design matrix is not where the effect
+    lives.

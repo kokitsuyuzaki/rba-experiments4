@@ -68,7 +68,7 @@ primary:
   model: multivariate Cox risk score on the LASSO-selected genes
   metric: AUROC
   published_value: ""
-  published_claim: "Finally, the hypothesis was validated using the cross-validation set to determine the optimal Receiver Operating Characteristic (ROC) area. ... The area under the ROC curve was used to evaluate the predictive accuracy of the model."
+  published_claim: "Finally, the hypothesis was validated using the cross-validation set to determine the optimal Receiver Operating Characteristic (ROC) area. ... The area under the ROC curve was used to evaluate the accuracy of the model."
   claim_type: discrimination_level
   note: >-
     no performance number appears in the abstract or anywhere in the Results text; the ROC areas are only

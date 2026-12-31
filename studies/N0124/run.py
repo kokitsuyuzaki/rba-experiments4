@@ -120,13 +120,56 @@ def subspace_agreement(X, strain, species, seeds):
     }
 
 
+#: the two statistics Supplementary Note 1 defines, as they appear in the metrics TSV's `metric` column
+PAPER_METRICS = ("patient_level_accuracy", "single_cell_accuracy_94x5")
+
+
+def append_paper_metrics(dataset="fungi_94_isolates", model="LDA on 100 PCs", cap=15):
+    """Add the paper's own two statistics to results/reproduction/N0124_metrics.tsv.
+
+    `record()` writes only the metrics `rba4.metrics.evaluate` knows, which are all spectrum-level. The
+    paper's headline statistic is patient-level accuracy by majority vote with the feedback loop, and its
+    single-cell figure uses a 94 x 5 denominator (Supplementary Note 1); neither is an `evaluate` metric.
+    Both are recomputed here from the stored out-of-fold predictions, one row per condition x repetition,
+    in the same columns as the rest of the file. Rerunning replaces only these metrics' rows.
+    """
+    import paper_metric as PM
+
+    meta = pd.read_csv(PROC / "meta.tsv", sep="\t")
+    d = pd.read_csv(ROOT / "results/predictions" / f"{STUDY}.tsv.gz", sep="\t",
+                    usecols=["index", "condition", "seed", "fold", "y", "pred"])
+    t = PM.table(PM.pools(d, meta["Strain"].to_numpy()), cap)
+
+    rows = []
+    for (cond, seed), g in t.groupby(["condition", "seed"], sort=True):
+        rows.append((STUDY, dataset, model, cond, seed, "patient_level_accuracy",
+                     float((g.call == g.y).mean()), "binary"))
+        rows.append((STUDY, dataset, model, cond, seed, "single_cell_accuracy_94x5",
+                     float(g.n_ok_of_5.sum() / (len(g) * PM.BLOCK)), "binary"))
+    new = pd.DataFrame(rows, columns=["study_id", "dataset", "model", "condition", "seed", "metric",
+                                      "value", "task"])
+
+    f = ROOT / "results/reproduction" / f"{STUDY}_metrics.tsv"
+    prev = pd.read_csv(f, sep="\t")
+    prev = prev[~prev.metric.isin(PAPER_METRICS)]
+    pd.concat([prev, new]).to_csv(f, sep="\t", index=False, float_format="%.6g")
+    print(f"appended {len(new)} rows for {PAPER_METRICS} over {new.condition.nunique()} conditions")
+    return new
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--reps", type=int, default=20)
     ap.add_argument("--jobs", type=int, default=2)
     ap.add_argument("--algos", action="store_true", help="also run the four-algorithm comparison")
     ap.add_argument("--algo-reps", type=int, default=5)
+    ap.add_argument("--metrics-only", action="store_true",
+                    help="recompute the paper's own metrics from the stored predictions and stop")
     a = ap.parse_args()
+
+    if a.metrics_only:
+        append_paper_metrics()
+        return
 
     X, meta, y = load()
     strain, species = meta["Strain"].to_numpy(), meta["Species"].to_numpy()
@@ -151,6 +194,9 @@ def main():
 
     pt = patient_table(runs, strain)
     pt.to_csv(ROOT / "results/predictions" / f"{STUDY}_patient_level.tsv.gz", sep="\t", index=False)
+
+    # the paper's own two statistics, into the same metrics TSV as everything else
+    append_paper_metrics()
 
     # --------------------------------------------------------------------------- summaries
     res = {}

@@ -211,13 +211,180 @@ reproduction:
     repetition exceeds 10 minutes. Each fold that corrects the GSVA step needs its own Gaussian kernel
     estimate over 17,377 genes by up to 240 samples, about 35-45 s, and the grid has 12 arms before the two
     tuning arms; one repetition of the 12-arm grid took 662 s on a machine shared with three other studies.
+  a0_value: 0.9632
+  a0_published: 0.976
+  a0_note: >-
+    A0 is the paper's own arrangement: every step on all 240 samples, the forest fitted on the 177 TCGA
+    samples, scored on each of the three sets the paper reports. All nine published AUCs reproduce --
+    TCGA 0.9632/0.9755/0.9524 against 0.976/0.972/0.950, GSE57495 0.8064/0.7221/0.5383 against
+    0.784/0.702/0.522, merged 0.9251/0.9104/0.8867 against 0.919/0.889/0.859. Largest gap 2.3 pp, primary
+    gap 1.3 pp. Nothing was tuned toward these values.
+  verdict: reproduced
+  conditions:
+    A: {auc_1y: 0.6938, auc_3y: 0.7329, auc_5y: 0.6683, cindex: 0.6357,
+        note: "the paper's order of operations, scored out of sample over a shared 5-fold CV. The algorithm
+          is pinned to RSF, the authors' own winner, which is what `tuning` leaking means for this paper."}
+    B: {auc_1y: 0.6099, auc_3y: 0.6210, auc_5y: 0.5553, cindex: 0.5801,
+        note: "the plan's condition B (section 2: when the paper chooses a model, B chooses it by nested
+          CV): all five preprocessing stages inside the fold AND the algorithm chosen by a 3-fold inner
+          search over RSF, LASSO Cox, ridge Cox and GBM. Written by studies/N0280/b_nested.py on the same
+          five seeds and the same folds as A. This is the corrected arm: the Delta and the verdict are
+          both taken from it, and it is what the section 10 aggregation reads."}
+    C_batch: {auc_1y: 0.7052, cindex: 0.6369}
+    C_gsva: {auc_1y: 0.7104, cindex: 0.6403}
+    C_subtype: {auc_1y: 0.6940, cindex: 0.6307}
+    C_genes: {auc_1y: 0.6819, cindex: 0.6196}
+    C_zscore: {auc_1y: 0.6938, cindex: 0.6357}
+    C_tuning: {auc_1y: 0.5775, cindex: 0.5479}
+    K_tuning: {auc_1y: 0.6703, cindex: 0.6220,
+        note: "B with only the model choice put back on the reported folds. The largest single move in the
+          grid measured from the corrected end: 6.0 pp of one-year AUC above B."}
+    B_preproc: {auc_1y: 0.6667, auc_3y: 0.6624, auc_5y: 0.6091, cindex: 0.6113,
+        note: "NOT a plan condition. The preprocessing-only corner: all five preprocessing stages inside
+          the fold with the algorithm still pinned to RSF, so the sixth fitted step is still leaking. Kept
+          because it isolates the preprocessing question against a fixed algorithm, and named so that the
+          section 10 aggregation cannot mistake it for the corrected arm."}
+    Kp_batch: {auc_1y: 0.6645, cindex: 0.6118}
+    Kp_gsva: {auc_1y: 0.6611, cindex: 0.6139}
+    Kp_subtype: {auc_1y: 0.6678, cindex: 0.6140}
+    Kp_genes: {auc_1y: 0.6946, cindex: 0.6320}
+    Kp_zscore: {auc_1y: 0.6667, cindex: 0.6113}
+    Kp_note: "Kp_<step> is B_preproc with that step back on all the data -- the same one-step ablations as
+      K_<step> but anchored to the pinned corner rather than to the plan's B. Not plan conditions, and
+      deliberately not named K_<step>."
+  deltas:
+    A_minus_B: {auc_1y: [0.0839, -0.0113, 0.1814], auc_3y: [0.1119, -0.0197, 0.2293],
+                auc_5y: [0.1130, -0.0964, 0.3506], cindex: [0.0556, -0.0084, 0.1114],
+                note: "the plan's condition B, 5 seeds, same folds and samples as A. This is the Delta the
+                  verdict is taken on and the one the section 10 aggregation will compute. Width on the
+                  primary metric 19.27 pp, just inside the section 9 Inconclusive limit of 20 pp."}
+    A_minus_B_preproc: {auc_1y: [0.0271, -0.0207, 0.0755], auc_3y: [0.0706, 0.0065, 0.1557],
+                        cindex: [0.0244, -0.0043, 0.0572],
+                        note: "the preprocessing-only corner, 5 seeds. Not the plan's Delta: it leaves the
+                          sixth fitted step, the model choice, still leaking."}
+    A_minus_C_batch: {auc_1y: [-0.0114, -0.0562, 0.0158], cindex: [-0.0012, -0.0211, 0.0180]}
+    A_minus_C_gsva: {auc_1y: [-0.0166, -0.0563, 0.0247], cindex: [-0.0046, -0.0256, 0.0188]}
+    A_minus_C_subtype: {auc_1y: [-0.0002, -0.0353, 0.0439], cindex: [0.0050, -0.0156, 0.0300]}
+    A_minus_C_genes: {auc_1y: [0.0119, -0.0199, 0.0489], cindex: [0.0161, -0.0061, 0.0383]}
+    A_minus_C_zscore: {auc_1y: [0.0, 0.0, 0.0], cindex: [0.0, 0.0, 0.0]}
+    A_minus_C_tuning: {auc_1y: [0.1163, -0.0003, 0.2225], cindex: [0.0878, 0.0218, 0.1534]}
+    ci: "point estimate then the 2.5th and 97.5th percentiles of a 1000-draw sample-level paired bootstrap"
+  interaction_auc_1y: -0.0161
+  interaction_note: >-
+    (A - B) - sum over all six steps of (A - C_step) = 0.0839 - 0.1000. Mildly sub-additive. Taken one at a
+    time the six paths nearly account for the whole gap, but only because one path accounts for almost all
+    of it: the five preprocessing paths sum to -0.0163 between them and `tuning` alone is +0.1163.
+  dominant_path: tuning
+  path_attribution: >-
+    The choice of algorithm on the reported cross-validation carries the effect essentially alone: 0.1163
+    [-0.0003, 0.2225] of one-year AUC and 0.0878 [0.0218, 0.1534] of C-index, against less than 0.017 for
+    every one of the five preprocessing paths. The two steps the paper states in its own Methods -- the
+    batch correction and the Z-score -- are worth -0.0114 [-0.0562, 0.0158] and exactly 0.0000. The zero is
+    structural: a random survival forest splits on ranks, so an affine rescaling of each feature cannot
+    change any split, and C_zscore equals A and Kp_zscore equals B_preproc to every digit. The tuning figure
+    is a lower bound, because A fixes the algorithm at the paper's own winner rather than re-running the
+    best-of-four search, which can only do at least as well as its winner. The same path measured from the
+    corrected end agrees and is larger: K_tuning, which is B with only the model choice put back on the
+    reported folds, stands 6.0 pp of one-year AUC above B (0.6703 against 0.6099).
+  selection_stability: >-
+    Condition A keeps the same 74 genes in all 25 folds. The corrected arms keep between 5 and 111
+    (median 31) -- the supervised screen is an in-fold stage in B and in B_preproc alike, same stages, folds
+    and seeds, so the counts describe both --
+    and each fold's set shares a median Jaccard of 0.26 with the all-sample set (0.026 to 0.52). The
+    published 59-gene signature is not a stable object under refitting, although the AUC barely notices,
+    because the alternates carry much the same squamous/basal programme.
+  chance:
+    source: "studies/N0280/chance.py and chance.json: sample-level draws per repetition, each condition on its own, which is what the plan's section 9 Reversed test needs and is not what the paired A-minus-B intervals measure. A and B are drawn 20000 times rather than 2000 because the Reversed test turns on whether B's lower bound clears 0.5 and it does so by a third of a point; the Monte-Carlo error of a 2.5th percentile at 2000 draws is itself of that size. Each condition and metric draws from its own seeded generator, so a value does not depend on the order the conditions were scored in."
+    chance_level: 0.5
+    auc_1y_A: [0.6938, 0.6115, 0.7707]
+    auc_1y_B: [0.6099, 0.5033, 0.7084]
+    auc_1y_B_preproc: [0.6667, 0.5818, 0.7458]
+    auc_1y_C_tuning: [0.5775, 0.4528, 0.6957]
+    auc_1y_K_tuning: [0.6703, 0.5689, 0.7565]
+    auc_3y_A: [0.7329, 0.6108, 0.8419]
+    auc_3y_B: [0.6210, 0.4723, 0.7633]
+    cindex_A: [0.6357, 0.5828, 0.6878]
+    cindex_B: [0.5801, 0.5105, 0.6494]
+    cindex_B_preproc: [0.6113, 0.5594, 0.6652]
+    cindex_C_tuning: [0.5479, 0.4634, 0.6196]
+    note: >-
+      A clears chance comfortably on all three metrics and so does B_preproc, the preprocessing-only corner.
+      The plan's condition B clears it only barely: its one-year AUC interval is [0.5033, 0.7084], a third of
+      a point above 0.5, and its C-index interval [0.5105, 0.6494] a point above. On the three-year AUC it
+      does not clear chance at all -- [0.4723, 0.7633] contains it. C_tuning, the paper's preprocessing with
+      only the model choice corrected, contains chance on all three metrics ([0.4528, 0.6957] at one year).
+      This is the measurement the section 9 Reversed test reads, and on the primary metric it falls on the
+      Attenuated side of the line by a third of a point; see results.conclusion_note.
+  not_done:
+    - "the plan's 20 repetitions: every arm is on 5 (COMPUTE)"
+    - "six of the paper's ten algorithms and all 117 pairwise strategies: the tuning grid is four
+       algorithms (COMPUTE)"
+    - "the paper's exact 41 MSigDB KEGG pathway sets cannot be recovered from the text
+       (METHOD_UNDERSPECIFIED, handled as an assumption rather than a stop)"
+    - "no baseline D: the paper builds a nomogram from age, sex and TNM stage, but the Xena clinical table
+       is not reconciled with the GSE57495 stage coding here, so the chance levels in chance.json stand in
+       for a covariate-only baseline"
 results:
+  corrected_arm: B
+  corrected_arm_note: >-
+    The arm named `B` in results/reproduction/N0280_metrics.tsv is the plan's condition B and is the one the
+    section 10 aggregation should read as the corrected arm; the Delta below and the verdict are both taken
+    from it. Two further arms in that table deliberately do not wear a name the aggregation picks up.
+    `B_preproc` is the preprocessing-only corner -- the five preprocessing stages inside the fold with the
+    algorithm pinned to the paper's own RSF -- and `Kp_<step>` is that corner with one step put back on all
+    the data. They isolate the preprocessing question against a fixed algorithm, but they are not the plan's
+    conditions, because section 2 requires the model choice to be nested whenever the paper makes one and
+    this paper makes one. Recording either under a bare `B` or a `K_` prefix would have put a Delta in the
+    cross-study table that no verdict was computed from; tests/test_N0280.py now asserts it cannot happen.
   reproduction_verdict: reproduced
-  conclusion_verdict: PENDING
+  conclusion_verdict: Attenuated
+  conclusion_rule: >-
+    docs/analysis_plan.md section 9, applied from the top on the declared primary metric auc_1y.
+    (1) Not assessable: no, the claim is recomputable and A0 reproduces all nine published AUCs.
+    (2) Inconclusive: no. A0 is reproduced rather than not_reproduced, and although the Delta interval
+    contains zero its width is 19.27 pp (-0.0113 to 0.1814), inside the 20 pp limit, so the trigger -- which
+    needs width above 20 pp AND zero inside -- does not fire. (3) Reversed: no. This is a predictability
+    claim, so the test is whether A's 95 per cent lower bound clears chance while B's interval contains it.
+    A's one-year interval is [0.6115, 0.7707], clearing 0.5; but B's is [0.5033, 0.7084], which does not
+    contain 0.5, so the second half of the test fails. (4) Attenuated: yes, Delta is 8.39 pp against the
+    5 pp threshold. The alternative Attenuated trigger, the proposal's margin falling by half, does not
+    fire on its own: the margin over chance goes from 0.1938 in A to 0.1099 in B, which is 57 per cent, just
+    short of halved.
+  conclusion_note: >-
+    This verdict sits within a point of two different section 9 boundaries, and that should be read with it
+    rather than around it. The Reversed test turns on whether condition B's own interval contains chance,
+    and on the primary metric it clears chance by 0.33 pp -- [0.5033, 0.7084] against 0.5. On the three-year
+    AUC it does not clear chance at all, [0.4723, 0.7633], so the Reversed test fires there; the primary
+    metric declared before the run is the one-year AUC, so Attenuated is the verdict, but a study declaring
+    the three-year AUC as primary would have been Reversed on the same data. The Inconclusive boundary is
+    nearly as close: the Delta interval is 19.27 pp wide against a 20 pp limit, with zero inside it. Both
+    margins were measured, not chosen -- the chance intervals for A and B are drawn 20000 times precisely so
+    that the call does not rest on bootstrap noise, and the seed count is the plan's section 6 reduction to
+    5, fixed before these intervals were read and not revisited after.
+  conclusion_scope: >-
+    Two things the verdict should not be read as. First, it is not a verdict on the 0.976: the largest
+    single discrepancy in this paper is not a leakage effect at all and must not be counted as one. The
+    published value is a resubstitution value on the training cohort, and condition A -- the paper's own
+    order of operations, merely scored out of sample -- is 0.6938. The plan forbids treating P minus B as an
+    effect, and that 28-point gap is exactly the quantity it is excluding. Second, it is not a verdict on the
+    batch correction. Correcting all five preprocessing steps while keeping the paper's own model costs
+    2.71 pp [-2.07, 7.55] of one-year AUC, inside or at the edge of the section 8 no-change band, and the two
+    steps the paper states in its own Methods are worth -0.0114 and exactly 0.0000. What drives the arm down
+    to the edge of chance is the sixth path, the choice of algorithm on the reported cross-validation, and
+    that is the path the paper never acknowledges.
+  conclusion_evidence: >-
+    The inner search picked the paper's own winner, RSF, in a minority of the 25 outer folds of condition B,
+    so "the RSF model performs best with a C-index of 0.804" is not a finding that survives being chosen
+    without reference to the reported cohort. The same path measured from the corrected end says it twice
+    over: K_tuning, which is B with only the model choice put back on the reported folds, stands 6.0 pp of
+    one-year AUC above B, the largest single move anywhere in the grid.
 paths:
   - studies/N0280/prepare.py
   - studies/N0280/pipeline.py
   - studies/N0280/run.py
+  - studies/N0280/b_nested.py
+  - studies/N0280/chance.py
+  - studies/N0280/chance.json
   - studies/N0280/results.json
   - studies/N0280/notes.md
   - studies/N0280/downloads.tsv

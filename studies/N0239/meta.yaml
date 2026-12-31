@@ -33,7 +33,7 @@ leakage:
     - section: "Methods > Microarray data pre-processing"
       text: "Probes with a detection P value <= 0.01 in at least 10% of mice were filtered for analysis. Thereafter R scripts were used to quantile normalize the data, set all values < 10 to 10 and log2 transform the data. Probes were filtered by two-fold change in expression from the median in at least 10% of samples."
     - section: "Methods > Machine learning predictions"
-      text: "For predicting time since infection in mice, we used the Random Forest algorithm in R with default parameter values. Out-of-bag predictions were used to estimate model accuracy, which corresponds approximately to threefold cross-validation."
+      text: "For predicting time since infection in mice, we used the Random Forest algorithm in R with default parameter values Out-of-bag predictions were used to estimate model accuracy, which corresponds approximately to threefold cross-validation."
   paths:
     L2: >-
       the global median that each array is scaled to, the quantile reference distribution, the detection-P

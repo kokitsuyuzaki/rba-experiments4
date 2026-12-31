@@ -1,0 +1,127 @@
+study_id: N0286
+doi: 10.1007/s12672-026-05167-x
+pmid: 42113349
+pmcid: PMC13328526
+title: Identification of ribosomal stress related signature genes and immune microenvironment analysis in ovarian cancer based on multi-machine learning
+year: 2026
+journal: Discover Oncology
+field: transcriptomics
+data:
+  accession: GSE6008, GSE4122, GSE12470, GSE66957
+  source: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE6008
+  files: >-
+    the authors' own Supplementary Table S1 (12672_2026_5167_MOESM1_ESM.xlsx), whose sheets hold the four
+    per-series normalised matrices, their concatenation before batch correction (merge.preNorm) and the
+    ComBat-corrected matrix (merge.normalize); Supplementary Table S2 (MOESM2) holds the 1,549 ribosomal
+    stress related genes from GeneCards; the four GEO series matrices and the GPL96, GPL201, GPL887 and
+    GPL15048 annotations were fetched to check every GSM against its series
+  n_samples: 292
+  n_features: 7251
+  target: >-
+    ovarian cancer tissue (234, "Treat") versus normal control (58, "Control"); the per-sample class comes
+    from the clinical columns of Supplementary Table S1 and was checked against each series matrix
+code:
+  url: ""
+  note: >-
+    no code or repository is given; the paper names sva/ComBat, limma, glmnet, a custom SHAP12.msvmRFE.R,
+    randomForest, caret with createDataPartition and trainControl, pROC, kernelshap/permshap and shapviz in R
+leakage:
+  classes: [L1, L2, L6]
+  evidence_level: E1
+  quotes:
+    - section: Materials and methods - Batch effect correction and principal component analysis
+      text: "constructing an initial merged matrix containing all samples, and then using the ComBat() function to estimate and adjust parameters under known batch labels to generate the batch-corrected expression matrix"
+    - section: Materials and methods - Comparison of three machine learning models for feature gene selection
+      text: "The input features for all three models were the expression levels of the 45 DE-RSRGs identified from the intersection of DEGs and RSRGs, rather than the full transcriptomic profile. This pre-filtering step was applied prior to model training to reduce dimensionality and focus on biologically relevant candidates."
+    - section: Materials and methods - Machine learning model construction and SHAP interpretability analysis
+      text: "To evaluate the discriminative performance of different algorithms, the dataset was randomly divided into a training set and a testing set at a ratio of 7:3 using the createDataPartition function to ensure balanced class distribution."
+    - section: Materials and methods - Machine learning model construction and SHAP interpretability analysis
+      text: "The model with the highest AUC was selected as the optimal classifier for subsequent interpretability analysis."
+  paths:
+    L1: >-
+      the 456 DEGs, the 45 DE-RSRGs and the six feature genes were all obtained from the full 292-sample
+      matrix with every sample's class label, and the paper says in so many words that this pre-filtering
+      step was applied prior to model training; the 7:3 split that produces the reported AUC is drawn only
+      afterwards, so the test half's labels are already inside the feature set
+    L2: >-
+      ComBat was fitted to an initial merged matrix containing all samples, so every held-out sample
+      contributed to the location and scale correction later applied to it
+    L6: >-
+      the reported 0.968 is the best of ten algorithms on the one 7:3 test half, and that same comparison
+      chose PLS as "the optimal classifier"
+  not_leakage:
+    - >-
+      the ComBat design matrix contains the batch indicator only and not the outcome - fitting
+      rba4.steps.ComBat(n_cov=0) to the authors' own merge.preNorm sheet reproduces their merge.normalize
+      sheet to 6.9e-14, whereas adding the Treat/Control label to the design moves values by up to 14.63
+      expression units, so this is the scope-of-fit kind of batch correction and not the design-content kind
+    - the per-series log transformation and normalisation that precede the merge are within-series and are left in place in every condition
+    - the fixed 1,549-gene GeneCards RSRG list is external to the cohort and carries no outcome
+pipeline:
+  preprocessing: >-
+    per-series log transformation and normalisation, intersection to 7,251 common genes, concatenation of all
+    292 samples, then ComBat batch correction with the series as the only design variable
+  feature_selection: >-
+    limma moderated t (adj.P < 0.05, |logFC| > 1) giving 456 DEGs, intersected with the 1,549 RSRGs to give
+    45 DE-RSRGs, then the intersection of LASSO (18 genes), mSVM-RFE (25 genes) and random-forest top-15,
+    giving the six feature genes SPP1, MAPK13, LCN2, JUP, DSP and BMP6
+  dimension_reduction: none
+  model: >-
+    ten algorithms compared (PLS, RF, LDA, SVM, logistic, KNN, XGBoost, GBM, neural network, glmBoost) with
+    fivefold repeated cross-validation inside the training half; PLS reported as the optimal classifier
+  cv: single random 7:3 holdout for the reported AUC, fivefold repeated CV for tuning inside the training half
+primary:
+  task: ovarian cancer versus normal control in the merged GSE6008 + GSE4122 + GSE12470 + GSE66957 cohort
+  model: partial least squares discriminant analysis on the six feature genes
+  metric: auroc
+  published_value: 0.968
+  published_claim: "The PLS model achieved the highest AUC of 0.968, followed by glmBoost (0.963) and Logistic Regression (0.960)."
+  claim_type: accuracy_level
+  note: >-
+    the AUC is computed on the 30 % testing half, but the features it uses were selected from all 292 samples;
+    the paper's abstract reports no AUC, so the Results sentence is the published value
+reproduction:
+  fidelity: F2
+  note: >-
+    the authors' own deposited matrices are the input, so the preprocessing is theirs rather than
+    reimplemented; glmBoost has no Python equivalent and was substituted by an L1-penalised logistic
+    regression, and mSVM-RFE by scikit-learn's RFECV with a linear SVC - both recorded as assumptions
+results:
+  reproduction_verdict: reproduced
+  conclusion_verdict: maintained
+  primary_metric: auroc
+  A0: 0.9506
+  P: 0.968
+  A: 0.9564
+  B: 0.9138
+  delta: 0.0426
+  delta_ci: [-0.0127, 0.1447]
+  n_selected_all_samples: 3
+  delta_structural_zero: false
+  conclusion_note: >-
+    A0 is the paper's own procedure repeated over 20 random 7:3 splits - features from all 292 samples, the
+    best of the ten algorithms on each test half - and gives 0.9506 against the published 0.968, a gap of 1.74
+    points, so the headline reproduces. Confining ComBat, the limma/RSRG filter, the three selectors and the
+    tuning to the training half of each split costs 4.26 points of AUROC, from 0.9564 to 0.9138, with a 95 %
+    interval of -1.3 to +14.5 points. That is outside the plan's 2-point no-change band and inside its
+    5-point attenuation threshold, so the rule gives maintained.
+  conclusion_rule_note: >-
+    The verdict recorded is the rule's. Read on its own terms the result is less reassuring than "maintained"
+    sounds: the step that carries the loss is the one that names the paper's product. The three selectors
+    alone account for 1.45 of the 4.26 points (C_select 0.9419) and recover most of A when they are the only
+    leaking step (K_select 0.9492), and the gene set they produce is not stable - the DE-RSRG stage repeats
+    across folds with mean Jaccard 0.81, but the final feature-gene intersection repeats with mean Jaccard
+    0.27 and twice shares no gene at all with the all-sample set. So the AUROC survives while the six named
+    biomarkers do not; a diagnostic claim about SPP1, MAPK13, LCN2, JUP, DSP and BMP6 rests on the leak even
+    though the discrimination figure does not.
+  step_decomposition_auroc:
+    A_minus_C_combat: 0.0009
+    A_minus_C_deg: -0.0040
+    A_minus_C_select: 0.0145
+    A_minus_C_tuning: 0.0145
+    interaction: 0.0167
+  batch_correction_kind: scope_of_fit_only
+  batch_correction_evidence: >-
+    ComBat with the series as the only design column reproduces the authors' own deposited merge.normalize
+    sheet to 6.9e-14; putting the Treat/Control label in the design moves values by up to 14.63. The
+    correction saw the batches and not the outcome.

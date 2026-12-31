@@ -118,6 +118,19 @@ pipeline:
     matrix the authors train the classifier on, so B refits the scaling and the PCA on precisely the data
     available at training time and nothing else
   repetitions: 20 (plan section 6); the paper itself used 10, reported separately as A0
+  identifier_columns: >-
+    in results/predictions/N0124.tsv.gz the per-spectrum key is `index`, the row of the 115,129-row
+    matrix. The `sample` column carries the deposit's own Sample field, which is a measurement batch
+    (instrument + isolate + replicate, e.g. HORIBA_423_1), not a spectrum key: there are 272 batches over
+    the 94 isolates, 1 to 4 per isolate and 84 to 1,406 spectra each, and each batch maps to exactly one
+    isolate. The A-versus-B same-samples guarantee is therefore stated on (fold, index) pairs.
+  within_repetition_overlap: >-
+    10 folds x 14 held-out isolates is 140 test slots over 94 isolates, so 38 to 46 isolates are held out
+    twice in a repetition and their two draws of 50 spectra may overlap: one repetition scores 7,000
+    predictions over 6,900 distinct spectra, 100 of them twice, none twice inside the same fold. This is
+    the paper's own design ("so that all patients have entered the train or test set for at least once").
+    Every condition shares the identical multiset of (fold, spectrum) pairs, and paper_metric.py takes
+    each isolate's first held-out fold so that the published 94-patient denominator is not inflated.
   metric: >-
     patient-level accuracy by majority vote with the feedback loop (primary, the paper's own headline) and
     single-cell accuracy; both with the Supplementary Note 1 denominators of 94 patients x 5 predictions,
@@ -125,7 +138,14 @@ pipeline:
 primary:
   task: species-level identification of the 94 clinical fungal isolates from single-cell Raman spectra
   model: LDA on the first 100 principal components
-  metric: accuracy at patient level, by majority vote over 5 spectra with the feedback loop
+  metric: patient_level_accuracy
+  metric_description: >-
+    accuracy at patient level, by majority vote over 5 spectra with the optimization feedback loop,
+    over 94 isolates as Supplementary Note 1 defines the denominator
+  metric_in_metrics_tsv: patient_level_accuracy
+  secondary_metrics:
+    - single_cell_accuracy_94x5    # the paper's own single-cell figure, 94 x 5 denominator
+    - accuracy                     # pooled over every held-out spectrum, for comparability across studies
   published_value: 1.00
   published_claim: "This protocol has achieved 100% accuracies for fungal identification at the species level"
   claim_type: accuracy_level

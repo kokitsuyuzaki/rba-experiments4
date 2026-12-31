@@ -128,9 +128,11 @@ primary:
   model: LASSO
   metric: auroc
   published_value: 0.846
-  published_claim: >-
-    Table 2, "The predictive performance of machine learning models on testing set", in eutopic endometrial
-    tissue: LASSO sensitivity 0.75, specificity 0.765, PPV 0.6, NPV 0.867, accuracy 0.76, AUC 0.846.
+  published_claim_source: >-
+    Table 2, "The predictive performance of machine learning models on testing set" -- the values below are
+    read from that table's eutopic endometrial tissue rows, not quoted from the paper's prose.
+  published_values_from_table: >-
+    LASSO sensitivity 0.75, specificity 0.765, PPV 0.6, NPV 0.867, accuracy 0.76, AUC 0.846.
   claim_type: discrimination_level
   cv_type: holdout
   note: >-
@@ -236,10 +238,85 @@ results:
     reproduced on the 5 pp rule as well. Nothing was tuned towards either figure. The gap is explained by
     the size of a single 80/20 draw: the test set is 25 samples and AUROC across the 20 draws ranges from
     0.809 to 1.000 with a standard deviation of 0.048, so one draw fixes the second decimal at best.
-  conclusion_verdict: Maintained
+  reproduction_detail:
+    A_pub_auroc: 0.9221
+    A_auroc: 0.8842
+    published_auroc: 0.846
+    A_pub_across_seed_interval: [0.826, 0.993]
+    selection_chain: "20 of 20 disulfidptosis-related DEGs exact; 9 kept by the correlation filter against
+      the paper's 10, 6 of them shared"
+  primary_delta:
+    metric: auroc
+    A: 0.8842
+    B: 0.9107
+    A_minus_B: -0.0265
+    paired_bootstrap_95: [-0.1755, 0.0703]
+    paired_bootstrap_width_pp: 24.6
+    across_seed_95: [-0.0454, -0.0075]
+  conclusion_verdict: Inconclusive
   conclusion_verdict_note: >-
-    Plan section 9 applied from the top. Not assessable: no, the claim is recomputable. Inconclusive: no,
-    A0 reproduced. Reversed: no, the claim is a discrimination claim and both arms sit far above chance.
-    Attenuated: no, Delta is negative. Maintained is therefore the verdict, and it is the strong form of
-    it: confining all three fitted steps to the derivation set does not lower the AUROC of any of the four
-    models, and raises it for three of them.
+    Plan section 9 applied from the top. Not assessable: no, the claim is recomputable and was recomputed.
+    Inconclusive: YES, and this is where the rule stops. A0 did reproduce, but the second clause also
+    triggers Inconclusive, and it fires here: the 95 per cent interval of Delta on the primary metric is
+    [-0.1755, +0.0703], 24.6 pp wide, which exceeds 20 pp, and it contains zero. The later rules
+    (Reversed, Attenuated, Maintained) are therefore never reached.
+  conclusion_substance: >-
+    Inconclusive here means "this design cannot resolve it", not "the leak might have been large". Every
+    point estimate points the same way and none of them is a loss: Delta is -2.65 pp for LASSO, -0.77 for
+    BLR, -0.81 for SVM-RFE and +0.26 for XGBoost, so confining all three fitted steps to the derivation set
+    leaves the AUROC where it was or slightly better. The width that forces the verdict is a property of
+    the paper's own evaluation design: a 25-sample test set, whose sample-level bootstrap is wide whatever
+    the pipeline does. Taking instead the spread of the 20 repetitions of the paired difference, which is
+    not the plan's statistic, the mean difference is pinned down to [-0.0454, -0.0075]: a small, reliably
+    non-negative effect of the correction.
+  dominant_path: corfilt
+  path_attribution: >-
+    On the primary model, A - C_corfilt = -0.0232 and A - C_qnorm = -0.0180, while A - C_degs = -0.0004.
+    The supervised step -- the limma screen fitted on all 125 arrays and all 125 labels, which is the kind
+    of step this audit usually finds carrying the whole effect -- is worth nothing at all here, and the two
+    unsupervised all-sample steps carry what little there is. The interaction term is
+    (A - B) - sum(A - C_i) = -0.0265 - (-0.0416) = +0.0151.
+  why_the_supervised_step_is_free: >-
+    The candidate universe is 23 genes wide and the differences are large, so the all-sample labels tell the
+    selection nothing the derivation set does not already say. Across the 20 derivation sets the DEG step's
+    Jaccard against the all-sample selection is 0.953 (minimum 0.900) and 17 of the 21 genes ever chosen are
+    chosen in all 20. The correlation filter is the unstable one: Jaccard 0.717 (minimum 0.545), 17 distinct
+    selections in 20 folds, with TLN1 kept in 11 of 20 and ACTB in 5 of 20, because r = 0.7 falls in the
+    middle of this gene set's correlation distribution.
+  chance:
+    source: >-
+      studies/N0070/chance.py and chance.json: 2000 sample-level bootstrap draws per repetition over the
+      out-of-fold predictions, each condition on its own. This is what the plan's section 9 Reversed test
+      needs and is not what run.py's paired A-minus-B intervals measure.
+    majority_class_accuracy: 0.68
+    stratified_random_accuracy: 0.5648
+    auroc_chance: 0.5
+    auroc_A: [0.8842, 0.6102, 1.0]
+    auroc_B: [0.9107, 0.7083, 1.0]
+    auroc_A_pub: [0.9221, 0.7302, 1.0]
+    note: >-
+      every arm's lower bound is far above 0.5, so the Reversed test could not have fired even if the rule
+      had been reached; the arms differ from one another by much less than either differs from chance.
+  not_done:
+    - "the ectopic task is not audited: the primary target rule takes the first task, which is eutopic"
+    - "the two independent validation cohorts (GSE141549, GSE58178) are on Illumina arrays and are not audited"
+    - >-
+      the paper's ten correlation-filtered genes could not be re-derived from its stated procedure
+      (METHOD_UNDERSPECIFIED); handled by running them as the separate arm A_pub rather than by tuning
+    - >-
+      the disulfidptosis gene universe is an assumption, not a quotation (METHOD_UNDERSPECIFIED); it is
+      corroborated by Supplement Table 1 reproducing the paper's 20 and 16 counts exactly
+    - "no condition D: there are no covariates in this analysis to build a simple baseline from"
+  reason_codes: [METHOD_UNDERSPECIFIED]
+  paths:
+    - studies/N0070/prepare.R
+    - studies/N0070/prepare.py
+    - studies/N0070/pipeline.py
+    - studies/N0070/run.py
+    - studies/N0070/chance.py
+    - studies/N0070/chance.json
+    - studies/N0070/results.json
+    - studies/N0070/notes.md
+    - tests/test_N0070.py
+    - results/reproduction/N0070_metrics.tsv
+    - results/predictions/N0070.tsv.gz

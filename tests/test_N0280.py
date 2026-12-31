@@ -13,6 +13,7 @@ make A and B agree for the wrong reason.
 /data/rba4/processed/N0280/gsva_reference_R.tsv.gz were written by `gsvaScores(gsvaRanks(gsvaParam(...)))`
 on the all-sample ComBat matrix.
 """
+import json
 import sys
 from pathlib import Path
 
@@ -20,6 +21,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
+HERE = ROOT / "studies" / "N0280"
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "studies" / "N0280"))
 
@@ -202,6 +204,37 @@ def test_condition_grid_is_the_plans(data):
         assert conds[f"K_{s}"] - conds["B"] == {s}
 
 
+def test_the_arm_named_B_is_the_one_with_the_model_choice_nested():
+    """The plan's B nests the model choice when the paper makes one, and this paper does.
+
+    docs/analysis_plan.md section 2 requires nested CV in B when the paper picks features, a rank or a model;
+    this paper picks the best of 117 strategies on the cohort it reports.  Section 10's aggregation reads the
+    arm literally named B out of the metrics table and measures every C_* and K_* against it, so recording
+    the cheaper algorithm-pinned corner under that name would put a delta in the cross-study table that no
+    verdict was computed from.  That is exactly the slip this test exists to catch.
+    """
+    f = HERE / "results.json"
+    if not f.exists():
+        pytest.skip("studies/N0280/run.py has not been run")
+    res = json.loads(f.read_text())
+    nested = set(res.get("nested_arms", {}).get("conditions", []))
+    assert "B" in nested, "the arm named B must be the nested one"
+    assert {f"K_{s}" for s in STAGES} <= nested, "K_<step> is anchored to B, so it is nested too"
+    assert not {c for c in nested if c.startswith(("B_preproc", "Kp_"))}, \
+        "the algorithm-pinned corners must not be recorded as the plan's conditions"
+
+
+def test_only_arms_the_plan_defines_reach_the_aggregation():
+    """Section 10 sweeps up A, B and every C_*/K_*; nothing else may wear those names."""
+    f = ROOT / "results/reproduction/N0280_metrics.tsv"
+    if not f.exists():
+        pytest.skip("studies/N0280/run.py has not been run")
+    import pandas as pd
+    seen = set(pd.read_csv(f, sep="\t").condition.unique())
+    allowed = {"A", "B"} | {f"C_{s}" for s in STAGES + ["tuning"]} | {f"K_{s}" for s in STAGES + ["tuning"]}
+    assert {c for c in seen if c in ("A", "B") or c.startswith(("C_", "K_"))} <= allowed
+
+
 def test_metrics_file_keeps_a_and_b_on_the_same_samples():
     f = ROOT / "results/predictions/N0280.tsv.gz"
     if not f.exists():
@@ -211,5 +244,5 @@ def test_metrics_file_keeps_a_and_b_on_the_same_samples():
     assert {"A", "B"} <= set(d.condition)
     for seed, g in d.groupby("seed"):
         s = {c: set(map(str, h["sample"])) for c, h in g.groupby("condition") if c in ("A", "B")}
-        if len(s) == 2:
-            assert s["A"] == s["B"]
+        assert len(s) == 2, f"seed {seed} does not carry both A and B"
+        assert s["A"] == s["B"]

@@ -25,7 +25,7 @@ leakage:
     - section: "2. Materials and Methods > 2.1.2. Identification of the Best Feature Selection Method"
       text: "The original source code of this function was modified to perform min-max normalization on the training and test sets jointly."
     - section: "2. Materials and Methods > 2.1.2. Identification of the Best Feature Selection Method"
-      text: "After inspecting the MRMR rankings from each fold, three genes were selected."
+      text: "After inspecting the MRMR rankings from each fold, a reduced gene signature was proposed as the final feature selection for this classification task."
     - section: "3. Results and Discussion > 3.1.2"
       text: "Among the top two MRMR-selected genes from the 5-fold cross-validation, only the VWCE and CLDN15 combination is observed in more than one fold (see Table 6). In fold 1, this combination is followed by the ADCYAP1R1 gene, whereas in fold 4, it is followed by SERTM1. ... Therefore, the genes VWCE, CLDN15, and ADCYAP1R1 were selected to compose a gene signature, with which the 5-fold cross-validation was repeated."
   quotes_code:

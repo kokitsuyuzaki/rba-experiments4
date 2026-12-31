@@ -182,7 +182,8 @@ primary:
   published_claim: >-
     "The ParetoVoting ensemble demonstrated the highest performance across all metrics (F1-macro = 0.7364 +/-
     0.023, Accuracy = 0.7365, MCC = 0.5826, AUROC = 0.8772) ... Ensemble methods consistently outperformed
-    single classifiers." (Section 3.2)
+    single classifiers."
+  published_claim_section: "3.2"
   claim_type: performance_level_and_ranking
 reproduction:
   fidelity: F2

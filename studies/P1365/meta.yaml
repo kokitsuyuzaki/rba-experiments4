@@ -68,7 +68,7 @@ primary:
   metric: r2
   published_value: 0.53
   published_value_source: "Table 2, row 'Volume of distribution (VDss)', method 'Median from Repeated Nested-Cross-validation', column R2; also quoted in Results as 'R2 = 0.53 for VDss' and in Table 3 as 0.53 for 1249 compounds"
-  published_claim: "We found that models using all three of Morgan fingerprints, Mordred descriptors and predicted animal PK properties achieved a higher median R2 (R2 = 0.53 for VDss, ...) compared to models using only Morgan fingerprints"
+  published_claim: "We found that models using all three of Morgan fingerprints, Mordred descriptors and predicted animal PK properties achieved a higher median R2 (R2 = 0.53 for VDss, ... ) compared to models using only Morgan fingerprints"
   claim_type: accuracy_level
   secondary_published_values:
     median_RMSE_nested_cv: 0.43

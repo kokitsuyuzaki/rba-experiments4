@@ -1,4 +1,17 @@
-"""N0280 — A0 (the paper's own arrangement) and the paired A-versus-B condition grid.
+"""N0280 — A0 (the paper's own arrangement), condition A, and the per-step C family.
+
+This script writes every arm in which the algorithm is held fixed at the paper's own winner (RSF): condition
+A, the five C_<step> arms, the two corners of the tuning path, and B_preproc.  The arms in which the choice
+of algorithm is nested — the plan's condition B and the K_<step> family — are expensive and live in
+b_nested.py, which must be run after this script and appends to the same two output files.
+
+Two names need care.  `B_preproc` is the preprocessing-only corner: all five preprocessing stages inside the
+fold with the algorithm pinned to RSF.  It is NOT the plan's condition B, because docs/analysis_plan.md
+section 2 requires the model choice to be nested when the paper makes one, and this paper does.  Likewise
+`Kp_<step>` is "B_preproc with that step back on all the data", not the plan's K_<step>.  Neither name
+carries a bare B or a K_ prefix, because the plan's section 10 aggregation reads the arm literally named B
+and measures every C_* and K_* against it; feeding it a pinned-algorithm corner would put a delta in the
+cross-study table that no verdict was computed from.
 
 Run as:  cd /home/ubuntu/rba-experiments4 && PYTHONPATH=scripts /data/conda/envs/rba4-py/bin/python studies/N0280/run.py
 """
@@ -86,9 +99,15 @@ def main():
     runs = run_conditions(pipe, M, y, scheme="kfold", k=K, seeds=SEEDS, n_jobs=NJOBS)
     print("  %d runs in %.0f s" % (len(runs), time.time() - t_start), flush=True)
 
+    # run_conditions names its corners A and B and its one-step arms C_<step> and K_<step>.  Here the
+    # algorithm is pinned, so only A is the plan's condition; rename the rest to say so (see the docstring).
+    rename = {"B": "B_preproc", **{f"K_{s}": f"Kp_{s}" for s in [st.name for st in pipe.stages]}}
+    for r in runs:
+        r["condition"] = rename.get(r["condition"], r["condition"])
+
     # the L6 path: the choice of algorithm, made on the cross-validation that is then reported.
-    # Run only at the two corners the plan defines for it, because a nested inner search inside B would
-    # refit GSVA 4 x 3 times per outer fold (see meta.yaml reproduction.not_done).
+    # C_tuning is A with only this path corrected; K_tuning is the plan's B with only this path leaking,
+    # so the five preprocessing stages run in-fold and the algorithm is picked on the reported folds.
     print("tuning path: %d algorithms" % len(ALGOS), flush=True)
     gpipe = Pipe(pipe.stages, SurvModel("rsf"), grid={"est__kind": ALGOS},
                  scorer=lambda yy, ss: evaluate_surv(yy, ss)["cindex"], inner=3)
@@ -132,33 +151,38 @@ def main():
     # how many features the supervised screen keeps, and how stable they are
     by = {}
     for r in runs:
-        if r["condition"] in ("A", "B"):
+        if r["condition"] in ("A", "B_preproc"):
             by.setdefault(r["condition"], []).extend([s for s in r["selected"] if s is not None])
     a_sel = set(np.asarray(by["A"][0]).tolist()) if by.get("A") else set()
     jac = []
-    for s in by.get("B", []):
+    for s in by.get("B_preproc", []):
         s = set(np.asarray(s).tolist())
         jac.append(len(s & a_sel) / max(len(s | a_sel), 1))
     res["n_selected_all_samples"] = A0["n_selected_all_samples"]
     res["n_degs_all_samples"] = A0["n_degs_all_samples"]
     res["n_pathways_all_samples"] = A0["n_pathways_all_samples"]
+    # the supervised screen is an in-fold stage in B and in B_preproc alike -- same stages, folds and seeds,
+    # only the estimator differs -- so these per-fold counts describe the corrected arm either way.
     res["n_selected_A_per_fold"] = [int(len(s)) for s in by.get("A", [])]
-    res["n_selected_B_per_fold"] = [int(len(s)) for s in by.get("B", [])]
+    res["n_selected_B_per_fold"] = [int(len(s)) for s in by.get("B_preproc", [])]
     res["jaccard_B_vs_all_sample_selection"] = {
         "median": round(float(np.median(jac)), 4) if jac else None,
         "min": round(float(np.min(jac)), 4) if jac else None,
         "max": round(float(np.max(jac)), 4) if jac else None,
         "note": "each fold's in-fold selection against condition A's all-sample selection",
     }
+    # provisional: taken against B_preproc, because the plan's B is not computed until b_nested.py runs.
+    # b_nested.py recomputes this key against the real B and overwrites it.
     res["interaction"] = {}
     for metric in ("auc_1y", "cindex"):
-        if "A" in piv.index and "B" in piv.index and metric in piv.columns:
-            tot = float(piv.loc["A", metric] - piv.loc["B", metric])
+        if "A" in piv.index and "B_preproc" in piv.index and metric in piv.columns:
+            tot = float(piv.loc["A", metric] - piv.loc["B_preproc", metric])
             parts = [float(piv.loc["A", metric] - piv.loc[f"C_{s}", metric])
                      for s in names + ["tuning"] if f"C_{s}" in piv.index]
             res["interaction"][metric] = {"A_minus_B": round(tot, 4),
                                           "sum_A_minus_C": round(sum(parts), 4),
-                                          "interaction": round(tot - sum(parts), 4)}
+                                          "interaction": round(tot - sum(parts), 4),
+                                          "note": "against B_preproc; b_nested.py replaces this"}
     res["runtime_seconds"] = round(time.time() - t_start)
 
     out = Path(__file__).resolve().parent / "results.json"

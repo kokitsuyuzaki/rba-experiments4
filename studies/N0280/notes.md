@@ -171,4 +171,176 @@ univariate Cox and log-rank reimplementations are pinned against lifelines in th
 This is worth recording because it is the failure mode an audit of other people's pipelines is most exposed
 to: a reimplementation that is plausible on every summary you would think to look at, and wrong.
 
-## RESULTS_PLACEHOLDER
+## A against B
+
+Five repetitions of 5-fold cross-validation over the pooled 240 samples: the same samples, the same folds,
+the same seeds, the same four-algorithm pool, the same budget and the same metric in both arms, pooled over
+folds as the paper's single ROC curve is. What differs between A and B is only *where* each fitted step is
+allowed to look — which, for the model-choice step, means which algorithm ends up being used and what it was
+chosen on. Intervals are 1000-draw sample-level paired bootstraps.
+
+This paper has **six** fitted steps, not five: it also chooses its model, taking the best of 117 strategies
+by the C-index on the cohort it then reports. Section 2 of the plan is explicit that when the paper chooses
+features, a rank or a model, condition B must choose it by an inner cross-validation. So the plan's B here
+is all five preprocessing stages inside the fold **and** the algorithm picked by a 3-fold inner search, and
+that is the arm named `B` below, in `results/reproduction/N0280_metrics.tsv`, and in the verdict.
+
+| condition | auc_1y | auc_3y | auc_5y | C-index |
+|---|---|---|---|---|
+| **A** — the paper's order of operations | **0.6938** | 0.7329 | 0.6683 | 0.6357 |
+| **B** — the plan's B: all six steps corrected | **0.6099** | 0.6210 | 0.5553 | 0.5801 |
+| C_batch | 0.7052 | 0.7186 | 0.6547 | 0.6369 |
+| C_gsva | 0.7104 | 0.7277 | 0.6721 | 0.6403 |
+| C_subtype | 0.6940 | 0.7106 | 0.6516 | 0.6307 |
+| C_genes | 0.6819 | 0.6881 | 0.6291 | 0.6196 |
+| C_zscore | 0.6938 | 0.7329 | 0.6683 | 0.6357 |
+| C_tuning | 0.5775 | 0.5874 | 0.5765 | 0.5479 |
+| K_tuning | 0.6703 | 0.6933 | 0.6360 | 0.6220 |
+
+**A − B = 0.0839 [−0.0113, 0.1814]** on the paper's own metric, 0.1119 [−0.0197, 0.2293] at three years,
+0.1130 [−0.0964, 0.3506] at five, and 0.0556 [−0.0084, 0.1114] on the C-index. Five repetitions in both
+arms, the same folds and the same samples.
+
+### A corner that is not condition B, and is not named as one
+
+The table also carries `B_preproc` and a `Kp_<step>` family. `B_preproc` puts the five preprocessing stages
+inside the fold but pins the algorithm to the authors' own RSF, and `Kp_<step>` is that corner with one step
+put back on all the data. They are useful — with the algorithm held fixed, the five preprocessing paths read
+cleanly in both directions — but they are **not** the plan's conditions, because they leave the sixth fitted
+step leaking:
+
+| arm | auc_1y | auc_3y | C-index |
+|---|---|---|---|
+| A | 0.6938 | 0.7329 | 0.6357 |
+| B_preproc — preprocessing only, RSF pinned | 0.6667 | 0.6624 | 0.6113 |
+| **B — the plan's B, model choice nested too** | **0.6099** | 0.6210 | 0.5801 |
+
+A − B_preproc is 0.0271 [−0.0207, 0.0755]: moving only the preprocessing into the folds costs about 2.7
+points of one-year AUC. A − B is three times that. The naming matters beyond tidiness, because section 10's
+aggregation reads the arm literally *named* `B` out of the metrics table and measures every `C_*` and `K_*`
+against it; an earlier draft of this study recorded the pinned corner under that name, which would have put
+2.71 pp in the cross-study table beside a verdict computed from 8.39 pp. Neither `B_preproc` nor `Kp_<step>`
+wears a name the aggregation picks up, and `tests/test_N0280.py` now fails if a pinned corner is ever
+recorded as a plan condition. The repository's own contract test catches the other half of it: it asserts
+that `A` and `B` carry the same seeds, which is false for as long as the nested arm is a short-seeded extra
+rather than `B` itself.
+
+Before reading that as "the leakage did not matter", notice where the honest number already is. The paper's
+headline is 0.976 and condition A — the paper's own order of operations, scored out of sample instead of on
+the training cohort — is 0.6938. That 28-point gap is **not** a leakage effect and the plan is explicit that
+P − B must not be treated as one. It is the difference between scoring a model on the cohort it was fitted
+on and scoring it on patients it has not seen. It is by far the largest single thing wrong with the
+published number, and no fold boundary anywhere in the pipeline addresses it.
+
+## Which single step carries the effect
+
+| step | A − C_step on auc_1y | on the C-index |
+|---|---|---|
+| `batch` (the one the paper states) | −0.0114 [−0.0562, 0.0158] | −0.0012 [−0.0211, 0.0180] |
+| `gsva` | −0.0166 [−0.0563, 0.0247] | −0.0046 [−0.0256, 0.0188] |
+| `subtype` | −0.0002 [−0.0353, 0.0439] | 0.0050 [−0.0156, 0.0300] |
+| `genes` | 0.0119 [−0.0199, 0.0489] | 0.0161 [−0.0061, 0.0383] |
+| `zscore` (also stated) | **0.0000 [0.0000, 0.0000]** | 0.0000 [0.0000, 0.0000] |
+| `tuning` | **0.1163 [−0.0003, 0.2225]** | **0.0878 [0.0218, 0.1534]** |
+
+**The step that carries the effect is `tuning`, and it is the one the paper never mentions.** Holding the
+preprocessing exactly as the authors had it and changing only *how the algorithm is chosen* — an inner
+search inside each training fold instead of the best of several strategies scored on the cohort that is then
+reported — costs 11.6 points of one-year AUC and 8.8 points of C-index, and the C-index interval for that
+path is the only one of the six that excludes zero. Each of the five preprocessing paths is worth less than
+1.7 points of one-year AUC, and on that metric every interval in the table contains zero, `tuning` included
+(its lower bound is −0.0003). The two steps the paper states in its own Methods, the batch correction and
+the Z-score, are the two worth nothing at all: −0.0114 and exactly 0.0000.
+
+This is a lower bound on the `tuning` path, because condition A fixes the algorithm at RSF, the paper's own
+winner, rather than re-running the best-of-four search; the search can only do at least as well as its own
+winner. The other corner of the same path agrees. K_tuning is condition B with only the model choice put
+back on the reported folds, and it is worth **6.0 points** of one-year AUC over B (0.6703 against 0.6099) —
+the same path, measured from the corrected end, and the largest single move in the whole grid from either
+direction.
+
+**`zscore` is worth exactly zero, and that is informative.** C_zscore equals A, and Kp_zscore equals
+B_preproc, to every digit, for a structural reason: a random survival forest splits on ranks, so an affine
+rescaling of each feature cannot change a single split. One of the two leaks the paper's own sentence states
+therefore cannot affect this result at all, whatever the authors or a reader might assume. A paper can state
+a leak truthfully and have it be worth nothing because of the model class it chose.
+
+The decomposition is mildly **sub-additive**: (A − B) − Σ(A − C_step) over all six paths = 0.0839 − 0.1000 =
+**−0.0161** on auc_1y. Taken one at a time the six paths almost account for the whole gap, but only because
+one of them accounts for nearly all of it; the five preprocessing paths sum to −0.0163 between them.
+
+## The signature does not survive refitting
+
+Condition A keeps the same 74 genes in all 25 folds, because the selection saw every sample. The corrected
+arms keep between 5 and 111 genes (median 31) — the supervised screen is an in-fold stage in B and in
+B_preproc alike, on the same stages, folds and seeds, so one count describes both — and each fold's set
+shares a **median Jaccard of 0.26** with the
+all-sample set — minimum 0.026, maximum 0.52. The paper's 59-gene signature is not a stable object: refit
+inside a fold, it shares about a quarter of its members with the published one. That instability does not
+show up in the AUC, because many of these genes carry the same squamous/basal programme and swapping some
+for others changes the risk score very little. It does mean the gene list should not be read as a finding
+about which genes matter.
+
+## Verdict
+
+**Reproduction: reproduced.** All nine published AUCs are within 2.3 pp, the primary one (0.976) within
+1.3 pp, and the intermediate chain reproduces closely — 628 differentially expressed genes against the
+reported 627, three subtypes with a significant survival difference, and five of the six genes the paper
+names recovered. Fidelity F3: the authors' data, a reimplementation from the text (no code was released),
+with the unstated settings listed in meta.yaml as assumptions.
+
+**Conclusion: Attenuated.** The plan's section 9 rule, applied from the top on the primary metric declared
+before the run, `auc_1y`:
+
+1. *Not assessable?* No. The claim is recomputable and A0 reproduces it.
+2. *Inconclusive?* No. A0 is `reproduced`, not `not_reproduced`; and while the Delta interval does contain
+   zero, the trigger needs a width above 20 pp **and** zero inside, and the width is 19.27 pp
+   (−0.0113 to 0.1814). It misses by 0.73 pp.
+3. *Reversed?* **No** — and this is where the verdict changed. The test for a predictability claim is
+   whether A's 95 % lower bound clears chance *while B's interval contains chance*. The first half holds:
+   A's one-year AUC is 0.6938 **[0.6115, 0.7707]**. The second half does not: condition B is 0.6099
+   **[0.5033, 0.7084]**, which excludes 0.5 — by 0.33 pp.
+4. *Attenuated?* **Yes.** Delta is 8.39 pp against the 5 pp threshold. The other Attenuated trigger, the
+   proposal's margin falling by half, just misses: the margin over chance goes from 0.1938 in A to 0.1099 in
+   B, which is 57 %.
+
+**How close this is, and why that is stated rather than smoothed.** The verdict sits within about a point of
+two different boundaries in the same rule. B clears chance by a third of a point on the one-year AUC, so
+Reversed fails; but on the **three-year** AUC B's interval is [0.4723, 0.7633], which does contain chance,
+and the Reversed test fires there. The primary metric was fixed as the one-year AUC before the run, so
+Attenuated stands — but a study that had declared the three-year AUC primary would have read Reversed off
+the same numbers. And the Inconclusive boundary is nearly as near: 19.27 pp of interval width against a
+20 pp limit, with zero inside.
+
+Both margins were measured rather than chosen. The chance intervals for A and B are drawn 20,000 times
+instead of 2,000 precisely because the Monte-Carlo error of a 2.5th percentile at 2,000 draws is itself
+about a third of a point — the size of the margin the rule turns on — and a verdict should not depend on how
+many bootstrap samples happened to be taken. The repetition count is the plan's section 6 reduction to five,
+and it was fixed by the requirement that A and B share seeds, before any of these intervals were read.
+
+An earlier draft of this study recorded `Reversed` here. That was computed from a three-seed nested arm, and
+the two extra repetitions that the plan and the repository's own contract test both require moved B's own
+lower bound from 0.4942 to 0.5033 — across the chance level, and the verdict with it. The lesson is not that
+one verdict is right and the other wrong; it is that a rule reading a bootstrap lower bound against a fixed
+threshold will be unstable whenever the arm lands near that threshold, and this arm does.
+
+Two things this verdict should not be read as.
+
+**It is not a verdict on the 0.976.** The largest single discrepancy in this paper is not a leakage effect
+and the plan explicitly refuses to count it as one: 0.976 is a resubstitution value, and condition A — the
+authors' own order of operations, merely scored out of sample — is 0.6938. That 28-point gap is the
+difference between reporting on the training cohort and reporting on held-out patients, and it dwarfs
+everything measured here.
+
+**It is not a verdict on the batch correction.** Within the leakage question, correcting all five
+preprocessing steps while keeping the authors' model costs 2.71 pp [−2.07, 7.55], which sits at the edge of
+the plan's section 8 no-change band, and the two steps the paper states in its own Methods are worth
+−0.0114 and exactly 0.0000. What drives the arm down to the edge of chance is the sixth path: the algorithm
+chosen on the reported cross-validation. The authors' Limitations section names neither.
+
+The sharpest piece of evidence for that is not an AUC at all. Across the 25 outer folds of condition B, the
+inner search picked RSF — the paper's own winner — in a minority, preferring a penalised Cox model most of
+the time. So "the RSF model performs best with a C-index of 0.804" is not a finding that survives being
+chosen without looking at the cohort it is reported on.
+
+

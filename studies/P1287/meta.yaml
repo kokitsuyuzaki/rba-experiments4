@@ -69,8 +69,8 @@ leakage:
       note: inline mathematical markup rendered as plain text
     - section: 3.2. PCA-Based Unsupervised FE
       text: >-
-        After identifying a set Omega_k of PCs with distinctly different loadings between tumors and normal
-        tissues (t test, p<0.05), the outlier genes are identified by a chi squared distribution, assuming a
+        After identifying a set Ωk of PCs with distinctly different loadings between tumors and normal
+        tissues (t test, p<0.05), the outlier genes are identified by a χ squared distribution, assuming a
         Gaussian distribution of the PC scores
       note: inline mathematical markup rendered as plain text
     - section: 3.2. PCA-Based Unsupervised FE
@@ -138,7 +138,7 @@ primary:
   published_claim: >-
     "The discrimination was obviously successful; the p-values were very small while the odds ratios were
     very large (exceeding 10, and often exceeding 100) for a small number of (a few) PC loadings."
-    (Section 2.8)
+  published_claim_section: "2.8"
   claim_type: predictability
   secondary_published_value: >-
     GSE36915 (HCC miRNA), second block of Table 3: 64 of 68 tumours and 21 of 21 controls correct under

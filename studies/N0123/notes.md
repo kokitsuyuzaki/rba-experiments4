@@ -229,9 +229,13 @@ reproduces anyway is evidence for the finding, not against it.
   the A − B accuracy interval is [−0.0615, 0.2000], **26.2 pp wide and containing zero**. With 65 samples,
   13 of them in the minority cluster, and five repetitions, the design cannot resolve a difference of this
   size. The rule returns Inconclusive and the later rules are not reached.
-- *Reversed*, *Attenuated*, *Maintained* — not reached. For the record, had the rule continued: A − B
-  accuracy is +5.5 pp, which would have crossed the 5 pp Attenuated threshold; and both A and B remain above
-  the majority-class rate, so Reversed would not have fired. `chance.json` holds the per-condition intervals.
+- *Reversed*, *Attenuated*, *Maintained* — not reached. For the record of what they would have given, from
+  `chance.json`: on the primary metric **Reversed would have fired** — A's accuracy interval is
+  [0.8462, 0.9846], whose lower bound clears the 0.8000 majority-class rate, while B's is [0.7538, 0.9538],
+  which contains it. On balanced accuracy it would not, because B's interval [0.6361, 0.9289] excludes 0.5.
+  And A − B accuracy of +5.5 pp would separately have crossed the 5 pp Attenuated threshold. Three rules,
+  three different answers — which is itself a fair measure of how little the verdict mechanics are worth here
+  beside the structural finding.
 
 **Neither verdict is the result.** The result is that the quantity under audit is not a prediction
 measurement. A reproduction verdict of `reproduced` says the arithmetic checks out; an `Inconclusive` says
@@ -240,6 +244,19 @@ is that the classifier's target is computed from the classifier's input, that th
 and that the external outcome the whole construction is offered as a surrogate for is predicted at chance.
 "Inconclusive" must not be read as "the leak might have been harmless"; the honest summary is that there was
 never a prediction claim here to damage.
+
+## The tests
+
+`tests/test_N0123.py` holds eight tests. The load-bearing ones hand an in-fold step a matrix whose held-out
+columns are then destroyed and require its output to be unchanged, each paired with an assertion that the
+all-sample version of the same step *does* move under that perturbation, so a step that merely ignored its
+input could not pass. They cover the selection, the standardisation parameters, the training clustering and
+its centroids, and the cluster-orientation rule; a further two pin the condition grid to the plan's
+definitions of `A`, `B` and `C_<step>`.
+
+The leak test was checked by mutation: changing `top_variable` to rank variance over all samples instead of
+the training rows — exactly the leak under audit — makes
+`test_in_fold_selection_ignores_held_out_samples` fail, while the other seven still pass.
 
 ## What could not be done
 

@@ -244,7 +244,12 @@ class SurvSVM(_Base):
         return self
 
     def risk(self, X):
-        return -self.m_.predict(np.asarray(X, float))   # predicts higher = longer survival
+        # With the default rank_ratio=1.0 FastSurvivalSVM optimises the ranking objective and its
+        # predict() is already a risk: higher means shorter survival.  (Only the regression
+        # objective, rank_ratio < 1, returns something ordered like survival time.)  Verified on
+        # synthetic data with known coefficients: corr(predict, true risk) = +0.99, and the C-index
+        # is 0.79 taking predict as the risk against 0.21 taking its negative.
+        return self.m_.predict(np.asarray(X, float))
 
 
 class SuperPC(_Base):

@@ -10,6 +10,7 @@ PY=/data/conda/envs/rba4-py/bin/python
 cd "$ROOT"
 
 echo "--- tables"
+$PY scripts/screening/check_quotes.py
 $PY scripts/statistics/foldmean.py
 $PY scripts/statistics/aggregate.py
 $PY scripts/statistics/analyse.py > /dev/null

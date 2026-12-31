@@ -1,0 +1,22 @@
+{
+  "chance_level": 0.5,
+  "n_boot": 2000,
+  "unit": "sample",
+  "A": {
+    "auroc": 0.6177885584677419,
+    "ci": [
+      0.5490602419638437,
+      0.6799391308733858
+    ],
+    "lower_bound_above_chance": true
+  },
+  "B": {
+    "auroc": 0.5469228830645161,
+    "ci": [
+      0.501997789775841,
+      0.5931584319748278
+    ],
+    "lower_bound_above_chance": true
+  },
+  "reversed_clause_fires": false
+}
