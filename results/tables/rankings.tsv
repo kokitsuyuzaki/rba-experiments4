@@ -65,6 +65,11 @@ N0187	GSE121212 AD skin (n=48)	mcc	mcc	3	3	0	False
 N0187	GSE121212 AD skin (n=48)	precision	accuracy	3	3	1	True
 N0187	GSE121212 AD skin (n=48)	sensitivity	accuracy	3	3	0	False
 N0187	GSE121212 AD skin (n=48)	specificity	accuracy	3	3	1	True
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	accuracy	accuracy	2	1	0	False
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	auroc	auroc	2	1	0	False
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	balanced_accuracy	accuracy	2	1	0	False
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	f1_macro	accuracy	2	1	0	False
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	mcc	mcc	2	1	0	False
 P0085	GSE31210+GSE13213+GSE72094	accuracy	accuracy	2	1	1	True
 P0085	GSE31210+GSE13213+GSE72094	auroc	auroc	2	1	0	False
 P0085	GSE31210+GSE13213+GSE72094	balanced_accuracy	accuracy	2	1	0	False

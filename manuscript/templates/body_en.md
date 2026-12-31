@@ -286,6 +286,33 @@ belong here because they bear on how the aggregates should be read. A reader who
 in this paper as the size of the problem with a published number is reading only the part of the problem this
 design was built to measure.
 
+### Whether the apparatus earns its keep
+
+The plan asks, of every paper whose claim rests on a comparison, whether the gap to a simple baseline survives
+the correction. A baseline was therefore run wherever the claim required one: the same outcome, the same
+folds and seeds, predicted by the plainest thing that could work — an untuned model on the untransformed
+features, or a single clinical variable, or the mean of the training outcomes. {{base_n}} of the rebuilt
+papers carry one.
+
+The answer is not the one the leakage question would predict. In **{{base_b_below}} of {{base_n}}** the fully
+corrected pipeline lands **below** its own simple baseline, and in **{{base_a_below}}** it is below even in the
+authors' published order of operations — that is, before any correction was applied at all. Two of these are
+worth naming because the baselines are so plain. In a leukaemia classification paper an untuned random forest
+on the 22,283 raw probes, with none of the paper's scaling, oversampling or principal components, scores
+98.6 per cent against the published 100 per cent and against the external comparator the paper reports itself
+as surpassing; the whole apparatus is worth 1.4 points, which on 64 samples is under one sample. In a drug
+response paper, predicting every test pair by the mean response of **its drug alone**, using nothing whatever
+about the cell line, gives a pooled correlation of 0.83 against the published 0.88 — and the full model on
+1,429 features is significantly *worse* than that baseline. The headline statistic is pooled over drugs and
+cell lines, and the response varies far more between compounds than between cell lines, so it largely measures
+which compound a row belongs to. That paper reports per-drug correlations in a figure for exactly this reason;
+the pooled number is what it leads with.
+
+This is a different failure from leakage and we keep it separate everywhere in the aggregates. It is reported
+here because it changes how the leakage result should be read: a correction that recovers an honest estimate
+of a pipeline's performance has not thereby shown the pipeline was worth building, and the audit can answer
+both questions from the same runs while a reader checking only the first would conclude the opposite.
+
 ### A leak this instrument cannot measure
 
 One paper in the audit sets a limit on the design itself, and the limit is worth stating rather than hiding.

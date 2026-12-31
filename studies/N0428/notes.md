@@ -55,9 +55,12 @@ study runs both as separate model rows on the same folds and seeds:
 * **grid** — the same pipeline with the cell *choice* as a fourth fitted step, so condition A is the maximum
   over the 36 cells of Table 4. This is how the 100% was obtained: the abstract reports the largest cell of a
   table whose every cell is a complete cross-validation of the same 64 samples, and the paper contains no
-  second evaluation on which that choice could have been made. 5 repetitions; one repetition of the nested arm
-  is a 36-configuration inner selection inside each of ten outer folds and far exceeds the plan's ten-minute
-  rule, which §6 allows.
+  second evaluation on which that choice could have been made. 2 repetitions: one repetition is a
+  36-configuration inner selection inside each of ten outer folds for each nested condition, which took
+  4,107 s of wall time on eight workers even at two repetitions. That is below §6's own floor of 5 and is
+  recorded in `meta.yaml` under `reproduction.deviations` rather than left implicit; the precision of the
+  grid Delta comes from the sample-level paired bootstrap over all 64 samples, which is the same in both
+  repetitions.
 
 ## Results
 
@@ -84,15 +87,54 @@ very nearly additive here, and almost all of the total sits in one of them. With
 misclassification is 1.56 pp, so every figure in that table is within about one sample of every other; this is
 a near-null result and is reported as one, not as a drop.
 
-**grid group (5 seeds).** See `results.json` for the full table; the headline is in the report.
+**grid group (2 repetitions).** Condition A here is the maximum over the 36 cells, which is how the published
+100% was obtained.
 
-**D (a random forest on the 22,283 raw probes, no scaling, no oversampling, no PCA).** See `results.json`.
+| condition | accuracy | A − C |
+|---|---|---|
+| A (all four leak; the max over the table) | 0.9844 | — |
+| B (none leaks; the cell chosen by inner CV) | 0.9609 | **+2.34 pp** (95% CI −3.12, +7.81) |
+| C_minmax | 0.9766 | +0.78 pp |
+| C_pca | 0.9844 | **0.00 pp** |
+| C_smote | 0.9688 | +1.56 pp |
+| C_tuning | 0.9844 | **0.00 pp** |
+| K_minmax | 0.9688 | |
+| K_pca | 0.9609 | |
+| K_smote | 0.9531 | |
+| K_tuning | 0.9766 | |
+
+The four per-step effects sum to +2.34 pp against a total of +2.34 pp, so **the interaction is exactly
+0.00 pp**. The decomposition is clean and slightly surprising: correcting the *selection* alone (`C_tuning`)
+costs nothing at all — the inner cross-validation finds a cell that matches the maximum of the table — and
+correcting the PCA alone costs nothing either. All of the effect is min-max (+0.78) and the oversampler's fit
+scope (+1.56).
+
+**D — a random forest on the 22,283 raw probes, no scaling, no oversampling, no PCA: 0.9859 ± 0.0112.**
+
+## The result that matters more than the leak
+
+Condition D was put in as a floor. It is the ceiling.
+
+A plain 100-tree random forest on the raw 22,283 probes — no min-max scaling, no oversampling, no PCA, no
+search — scores **98.59% (sd 1.12 over 20 repetitions)**. That is above condition A of the full 36-cell search
+(98.44%), above condition A of the published cell (95.78%), and equal to the external comparator the paper
+reports itself as surpassing (Ilyas et al., 98.44%, Table 12). The paper's entire apparatus buys nothing
+measurable on this dataset, and the 100% the abstract reports is 1.41 pp — less than one sample in 64 — above
+doing nothing to the data at all.
+
+A second thing falls out of the corrected arm. When the cell is chosen by an inner cross-validation inside
+each training fold, the setting chosen most often is **no oversampling at all**: "none + stacking" wins 12 of
+the 20 fold-level selections, against 3 for Borderline-SMOTE-1, 2 for Borderline-SMOTE-2 and 1 each for three
+others. Under the leaky arm the selection lands on Borderline-SMOTE with stacking every single time. The
+paper's central claim is that oversampling helps; made honestly, the choice most often declines to oversample.
 
 ## What this does and does not change about the paper's claim
 
 The paper's 100% is not reproduced at the published cell: condition A's own best estimate of that cell is
-around 95–96%, which is 61/64, and the maximum over the whole 36-cell table at seed 0 is 98.44% = 63/64 —
-reached by a different cell (Borderline-SMOTE-2 with stacking) than the two the paper names. The paper's text
+95.78% over twenty repetitions, 95.31% = 61/64 at seed 0, and the maximum over the whole 36-cell table is
+98.44% = 63/64 — reached by three cells (Borderline-SMOTE-2 with stacking, KMeansSMOTE with stacking,
+KMeansSMOTE with soft voting), none of them a cell the paper names; the published cell ranks ninth of
+thirty-six here. The paper's text
 and its abstract already disagree with each other about which classifier reached 100% (the Results say random
 forests *and hard voting*, the abstract says random forests, Table 4 marks random forests and *soft* voting),
 so the published cell is not stable in the paper either.

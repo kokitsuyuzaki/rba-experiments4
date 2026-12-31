@@ -23,14 +23,14 @@ of 1.7 points (interquartile range 0.0 to 3.1) and the area under the ROC
 curve by a median of 0.9 points (-0.0 to 3.8), with the largest change in any bounded family 34.5 points, in the accuracy family. Papers whose own metric has a different scale are not covered by either median: the largest such difference is a published Matthews correlation of 0.90 for a cheminformatics / QSAR classifier falling to 0.71, which is close to the value that paper's own external test set had already reported. Of the 58 papers whose two
 runs are scored on the same samples,
 52% move by less than two points, 41% fall by more and
-7% improve by more. Only 8 papers so far put several methods on one
-dataset and metric; across them 9 of 26 method pairs change order and the best
+7% improve by more. Only 9 papers so far put several methods on one
+dataset and metric; across them 9 of 27 method pairs change order and the best
 method changes for 2, but every reversal comes from 2 of those papers,
 so this is an observation and not yet an estimate. The effect is therefore neither universal nor negligible, and its size is a
 property of the individual analysis rather than of the leakage path alone — which is the reason it cannot be
 anticipated, and why the finding that most numbers moved little is not an argument for leaving the steps
 outside the folds. A paper's number and a paper's conclusion do not stand or fall together: of 58
-papers, 19 keep one and lose the other, 9 of them keeping a headline number
+papers, 18 keep one and lose the other, 8 of them keeping a headline number
 that moves by less than two points while the conclusion built on it does not survive. What decided the size of the movement
 was not how many samples a fitted step saw but **whether it was allowed to see the outcome**: the largest
 single-step effect, 41.5 points, belongs to a batch correction given the labels in its design
@@ -182,22 +182,22 @@ failure in this audit that costs an author nothing to avoid.
 
 <!-- FIGURE 3 -->
 
-264 single-step conditions, covering 70 named steps that fall into
+266 single-step conditions, covering 70 named steps that fall into
 10 families, separate the contribution of each fitted step from their joint effect
 (Figure 3). Taking each paper at its own primary dataset and metric, the division that holds over the most
 papers is not between named techniques but between what a step is allowed to see while it is being fitted.
 
 A step fitted on the inputs alone — scaling, normalisation, filtering, imputation, a decomposition, a batch
 correction told only which batch each sample came from — never learns anything about the outcome. Over
-55 such conditions in 35 papers the median effect is
+57 such conditions in 35 papers the median effect is
 0.00 points and **the largest is 4.2**. A step that is allowed to see the
 labels — feature selection, the choice of a threshold, a feature count, an epoch or a model on the reported
 folds, and a batch correction whose design matrix was handed the outcome — has a median of
-1.73 over 38 conditions in 28 papers and
+1.56 over 39 conditions in 29 papers and
 **a largest of 41.5**. Synthetic resampling, which manufactures rows from the labelled
-training set, sits between them at a median of 1.40 with a largest of
+training set, sits between them at a median of 1.09 with a largest of
 18.8. Points of one metric are not points of another, so the same split within the
-accuracy family alone gives 0.00 against 1.41 at the median and
+accuracy family alone gives 0.00 against 1.56 at the median and
 4.2 against 41.5 at the maximum, and within the AUROC family
 -0.01 against 1.18 and 1.3 against
 20.1; the pooled figures are given only where all three groups are pooled the same way.
@@ -225,7 +225,7 @@ excluding those reimplemented from the text with assumptions about settings the 
 25 and gives 1.4 and 1.1; excluding those evaluated on a single
 split rather than a cross-validation leaves 32 and gives 2.2 and
 0.9; and restricting to papers whose published number we reproduced leaves
-35 and gives 2.4 and 1.7. No subset moves the conclusion
+36 and gives 2.2 and 1.7. No subset moves the conclusion
 that the median correction is small and the tail is long, and the subsets that cut the set roughly in half do
 not move the accuracy median by more than a point. Supplementary Table S10 gives every family in every subset.
 
@@ -285,6 +285,33 @@ These are not findings about data leakage, and we do not count them as such anyw
 belong here because they bear on how the aggregates should be read. A reader who takes the median correction
 in this paper as the size of the problem with a published number is reading only the part of the problem this
 design was built to measure.
+
+### Whether the apparatus earns its keep
+
+The plan asks, of every paper whose claim rests on a comparison, whether the gap to a simple baseline survives
+the correction. A baseline was therefore run wherever the claim required one: the same outcome, the same
+folds and seeds, predicted by the plainest thing that could work — an untuned model on the untransformed
+features, or a single clinical variable, or the mean of the training outcomes. 15 of the rebuilt
+papers carry one.
+
+The answer is not the one the leakage question would predict. In **6 of 15** the fully
+corrected pipeline lands **below** its own simple baseline, and in **5** it is below even in the
+authors' published order of operations — that is, before any correction was applied at all. Two of these are
+worth naming because the baselines are so plain. In a leukaemia classification paper an untuned random forest
+on the 22,283 raw probes, with none of the paper's scaling, oversampling or principal components, scores
+98.6 per cent against the published 100 per cent and against the external comparator the paper reports itself
+as surpassing; the whole apparatus is worth 1.4 points, which on 64 samples is under one sample. In a drug
+response paper, predicting every test pair by the mean response of **its drug alone**, using nothing whatever
+about the cell line, gives a pooled correlation of 0.83 against the published 0.88 — and the full model on
+1,429 features is significantly *worse* than that baseline. The headline statistic is pooled over drugs and
+cell lines, and the response varies far more between compounds than between cell lines, so it largely measures
+which compound a row belongs to. That paper reports per-drug correlations in a figure for exactly this reason;
+the pooled number is what it leads with.
+
+This is a different failure from leakage and we keep it separate everywhere in the aggregates. It is reported
+here because it changes how the leakage result should be read: a correction that recovers an honest estimate
+of a pipeline's performance has not thereby shown the pipeline was worth building, and the audit can answer
+both questions from the same runs while a reader checking only the first would conclude the opposite.
 
 ### A leak this instrument cannot measure
 
@@ -493,7 +520,7 @@ Figure 4 relates each paper's difference to the number of samples, the number of
 fraction of features kept by the selection step, and the number of coexisting leakage paths. The analysis plan, fixed before any paper was rebuilt and deposited with this report, requires
 at least ten papers before an association is estimated at all; panels that clear it carry a rank correlation and
 panels that do not state the count instead. The panel for the fraction of features kept by the selection step
-carries only the papers whose own results file records that count unambiguously — 19 of them,
+carries only the papers whose own results file records that count unambiguously — 20 of them,
 which clears the floor; a count inferred from the size of a paper's input matrix would not be
 the same quantity, so it is left out rather than estimated, and the panel is the sparsest of the four for that
 reason rather than because fewer papers select features. At this size every one of these estimates is provisional, and none
@@ -544,12 +571,12 @@ assumed that every correction lowers a number would have drawn the wrong conclus
 <!-- FIGURE 6 -->
 
 Rankings appear to move more than the headline numbers do, on a base too small to measure. Only
-8 of the rebuilt papers compare several methods on one dataset and metric. Taking each of them at
-its own primary metric, 9 of 26 method pairs swap order when the leakage is
-corrected and the best method changes for 2 of the 8. The reversals are not
+9 of the rebuilt papers compare several methods on one dataset and metric. Taking each of them at
+its own primary metric, 9 of 27 method pairs swap order when the leakage is
+corrected and the best method changes for 2 of the 9. The reversals are not
 spread across those papers: **all 9 of them, and both changes of winner, come from
-2 papers (N0004, N0070)**, while the 8 pairs contributed by the other
-6 do not reverse at all. Neither of the two is a clean demonstration. In the first,
+2 papers (N0004, N0070)**, while the 9 pairs contributed by the other
+7 do not reverse at all. Neither of the two is a clean demonstration. In the first,
 N0004, the corrected arm's six methods all land between AUROC 0.997 and 0.999, so the order among
 them is being read off a range narrower than the resampling noise, and the paper publishes no per-method
 numbers to compare against — its figures exist only as panels. In the second, N0070, the four methods span
@@ -562,7 +589,7 @@ accuracy of every method in it moves very little, because what the correction re
 unevenly. Every metric of every such paper is in Supplementary Table S8. Figure 5a and 5b show where each method lands and what happens to the margin at the
 top. The verdict on each paper's own stated conclusion is adjudicated separately, by criteria fixed before the
 results were seen and applied in the order the plan sets. 58 of the 58 papers
-with a representative comparison have been adjudicated so far: 31 Maintained, 13 Inconclusive, 7 Attenuated, 5 Reversed, 1 Not assessable, 1 FILLED_BY_RUN, with Figure 5d showing
+with a representative comparison have been adjudicated so far: 32 Maintained, 13 Inconclusive, 7 Attenuated, 5 Reversed, 1 Not assessable, with Figure 5d showing
 the distribution. Reapplying the rule mechanically to the aggregated tables now contradicts
 0 of those verdicts; when it was first run it contradicted one, where a paper whose
 reproduction had failed had been recorded as Maintained because the difference between its arms was inside the

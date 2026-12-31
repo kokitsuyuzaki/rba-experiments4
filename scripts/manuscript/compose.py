@@ -292,6 +292,18 @@ def collect() -> dict:
         d["factor_frac_clears"] = "clears" if clears else "does not clear"
     except Exception as e:
         print("factor counts skipped:", e)
+    # The plan asks whether the gap to a simple baseline survives the correction. A study carries condition D
+    # only where its claim rests on a comparison, so this is a subset and is reported as one.
+    try:
+        pf = pd.read_csv(R / "results/tables/performance.tsv", sep="\t")
+        if "D" in pf.columns:
+            bd = pf[(pf.is_primary == 1) & pf.D.notna()]
+            d["base_n"] = ints(len(bd))
+            d["base_b_below"] = ints(int((bd.delta_B_minus_D < 0).sum()))
+            d["base_a_below"] = ints(int((bd.delta_A_minus_D < 0).sum()))
+            d["base_b_above"] = ints(int((bd.delta_B_minus_D >= 0).sum()))
+    except Exception as e:
+        print("baseline counts skipped:", e)
     rk = s.get("rankings", {}) or {}
     if rk.get("n_pairs"):
         d.update(rank_papers=ints(rk["n_papers"]),

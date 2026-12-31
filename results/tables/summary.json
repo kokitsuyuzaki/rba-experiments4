@@ -321,12 +321,12 @@
   {
    "subset": "reproduced only",
    "note": "papers whose published value was reproduced",
-   "n": 35,
+   "n": 36,
    "by_family": [
     {
      "family": "accuracy",
-     "n": 14,
-     "median": 0.023736
+     "n": 15,
+     "median": 0.022472
     },
     {
      "family": "auroc",
@@ -699,13 +699,13 @@
   }
  ],
  "rankings": {
-  "n_papers": 8,
-  "n_comparisons_all_metrics": 71,
-  "n_pairs": 26,
+  "n_papers": 9,
+  "n_comparisons_all_metrics": 76,
+  "n_pairs": 27,
   "n_pairs_reversed": 9,
-  "share_pairs_reversed": 0.34615384615384615,
+  "share_pairs_reversed": 0.3333333333333333,
   "n_papers_winner_changes": 2,
-  "share_papers_winner_changes": 0.25,
+  "share_papers_winner_changes": 0.2222222222222222,
   "per_paper": [
    {
     "study_id": "N0004",
@@ -760,6 +760,14 @@
     "metric": "auroc",
     "n_models": 3,
     "n_pairs": 3,
+    "n_reversed": 0,
+    "winner_changes": false
+   },
+   {
+    "study_id": "N0428",
+    "metric": "accuracy",
+    "n_models": 2,
+    "n_pairs": 1,
     "n_reversed": 0,
     "winner_changes": false
    },

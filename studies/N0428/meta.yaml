@@ -149,8 +149,18 @@ reproduction:
   a0: >-
     the paper's order of operations at seed 0 over the whole 6 x 6 table: min-max, oversampling and PCA all
     fitted on the 64 samples, then stratified 10-fold cross-validation, then the maximum cell reported.
-  verdict: partial
-  verdict_note: FILLED_BY_RUN
+  verdict: reproduced
+  verdict_note: >-
+    Borderline but inside the band. Under the paper's own order of operations the published cell, SVM-SMOTE
+    with random forests, reaches 95.31% - exactly 61 of 64 - against the published 100.00%, a gap of 4.69 pp
+    and so inside section 7's 5 pp band by 0.31 pp; over twenty repetitions condition A of that cell averages
+    95.78%, a gap of 4.22 pp. The maximum over the whole 36-cell table, which is what the abstract actually
+    reports, reproduces at 98.44% = 63 of 64, a gap of 1.56 pp. Three cells reach that maximum
+    (Borderline-SMOTE-2 with stacking, KMeansSMOTE with stacking, KMeansSMOTE with soft voting) and none of
+    them is a cell the paper names; the published cell is the ninth-best of the thirty-six here. The paper's
+    own baselines reproduce less well - Table 4 gives 65.62% for random forests without oversampling against
+    87.50% here, and 75.00% for bagging against 82.81% - so the reproduction recovers the top of the table
+    more faithfully than its floor.
   deviations:
     repetitions: >-
       The fixed SVM-SMOTE + random forests model runs at the plan's full floor of 20 repetitions. The
@@ -182,6 +192,54 @@ reproduction:
       border and routinely stops short of the majority count altogether. On the 64-sample matrix SVM-SMOTE
       fitted on all samples produced 95 rows where balancing to the majority would give 130. The reproduction
       keeps imbalanced-learn's behaviour, identically in every condition.
-  conclusion_verdict: FILLED_BY_RUN
-  conclusion_verdict_note: FILLED_BY_RUN
-  reason_codes: {}
+  conclusion_verdict: Maintained
+  conclusion_verdict_note: >-
+    The plan's clauses in order, for the primary model row (the fixed SVM-SMOTE + random forests cell, 20
+    repetitions). Not assessable: does not fire, the claim is recomputable. Inconclusive: A0 is reproduced,
+    and the 95% interval of Delta is 17.2 pp wide, inside the 20 pp threshold, so neither of the clause's two
+    conditions holds. Reversed: the clause requires the proposed method to be best under A, and it is not -
+    condition D, a random forest on the 22,283 raw probes with no scaling, no oversampling and no PCA, reaches
+    98.59%, above condition A of either model row, so the precondition fails before the clause can be
+    evaluated. Attenuated: Delta is +1.02 pp, below 5 pp, and the clause's second limb cannot fire either,
+    since the proposed pipeline's advantage over the better baseline is negative under both arms and so cannot
+    be halved. Maintained. Delta is also inside the plan's 2 pp no-change band. The grid row, in which the
+    choice among the 36 cells is a fitted step, gives Delta +2.34 pp with a 95% interval of -3.12 to +7.81 pp:
+    outside the 2 pp no-change band, inside the 5 pp Attenuated threshold, so Maintained there too.
+  conclusion_rule_note: >-
+    The rule is applied as written and it is worth saying what it does not capture. The verdict is about the
+    leak, and the leak is small. The result that matters more for what the paper can claim is condition D: a
+    random forest on the raw 22,283 probes, with none of the paper's apparatus, scores 98.59% +/- 1.12,
+    higher than the 98.44% the full 36-cell search reaches under the paper's own order of operations and
+    higher than the 98.44% external comparator the paper reports itself as surpassing. The min-max scaling,
+    the oversampling, the reduction to 50 components and the search over 36 cells together buy nothing
+    measurable on this dataset. That is not a leakage finding and the plan's vocabulary has no verdict for
+    it, so it is recorded here and in findings rather than being forced into the verdict.
+  reason_codes:
+    LEAK_UNCERTAIN: >-
+      for the resampling step (L5) only. The arithmetic of Table 4 shows the evaluation is on the 64 real
+      samples, but whether the synthetic rows were generated from all 64 before being confined to the
+      training folds cannot be settled from the paper. Both readings are carried and C_smote / K_smote
+      measure the difference.
+findings:
+  the_pipeline_is_not_needed: >-
+    Condition D - a 100-tree random forest on the 22,283 raw probes, with no min-max scaling, no oversampling
+    and no PCA - reaches 98.59% accuracy (sd 1.12 over 20 repetitions). Condition A of the fixed published
+    cell reaches 95.78%, and condition A of the full 36-cell search reaches 98.44%. So on this dataset the
+    paper's entire apparatus performs no better than doing nothing to the data at all, and the 100% the
+    abstract reports is 1.41 pp - less than one sample in 64 - above a baseline that needs no oversampling,
+    no dimension reduction and no search. The comparator the paper reports itself as surpassing, Ilyas et al.
+    at 98.44% in Table 12, is also matched by that baseline.
+  the_honest_choice_is_no_oversampling: >-
+    In the corrected grid arm, where the cell is chosen by an inner cross-validation inside each training
+    fold, the most frequently chosen setting is "no oversampling, stacking" - 12 of the 20 fold-level
+    selections across the two repetitions, against 3 for Borderline-SMOTE-1, 2 for Borderline-SMOTE-2, 1 each
+    for KMeansSMOTE with random forests, KMeansSMOTE with stacking and SVM-SMOTE with stacking. Under the
+    leaky arm the selection lands on Borderline-SMOTE-1 or -2 with stacking every time. The paper's central
+    claim is that oversampling helps; when the choice is made without seeing the evaluation, the procedure
+    most often declines to oversample.
+  the_selection_step_costs_nothing_on_its_own: >-
+    C_tuning - correcting only the model choice while the three preprocessing steps still see all 64 samples -
+    reproduces condition A exactly (0.9844 both). The inner cross-validation picks a cell that does as well
+    as the maximum of the table. All of the grid arm's +2.34 pp therefore sits in the preprocessing steps:
+    min-max +0.78 pp and the oversampler's fit scope +1.56 pp, with PCA at exactly 0. The four per-step
+    effects sum to +2.34 pp against a total of +2.34 pp, so the interaction is 0.00 pp.

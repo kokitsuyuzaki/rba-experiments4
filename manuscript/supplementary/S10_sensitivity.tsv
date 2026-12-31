@@ -26,9 +26,9 @@ excluding single splits	papers evaluated on one train/test split rather than cro
 excluding single splits	papers evaluated on one train/test split rather than cross-validation	32	error	1	0.007399896028807628
 excluding single splits	papers evaluated on one train/test split rather than cross-validation	32	mcc	2	0.09295315
 excluding single splits	papers evaluated on one train/test split rather than cross-validation	32	other	2	0.045654850000000004
-reproduced only	papers whose published value was reproduced	35	accuracy	14	0.023736
-reproduced only	papers whose published value was reproduced	35	auroc	11	0.0173328
-reproduced only	papers whose published value was reproduced	35	cindex	3	0.0311478
-reproduced only	papers whose published value was reproduced	35	correlation	4	0.0011836165
-reproduced only	papers whose published value was reproduced	35	mcc	1	0.189701
-reproduced only	papers whose published value was reproduced	35	other	2	0.045654850000000004
+reproduced only	papers whose published value was reproduced	36	accuracy	15	0.022472
+reproduced only	papers whose published value was reproduced	36	auroc	11	0.0173328
+reproduced only	papers whose published value was reproduced	36	cindex	3	0.0311478
+reproduced only	papers whose published value was reproduced	36	correlation	4	0.0011836165
+reproduced only	papers whose published value was reproduced	36	mcc	1	0.189701
+reproduced only	papers whose published value was reproduced	36	other	2	0.045654850000000004

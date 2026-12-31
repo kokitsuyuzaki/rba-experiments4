@@ -2569,6 +2569,46 @@ N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	SVM-SMOTE + 
 N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	SVM-SMOTE + random forests	mcc	K_minmax	0.933313	0.0110612	0.0023432
 N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	SVM-SMOTE + random forests	mcc	K_pca	0.903239	0.0411352	-0.0277308
 N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	SVM-SMOTE + random forests	mcc	K_smote	0.945819	-0.00144515	0.0148495
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	accuracy	C_minmax	0.976562	0.0078125	0.015625
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	accuracy	C_pca	0.984375	0.0	0.0234375
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	accuracy	C_smote	0.96875	0.015625	0.0078125
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	accuracy	C_tuning	0.984375	0.0	0.0234375
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	accuracy	K_minmax	0.96875	0.015625	0.0078125
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	accuracy	K_pca	0.960938	0.0234375	0.0
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	accuracy	K_smote	0.953125	0.03125	-0.0078125
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	accuracy	K_tuning	0.976562	0.0078125	0.015625
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	auroc	C_minmax	0.996645	0.0031525	-0.0002365
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	auroc	C_pca	0.999511	0.000286	0.00263
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	auroc	C_smote	0.998011	0.001787	0.001129
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	auroc	C_tuning	0.997489	0.0023085	0.0006075
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	auroc	K_minmax	0.998146	0.0016515	0.0012645
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	auroc	K_pca	0.99818	0.0016175	0.0012985
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	auroc	K_smote	0.997538	0.002259	0.000657
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	auroc	K_tuning	0.997842	0.001955	0.000961
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	balanced_accuracy	C_minmax	0.988461	-0.0023075	0.02
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	balanced_accuracy	C_pca	0.992308	-0.006154	0.0238465
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	balanced_accuracy	C_smote	0.978461	0.0076925	0.01
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	balanced_accuracy	C_tuning	0.992308	-0.006154	0.0238465
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	balanced_accuracy	K_minmax	0.972308	0.013846	0.0038465
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	balanced_accuracy	K_pca	0.962308	0.023846	-0.0061535
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	balanced_accuracy	K_smote	0.953461	0.0326925	-0.015
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	balanced_accuracy	K_tuning	0.982308	0.003846	0.0138465
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	f1_macro	C_minmax	0.980186	0.005941	0.0142255
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	f1_macro	C_pca	0.986555	-0.0004275	0.020594
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	f1_macro	C_smote	0.973063	0.0130645	0.007102
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	f1_macro	C_tuning	0.986555	-0.0004275	0.020594
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	f1_macro	K_minmax	0.969432	0.016696	0.0034705
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	f1_macro	K_pca	0.96523	0.020897	-0.0007305
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	f1_macro	K_smote	0.956008	0.0301195	-0.009953
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	f1_macro	K_tuning	0.979406	0.006721	0.0134455
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	mcc	C_minmax	0.969664	0.0097265	0.021542
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	mcc	C_pca	0.979497	-0.000106	0.0313745
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	mcc	C_smote	0.958974	0.0204175	0.010851
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	mcc	C_tuning	0.979497	-0.000106	0.0313745
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	mcc	K_minmax	0.958386	0.021005	0.0102635
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	mcc	K_pca	0.94764	0.031751	-0.0004825
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	mcc	K_smote	0.93791	0.041481	-0.0102125
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	mcc	K_tuning	0.968963	0.010428	0.0208405
 N0431	A: non-malignant FTE versus HGSC (n=37)	PAM shrunken centroid, shrinkage threshold 0	accuracy	C_centre	1.0	0.0	0.0
 N0431	A: non-malignant FTE versus HGSC (n=37)	PAM shrunken centroid, shrinkage threshold 0	accuracy	C_rma	1.0	0.0	0.0
 N0431	A: non-malignant FTE versus HGSC (n=37)	PAM shrunken centroid, shrinkage threshold 0	accuracy	K_centre	1.0	0.0	0.0

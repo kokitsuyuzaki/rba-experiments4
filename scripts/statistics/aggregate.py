@@ -210,6 +210,13 @@ def main():
             row = dict(study_id=sid, dataset=ds, model=mod, metric=metric, family=family_of(metric),
                        A=v["A"], B=v["B"], delta=delta(metric, v["A"], v["B"]), n_seeds=g.seed.nunique(),
                        is_primary=0)
+            # The plan asks whether the gap to a simple baseline survives the correction, which needs D beside
+            # A and B. A study only has D where its claim rests on a comparison, so the columns are empty for
+            # the rest, and that is the honest state rather than a zero.
+            if "D" in v.index:
+                row["D"] = v["D"]
+                row["delta_B_minus_D"] = delta(metric, v["B"], v["D"])
+                row["delta_A_minus_D"] = delta(metric, v["A"], v["D"])
             prim.append(row)
             for c in v.index:
                 if c.startswith(("C_", "K_")):

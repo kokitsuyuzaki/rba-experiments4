@@ -674,11 +674,16 @@ N0422	Schmidlin et al. 12E fitness matrix (774 mutants x 12 environments)	SVD bi
 N0422	Schmidlin et al. 12E fitness matrix (774 mutants x 12 environments)	SVD bi-cross-validation, 8 single-drug training environments, 100 training mutants	r2_mean_env	correlation	0.588727	0.587211	0.0015159	20	1	1.0	1.0
 N0422	Schmidlin et al. 12E fitness matrix (774 mutants x 12 environments)	SVD bi-cross-validation, 8 single-drug training environments, 100 training mutants	rmse	error	0.461311	0.462113	0.00080235	20	0	1.0	1.0
 N0422	Schmidlin et al. 12E fitness matrix (774 mutants x 12 environments)	SVD bi-cross-validation, 8 single-drug training environments, 100 training mutants	spearman	correlation	0.830731	0.830016	0.00071475	20	0	1.0	1.0
-N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	SVM-SMOTE + random forests	accuracy	accuracy	0.957812	0.947656	0.0101562	20	1	1.0	1.0
-N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	SVM-SMOTE + random forests	auroc	auroc	0.997334	0.99473	0.0026041	20	0	1.0	1.0
-N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	SVM-SMOTE + random forests	balanced_accuracy	accuracy	0.960115	0.949173	0.0109424	20	0	1.0	1.0
-N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	SVM-SMOTE + random forests	f1_macro	accuracy	0.958046	0.947037	0.0110094	20	0	1.0	1.0
-N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	SVM-SMOTE + random forests	mcc	mcc	0.944374	0.93097	0.0134044	20	0	1.0	1.0
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	SVM-SMOTE + random forests	accuracy	accuracy	0.957812	0.947656	0.0101562	20	1	2.0	2.0
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	SVM-SMOTE + random forests	auroc	auroc	0.997334	0.99473	0.0026041	20	0	2.0	2.0
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	SVM-SMOTE + random forests	balanced_accuracy	accuracy	0.960115	0.949173	0.0109424	20	0	2.0	2.0
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	SVM-SMOTE + random forests	f1_macro	accuracy	0.958046	0.947037	0.0110094	20	0	2.0	2.0
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	SVM-SMOTE + random forests	mcc	mcc	0.944374	0.93097	0.0134044	20	0	2.0	2.0
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	accuracy	accuracy	0.984375	0.960938	0.0234375	2	0	1.0	1.0
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	auroc	auroc	0.999798	0.996881	0.002916	2	0	1.0	1.0
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	balanced_accuracy	accuracy	0.986154	0.968461	0.0176925	2	0	1.0	1.0
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	f1_macro	accuracy	0.986128	0.965961	0.0201665	2	0	1.0	1.0
+N0428	Leukemia CuMiDa GSE9476 (64 samples, 5 classes, 22283 probes)	maximum over the 6 oversamplers x 6 ensemble classifiers	mcc	mcc	0.979391	0.948122	0.0312685	2	0	1.0	1.0
 N0431	A: non-malignant FTE versus HGSC (n=37)	PAM shrunken centroid, shrinkage threshold 0	accuracy	accuracy	1.0	1.0	0.0	1	1	1.0	1.0
 N0431	A: non-malignant FTE versus HGSC (n=37)	PAM shrunken centroid, shrinkage threshold 0	auprc	auroc	1.0	1.0	0.0	1	0	1.0	1.0
 N0431	A: non-malignant FTE versus HGSC (n=37)	PAM shrunken centroid, shrinkage threshold 0	auroc	auroc	1.0	1.0	0.0	1	0	1.0	1.0

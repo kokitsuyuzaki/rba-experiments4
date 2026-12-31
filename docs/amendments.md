@@ -523,3 +523,35 @@ structure fixed, taking `fft$trees$best$train` - chosen on all the training data
 scorer inside each fold, so the cues, directions and thresholds had already seen every fold. The brief for this
 study described N0513 as a pan-cancer BIDIFAC+ paper; the triage row, the implementation queue and the deposit
 all agree it is this one, and the accession was followed.
+
+## 2026-12-31, third pass — the baseline comparison, and one caveat on an interval
+
+**Condition D was being computed and never aggregated.** The plan asks, of every paper whose claim rests on a
+comparison, whether the gap to a simple baseline survives the correction. Seventeen studies had run such a
+baseline and recorded it in their own files, but `scripts/statistics/aggregate.py` emitted only the `C_`/`K_`
+conditions, so `ablation.tsv` held no D row at all and the plan's question had never been answered in the
+aggregate. `performance.tsv` now carries `D`, `delta_B_minus_D` and `delta_A_minus_D` wherever a study ran
+one, empty elsewhere rather than zero, and both editions report the result. It is not the result the leakage
+question would predict: in six of fifteen the fully corrected pipeline lands below its own simple baseline,
+and in five it is below even in the published order of operations.
+
+**A caveat on one study's intervals.** `scripts/rba4/metrics.py` was corrected mid-session so that
+`paired_ci` catches `IndexError` as well as `ValueError` on a bootstrap draw holding one class only; before
+that fix the function crashed instead of skipping such a draw, which affected every small-n study that
+reached one. One study (N0428) was run against the pre-fix copy. Its primary metric is accuracy, which cannot
+be raised by the change, and its point estimates are unaffected; its confidence intervals were computed under
+the older draw-dropping behaviour and are recorded as such rather than silently carried forward.
+
+**A third instance of the label-bearing design.** N0464 joins N0203 and N0061, and is the first where the
+effect is small: 0.958 with the labels in the design, 0.947 in-fold, 0.944 all-sample without them — 1.3 AUROC
+points, against 34.5 accuracy points in the first. The three-arm ordering repeats exactly; the size does not,
+because the corrected arm already stands at 0.947 and there is almost no room above it. `LABEL_AWARE` in
+`scripts/visualization/common.py` now carries all three pairs with the evidence for each, so the per-step
+split and Figure 3b classify this one correctly too.
+
+**A leak class the A − B construction cannot measure.** N0453's oversampling procedure constructs the
+evaluation split rather than preceding it, so A − B is zero by construction (0.0000 and −0.004, both intervals
+straddling zero) and reading that as a harmless leak would be exactly wrong. The finding rests instead on
+scoring an honestly fitted model on each side of the rule's own partition: 6.7 points of Matthews correlation
+easier on the interior in one dataset, 1.6 points harder in the other, where the damage is variance and not
+bias. The limit of the instrument is now stated in both editions rather than left for a reader to infer.

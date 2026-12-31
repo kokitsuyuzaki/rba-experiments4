@@ -35,7 +35,7 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 ## 6. リーケージ除去後まで実験できた論文数
 
 59 報。うち代表比較を定義できたのは 58 報で、分野は 18 に
-わたる。単一工程条件は 3,478 件（70 工程名、
+わたる。単一工程条件は 3,518 件（70 工程名、
 10 族）。
 
 ## 7. 前処理ごとの性能低下量
@@ -50,18 +50,18 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | batch correction | cindex | 1 | -2.21 | -2.89 | -1.52 |
 | batch correction | correlation | 1 | +0.00 | +0.00 | +0.00 |
 | decomposition | accuracy | 4 | +0.00 | -4.76 | +0.49 |
-| decomposition | auroc | 4 | -0.20 | -0.56 | +0.09 |
+| decomposition | auroc | 4 | -0.15 | -0.56 | +0.13 |
 | discretisation | accuracy | 1 | +0.20 | -0.54 | +0.65 |
 | discretisation | auroc | 1 | +0.36 | +0.32 | +0.79 |
 | imputation | accuracy | 3 | +0.00 | -2.00 | +0.33 |
 | imputation | auroc | 3 | +0.00 | -0.65 | +0.25 |
-| model selection | accuracy | 10 | +1.78 | -2.22 | +66.67 |
-| model selection | auroc | 10 | +0.51 | -0.28 | +15.16 |
+| model selection | accuracy | 11 | +1.76 | -2.22 | +66.67 |
+| model selection | auroc | 11 | +0.50 | -0.28 | +15.16 |
 | model selection | cindex | 3 | +6.89 | +0.25 | +8.99 |
-| resampling | accuracy | 8 | +1.59 | -0.86 | +30.54 |
-| resampling | auroc | 8 | +1.40 | +0.01 | +6.75 |
+| resampling | accuracy | 8 | +1.34 | -1.50 | +30.54 |
+| resampling | auroc | 8 | +1.39 | +0.01 | +6.75 |
 | scaling | accuracy | 20 | +0.00 | -12.50 | +5.88 |
-| scaling | auroc | 19 | -0.02 | -19.38 | +3.10 |
+| scaling | auroc | 19 | -0.01 | -19.38 | +3.10 |
 | scaling | cindex | 3 | +0.03 | -0.04 | +0.25 |
 | scaling | correlation | 3 | +0.39 | -0.73 | +11.36 |
 | supervised selection | accuracy | 14 | +1.00 | -36.84 | +88.89 |
@@ -163,6 +163,8 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | logistic regression on the LASSO feature | auroc | 1 | +2.10 |
 | logistic regression | accuracy | 1 | +3.83 |
 | logistic regression | auroc | 1 | -0.04 |
+| maximum over the 6 oversamplers x 6 ense | accuracy | 1 | +0.17 |
+| maximum over the 6 oversamplers x 6 ense | auroc | 1 | +0.11 |
 | radial-kernel SVM on IFN + TNF induced g | accuracy | 1 | +0.18 |
 | radial-kernel SVM on IFN + TNF induced g | auroc | 1 | -0.31 |
 | random forest | accuracy | 1 | -0.00 |
@@ -217,8 +219,8 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 
 ## 11. 提案手法と比較手法の順位が逆転した事例
 
-同一データ・同一指標で複数手法を比較している 8 報、0 件の比較について、
-手法ペア 26 組のうち 9 組（35%）で
+同一データ・同一指標で複数手法を比較している 9 報、0 件の比較について、
+手法ペア 27 組のうち 9 組（33%）で
 順序が入れ替わり、最良手法は 0 件（0%）で変わった。
 詳細は補足表 S8。
 
