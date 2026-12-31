@@ -27,20 +27,38 @@ def main():
     s5["col"] = "S_" + s5.Sample.str.replace("S", "", regex=False)
     s5["eht"] = (s5.Hypertension_type != "PHT").astype(int)
 
-    if not (OUT / "beta_raw.npy").exists():
-        head = pd.read_csv(RAW / "BetaValue_Raw.txt", sep="\t", nrows=1)
-        cols = list(head.columns)
-        B = pd.read_csv(RAW / "BetaValue_Raw.txt", sep="\t", index_col=0,
-                        dtype={c: np.float32 for c in cols})
+    def parse(src, dst, probefile):
+        if (OUT / dst).exists():
+            return
+        head = pd.read_csv(RAW / src, sep="\t", nrows=1)
+        B = pd.read_csv(RAW / src, sep="\t", index_col=0,
+                        dtype={c: np.float32 for c in head.columns})
         assert list(B.columns) == list(s5.col), (B.columns[:3], s5.col[:3])
-        np.save(OUT / "beta_raw.npy", B.to_numpy(np.float32).T)       # samples x probes
-        (OUT / "probes.txt").write_text("\n".join(B.index))
+        np.save(OUT / dst, B.to_numpy(np.float32).T)                  # samples x probes
+        (OUT / probefile).write_text("\n".join(B.index))
+
+    parse("BetaValue_Raw.txt", "beta_raw.npy", "probes.txt")
+    # the authors' own matrix, after preprocessQuantile and the ComBat correction of the Slide batch
+    # effect; the only route to the paper's pipeline, whose Slide variable is not public
+    if (RAW / "BetaValue_Normalized.txt").exists():
+        parse("BetaValue_Normalized.txt", "beta_norm.npy", "probes_norm.txt")
     X = np.load(OUT / "beta_raw.npy", mmap_mode="r")
     probes = (OUT / "probes.txt").read_text().split()
     s5.to_pickle(OUT / "samples.pkl")
 
-    sd = np.std(np.log2(np.clip(np.asarray(X, np.float32), 1e-4, 1 - 1e-4) /
-                        (1 - np.clip(np.asarray(X, np.float32), 1e-4, 1 - 1e-4))), axis=0, ddof=1)
+    def msd(A):
+        b = np.clip(np.asarray(A, np.float32), 1e-4, 1 - 1e-4)
+        return np.log2(b / (1 - b)).std(0, ddof=1)
+
+    sd = msd(X)
+    norm = {}
+    if (OUT / "beta_norm.npy").exists():
+        N = np.load(OUT / "beta_norm.npy", mmap_mode="r")
+        pn = (OUT / "probes_norm.txt").read_text().split()
+        sdn = msd(N)
+        norm = dict(norm_shape=[int(v) for v in N.shape],
+                    norm_probes_same_as_raw=bool(pn == probes),
+                    norm_n_probes_mvalue_sd_gt_0p4=int((sdn > 0.4).sum()))
     rep = dict(n_samples=int(X.shape[0]), n_probes=int(X.shape[1]),
                probes_reported_by_paper=731635,
                hypertension_type=s5.Hypertension_type.value_counts().to_dict(),
@@ -48,7 +66,7 @@ def main():
                beta_min=float(np.asarray(X).min()), beta_max=float(np.asarray(X).max()),
                n_probes_mvalue_sd_gt_0p4_all_samples=int((sd > 0.4).sum()),
                probes_reported_after_sd_filter=48452,
-               slide_batch_available=False)
+               slide_batch_available=False, **norm)
     for k, v in rep.items():
         print(f"{k}: {v}")
     (OUT / "prepare_report.json").write_text(json.dumps(rep, indent=1))

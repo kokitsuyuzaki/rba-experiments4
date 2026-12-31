@@ -73,8 +73,9 @@ def one_fold(X, genes, y, groups, string_by_gene, tr, te, leaky, seed, fold):
     Xtr, ytr, Xte, fitted = transform_fold(p, X, y, tr, te, frozenset(leaky), seed)
     keep = surviving(fitted, X.shape[1])
     gsel = genes[keep]
-    pairs = [(a, b, c) for a, b, c in string_by_gene if a in set(gsel) and b in set(gsel)]
-    ei, ew = build_graph(Xtr, gsel, pairs)
+    ea, eb, ec = string_by_gene
+    m = np.isin(ea, gsel) & np.isin(eb, gsel)
+    ei, ew = build_graph(Xtr, gsel, list(zip(ea[m], eb[m], ec[m])))
     # inner validation partition for the honest epoch choice: one group-stratified fifth of the training rows
     inner = next(iter(StratifiedGroupKFold(5, shuffle=True, random_state=seed * 97 + fold)
                       .split(tr, y[tr], groups[tr])))
@@ -97,7 +98,7 @@ def _safe_auc(y, s):
 
 def main():
     X, genes, y, groups, ids, edf = load()
-    string_by_gene = list(zip(edf["a"], edf["b"], edf["confidence"]))
+    string_by_gene = (edf["a"].to_numpy(), edf["b"].to_numpy(), edf["confidence"].to_numpy(float))
     print("participants", X.shape, "ADHD", int(y.sum()), "twin groups",
           int(sum(g.startswith("pair_") for g in np.unique(groups))), flush=True)
 

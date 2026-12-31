@@ -29,6 +29,12 @@ def text_of(path: Path) -> str:
 
 def main() -> int:
     values = json.loads((M / "numbers.json").read_text())
+    # a stale build is the failure this check exists to catch, so the timestamps are compared first
+    stale = [f.name for f in sorted((R / "results/tables").glob("*.tsv")) + [R / "results/tables/summary.json"]
+             if f.exists() and f.stat().st_mtime > (M / "numbers.json").stat().st_mtime]
+    if stale:
+        print(f"numbers.json is older than {len(stale)} table(s): {', '.join(stale[:6])}")
+        return 1
     targets = {p.name: text_of(p) for p in [M / "manuscript.md", M / "manuscript_jp.md",
                                             M / "manuscript.docx", M / "manuscript_jp.docx",
                                             M / "manuscript.pdf", M / "manuscript_jp.pdf"] if p.exists()}

@@ -16,7 +16,7 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 ## 3. リーケージの明確な根拠があった論文数
 
 精読した 280 報のうち、適格 42 報、除外 226 報、判定不能
-12 報。研究台帳には根拠を記録した 58 報が登録されている（種候補と特殊事例を含む）。
+12 報。研究台帳には根拠を記録した 59 報が登録されている（種候補と特殊事例を含む）。
 根拠の水準（E1–E6）と該当文の逐語引用は補足表 S2 にある。
 
 ## 4. データを実際に取得できた論文数
@@ -30,12 +30,12 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 
 組み直して評価まで到達した 19 報の忠実度は、著者コードから再現できたもの（F1）が
 4 報、本文のみから再現したもの（F2）が 5 報、部分的再現（F3）が
-7 報。公表値と再現値の対照は補足表 S5。
+8 報。公表値と再現値の対照は補足表 S5。
 
 ## 6. リーケージ除去後まで実験できた論文数
 
 19 報。うち代表比較を定義できたのは 17 報で、分野は 10 に
-わたる。単一工程条件は 936 件（21 工程名、
+わたる。単一工程条件は 940 件（42 工程名、
 10 族）。
 
 ## 7. 前処理ごとの性能低下量
@@ -45,23 +45,24 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 
 | 工程 | 指標の族 | 論文数 | 中央値 | 最小 | 最大 |
 |---|---|---|---|---|---|
-| batch correction | accuracy | 3 | -0.58 | -10.62 | +5.69 |
+| batch correction | accuracy | 3 | -0.57 | -10.62 | +5.69 |
 | batch correction | auroc | 3 | -0.21 | -2.85 | +0.21 |
 | decomposition | accuracy | 2 | +0.00 | -4.76 | +0.00 |
 | decomposition | auroc | 2 | -0.17 | -0.34 | +0.00 |
-| discretisation | accuracy | 1 | +0.20 | -0.57 | +1.00 |
+| discretisation | accuracy | 1 | +0.20 | -0.54 | +0.65 |
 | discretisation | auroc | 1 | +0.36 | +0.32 | +0.79 |
-| imputation | accuracy | 1 | -0.01 | -0.25 | +0.00 |
+| imputation | accuracy | 1 | -0.01 | -0.19 | +0.00 |
 | imputation | auroc | 1 | -0.06 | -0.13 | +0.00 |
-| model selection | accuracy | 1 | +4.16 | +0.00 | +8.33 |
+| model selection | accuracy | 1 | +4.15 | +0.00 | +8.33 |
 | model selection | auroc | 1 | +0.52 | +0.50 | +0.53 |
-| resampling | accuracy | 4 | +1.41 | -0.60 | +19.59 |
+| resampling | accuracy | 4 | +1.17 | -0.60 | +19.50 |
 | resampling | auroc | 4 | +1.43 | +0.10 | +6.75 |
-| scaling | accuracy | 4 | +0.00 | -13.10 | +2.92 |
+| scaling | accuracy | 4 | +0.00 | -12.50 | +1.53 |
 | scaling | auroc | 4 | +0.00 | -2.08 | +1.04 |
-| supervised selection | accuracy | 4 | +2.06 | +0.00 | +33.20 |
+| scaling | cindex | 1 | +0.03 | +0.03 | +0.03 |
+| supervised selection | accuracy | 4 | +2.04 | +0.00 | +23.92 |
 | supervised selection | auroc | 5 | +1.17 | -1.06 | +20.13 |
-| supervised selection | cindex | 1 | +0.08 | -0.87 | +1.04 |
+| supervised selection | cindex | 2 | +1.04 | -0.87 | +11.18 |
 | unsupervised filter | accuracy | 1 | +0.00 | +0.00 | +0.00 |
 | unsupervised filter | auroc | 1 | +0.00 | +0.00 | +0.00 |
 | unsupervised modules | auroc | 1 | +0.55 | +0.10 | +1.13 |
@@ -71,8 +72,9 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 
 | 下流モデル | 指標の族 | 論文数 | 中央値 |
 |---|---|---|---|
-| ElasticNet | accuracy | 1 | -2.35 |
+| ElasticNet | accuracy | 1 | -2.24 |
 | ElasticNet | auroc | 1 | -2.54 |
+| ElasticNet-Cox (6% FDR screen) | cindex | 1 | +5.61 |
 | Gradient Boosting + SMOTE-ENN (secondary | accuracy | 1 | +0.00 |
 | Gradient Boosting + SMOTE-ENN (secondary | auroc | 1 | +0.65 |
 | Gradient Boosting + SMOTE-ENN | accuracy | 1 | -0.04 |
@@ -83,28 +85,28 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | KNN k=5 on the P<0.01 / 1.5-fold set | auroc | 1 | +0.00 |
 | LDA on PC2 loading | accuracy | 1 | +0.00 |
 | LDA on PC2 loading | auroc | 1 | +0.00 |
-| LDA on the first L PC loadings | accuracy | 1 | +1.02 |
+| LDA on the first L PC loadings | accuracy | 1 | +0.00 |
 | LDA on the first L PC loadings | auroc | 1 | +0.18 |
-| LinearSVC | accuracy | 1 | +0.06 |
+| LinearSVC | accuracy | 1 | +0.05 |
 | LinearSVC | auroc | 1 | +0.01 |
 | RandomForest on the 33 non-GSE156063 des | accuracy | 1 | -0.14 |
 | RandomForest on the 33 non-GSE156063 des | auroc | 1 | +1.44 |
-| RandomForest on the 52 fingerprint genes | accuracy | 1 | +0.70 |
+| RandomForest on the 52 fingerprint genes | accuracy | 1 | +0.62 |
 | RandomForest on the 52 fingerprint genes | auroc | 1 | +1.04 |
-| SVM (radial) on the LASSO-selected HRGs | accuracy | 1 | +0.15 |
+| SVM (radial) on the LASSO-selected HRGs | accuracy | 1 | +0.24 |
 | SVM (radial) on the LASSO-selected HRGs | auroc | 1 | +0.20 |
 | causal-guided ensemble voting classifier | accuracy | 1 | +0.24 |
 | causal-guided ensemble voting classifier | auroc | 1 | +0.21 |
 | five-PR-lncRNA Cox risk score | auroc | 1 | +0.55 |
 | five-PR-lncRNA Cox risk score | cindex | 1 | +0.18 |
-| radial-kernel SVM on IFN + TNF induced g | accuracy | 1 | -0.46 |
+| radial-kernel SVM on IFN + TNF induced g | accuracy | 1 | -0.35 |
 | radial-kernel SVM on IFN + TNF induced g | auroc | 1 | -0.21 |
 | stacking (LR, CB, XGB, RF, ET) | accuracy | 1 | +0.00 |
 | stacking (LR, CB, XGB, RF, ET) | auroc | 1 | +0.25 |
 
 ## 9. 性能がほとんど変化しなかった事例
 
-あらかじめ定めた不変帯は 2 ポイント。該当は 11 報。
+あらかじめ定めた不変帯は 2 ポイント。該当は 10 報。
 
 | 論文 | 分野 | 指標 | A | B | 差（ポイント） |
 |---|---|---|---|---|---|
@@ -113,8 +115,7 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | N0034 | transcriptomics | accuracy | 0.9286 | 0.9286 | +0.00 |
 | N0051 | transcriptomics | auroc_1y | 0.6774 | 0.6834 | -0.60 |
 | N0068 | clinical | accuracy | 0.8549 | 0.8524 | +0.24 |
-| N0209 | transcriptomics | accuracy | 0.9329 | 0.9364 | -0.35 |
-| P0417 | multi-omics / survival prediction | mean_cindex_across_datasets | 0.6425 | 0.6376 | +0.49 |
+| N0209 | transcriptomics | auroc | 0.9714 | 0.9747 | -0.33 |
 | P0503 | environmental epidemiology | rmse | 0.7885 | 0.7938 | +0.53 |
 | P0783 | sports medicine / injury prognosis (multidisciplinary tabular data) | auroc | 0.7603 | 0.7545 | +0.58 |
 | P0849 | clinical tabular data (diabetes classification) | f1 | 0.6921 | 0.6771 | +1.50 |
@@ -122,18 +123,19 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 
 ## 10. 性能が大幅に低下した事例
 
-5 ポイントを超える変化を示したのは 2 報。
+5 ポイントを超える変化を示したのは 3 報。
 
 | 論文 | 分野 | 指標 | A | B | 差（ポイント） |
 |---|---|---|---|---|---|
 | N0028 | transcriptomics | auroc | 0.8626 | 0.667 | +19.56 |
 | P0798 | cheminformatics / QSAR | mcc | 0.8957 | 0.706 | +18.97 |
+| P0040 | transcriptomics / survival prediction | cindex | 0.7346 | 0.6238 | +11.09 |
 
 ## 11. 提案手法と比較手法の順位が逆転した事例
 
-同一データ・同一指標で複数手法を比較している 4 報、42 件の比較について、
-手法ペア 474 組のうち 147 組（31%）で
-順序が入れ替わり、最良手法は 12 件（29%）で変わった。
+同一データ・同一指標で複数手法を比較している 3 報、28 件の比較について、
+手法ペア 162 組のうち 89 組（55%）で
+順序が入れ替わり、最良手法は 0 件（0%）で変わった。
 詳細は補足表 S8。
 
 ## 12. 行列分解とテンソル分解に関する結果

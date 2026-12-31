@@ -16,16 +16,16 @@ open full text of 18,509 papers, read 17,329 of them by machine, triaged 280 by 
 rebuilt 19 benchmarks from their own deposited data, comparing the authors' order of operations with
 an otherwise identical analysis in which every fitted step is confined to the training part of each outer fold.
 The two runs share samples, folds, seeds, algorithms, hyperparameter grids, search budgets and metrics, so the
-only thing that differs between them is where each fitted step was fitted — with one documented exception, that a
-paper which chose a quantity on its reported folds has that choice made by an inner cross-validation in the
-corrected run. Single-step conditions separate the contribution of each step. Across the papers rebuilt so far the correction moves the headline accuracy-type result by a median
+only thing that differs between them is which samples each fitted step saw, and — for a paper that chose a
+feature count, a rank or a model on the folds it reported — where that choice was made. A paper whose two runs
+cannot be scored on the same samples is reported on its own and kept out of every pooled statistic. Single-step conditions separate the contribution of each step. Across the papers rebuilt so far the correction moves the headline accuracy-type result by a median
 of 0.0 points (interquartile range 0.0 to 0.9) and the area under the ROC
-curve by a median of 0.2 points (-0.5 to 1.5), with the largest single change
-2.0 points. Of the 17 papers with a representative comparison,
+curve by a median of 0.2 points (-0.5 to 1.5), with the largest change in either family 19.6 points. Of the 17 papers whose two
+runs are scored on the same samples,
 59% move by less than two points, 29% fall by more and
 12% improve by more. Among the 3 papers that put several methods on one
 dataset and metric, 55% of method pairs (89 of 162) change
-order and the best method changes in 1 of 28 comparisons. The effect is therefore neither universal nor negligible, and its size is a
+order and the best method changes for 1 of those papers. The effect is therefore neither universal nor negligible, and its size is a
 property of the individual analysis rather than of the leakage path alone. This is an interim report: the audit
 continues, and every number here is regenerated from the deposited tables.
 
@@ -46,8 +46,8 @@ wrapped around the modelling step alone, every held-out sample has already contr
 and the coordinate system in which it is later predicted.
 
 That this inflates the estimate has been known in genomics for more than twenty years, since Ambroise and
-McLachlan showed that selecting genes on all samples before cross-validation made a classifier of noise look
-almost perfect [@ambroise2002], and it has been rediscovered in neuroimaging as circular analysis
+McLachlan showed that selecting genes on all samples before cross-validation drives the cross-validated error
+estimate far below the true one, towards zero even where the classes carry no signal [@ambroise2002], and it has been rediscovered in neuroimaging as circular analysis
 [@kriegeskorte2009], in model selection as the bias of choosing hyperparameters on the same folds that report the
 result [@varma2006], in unsupervised preprocessing [@moscovich2022], and in a survey of leakage across many fields
 of applied machine learning [@kapoor2023]. What is not known is how much it matters for the literature as it
@@ -87,8 +87,12 @@ all. The full breakdown is in Supplementary Table S9.
 The study ledger holds 59 papers with their evidence recorded — the eligible papers from the triage
 together with the seed candidates and the special cases carried from the start of the project — and
 19 of them have been rebuilt and evaluated end to end, across 10 fields. Of
-those, 4 reproduce the published analysis from the authors' own code, 5 from the
-text alone and 8 only in part, which is recorded per paper in Supplementary Table S5. Availability decided which papers reached this stage, and the
+those, 4 were rebuilt from the authors' own code and data, 5 reimplemented from the
+text on the authors' data, and 8 reimplemented with an assumption about a setting the paper does
+not state. The fidelity code records how a paper was rebuilt, not how closely its number was matched; the
+published value beside the reproduced one is in Supplementary Table S5. 2 rebuilt papers are kept
+out of every pooled statistic because their two runs cannot be scored on the same samples, and the reason is
+recorded for each in Supplementary Table S4. Availability decided which papers reached this stage, and the
 set is therefore purposive: it supports statements about how much the numbers move in the analyses we could
 rebuild, and not an estimate of how common leakage is in the literature.
 
@@ -114,7 +118,7 @@ distribution is strongly right-skewed: most corrections change little, and a min
 
 <!-- FIGURE 3 -->
 
-940 single-step conditions, covering 42 named steps that fall into
+60 single-step conditions, covering 42 named steps that fall into
 10 families, separate the contribution of each fitted step from their joint effect
 (Figure 3). Steps are grouped by what they are allowed to see. The largest single-step effects we have measured
 come from batch correction and from scaling or normalisation fitted across the whole cohort, rather than from
@@ -188,9 +192,10 @@ misrepresent the distribution, and we report all three directions by the same st
 
 Three consequences follow for practice. First, the order of operations belongs in the Methods section as
 explicitly as the model and the metric: a large part of the ambiguity we met was not disagreement about what is
-correct but silence about what was done. Second, the steps most often treated as harmless housekeeping —
-normalisation, harmonisation, filtering — carry effects comparable with or larger than supervised selection, so
-confining only the selection step is not enough. Third, a performance drop is a statement about an estimate, not
+correct but silence about what was done. Second, the largest single-step effects we have measured come from steps usually treated as harmless
+housekeeping — normalisation, harmonisation, filtering — rather than from supervised selection; the comparison
+between step families rests on one or two papers each and is not yet established, but it is already enough to
+say that confining only the selection step cannot be assumed sufficient. Third, a performance drop is a statement about an estimate, not
 a verdict on a paper's biology: a signature whose cross-validated accuracy falls may still be a real signature,
 and we classify each paper's conclusion separately from its number.
 
