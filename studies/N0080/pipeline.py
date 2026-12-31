@@ -159,7 +159,7 @@ class LassoCox(BaseEstimator):
     """
     def __init__(self, penalizer=LAM_PUBLISHED, lam_mode="fixed", lams=LAMS, inner_k=10, random_state=0):
         self.penalizer, self.lam_mode, self.lams, self.inner_k, self.random_state = \
-            penalizer, lam_mode, list(lams), inner_k, random_state
+            penalizer, lam_mode, lams, inner_k, random_state
 
     def _select_lambda(self, X, t, e):
         kf = KFold(self.inner_k, shuffle=True, random_state=self.random_state)

@@ -1,0 +1,52 @@
+study_id: N0266
+doi: 10.1155/2022/5878460
+pmid: 36160033
+pmcid: PMC9484959
+title: "Identification of Important Genes of Keratoconus and Construction of the Diagnostic Model."
+year: 2022
+journal: "Genetics research"
+field: transcriptomics
+data:
+  accession: "GSE151631;GSE77938;GSE112155"
+  source: "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE151nnn/GSE151631/matrix/GSE151631_series_matrix.txt.gz"
+  files: "three GEO series matrices (GSE151631, GSE77938, GSE112155); count matrices must be taken from the series supplementary files"
+  n_samples: ""
+  n_features: ""
+  target: "keratoconus versus control cornea"
+  download_ok: "partial"
+  download_bytes: 13044
+code:
+  url: ""
+  note: "no code or repository is given"
+leakage:
+  classes: [L1, L2, L6]
+  evidence_level: E1
+  quotes:
+    - section: "2. Methods > 2.2. Screening of Significantly Differentially Expressed Genes"
+      text: "Version 3.38.0 removed the batch effect of GSE151631 and GSE77938 datasets and then obtained the combined expression level data."
+    - section: "2. Methods > 2.6. Construction of the Diagnostic Model"
+      text: "Taking the combined dataset samples as the training set, three different optimization algorithms are used for gene feature screening"
+    - section: "3. Results > 3.5. Screening of Characteristic Genes"
+      text: "We select the result with the highest accuracy in cross-validation as the optimal feature diagnosis gene combination under this algorithm"
+  paths:
+    L1: "the differential expression and the three feature-screening algorithms all run on the merged set that is also the evaluation set"
+    L2: "sva batch-effect removal is fitted over the two merged series together"
+    L6: "the number of characteristic genes is chosen as the one with the highest cross-validation accuracy, and that same accuracy (0.9339) is reported"
+  not_leakage:
+    - "GSE112155 is used as an external validation series"
+pipeline:
+  preprocessing: "sva batch-effect removal over the two merged series, differential expression on the merged set, then three feature-selection algorithms run on the whole merged set as the training set, with the feature count chosen by the highest cross-validation accuracy"
+  feature_selection: "three optimisation algorithms run on the merged set; gene count chosen by the highest cross-validation accuracy"
+  dimension_reduction: "none"
+  model: "Random Forest, SVM, GLM"
+  cv: "cross-validation on the merged set"
+primary:
+  task: "keratoconus vs control cornea"
+  model: "Random Forest, SVM, GLM"
+  metric: "accuracy"
+  published_value: 0.9339
+  published_claim: "the accuracy is 0.9339 at 19 characteristic genes"
+  claim_type: metric_value
+reproduction:
+  fidelity: ""
+  note: "not yet reproduced; triage only"

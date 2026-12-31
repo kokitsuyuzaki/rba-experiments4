@@ -1,0 +1,49 @@
+study_id: N0239
+doi: 10.1038/s41598-020-73942-z
+pmid: 33037303
+pmcid: PMC7547102
+title: "Blood RNA signatures predict recent tuberculosis exposure in mice, macaques and humans."
+year: 2020
+journal: "Scientific reports"
+field: transcriptomics
+data:
+  accession: "GSE124688;GSE79362;GSE84152;GSE94438;GSE116014"
+  source: "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE124nnn/GSE124688/matrix/GSE124688_series_matrix.txt.gz"
+  files: "five GEO series matrices (GSE124688 mouse, GSE84152 and GSE94438 macaque, GSE79362 and GSE116014 human)"
+  n_samples: 26
+  n_features: 45281
+  target: "early versus late stage of Mycobacterium tuberculosis infection in mouse blood"
+  download_ok: "partial"
+  download_bytes: 117060523
+code:
+  url: "https://github.com/remi10001/TB"
+  note: "published analysis scripts"
+leakage:
+  classes: [L2]
+  evidence_level: E1
+  quotes:
+    - section: "Methods > Microarray data pre-processing"
+      text: "Illumina BeadStudio/GenomeStudio software was used to subtract background and scale average signal intensity for each sample to the global median average intensity across all samples."
+    - section: "Methods > Microarray data pre-processing"
+      text: "Thereafter R scripts were used to quantile normalize the data"
+  paths:
+    L2: "the global median used for scaling and the quantile reference distribution are both computed across all samples, so held-out animals contribute to the normalisation of the training samples"
+  not_leakage:
+    - "background subtraction is per-array"
+    - "probe selection is restricted to the training set"
+pipeline:
+  preprocessing: "global-median scaling and then quantile normalisation computed across all samples before the split (probe selection, by contrast, is train-only)"
+  feature_selection: "probe selection restricted to the training set"
+  dimension_reduction: "none"
+  model: "Random Forest (out-of-bag)"
+  cv: "out-of-bag, approximately 3-fold"
+primary:
+  task: "early versus late stage of M. tuberculosis infection in mouse blood"
+  model: "Random Forest (out-of-bag)"
+  metric: "AUC"
+  published_value: 0.99
+  published_claim: "AUC of 0.99"
+  claim_type: metric_value
+reproduction:
+  fidelity: ""
+  note: "not yet reproduced; triage only"

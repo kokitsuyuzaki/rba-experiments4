@@ -56,7 +56,7 @@ def published_mask_after(stages_mask):
 
 results, summary = {}, {}
 for label, k in [("KNN k=5 on the P<0.01 / 1.5-fold set", None), ("KNN k=5 on the 40 most significant probes", 40)]:
-    runs = run_conditions(pipe(k), X, y, "loo", seeds=[0], n_jobs=8)
+    runs = run_conditions(pipe(k), X, y, "loo", seeds=[0], n_jobs=1)
     # A0: the published analysis - the per-gene medians and detection calls come from all 67 arrays of the
     # platform ("the median intensity value for all samples"), the selection from all 14 R5 samples
     r = oof(pipe(k, reference=True), X, y, folds, ("pergene", "detect", "select"), 0, nested=False)

@@ -169,7 +169,9 @@ def summarise_mode(mode):
         fold_mean_f1_macro_per_seed={f"{r['condition']}|{r['seed']}": round(fold_mean(r), 4) for r in runs},
         n_seeds_per_condition={c: len([r for r in runs if r["condition"] == c]) for c in sorted(have)},
     )
-    if {"A", "B"} <= have:
+    sa = {r["seed"] for r in runs if r["condition"] == "A"}
+    sb = {r["seed"] for r in runs if r["condition"] == "B"}
+    if {"A", "B"} <= have and sa == sb:
         out["ci_A_vs_B"] = {m: [round(v, 5) for v in paired_ci(runs, m, "multiclass")]
                             for m in ("f1_macro", "accuracy", "mcc", "auroc")}
         out["delta_A_minus_B_pp"] = {m: round(100 * (out["pooled"]["A"][m] - out["pooled"]["B"][m]), 2)

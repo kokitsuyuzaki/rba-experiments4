@@ -21,7 +21,9 @@ from pipeline import ReliefRank
 D = Path("/data/rba4/processed/P0783")
 RUNS = Path(os.environ.get("RBA4_P0783_RUNS", "/data/rba4/tmp/P0783_runs"))
 JOBS = int(os.environ.get("RBA4_JOBS", 6))
-MODEL = "random forest (scikit-learn defaults)"
+# the primary row of the aggregate tables is matched on this exact string (see scripts/statistics/aggregate.py)
+MODEL = {"class123": "random forest (scikit-learn defaults)",
+         "class1": "random forest (class 1 features)"}
 # Abstract: "Model performance (AUC = 0.784 +/- 0.014)"; "Random forest achieved the best performance
 # (AUC = 0.781 +/- 0.016, 0.784 +/- 0.014)" -- class 1 first, all features second, both after the grid search
 # over hyperparameters. Supplementary Tables 15/16, column Relief-AUC, are the same pipeline with default
@@ -125,7 +127,7 @@ def main(name, do_curve):
     runs = [{**r, "condition": c, "seed": s} for (c, s), r in zip(jobs, out)]
     secs = time.time() - t0
 
-    tab = record("P0783", runs, "binary", dataset=name, model=MODEL, suffix="" if name == "class123" else f"_{name}", append=True)
+    tab = record("P0783", runs, "binary", dataset=name, model=MODEL[name], suffix="" if name == "class123" else f"_{name}", append=True)
     piv = tab.pivot_table(index="metric", columns="condition", values="value")
     res = dict(dataset=name, n=int(len(y)), n_pos=int(y.sum()), n_features=int(X.shape[1]),
                n_seeds=len(done), seeds=done, inner_folds=3, k_grid=GRID[name], seconds=round(secs, 1),

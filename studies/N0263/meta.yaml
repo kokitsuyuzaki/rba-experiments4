@@ -1,0 +1,48 @@
+study_id: N0263
+doi: 10.1186/s12575-025-00308-y
+pmid: 41327028
+pmcid: PMC12667129
+title: "Integrating of Machine Learning to Characterize Tumor-Infiltrating Immune Cell-Related Signature for Enhancing Prognosis for Glioma Patients."
+year: 2025
+journal: "Biological procedures online"
+field: transcriptomics
+data:
+  accession: "TCGA-GBM;TCGA-LGG;GSE16011;GSE43378;CGGA_693;CGGA_325"
+  source: "https://gdc.xenahubs.net/download/TCGA-LGG.star_counts.tsv.gz"
+  files: "TCGA-GBM and TCGA-LGG STAR counts and survival from the UCSC Xena GDC hub, plus GSE16011 and GSE43378 series matrices; the two CGGA cohorts could not be retrieved"
+  n_samples: ""
+  n_features: 60660
+  target: "overall survival of glioma patients"
+  download_ok: "partial"
+  download_bytes: 124001303
+code:
+  url: ""
+  note: "no code or repository is given"
+leakage:
+  classes: [L6]
+  evidence_level: E1
+  quotes:
+    - section: "Results > Construction and Validation of IRS"
+      text: "a final IRS with highest C-index value was constructed across the training and independent external validation cohort based on the StepCox[both] + SuperPC combination algorithm"
+    - section: "Immune Infiltration Analysis > Machine Learning Analysis"
+      text: "The Harrell's concordance index (C-index) value for each cohort in per machine learning combination algorithm was subsequently calculated to determine an optimal IRS with highest C-index value."
+  paths:
+    L6: "the model is chosen from 101 machine-learning combinations by the C-index measured in the external validation cohorts themselves, so the reported external performance is the maximum over the selection"
+  not_leakage:
+    - "the Cox coefficients of each candidate combination are fitted on the training cohort"
+pipeline:
+  preprocessing: "101 machine-learning combinations evaluated by C-index in every cohort, and the combination with the highest mean C-index across the training and the external validation cohorts selected as the final model"
+  feature_selection: "StepCox[both] variable selection, with the combination chosen by C-index across all cohorts"
+  dimension_reduction: "SuperPC"
+  model: "StepCox[both] + SuperPC immune-related signature (IRS)"
+  cv: "training cohort plus external validation cohorts"
+primary:
+  task: "overall survival of glioma patients"
+  model: "StepCox[both] + SuperPC immune-related signature (IRS)"
+  metric: "C-index"
+  published_value: ""
+  published_claim: "the immune-related signature with the highest C-index across cohorts"
+  claim_type: selection_claim
+reproduction:
+  fidelity: ""
+  note: "not yet reproduced; triage only"

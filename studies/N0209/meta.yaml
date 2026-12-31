@@ -1,0 +1,46 @@
+study_id: N0209
+doi: 10.1016/j.isci.2023.108042
+pmid: 37860757
+pmcid: PMC10582499
+title: "An interpretable machine learning pipeline based on transcriptomics predicts phenotypes of lupus patients."
+year: 2023
+journal: "iScience"
+field: transcriptomics
+data:
+  accession: "GSE110169;GSE110174;GSE185047;GSE22098;GSE29536;GSE39088;GSE45291;GSE61635;GSE69683;GSE72326;GSE72747;GSE93272;GSE99967"
+  source: "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE45nnn/GSE45291/matrix/GSE45291_series_matrix.txt.gz"
+  files: "thirteen GEO series matrices spanning the SLE and control cohorts"
+  n_samples: 943
+  n_features: ""
+  target: "systemic lupus erythematosus vs healthy control whole blood"
+  download_ok: "partial"
+  download_bytes: 775239788
+code:
+  url: ""
+  note: "code and a Zenodo archive are cited in the paper; the exact URL was not recorded during triage"
+leakage:
+  classes: [L2]
+  evidence_level: E1
+  quotes:
+    - section: "Results > Predicting systemic lupus erythematosus from healthy control blood from gene expression profiles > Data preparation"
+      text: "We split the merged, batch-corrected dataset into train (70%) and test (30%) sets and standardized the train and test sets."
+  paths:
+    L2: "ComBat is fitted on the merged 943-sample dataset before the 70/30 split, so the held-out 30 percent contributes to the batch correction"
+  not_leakage:
+    - "standardisation is applied to train and test separately, per the same sentence"
+pipeline:
+  preprocessing: "ComBat batch correction of the merged 943-sample dataset before the 70/30 split; standardisation then applied to train and test sets"
+  feature_selection: "none beyond the batch-corrected merged matrix"
+  dimension_reduction: "none"
+  model: "radial-kernel SVM"
+  cv: "holdout 70/30"
+primary:
+  task: "SLE vs healthy control whole blood"
+  model: "radial-kernel SVM"
+  metric: "AUC"
+  published_value: 0.979
+  published_claim: "AUC of 0.979 on the test set"
+  claim_type: metric_value
+reproduction:
+  fidelity: ""
+  note: "not yet reproduced; triage only"

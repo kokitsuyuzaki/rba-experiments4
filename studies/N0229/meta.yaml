@@ -1,0 +1,49 @@
+study_id: N0229
+doi: 10.1016/j.celrep.2018.03.046
+pmid: 29617658
+pmcid: PMC5918694
+title: "Machine Learning Detects Pan-cancer Ras Pathway Activation in The Cancer Genome Atlas."
+year: 2018
+journal: "Cell reports"
+field: transcriptomics
+data:
+  accession: "TCGA PanCanAtlas (EBPlusPlusAdjustPANCAN_IlluminaHiSeq_RNASeqV2.geneExp.tsv; mc3.v0.2.8.PUBLIC.maf.gz)"
+  source: "https://api.gdc.cancer.gov/data/3586c0da-64d0-4b74-a449-5ff4d9136611"
+  files: "EBPlusPlusAdjustPANCAN_IlluminaHiSeq_RNASeqV2.geneExp.tsv, mc3.v0.2.8.PUBLIC.maf.gz, clinical_PANCAN_patient_with_followup.tsv and merged_sample_quality_annotations.tsv from the GDC PanCanAtlas publication page"
+  n_samples: 9075
+  n_features: 8000
+  target: "Ras pathway activation (gain-of-function mutation or copy gain in KRAS, NRAS or HRAS; loss in NF1)"
+  download_ok: ""
+  download_bytes: ""
+code:
+  url: "https://github.com/greenelab/pancancer"
+  note: "the published analysis pipeline, including the MAD filter"
+leakage:
+  classes: [L2]
+  evidence_level: E1
+  quotes:
+    - section: "STAR Methods > Method details > Training machine learning classifiers to detect aberrant gene events"
+      text: "We subset the gene expression matrix to the 8,000 most variably expressed genes by median absolute deviation (MAD), as genes that do not vary are unlikely to be useful for classification and to reduce training time."
+    - section: "STAR Methods > Method details > Training machine learning classifiers to detect aberrant gene events"
+      text: "Using a training set consisting of 90% of the full dataset, equally balanced for different proportions of included cancer-types and Ras status, we performed cross validation over the hyperparameter grid"
+  paths:
+    L2: "the median absolute deviation that selects the 8,000 genes is computed over all 9,075 tumours, so the held-out 10 percent and every cross-validation evaluation fold contribute to the feature set"
+  not_leakage:
+    - "cancer-type dummy variables and the per-sample log10 mutation count are per-sample covariates"
+    - "hyperparameter selection is confined to the training 90 percent"
+pipeline:
+  preprocessing: "the 8,000-gene MAD filter is applied to the full 9,075-sample expression matrix before the 90/10 split and the balanced 5-fold cross-validation"
+  feature_selection: "8,000-gene MAD filter over all 9,075 tumours; elastic-net sparsity thereafter"
+  dimension_reduction: "MAD top-8,000 gene filter on all samples"
+  model: "elastic-net penalised logistic regression (SGD)"
+  cv: "balanced 5-fold inside a 90/10 split"
+primary:
+  task: "Ras pathway activation across 33 TCGA cancer types"
+  model: "elastic-net penalised logistic regression (SGD)"
+  metric: "AUROC"
+  published_value: ">0.84"
+  published_claim: "an area under the receiver operating characteristic (AUROC) curve above 84%"
+  claim_type: accuracy_level
+reproduction:
+  fidelity: ""
+  note: "not yet reproduced; triage only"

@@ -101,7 +101,8 @@ pipeline:
     cross-validation of the balanced table for the proposed framework only (Table 22)
 primary:
   task: diabetes versus non-diabetes in the PIMA Indians Diabetes Database
-  model: Gradient Boosting with SMOTE-ENN ("SMENN-Hybrid")
+  dataset: pima
+  model: Gradient Boosting + SMOTE-ENN        # "SMENN-Hybrid"; matches results/reproduction/P0849_metrics.tsv
   metric: f1
   published_value: 0.9744
   published_claim: "A comprehensive multi-metric assessment considering F1-Score, ROC-AUC, and Accuracy

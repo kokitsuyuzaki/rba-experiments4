@@ -81,7 +81,13 @@ def summarise(name, t, caption_error):
     tissue_wrong = int(sum(M[i, j] for i in range(16) for j in range(16) if tissue[i] != tissue[j]))
     omics_wrong = int(sum(M[i, j] for i in range(16) for j in range(16) if omics[i] != omics[j]))
     expected_rows = {c: 3 * GROUPS[c.rsplit("_", 1)[0]] for c in CLASSES}
+    # swapping N for T in both the row and the column index: a matrix that is invariant under this has made the
+    # same measurement-group mistakes in the two tissues and no tissue mistake at all
+    swap = np.array([CLASSES.index(c[:-1] + ("T" if c.endswith("N") else "N")) for c in CLASSES])
+    mirrored = M[np.ix_(swap, swap)]
     return dict(table=name, n_samples=n, correct=correct, error_rate=round(1 - correct / n, 4),
+                invariant_under_swapping_the_two_tissues=bool(np.array_equal(M, mirrored)),
+                cells_differing_under_that_swap=int((M != mirrored).sum()),
                 caption_error_rate=caption_error, error_rate_matches_caption=abs((1 - correct / n) - caption_error) < 0.005,
                 tissue_errors=tissue_wrong, tissue_error_rate=round(tissue_wrong / n, 4),
                 measurement_group_errors=omics_wrong,

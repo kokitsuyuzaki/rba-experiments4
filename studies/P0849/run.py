@@ -16,7 +16,11 @@ from rba4.metrics import delta
 from pipeline import ColMean, EnnFit, Smote, dyn_k, paper_split
 
 D = Path("/data/rba4/processed/P0849")
-MODEL = "Gradient Boosting + SMOTE-ENN"
+# the primary row of the aggregate tables is matched on this exact string (see scripts/statistics/aggregate.py),
+# so only the primary dataset of the paper carries the bare name
+MODEL = {"pima": "Gradient Boosting + SMOTE-ENN",
+         "diab2019": "Gradient Boosting + SMOTE-ENN (secondary dataset)",
+         "dpd": "Gradient Boosting + SMOTE-ENN (secondary dataset)"}
 # Published values, Table 18/21/23 (identical in all three), 80/20 split of the SMOTE-ENN balanced table.
 PUB = {"pima": dict(accuracy=0.9725, precision=0.9661, sensitivity=0.9828, f1=0.9744, auroc=0.9986),
        "diab2019": dict(accuracy=0.9881, precision=0.9909, sensitivity=0.9820, f1=0.9864, auroc=0.9998),
@@ -70,7 +74,7 @@ def one(name, append):
                            for a, b in r.items()}, "condition": "A0_real_only", "seed": s})
     runs += a0 + a0_real
 
-    tab = record("P0849", runs, "binary", dataset=name, model=MODEL, suffix="" if name == "pima" else f"_{name}", append=append)
+    tab = record("P0849", runs, "binary", dataset=name, model=MODEL[name], suffix="" if name == "pima" else f"_{name}", append=append)
     piv = tab.pivot_table(index="metric", columns="condition", values="value")
     out = dict(dataset=name, n=int(len(y)), n_pos=int(y.sum()), n_features=int(X.shape[1]),
                smote_k_neighbors=dyn_k(y), n_seeds=SEEDS[name], seconds=round(secs, 1),

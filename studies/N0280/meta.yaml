@@ -1,0 +1,49 @@
+study_id: N0280
+doi: 10.1097/js9.0000000000005038
+pmid: 42682308
+pmcid: PMC13249307
+title: "Metabolism pathway-based subtyping in pancreatic adenocarcinoma: an integrated study by bulk RNA-sequence and machine learning algorithms."
+year: 2026
+journal: "International journal of surgery (London, England)"
+field: transcriptomics
+data:
+  accession: "TCGA-PAAD;GSE57495"
+  source: "https://gdc.xenahubs.net/download/TCGA-PAAD.star_counts.tsv.gz"
+  files: "TCGA-PAAD STAR counts, survival and clinical TSVs from the UCSC Xena GDC hub, plus the GSE57495 series matrix"
+  n_samples: 177
+  n_features: 60660
+  target: "overall survival of pancreatic adenocarcinoma patients"
+  download_ok: "yes"
+  download_bytes: 34290120
+code:
+  url: ""
+  note: "no code or repository is given"
+leakage:
+  classes: [L1, L2]
+  evidence_level: E1
+  quotes:
+    - section: "Materials and methods > Data collection and processing"
+      text: "Batch effects between datasets were corrected using the 'limma' and 'sva' packages in R (version 4.2.2), ensuring data comparability and consistency."
+    - section: "Materials and methods > Data collection and processing"
+      text: "Expression data were Z-score normalized, with the TCGA cohort used for training and GSE57495 plus the combined dataset for validation."
+  paths:
+    L1: "the metabolic subtypes that define the risk model come from consensus clustering of all samples"
+    L2: "limma/sva batch correction and Z-score normalisation are fitted over the merged TCGA plus GEO data before the training cohort is separated from the validation cohorts"
+  not_leakage:
+    - "log2 transformation is a within-sample transform"
+pipeline:
+  preprocessing: "limma/sva batch correction across the TCGA and GEO cohorts and Z-score normalisation over the merged data, before the TCGA cohort is used as the training set and GSE57495 and the merged set as validation; metabolic subtypes also derived by consensus clustering of all samples"
+  feature_selection: "none beyond the metabolic-subtype clustering of all samples"
+  dimension_reduction: "consensus clustering into metabolic subtypes"
+  model: "Random Forest risk score"
+  cv: "TCGA training, GSE57495 and merged validation"
+primary:
+  task: "overall survival of pancreatic adenocarcinoma patients"
+  model: "Random Forest risk score"
+  metric: "AUC"
+  published_value: 0.976
+  published_claim: "AUC of 0.976 at one year in the TCGA training cohort"
+  claim_type: metric_value
+reproduction:
+  fidelity: ""
+  note: "not yet reproduced; triage only"

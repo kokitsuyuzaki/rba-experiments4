@@ -1,0 +1,48 @@
+study_id: N0205
+doi: 10.1186/s12920-024-01916-5
+pmid: 38778403
+pmcid: PMC11110395
+title: "Identification and validation of a novel risk model based on cuproptosis‑associated m6A for head and neck squamous cell carcinoma."
+year: 2024
+journal: "BMC medical genomics"
+field: transcriptomics
+data:
+  accession: "TCGA-HNSC"
+  source: "https://gdc.xenahubs.net/download/TCGA-HNSC.star_counts.tsv.gz"
+  files: "TCGA-HNSC STAR counts, survival and clinical TSVs from the UCSC Xena GDC hub"
+  n_samples: 494
+  n_features: 60660
+  target: "overall survival of head and neck squamous cell carcinoma patients"
+  download_ok: "yes"
+  download_bytes: 61305213
+code:
+  url: ""
+  note: "no code or repository is given"
+leakage:
+  classes: [L1]
+  evidence_level: E1
+  quotes:
+    - section: "Materials and methods > Screening of mcrmRNA"
+      text: "First, a univariate Cox regression analysis was conducted on the mRNA gene data from a cohort of 494 patients, resulting in the identification of 2,721 genes that exhibited significant associations with prognosis."
+    - section: "Materials and methods > Construction of the prognostic model"
+      text: "A cohort of 494 patients with HNSCC was randomly allocated into a training set and a testing set at a ratio of 2:1."
+  paths:
+    L1: "the univariate Cox screen that yields the 2,721 candidate genes is run over all 494 patients before the 2:1 split, so the testing third contributes to the gene pool the LASSO-Cox model is built from"
+  not_leakage:
+    - "the LASSO-Cox coefficients themselves are fitted on the training set"
+pipeline:
+  preprocessing: "univariate Cox screen of all 494 patients selecting 2,721 prognostic genes, then intersection with cuproptosis and m6A gene sets, all before the 2:1 train/test split"
+  feature_selection: "univariate Cox screen of all 494 patients (2,721 genes), then LASSO-Cox on the training set"
+  dimension_reduction: "none"
+  model: "LASSO-Cox 32-gene risk score"
+  cv: "holdout 2:1"
+primary:
+  task: "overall survival of HNSCC patients in TCGA"
+  model: "LASSO-Cox 32-gene risk score"
+  metric: "AUC"
+  published_value: 0.633
+  published_claim: "AUC of 0.633 in the testing set"
+  claim_type: metric_value
+reproduction:
+  fidelity: ""
+  note: "not yet reproduced; triage only"

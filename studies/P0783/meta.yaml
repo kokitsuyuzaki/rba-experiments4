@@ -101,7 +101,8 @@ pipeline:
     same injured-to-uninjured ratio")
 primary:
   task: weekly running-related-injury prediction on the full feature pool (class 1-3, 257 features)
-  model: random forest
+  dataset: class123
+  model: random forest (scikit-learn defaults)   # matches results/reproduction/P0783_metrics.tsv
   metric: auroc
   published_value: 0.784
   published_value_default_hyperparameters: 0.7733

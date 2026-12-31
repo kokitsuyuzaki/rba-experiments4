@@ -77,7 +77,9 @@ leakage:
     errors. Table 7 (random forest on the same samples and the same 16 classes, out-of-bag) puts 93 of 144 in
     the right class, error rate 0.354 against the caption's 0.35, and makes 37 tumour/normal errors (25.7%). A
     classifier that has to learn the tumour/normal split from the data gets a quarter of it wrong; the TD
-    feature never does. Recomputed in structure_check.py / structure_check.json.
+    feature never does. Table 8 is also exactly invariant under swapping tumour for normal in both the row and
+    the column index - not one of its 256 cells changes - while Table 7 differs in 38 cells under the same swap.
+    Recomputed in structure_check.py / structure_check.json.
   quantity_that_would_be_needed: >-
     u(l2=2,k*) for the held-out sample's own tissue k*, and u(l1=1,j*) for its own measurement group j*. Both are
     entries of a mode factor indexed by the sample's class, so selecting the right entry requires the class. The

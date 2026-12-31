@@ -1,0 +1,46 @@
+study_id: N0212
+doi: 10.1016/j.crmeth.2025.101140
+pmid: 40795869
+pmcid: PMC12461624
+title: "Building simplified cancer subtyping and prediction models with glycan gene signatures."
+year: 2025
+journal: "Cell reports methods"
+field: transcriptomics
+data:
+  accession: "TCGA (GDC)"
+  source: "https://portal.gdc.cancer.gov/"
+  files: "TCGA expression and clinical data downloaded from the GDC portal (not fetched during triage)"
+  n_samples: ""
+  n_features: ""
+  target: "tumour vs adjacent normal tissue across cancer types"
+  download_ok: ""
+  download_bytes: ""
+code:
+  url: "https://github.com/luyao-yang/GT-Classifier"
+  note: "public repository of the CPGT classifiers"
+leakage:
+  classes: [L2]
+  evidence_level: E1
+  quotes:
+    - section: "STAR Methods > Method details > Development of CPGT model classifiers"
+      text: "To normalize and integrate data across multiple cancer types and platforms, we applied a series of preprocessing transformations prior to model training and testing. Specifically, the data for each cancer type was independently subjected to centering, scaling, and Yeo-Johnson transformation."
+  paths:
+    L2: "the centering constants, scaling factors and Yeo-Johnson lambda for each cancer type are estimated before the train/test split, so held-out samples shape the transform applied to them"
+  not_leakage:
+    - "differential expression selection is explicitly confined to the training set"
+pipeline:
+  preprocessing: "per-cancer-type centering, scaling and Yeo-Johnson power transformation fitted before the train/test split (differential expression selection, by contrast, is train-only)"
+  feature_selection: "glycan-related gene panel; differential expression confined to the training set"
+  dimension_reduction: "restriction to glycan-related genes"
+  model: "XGBoost"
+  cv: "holdout 70/30 with 10-fold CV for hyperparameters"
+primary:
+  task: "tumour vs adjacent normal tissue (model 1)"
+  model: "XGBoost"
+  metric: "accuracy"
+  published_value: 0.97
+  published_claim: "accuracy of 97 percent"
+  claim_type: accuracy_level
+reproduction:
+  fidelity: ""
+  note: "not yet reproduced; triage only"

@@ -24,12 +24,12 @@ from rba4.core import seeded
 from pipeline import ScreenCox, ZScoreGenes, CoxnetCV, CoxPH, _cindex, bh
 
 D = Path("/data/rba4/processed/P0040")
-SEEDS = range(int(os.environ.get("P0040_SEEDS", 10)))   # 10 rather than 20 repetitions: one repetition of
+SEEDS = range(int(os.environ.get("P0040_SEEDS", 5)))    # 5 rather than 20 repetitions: one repetition of
                            # B_fdrchoice takes more than 10 min, which the plan (section 6) allows to be reduced
 K = int(os.environ.get("P0040_K", 10))                     # "Each method is evaluated under a 10 fold cross validation design"
 FDR = 0.06                 # "the 6% FDR Elastic Net model was selected as the final modeling strategy"
 GRID = [0.01, 0.02, 0.03, 0.04, 0.05, 0.06]
-NJOBS = 8                  # the machine is shared; 8 keeps the peak memory of the nested conditions in check
+NJOBS = 16                 # the machine is shared with other work; the gene screen is chunked to bound memory
 
 COVSETS = {
     # closest reproducible form of the paper's Model 1 (canonical subgroup); MYC/MYCN amplification is not

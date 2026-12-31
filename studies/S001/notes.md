@@ -69,9 +69,11 @@ are the authors' own output:
 | **tumour-vs-normal errors** | **0 of 144** | **37 of 144 (25.7%)** |
 | measurement-group errors | 54 | 17 |
 
-Table 8 is perfectly symmetric under N <-> T: whatever mistake it makes for `AR_N` it makes identically for
-`AR_T`, one column to the right. It never puts a tumour on the normal side or the reverse. A random forest
-trained on the same 144 samples and the same 16 classes gets a quarter of that split wrong. All 54 of the TD
+Table 8 is *exactly* invariant under swapping N for T in both the row and the column index: not one of its 256
+cells changes, so whatever mistake it makes for `AR_N` it makes identically for `AR_T`, one column to the
+right. It never puts a tumour on the normal side or the reverse. Table 7, the random forest on the same 144
+samples and the same 16 classes, differs in 38 cells under the same swap and gets a quarter of that split
+wrong. All 54 of the TD
 pipeline's errors are in the measurement-group direction, where a single scalar feature has to separate eight
 groups whose u(1,j) values are merely close together. Row sums of both tables match the per-assay group counts
 of Table 2, and the recomputed error rates match the captions, so the transcription is sound.

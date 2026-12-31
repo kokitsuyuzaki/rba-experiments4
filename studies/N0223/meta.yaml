@@ -1,0 +1,47 @@
+study_id: N0223
+doi: 10.1186/s12935-022-02722-8
+pmid: 36217201
+pmcid: PMC9549686
+title: "Evaluate the immune-related eRNA models and signature score to predict the response to immunotherapy in thyroid carcinoma."
+year: 2022
+journal: "Cancer cell international"
+field: transcriptomics
+data:
+  accession: "TCGA-THCA;GTEx"
+  source: "https://gdc.xenahubs.net/download/TCGA-THCA.star_counts.tsv.gz"
+  files: "TCGA-THCA STAR counts, survival and clinical TSVs from the UCSC Xena GDC hub"
+  n_samples: 568
+  n_features: 60660
+  target: "overall survival of thyroid carcinoma patients"
+  download_ok: "yes"
+  download_bytes: 65074451
+code:
+  url: ""
+  note: "no code or repository is given"
+leakage:
+  classes: [L1, L2]
+  evidence_level: E2
+  quotes:
+    - section: "Materials and methods > Identification of immune-related eRNAs"
+      text: "The eRNAs related to immune cell infiltration were screened by WGCNA, and the differentially expressed eRNAs between tumor and normal samples were identified."
+  paths:
+    L1: "the tumour-versus-normal differential expression that builds the 125-eRNA candidate pool uses the labels of all 568 samples"
+    L2: "the WGCNA modules are detected over all 568 samples before the 1:1 split"
+  not_leakage:
+    - "the univariate Cox screen and the LASSO fit are confined to the training cohort"
+pipeline:
+  preprocessing: "WGCNA module detection and tumour-versus-normal differential expression over all 568 samples produce the 125-eRNA candidate pool; univariate Cox and LASSO are then run on the training half only"
+  feature_selection: "WGCNA modules and tumour/normal DE over all 568 samples give the 125-eRNA pool; univariate Cox and LASSO on the training half"
+  dimension_reduction: "WGCNA on all samples"
+  model: "LASSO-Cox eRNA risk score"
+  cv: "holdout 1:1"
+primary:
+  task: "overall survival of thyroid carcinoma patients"
+  model: "LASSO-Cox eRNA risk score"
+  metric: "AUC"
+  published_value: 0.813
+  published_claim: "AUC of 0.813 at three years in the test cohort"
+  claim_type: metric_value
+reproduction:
+  fidelity: ""
+  note: "not yet reproduced; triage only"

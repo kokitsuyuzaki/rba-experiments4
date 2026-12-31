@@ -1,0 +1,46 @@
+study_id: N0234
+doi: 10.3389/fgene.2022.994208
+pmid: 36186476
+pmcid: PMC9520985
+title: "A newly defined basement membrane-related gene signature for the prognosis of clear-cell renal cell carcinoma."
+year: 2022
+journal: "Frontiers in genetics"
+field: transcriptomics
+data:
+  accession: "TCGA-KIRC"
+  source: "https://gdc.xenahubs.net/download/TCGA-KIRC.star_counts.tsv.gz"
+  files: "TCGA-KIRC STAR counts, survival and clinical TSVs from the UCSC Xena GDC hub"
+  n_samples: 611
+  n_features: 60660
+  target: "overall survival of clear-cell renal cell carcinoma patients"
+  download_ok: "yes"
+  download_bytes: 71678106
+code:
+  url: ""
+  note: "no code or repository is given"
+leakage:
+  classes: [L1]
+  evidence_level: E1
+  quotes:
+    - section: "Materials and methods > Construction and verification of the risk signature"
+      text: "Based on the clinical data of KIRC cases in the TCGA, univariate Cox analysis was used to screen genes related to survival from BMRGs (p < 0.05)."
+  paths:
+    L1: "the basement-membrane DEGs come from all 539 tumour and 72 normal samples and the univariate Cox survival screen is written against all TCGA KIRC cases, not against the training half of the 1:1 split"
+  not_leakage:
+    - "log2 transformation of FPKM values is a within-sample transform"
+pipeline:
+  preprocessing: "33 basement-membrane DEGs identified from all 539 tumour and 72 normal samples, then a univariate Cox survival screen over all KIRC cases, before the 1:1 train/test split"
+  feature_selection: "basement-membrane DEGs from all samples, then univariate Cox over all TCGA KIRC cases"
+  dimension_reduction: "none"
+  model: "8-gene Cox proportional-hazards risk score"
+  cv: "holdout 1:1"
+primary:
+  task: "overall survival of clear-cell renal cell carcinoma patients"
+  model: "8-gene Cox proportional-hazards risk score"
+  metric: "AUC"
+  published_value: 0.731
+  published_claim: "AUC of 0.731 for five-year survival"
+  claim_type: metric_value
+reproduction:
+  fidelity: ""
+  note: "not yet reproduced; triage only"

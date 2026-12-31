@@ -1,0 +1,50 @@
+study_id: N0272
+doi: 10.1186/s13148-022-01347-y
+pmid: 36329530
+pmcid: PMC9635165
+title: "Whole blood methylome-derived features to discriminate endocrine hypertension."
+year: 2022
+journal: "Clinical epigenetics"
+field: epigenomics
+data:
+  accession: "S-BSST831"
+  source: "https://ftp.ebi.ac.uk/biostudies/fire/S-BSST/831/S-BSST831/Files/BetaValue_Raw.txt"
+  files: "BetaValue_Raw.txt (3,381,823,154 bytes) and BetaValue_Normalized.txt (2,212,592,965 bytes) from BioStudies S-BSST831, plus Table S5 from the publisher"
+  n_samples: 255
+  n_features: 48452
+  target: "endocrine hypertension versus primary hypertension (42 PHT versus 213 EHT), from Table S5 column Hypertension_type"
+  download_ok: "partial"
+  download_bytes: ""
+code:
+  url: ""
+  note: "no code or repository is given"
+leakage:
+  classes: [L2]
+  evidence_level: E1
+  quotes:
+    - section: "Methods > Bioinformatics and statistics"
+      text: "Data were normalized using the stratified quantile normalization procedure implemented in the 'preprocessQuantile' minfi function"
+    - section: "Methods > Bioinformatics and statistics"
+      text: "a detected batch effect (Slide) was corrected using the 'ComBat' method"
+    - section: "Methods > Bioinformatics and statistics"
+      text: "For each comparison, training (80%) and validation (20%) samples were randomly selected"
+  paths:
+    L2: "quantile normalisation, the ComBat Slide correction and the 48,452-most-variable-probe filter are all computed over the 255 samples before the 80/20 split is drawn"
+  not_leakage:
+    - "detection p-value filtering and probe masking are per-sample or reference-based"
+pipeline:
+  preprocessing: "stratified quantile normalisation (minfi preprocessQuantile), ComBat correction of the Slide batch effect, and selection of the 48,452 most variable probes, all over the 255 samples, before 'For each comparison, training (80%) and validation (20%) samples were randomly selected'"
+  feature_selection: "48,452 most variable probes selected over all 255 samples"
+  dimension_reduction: "48,452 most variable probes selected on all samples"
+  model: "Lasso, logistic regression, Random Forest, SVM"
+  cv: "holdout 80/20"
+primary:
+  task: "endocrine hypertension vs primary hypertension"
+  model: "Lasso, logistic regression, Random Forest, SVM"
+  metric: "balanced accuracy"
+  published_value: 0.74
+  published_claim: "balanced accuracy of 0.74 for logistic regression"
+  claim_type: metric_value
+reproduction:
+  fidelity: ""
+  note: "not yet reproduced; triage only"

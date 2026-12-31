@@ -1,0 +1,47 @@
+study_id: N0265
+doi: 10.3390/cells9081820
+pmid: 32752173
+pmcid: PMC7465093
+title: "CpG-Islands as Markers for Liquid Biopsies of Cancer Patients."
+year: 2020
+journal: "Cells"
+field: epigenomics
+data:
+  accession: "GSE110185;GSE122126;GSE130748;GSE77056;GSE77269;GSE99036;GSE129374;GSE40279"
+  source: "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE40nnn/GSE40279/matrix/GSE40279_series_matrix.txt.gz"
+  files: "seven of the eight GEO series matrices (GSE40279, GSE77269, GSE77056, GSE129374, GSE130748, GSE99036, GSE110185); GSE122126 has no series matrix"
+  n_samples: 229
+  n_features: ""
+  target: "tissue of origin of cell-free DNA / blood versus solid tissue CpG island methylation"
+  download_ok: "partial"
+  download_bytes: 1705303334
+code:
+  url: ""
+  note: "no code or repository is given"
+leakage:
+  classes: [L1, L2]
+  evidence_level: E1
+  quotes:
+    - section: "2. Materials and Methods > 2.2. Data Processing"
+      text: "The normalisation was done with all samples in one set after combining them and discarding sites that do not occur in all samples."
+  paths:
+    L1: "the ANOVA, mutual-information and LASSO feature selection runs over all samples before the 60/40 split and the 10-fold cross-validation"
+    L2: "normalisation is fitted with all samples in one set after merging the eight series, and the CpG sites retained are those present in all samples"
+  not_leakage:
+    - "beta-value computation from methylated and unmethylated intensities is per-sample"
+pipeline:
+  preprocessing: "normalisation of all samples together after merging the eight series, followed by ANOVA, mutual-information and LASSO feature selection applied before the 60/40 split and the 10-fold cross-validation"
+  feature_selection: "ANOVA, mutual information and LASSO selection over all samples before the split"
+  dimension_reduction: "ANOVA / mutual information / LASSO feature selection on all samples"
+  model: "Random Forest"
+  cv: "10-fold inside a 60/40 split"
+primary:
+  task: "tissue of origin from CpG island methylation"
+  model: "Random Forest"
+  metric: "accuracy"
+  published_value: 0.98
+  published_claim: "accuracy of 0.98 with ANOVA feature selection"
+  claim_type: metric_value
+reproduction:
+  fidelity: ""
+  note: "not yet reproduced; triage only"

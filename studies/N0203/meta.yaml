@@ -1,0 +1,50 @@
+study_id: N0203
+doi: 10.3390/genes15030312
+pmid: 38540371
+pmcid: PMC10970626
+title: "Gene Expression Analysis for Uterine Cervix and Corpus Cancer Characterization."
+year: 2024
+journal: "Genes"
+field: transcriptomics
+data:
+  accession: "TCGA-CESC;TCGA-UCEC;TCGA-SARC"
+  source: "https://gdc.xenahubs.net/download/TCGA-CESC.star_counts.tsv.gz"
+  files: "TCGA-CESC/UCEC/SARC STAR counts, survival and clinical TSVs from the UCSC Xena GDC hub (9 files)"
+  n_samples: 1159
+  n_features: 60660
+  target: "cervical cancer vs uterine corpus cancer vs healthy uterine tissue, from the GDC project and sample type"
+  download_ok: "yes"
+  download_bytes: 122477520
+code:
+  url: "https://github.com/Almorox/MDPI_Journal_GENES_Uterine_Cancers-Characterization_through_Gene_Expression_Analysis"
+  note: "repository of the published analysis, including the modified min-max function"
+leakage:
+  classes: [L1, L2, L6]
+  evidence_level: E1
+  quotes:
+    - section: "2. Materials and Methods > 2.1.2. Identification of the Best Feature Selection Method"
+      text: "The original source code of this function was modified to perform min-max normalization on the training and test sets jointly."
+    - section: "2. Materials and Methods > 2.1.2. Identification of the Best Feature Selection Method"
+      text: "After inspecting the MRMR rankings from each fold, three genes were selected."
+  paths:
+    L1: "the MRMR ranking is computed with the labels of all samples, held-out folds included"
+    L2: "min-max scaling is fitted on the training and test sets jointly, as the authors state"
+    L6: "the three-gene signature is chosen after inspecting the per-fold MRMR rankings and is then scored by the same 5-fold x 20 cross-validation"
+  not_leakage:
+    - "CQN normalisation of raw counts is a within-sample length/GC adjustment"
+pipeline:
+  preprocessing: "CQN normalisation, outlier removal and SVA batch correction over all samples; min-max scaling fitted on training and test sets jointly; MRMR feature ranking whose per-fold rankings were then inspected to pick one three-gene signature"
+  feature_selection: "MRMR ranking over all samples; three genes chosen after inspecting the per-fold rankings"
+  dimension_reduction: "none"
+  model: "k-nearest neighbours"
+  cv: "5-fold, 20 repetitions"
+primary:
+  task: "healthy vs cervical cancer vs uterine corpus cancer in TCGA"
+  model: "k-nearest neighbours"
+  metric: "accuracy"
+  published_value: 1.00
+  published_claim: "one hundred percent accuracy"
+  claim_type: accuracy_level
+reproduction:
+  fidelity: ""
+  note: "not yet reproduced; triage only"

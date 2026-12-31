@@ -1,0 +1,48 @@
+study_id: N0218
+doi: 10.1038/s41591-022-01789-0
+pmid: 35589854
+pmcid: PMC9205785
+title: "Rituximab versus tocilizumab in rheumatoid arthritis: synovial biopsy-based biomarker analysis of the phase 4 R4RA randomized trial."
+year: 2022
+journal: "Nature medicine"
+field: transcriptomics
+data:
+  accession: "E-MTAB-11611"
+  source: "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/611/E-MTAB-11611/Files/E-MTAB-11611.sdrf.txt"
+  files: "E-MTAB-11611.sdrf.txt (295,785 bytes) and E-MTAB-11611.idf.txt (7,987 bytes); the RNA-seq reads are in ENA under the run accessions listed in the sdrf"
+  n_samples: 133
+  n_features: ""
+  target: "CDAI 50% response to rituximab at the primary endpoint"
+  download_ok: "partial"
+  download_bytes: 303772
+code:
+  url: "https://github.com/EMR-bioinformatics/R4RA"
+  note: "analysis code for the response prediction is in directory 8_CDAI50_response_prediction"
+leakage:
+  classes: [L2]
+  evidence_level: E1
+  quotes:
+    - section: "Methods > Building classifier models for prediction of rituximab and tocilizumab response and refractory status"
+      text: "Gene expression data underwent VST and were subset to protein-coding genes (using gencode gene annotation v.29) with the highest expression variance (top 10%)."
+    - section: "Results > Machine learning models predict drug response and multidrug resistance"
+      text: "In models built using gene expression, RFE or univariate filtering was used to select the most important/predictive features for each model."
+  paths:
+    L2: "the variance-stabilising transformation and the top-10-percent-variance gene filter are computed over all samples before the ten-by-tenfold nested cross-validation"
+  not_leakage:
+    - "RFE and univariate filtering are performed inside the nested folds, as the second quote states"
+pipeline:
+  preprocessing: "variance-stabilising transformation and a top-10%-variance gene filter computed over all samples before the nested cross-validation (RFE and univariate filtering are inside the folds)"
+  feature_selection: "RFE or univariate filtering inside the nested folds, on top of a top-10%-variance filter computed on all samples"
+  dimension_reduction: "top-10% variance filter on all samples"
+  model: "machine-learning classifiers selected per feature set (R4RA pipeline)"
+  cv: "ten-by-tenfold nested CV"
+primary:
+  task: "CDAI 50 percent response to rituximab"
+  model: "machine-learning classifiers selected per feature set (R4RA pipeline)"
+  metric: "AUC"
+  published_value: 0.74
+  published_claim: "area under the curve (AUC) = 0.74"
+  claim_type: metric_value
+reproduction:
+  fidelity: ""
+  note: "not yet reproduced; triage only"

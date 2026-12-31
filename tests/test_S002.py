@@ -179,6 +179,10 @@ def test_the_tensor_pipeline_never_confuses_the_tissue_but_the_random_forest_doe
     seven = S001.summarise("t7", S001.TABLE7, 0.35)
     assert eight["tissue_errors"] == 0
     assert seven["tissue_errors"] > 30
+    # Table 8 is unchanged by swapping tumour for normal in both indices; Table 7 is not
+    assert eight["invariant_under_swapping_the_two_tissues"]
+    assert eight["cells_differing_under_that_swap"] == 0
+    assert not seven["invariant_under_swapping_the_two_tissues"]
     # all of the tensor pipeline's errors are in the measurement-group direction
     assert eight["measurement_group_errors"] == eight["n_samples"] - eight["correct"]
 

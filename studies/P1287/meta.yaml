@@ -140,6 +140,9 @@ primary:
     very large (exceeding 10, and often exceeding 100) for a small number of (a few) PC loadings."
     (Section 2.8)
   claim_type: predictability
+  secondary_published_value: >-
+    GSE36915 (HCC miRNA), second block of Table 3: 64 of 68 tumours and 21 of 21 controls correct under
+    leave-one-out with L = 10, i.e. 85 of 89 = 0.9551. Reported separately, not part of the primary value.
 reproduction:
   fidelity: F3
   assumptions:

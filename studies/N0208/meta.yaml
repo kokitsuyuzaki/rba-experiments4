@@ -1,0 +1,47 @@
+study_id: N0208
+doi: 10.1007/s12672-026-04505-3
+pmid: 41604006
+pmcid: PMC12923698
+title: "A multi-algorithm machine learning framework identifies FGD5, LRRC36, C8B, and MYOC as novel diagnostic biomarkers in lung adenocarcinoma."
+year: 2026
+journal: "Discover oncology"
+field: transcriptomics
+data:
+  accession: "GSE32863;GSE118370;GSE136043;GSE140797;GSE10072;GSE31210;GSE30219;GSE7670"
+  source: "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE32nnn/GSE32863/matrix/GSE32863_series_matrix.txt.gz"
+  files: "eight GEO series matrices (GSE32863 training; GSE118370, GSE136043, GSE140797, GSE10072, GSE31210, GSE30219, GSE7670 validation)"
+  n_samples: 878
+  n_features: 48804
+  target: "lung adenocarcinoma vs normal lung tissue, from Sample_source_name_ch1"
+  download_ok: "yes"
+  download_bytes: 182654059
+code:
+  url: ""
+  note: "no code or repository is given"
+leakage:
+  classes: [L2, L6]
+  evidence_level: E1
+  quotes:
+    - section: "Materials and methods > Acquisition and analysis of lung adenocarcinoma data"
+      text: "To address potential batch effects arising from different experimental batches, we applied the ComBat algorithm from the sva R package to harmonize the combined dataset prior to model training"
+  paths:
+    L2: "ComBat is fitted on the training series together with all seven validation series, so validation expression values shape the correction applied to the training data"
+    L6: "the winning combination of 113 algorithm pairs is picked by AUC computed across all datasets, validation sets included"
+  not_leakage:
+    - "log2 transformation of each array is a within-sample transform"
+pipeline:
+  preprocessing: "ComBat harmonisation of the training series together with all validation series before model training; the winning algorithm combination chosen by AUC across all datasets"
+  feature_selection: "differential expression on the harmonised combined dataset; best of 113 algorithm combinations by AUC across all datasets"
+  dimension_reduction: "none"
+  model: "Random Forest + Naive Bayes ensemble (best of 113 algorithm combinations)"
+  cv: "GSE32863 training, seven GEO series as validation"
+primary:
+  task: "lung adenocarcinoma vs normal lung tissue"
+  model: "Random Forest + Naive Bayes ensemble (best of 113 algorithm combinations)"
+  metric: "AUC"
+  published_value: 1.00
+  published_claim: "mean AUC of 100 percent for the selected model"
+  claim_type: accuracy_level
+reproduction:
+  fidelity: ""
+  note: "not yet reproduced; triage only"

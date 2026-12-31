@@ -17,8 +17,10 @@ data:
     (Candida albicans 16977, C. krusei 16894, C. parapsilosis 16865, C. glabrata 15884,
     C. guilliermondii 15792, C. tropicalis 15607, Cryptococcus neoformans 17110 spectra);
     the Strain, Species, Genus and Instru columns are in the CSV
+  per_strain_spectra: "min 776, median 1206, max 1899, mean 1224.8 over the 94 strains; 9 strains fall below the 1,000 the paper claims for every isolate (lowest Candida krusei B270 at 776), which does not break the fold design because training draws 200 and testing 50 spectra per isolate"
   note: >-
-    the deposited spectra are already baseline-subtracted, area-normalised (each row sums to about 61.85)
+    47 of the 94 strains were measured on both spectrometers (HORIBA 66,217 and WITEC 48,912 spectra), so
+    instrument is partly confounded with isolate; the deposited spectra are already baseline-subtracted, area-normalised (each row sums to about 61.85)
     and interpolated onto one 349.366-1899.92 cm-1 axis shared by the two spectrometers; those are
     per-spectrum transforms, so this matrix is the input that goes into the scaling, centering and PCA
     step under audit. The 350 fungal plus 300 bacterial spectra of the bacteria-versus-fungi task are

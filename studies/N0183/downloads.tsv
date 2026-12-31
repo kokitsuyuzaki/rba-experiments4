@@ -1,0 +1,5 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0183	INAOE_ieee_dataport_landing_page	https://ieee-dataport.org/open-access/plantar-thermogram-database-study-diabetic-foot-complications	72021		2026-12-31T01:17:46+00:00	HTML_NOT_DATA
+N0183	STANDUP_Database_page	https://www.standupproject.eu/manager/?conf=default&route=/STANDUP_Database	0		2026-12-31T01:18:16+00:00	FAILED
+N0183	INAOE_generate_thermogram.m	https://ieee-dataport.s3.amazonaws.com/open/scripts/15961/generate_thermogram.m?versionId=SggL8QAEvwqystf0ot1dEKbz8..0fji_&response-content-disposition=attachment%3B%20filename%3D%22generate_thermogram.m%22&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAJOHYI4KJCE6Q7MIQ/20261230/us-east-1/s3/aws4_request&X-Amz-Date=20261230T211410Z&X-Amz-SignedHeaders=host&X-Amz-Expires=600&X-Amz-Signature=0d0cee36440d957adaf6457c9dfab46e66b3a4840c47ddda77ea9f17157d9fd8	0		2026-12-31T01:18:00+00:00	FAILED
+N0183	IACTEC_local_dataset_request_form_page	https://www.iac.es/en/science-and-technology/technology-transfer-iactec/forms	50324		2026-12-31T01:17:48+00:00	HTML_NOT_DATA

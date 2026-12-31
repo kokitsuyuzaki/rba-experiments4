@@ -1,0 +1,50 @@
+study_id: N0211
+doi: 10.3390/s25247503
+pmid: 41471496
+pmcid: PMC12737233
+title: "Data-Driven Phenotyping from Foot-Mounted IMU Waveforms: Elucidating Phenotype-Specific Fall Mechanisms."
+year: 2025
+journal: "Sensors (Basel, Switzerland)"
+field: clinical
+data:
+  accession: "10.5281/zenodo.17052815"
+  source: "https://zenodo.org/api/records/17052815/files/GSTRIDE_DDBB.xlsx/content"
+  files: "GSTRIDE_DDBB.xlsx (254,164 bytes) and GSTRIDE_database.zip from Zenodo record 17052815"
+  n_samples: 146
+  n_features: ""
+  target: "faller vs non-faller in the last year, from the GSTRIDE column \"Falls during the last year - prior to test (YES/NO)\""
+  download_ok: "partial"
+  download_bytes: 254164
+code:
+  url: ""
+  note: "no code or repository is given"
+leakage:
+  classes: [L2, L3, L6]
+  evidence_level: E1
+  quotes:
+    - section: "2. Materials and Methods > 2.5.1. Random Forest"
+      text: "All gait feature inputs were mean-imputed for any missing values and standardized (z-score normalization) before modeling."
+    - section: "2. Materials and Methods > 2.5.1. Random Forest"
+      text: "the final model was refit on the entire dataset using the best hyperparameter combination (i.e., the one maximizing cross-validated F1)"
+  paths:
+    L2: "mean imputation and z-score standardisation are fitted over all subjects before the cross-validation"
+    L3: "the four gait phenotypes that define the per-phenotype models come from clustering all subjects, labels included in the cohort being split"
+    L6: "the final model is refit on the entire dataset at the hyperparameters that maximised the same cross-validated F1 that is reported"
+  not_leakage:
+    - "per-stride feature extraction from the IMU signal is a within-sample transform"
+pipeline:
+  preprocessing: "mean imputation and z-score standardisation of all subjects before modelling; the four gait phenotypes come from clustering all subjects; the final model is refit on the entire dataset at the hyperparameters that maximised the cross-validated F1"
+  feature_selection: "none (all gait features retained); hyperparameters chosen by cross-validated F1"
+  dimension_reduction: "clustering into four gait phenotypes on all subjects"
+  model: "Random Forest, XGBoost, Decision Tree, ANN per phenotype"
+  cv: "stratified 5-fold"
+primary:
+  task: "faller vs non-faller within each gait phenotype"
+  model: "Random Forest, XGBoost, Decision Tree, ANN per phenotype"
+  metric: "accuracy"
+  published_value: 0.89
+  published_claim: "accuracy of 0.89 for the Cautious phenotype random forest"
+  claim_type: metric_value
+reproduction:
+  fidelity: ""
+  note: "not yet reproduced; triage only"

@@ -1,0 +1,46 @@
+study_id: N0252
+doi: 10.1016/j.xcrm.2021.100369
+pmid: 34308390
+pmcid: PMC8292035
+title: "Longitudinal metabolomics of human plasma reveals prognostic markers of COVID-19 disease severity."
+year: 2021
+journal: "Cell reports. Medicine"
+field: metabolomics
+data:
+  accession: "ST001849;ST001853"
+  source: "https://www.metabolomicsworkbench.org/rest/study/study_id/ST001849/mwtab/txt"
+  files: "ST001849_mwtab.txt (9,905,077 bytes) and ST001853_mwtab.txt from the Metabolomics Workbench REST API"
+  n_samples: 263
+  n_features: ""
+  target: "COVID-19 severity (WHO ordinal scale) at day 0"
+  download_ok: "yes"
+  download_bytes: 10020021
+code:
+  url: "https://github.com/e-stan/covid_19_analysis"
+  note: "public analysis repository"
+leakage:
+  classes: [L2]
+  evidence_level: E1
+  quotes:
+    - section: "STAR Methods > Method details > Machine learning"
+      text: "Training and tests sets were treated independently except for batch normalization, which was carried out for all patients (including samples collected after d0 and COV- samples) together."
+  paths:
+    L2: "the ComBat batch correction is fitted across all nine LC/MS batches at once, and the train/test split is by batch, so the test batches 7-9 shape the correction applied to the training batches 1-6"
+  not_leakage:
+    - "every other preprocessing step is stated to have been applied to training and test sets independently"
+pipeline:
+  preprocessing: "ComBat batch normalisation fitted across all nine LC/MS batches, held-out batches included, before the batch-wise train/test split"
+  feature_selection: "elastic-net predictor selection on the training batches"
+  dimension_reduction: "none"
+  model: "elastic net"
+  cv: "holdout (batches 1-6 train, 7-9 test)"
+primary:
+  task: "COVID-19 severity at day 0"
+  model: "elastic net"
+  metric: "AUC"
+  published_value: 0.72
+  published_claim: "AUC of 0.72 on the test set"
+  claim_type: metric_value
+reproduction:
+  fidelity: ""
+  note: "not yet reproduced; triage only"

@@ -39,6 +39,11 @@ code:
     Section 2.6: "the configurable pipeline was developed using well-known and well-tested publicly available
     Python software libraries (https://github.com/brent-munsell/enigma_roi)". There is no separate data- or
     code-availability statement in the article.
+  dating: >-
+    The repository holds one branch and one commit; the GitHub API gives created_at 2020-06-23 and pushed_at
+    2020-11-19, with no forks, tags or releases. The article's own history is received 2021-01-27, revised
+    2021-07-15, accepted 2021-07-17, published 2021-07-24. The released snapshot therefore predates submission
+    by two months and the revision by eight, and no later state of the analysis code was ever released.
 leakage:
   classes: [L2]
   evidence_level: E1
@@ -122,13 +127,18 @@ leakage:
       to be the version behind the published numbers, and in four checkable respects it is not: its split
       fraction (75/25) and its C grid (nine values) contradict sections 2.7 and 2.6.3, its step order is the
       reverse of sections 2.4 and 2.6.1, and it contains no driver for the 1000 repetitions that every published
-      mean +/- SD is computed over. It is also a single snapshot commit from 2020-11-18, before publication, and
-      its ComBat transform mis-indexes the test rows' covariates. On the other side, nothing in the text hints
-      at the index-column machinery of NeuroCombatModel, which exists only to fit ComBat on a subset of rows. So
-      the most that can be said is: the paper reports that ComBat was fitted on everything, and the released
-      snapshot would not have done that. The attribution is held, as docs/analysis_plan.md section 11 requires;
-      the A/B pair below is still well defined, because both candidate scopes are, and is run on the released
-      data.
+      mean +/- SD is computed over. It is a single commit pushed 2020-11-19, two months before the article was
+      submitted and eight before its revision was accepted (see code.dating), so it is a pre-submission
+      snapshot, not the state of the analysis at publication; and its ComBat transform mis-indexes the test
+      rows' covariates, so it could not have produced correct test-set metrics under either scope. On the other
+      side, nothing in the text hints at the index-column machinery of NeuroCombatModel, which exists only in
+      order to fit ComBat on a subset of rows, so that machinery is evidence that an in-fold version was at
+      least built. The honest summary is: the published text says ComBat was fitted on every participant, the
+      only released snapshot would not have done that, and there is no released artefact from the period in
+      which the published numbers were produced. The attribution is held, as docs/analysis_plan.md section 11
+      requires; the A/B pair below is still well defined, because both candidate scopes are, and is run on the
+      released data. Note that the measured A and B levels do not settle it either: see
+      reproduction.verdict_note.
     held: true
   information_that_crossed: >-
     The ComBat location and scale parameters for each site, and the grand mean and pooled variance of every ROI,
@@ -188,6 +198,18 @@ reproduction:
     - >-
       "All patients with TLE" in the structural cohort is taken as SDx in {3,4}, which gives the paper's own
       187 + 149 = 336; the released parse() only ever selects one SDx value at a time.
+    - >-
+      The released cohort filter of enigma_data.partition (keep only label-by-site groups with more than nine
+      members, lines 98-99, undocumented in the paper) is applied to the lateralisation and FA tasks, because
+      without it those cohorts contain sites of a single participant, and in some repetitions sites absent from
+      the training split, for which parametric ComBat has nothing to estimate. It is applied to the unbalanced
+      selection, so the surviving participants do not depend on the repetition seed. The primary structural task
+      is reported both without the filter (the paper's own 336 + 336) and with it, as a separate dataset row.
+    - >-
+      ComBatSite.fit in pipeline.py substitutes the unshrunk gamma (the batch's standardised mean) and delta
+      (one) for a batch holding a single row, where rba4.steps.ComBat divides by zero and returns NaN; and an
+      unseen site at transform time is left unadjusted rather than raising. With the filter above, neither case
+      arises in any condition reported here (n_singleton_batches_ and n_unseen_ are recorded in results.json).
   combat_implementation_check: >-
     rba4.steps.ComBat and the authors' neurocombat_sklearn.CombatModel, fitted on the same structural cohort
     with the same batch and covariates, differ by at most 5.3e-7 of a standard deviation (fidelity.json).

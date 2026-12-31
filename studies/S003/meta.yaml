@@ -30,7 +30,10 @@ code:
   statement: >-
     STAR Methods, Data and code availability: "The code used for this study can be found at
     https://github.com/jssong-lab/DeCET (https://doi.org/10.5281/zenodo.4540815)."
-  clone: "/data/rba4/src/S003/DeCET, HEAD 1b1e93b, last commit 2021-02-12"
+  clone: "/data/rba4/src/S003/DeCET, HEAD 1b1e93b, last commit 2021-02-12 (JacobLeistico)"
+  all_released_states_checked: >-
+    The repository has two branches, master (1b1e93b) and add-license-1; they differ only in README.md
+    (9 lines), so no released state of the code differs from the one audited here.
   files_read:
     - DeCET_downstream_analysis/classification_cross_validation.py
     - DeCET_core_scripts/MOR_scaling_ChIPseq.py
