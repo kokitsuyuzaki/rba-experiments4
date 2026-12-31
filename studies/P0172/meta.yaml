@@ -143,3 +143,27 @@ reproduction:
     OHSU 88, SDSU 52, UCL 84, UOM 104, USM 78), so the script is the same code on a wider site set rather than
     unrelated work; but it is not the configuration that produced Table 3, and the paper gives no script for
     the 11-site run. Both pieces of evidence are recorded, as docs/analysis_plan.md section 13 requires.
+  mechanism_demonstration:
+    what: >-
+      No condition of the plan could be run, so run.py instead measures what the released order of operations
+      does to data of the paper's shape that contains no class signal at all (996 subjects, 11 sites,
+      site-specific shifts and scales, labels drawn at random; the only honest answer is 0.50). It is not a
+      reproduction, not a condition, and uses no real sample. Five seeds; results.json holds the figures.
+    accuracy_released_order_p28: 0.5496
+    accuracy_in_fold_order_p28: 0.4948
+    accuracy_released_order_p3500: 0.7167
+    accuracy_in_fold_order_p3500: 0.4448
+    accuracy_combat_label_in_design_p28: 0.4896
+    accuracy_combat_label_in_design_p3500: 0.2996
+    finding: >-
+      The global supervised projection (LDA fitted on every row with every label, then a scaler, then a
+      one-component PCA, svc3_PL_code_iterations.py:51-58) is the dominant mechanism and is severe: it
+      manufactures 0.55 accuracy at 28 features and 0.717 at the 3500 implied by the released script's own
+      input path, against 0.44 to 0.50 for the identical pipeline fitted inside each training fold - up to 27
+      accuracy points out of noise. Harmonising with the diagnosis in the design matrix (doCombat.m:253) does
+      not inflate accuracy in this setup: at 28 features it does nothing, and at 3500 it drives accuracy to
+      0.30, below chance, because the per-site class coefficient is fitted on about 90 subjects across 3500
+      features and is mostly noise. It remains a leak - a held-out subject's features depend on every
+      subject's diagnosis - but a corrupting one rather than a flattering one, so the reported 83.23 percent
+      should be attributed to the projection, not to the harmonisation. This revises the weighting, though not
+      the classification, recorded under `leakage` above.

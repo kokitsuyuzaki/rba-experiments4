@@ -25,7 +25,7 @@ from pipeline import ComBatKeep, DEGSelect, Selector, Model
 
 D = Path("/data/rba4/processed/N0208")
 TRAIN = "GSE32863"
-SEEDS = range(int(sys.argv[1]) if len(sys.argv) > 1 else 5)
+SEEDS = range(int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 5)
 NJOBS = 4
 K_CORE = 4                      # the paper reports four core genes
 GRID = {"sel__kind": ["rf", "lasso", "ridge"], "est__kind": ["rf", "nb", "svm", "lda"]}

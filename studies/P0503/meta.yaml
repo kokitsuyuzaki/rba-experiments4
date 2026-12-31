@@ -177,3 +177,15 @@ results:
       recreational establishments (21/25) and benzo[a]pyrene (22/25) do not, and herbicide application, which
       is not among the paper's 15, enters 13/25. Under state-held-out folds calcium falls to 14/25.
   secondary_reason_codes: [COMPUTE]
+  tuning_group:
+    A_tune: {rmse: 0.8027, r2: 0.6926}
+    C_tuning: {rmse: 0.8046, r2: 0.6911}
+    delta: 0.0019
+    delta_ci: [-0.0068, 0.0129]
+    note: >-
+      Delta = C_tuning - A_tune in RMSE, selection left leaking on both sides so that only the tuning moves.
+      0.2 percent of the error, interval covering zero: choosing hyperparameters on the reporting folds buys
+      nothing measurable, as one would expect of a coarse randomized search on 3141 rows. Measured with a
+      12-candidate search and a 3-fold inner split rather than the paper's 40 candidates, identically on both
+      sides; the group therefore carries its own model column and is not on a common scale with the main
+      group, so no L1-by-L6 interaction term is computed.

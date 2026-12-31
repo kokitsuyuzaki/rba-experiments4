@@ -20,7 +20,7 @@ only thing that differs between them is which samples each fitted step saw, and 
 feature count, a rank or a model on the folds it reported — where that choice was made. A paper whose two runs
 cannot be scored on the same samples is reported on its own and kept out of every pooled statistic. Single-step conditions separate the contribution of each step. Across the papers rebuilt so far the correction moves the headline accuracy-type result by a median
 of {{accuracy_median}} points (interquartile range {{accuracy_q1}} to {{accuracy_q3}}) and the area under the ROC
-curve by a median of {{auroc_median}} points ({{auroc_q1}} to {{auroc_q3}}), with the largest change in either family {{auroc_max_drop}} points. Of the {{n_in_summary}} papers whose two
+curve by a median of {{auroc_median}} points ({{auroc_q1}} to {{auroc_q3}}), with the largest change in either family {{auroc_max_drop}} points. Papers whose own metric has a different scale are not covered by either median: the largest such difference is a published {{big_metric}} of {{big_a}} for a {{big_field}} classifier falling to {{big_b}}, which is close to the value that paper's own external test set had already reported. Of the {{n_in_summary}} papers whose two
 runs are scored on the same samples,
 {{share_unchanged_002}}% move by less than two points, {{share_dropped_002}}% fall by more and
 {{share_improved_002}}% improve by more. Only {{rank_papers}} papers so far put several methods on one

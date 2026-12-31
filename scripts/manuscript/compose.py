@@ -77,6 +77,15 @@ def collect() -> dict:
         if len(a):
             d["ablation_steps"] = ints(a.condition.nunique())
             d["ablation_instances"] = ints(a.groupby(["study_id", "condition"]).ngroups)
+    # The largest difference outside the two families the abstract already quotes, so that a paper whose
+    # metric has its own scale is not left out of the summary by the choice of which families to quote.
+    WORDS = {"mcc": "Matthews correlation", "cindex": "concordance index", "kappa": "Cohen kappa"}
+    other = prim[~prim.family.isin(["accuracy", "auroc"])] if len(prim) else prim
+    if len(other):
+        big = other.loc[other.delta.abs().idxmax()]
+        d.update(big_study=str(big.study_id), big_field=str(big.field),
+                 big_metric=WORDS.get(str(big.family), str(big.metric).replace("_", " ")),
+                 big_a=f"{big.A:.2f}", big_b=f"{big.B:.2f}")
     rk = s.get("rankings", {}) or {}
     if rk.get("n_pairs"):
         d.update(rank_papers=ints(rk["n_papers"]),
@@ -140,7 +149,18 @@ def main():
         t = M / "templates" / src
         if not t.exists():
             continue
-        text = render(t, ctx)
+        # the two words the Japanese edition takes from the data rather than from its own prose
+        local = dict(ctx)
+        if src == "body_ja.md":
+            JA = {"Matthews correlation": "Matthews 相関係数", "concordance index": "一致指数",
+                  "Cohen kappa": "Cohen のカッパ係数", "cheminformatics / QSAR": "ケモインフォマティクス・QSAR",
+                  "transcriptomics": "トランスクリプトーム", "metabolomics": "メタボローム",
+                  "radiomics": "ラジオミクス", "clinical": "臨床", "epidemiology": "疫学",
+                  "neuroimaging": "脳画像", "proteomics": "プロテオーム"}
+            for k in ("big_metric", "big_field"):
+                if k in local:
+                    local[k] = JA.get(local[k], local[k])
+        text = render(t, local)
         marker = "<!-- methods_draft.md is inserted here by the build -->"
         if marker in text:
             text = text.replace(marker, methods[src])

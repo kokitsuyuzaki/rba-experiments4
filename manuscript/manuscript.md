@@ -20,7 +20,7 @@ only thing that differs between them is which samples each fitted step saw, and 
 feature count, a rank or a model on the folds it reported — where that choice was made. A paper whose two runs
 cannot be scored on the same samples is reported on its own and kept out of every pooled statistic. Single-step conditions separate the contribution of each step. Across the papers rebuilt so far the correction moves the headline accuracy-type result by a median
 of 0.0 points (interquartile range 0.0 to 0.9) and the area under the ROC
-curve by a median of 0.3 points (-0.5 to 1.4), with the largest change in either family 19.6 points. Of the 18 papers whose two
+curve by a median of 0.3 points (-0.5 to 1.4), with the largest change in either family 19.6 points. Papers whose own metric has a different scale are not covered by either median: the largest such difference is a published Matthews correlation of 0.90 for a cheminformatics / QSAR classifier falling to 0.71, which is close to the value that paper's own external test set had already reported. Of the 18 papers whose two
 runs are scored on the same samples,
 61% move by less than two points, 28% fall by more and
 11% improve by more. Only 3 papers so far put several methods on one

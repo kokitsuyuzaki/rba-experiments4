@@ -119,18 +119,43 @@ tables and figures; it contains no feature matrix.
 
 `run.py` records the reason code and, because the real input is unavailable, demonstrates that the two
 mechanisms above are real rather than asserted. On synthetic data of the paper's shape — 996 subjects, 11
-sites, 28 features, site-specific shifts and scales and **no difference whatsoever between the classes** — it
-applies, in turn, ComBat without the label in the design, ComBat with the label in the design, and the released
-order (`LDA(...).fit_transform(X, y)` on all rows, then scaling, then a one-component PCA, then
-`LeaveOneOut()`), and scores each with the released script's own classifier, `SVC(C=1,
-class_weight='balanced')`. See `results.json` for the figures. This is not a reproduction of the paper, it is
-not any condition of the plan, and no real sample enters it; it exists only so that the classification above
-rests on a demonstrated mechanism instead of an argument.
+sites, site-specific shifts and scales and **no difference whatsoever between the classes**, so that the only
+honest answer is 50 % — it applies, in turn, ComBat without the label in the design, ComBat with the label in
+the design (`doCombat.m:253`), and the released order (`LDA(...).fit_transform(X, y)` on all rows, then
+scaling, then a one-component PCA, `svc3_PL_code_iterations.py:51-58`), and scores each with the released
+script's own classifier, `SVC(C=1, class_weight='balanced')`. It does this at two feature counts: 28, the
+component-mean representation of the paper's multi-site table, and 3500, the width implied by the released
+script's own input path (`.../Combat_Component_13/10_Features_3500/Combat_VSN_Comp_13.mat`). Five seeds each,
+five-fold cross-validation for the comparison and additionally the script's own `LeaveOneOut`:
+
+| | p = 28 | p = 3500 |
+|---|---|---|
+| ComBat, site only, fitted on all rows | 0.504 | 0.518 |
+| ComBat with the diagnosis in the design | 0.490 | **0.300** |
+| the released order (projection on all rows), 5-fold | **0.550** | **0.717** |
+| the same order fitted inside each training fold | 0.495 | 0.445 |
+| the released order with `LeaveOneOut`, as the script runs it | 0.538 | 0.717 |
+
+Two things follow, and only one of them is what I expected. The global supervised projection is the dominant
+mechanism and it is severe: on data with no class signal at all it manufactures 55 % accuracy at 28 features
+and **71.7 % at 3500**, against 44–50 % for the identical pipeline fitted inside the folds. Harmonising with
+the diagnosis in the design matrix, on the other hand, does **not** inflate accuracy here — at 28 features it
+does nothing, and at 3500 it drives accuracy to 0.300, far *below* chance, because the per-site class
+coefficient is fitted on ~90 subjects per site across 3500 features, is therefore mostly noise, and is
+subtracted from the training rows and the held-out rows alike in a way the classifier then inverts. Putting
+the label in the ComBat design is still a leak — a held-out subject's features are a function of every
+subject's diagnosis — but on this evidence it is a corrupting one rather than a flattering one, and the
+reported 83.23 % should be attributed to the projection, not to the harmonisation.
+
+This is not a reproduction of the paper, it is not any condition of the plan, and no real sample enters it; it
+exists only so that the classification above rests on a demonstrated mechanism instead of an argument, and so
+that the two mechanisms are told apart rather than lumped together.
 
 ## What this does and does not say about the paper
 
 It says that the reported 83.23% cannot be read as an estimate of out-of-sample accuracy: the released pipeline
-fits a supervised projection on every subject before the cross-validation that is meant to hold subjects out,
-reports a maximum over repetitions, and splits subjects rather than sites despite describing the opposite. It
+fits a supervised projection on every subject before the cross-validation that is meant to hold subjects out —
+a step worth up to 27 accuracy points on data containing nothing to find — reports a maximum over repetitions,
+and splits subjects rather than sites despite describing the opposite. It
 does not say what the honest accuracy would be — that question needs the pre-harmonisation feature matrix, and
 only the authors can release it.

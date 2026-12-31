@@ -93,7 +93,7 @@ class NonNegCP(BaseEstimator, TransformerMixin):
         self.factors_ = f                     # [sample, time, syllable]
         self.obj_ = float(r.obj)              # normalised reconstruction error of tensortools
         self.n_iter_ = len(r.obj_hist)
-        self.K_ = np.einsum("tr,sr->tsr", f[1], f[2]).reshape(TIME_BINS * N_SYLL, self.rank)
+        self.K_ = np.einsum("tr,sr->tsr", f[1], f[2]).reshape(f[1].shape[0] * f[2].shape[0], self.rank)
         return self
 
     def transform(self, X):

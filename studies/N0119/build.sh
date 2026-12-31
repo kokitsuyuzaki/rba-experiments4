@@ -29,11 +29,19 @@ CHK
 fi
 step targets
 [ -f "$D/target_train.f32" ] || $PY -I studies/N0119/rma.py target
+step quantile
+if [ ! -f "$D/qn_complete" ]; then
+  $PY -I studies/N0119/rma.py alloc
+  for w in 1 2 3 4; do $PY -I studies/N0119/rma.py qn "$w" 4 > "logs/N0119_qn$w.log" 2>&1 & done
+  wait
+  [ "$(cat "$D"/qn_done_*.txt | awk '{s+=$1} END {print s}')" = "735" ] || { echo "quantile pass incomplete"; exit 1; }
+  touch "$D/qn_complete"
+fi
 for nm in all train; do
-  step "quantile $nm";       [ -f "$D/pm_qn_${nm}.f32" ]       || $PY -I studies/N0119/rma.py qn "$nm"
   step "transpose $nm";       [ -f "$D/pm_qn_${nm}_probe.f32" ] || $PY -I studies/N0119/rma.py t  "$nm"
   step "median polish $nm";   [ -f "$D/expr_${nm}.npy" ]        || $PY -I studies/N0119/rma.py mp "$nm"
-  rm -f "$D/pm_qn_${nm}.f32" "$D/pm_qn_${nm}_probe.f32"     # 21 GB of intermediates per set
+  rm -f "$D/pm_qn_${nm}_probe.f32"                           # 10.5 GB of intermediates per set
 done
+rm -f "$D"/pm_qn_all.f32 "$D"/pm_qn_train.f32
 step done
 ls -la "$D"/expr_*.npy

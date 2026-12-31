@@ -32,7 +32,7 @@ from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.svm import SVC
 
 D = Path("/data/rba4/processed/N0209")
-SEEDS = range(int(sys.argv[1]) if len(sys.argv) > 1 else 20)
+SEEDS = range(int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 20)
 NJOBS = 4
 GENE_SETS = ["IFN", "TNF induced genes", "Mito Large Ribo"]      # the published final model
 GRID = {"est__C": [2.0 ** -5, 1.0, 2.0 ** 5, 2.0 ** 10, 2.0 ** 15], "est__gamma": [1e-4, 1e-3, 1e-2]}

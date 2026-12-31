@@ -116,8 +116,22 @@ predictors is *better* than fitting on any 15 of them, leaked or not, by 5 % of 
 that removes signal cannot leak much of it either, and with n = 3141 and 5 folds each training set is 80 %
 of the data, so the all-data ranking and the in-fold ranking are nearly the same ranking.
 
-The L6 path (the 40-candidate search reused on the reporting folds) is handled in its own group, at a reduced
-budget recorded in `docs/amendments.md`; `results_tuning.json` holds it.
+The L6 path — the search reused on the very folds that are reported — is measured in its own group, because
+it needs an inner cross-validation and so cannot share the main group's model column. The search budget is cut
+from 40 candidates to 12 with a 3-fold inner split, identically on both sides of the contrast (recorded in
+`docs/amendments.md`), and the selection stays leaked in both so that only the tuning moves:
+
+| condition | what is fitted where | RMSE | R² |
+|---|---|---|---|
+| A_tune    | 12-candidate search on all counties, on the reporting folds | 0.8027 | 0.6926 |
+| C_tuning  | the same search nested inside each training fold | 0.8046 | 0.6911 |
+
+**Delta = C_tuning − A_tune = +0.0019 RMSE (95 % CI −0.0068 to +0.0129)** — 0.2 % of the error, interval
+covering zero. Choosing hyperparameters on the reporting folds buys nothing measurable here, which is what one
+would expect of a 40-candidate search over a coarse grid on 3141 rows: the candidates differ from each other
+by far less than the fold noise. The two groups are not on a common scale (different search budgets, hence
+different model columns), so no interaction term between the L1 and L6 paths is computed; the plan's
+Σ(A − C_i) decomposition is reported per group instead.
 
 ## Spatial dependence, recorded separately
 

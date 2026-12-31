@@ -39,7 +39,8 @@ from pipeline import QuantileNorm, Logit2, SdKeep, BorutaSelect, SD_CUT, BORUTA_
 
 D = Path("/data/rba4/processed/N0272")
 TEST_SIZE = 0.2
-SEEDS = range(20)
+SEEDS = range(5)       # reduced from 20 by plan section 6: one repetition of the four condition
+                       # sets is about 20 minutes of CPU on this machine
 NJOBS = 4
 
 

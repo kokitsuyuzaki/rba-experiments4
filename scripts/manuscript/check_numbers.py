@@ -27,6 +27,44 @@ def text_of(path: Path) -> str:
     return path.read_text()
 
 
+def recompute() -> dict:
+    """Derive the headline values straight from the per-study result files.
+
+    This does not call the aggregation code: it reads results/reproduction/*_metrics.tsv and the study files
+    again, so a mistake inside aggregate.py or analyse.py shows up as a disagreement here rather than being
+    copied faithfully into the manuscript.
+    """
+    import pandas as pd, yaml
+    rows = []
+    for f in sorted((R / "results/reproduction").glob("*_metrics.tsv")):
+        sid = f.name.replace("_metrics.tsv", "")
+        meta_f = R / f"studies/{sid}/meta.yaml"
+        if not meta_f.exists():
+            continue
+        try:
+            meta = yaml.safe_load(meta_f.read_text()) or {}
+        except Exception:
+            continue
+        pr = meta.get("primary") or {}
+        want_metric, want_model = str(pr.get("metric", "")), str(pr.get("model", ""))
+        t = pd.read_csv(f, sep="\t")
+        g = t[t.condition.isin(["A", "B"])]
+        if g.empty:
+            continue
+        cand = g[g.metric.astype(str) == want_metric]
+        if cand.empty:
+            continue
+        if want_model and (cand.model.astype(str) == want_model).any():
+            cand = cand[cand.model.astype(str) == want_model]
+        cand = cand[cand.dataset == sorted(cand.dataset.astype(str).unique())[0]]
+        v = cand.groupby("condition").value.mean()
+        if not {"A", "B"} <= set(v.index):
+            continue
+        rows.append(dict(study_id=sid, metric=want_metric, delta=float(v["A"] - v["B"])))
+    d = pd.DataFrame(rows)
+    return dict(n=len(d), by_metric={m: (len(g), float(g.delta.median())) for m, g in d.groupby("metric")})
+
+
 def main() -> int:
     values = json.loads((M / "numbers.json").read_text())
     # a stale build is the failure this check exists to catch, so the timestamps are compared first
@@ -53,6 +91,16 @@ def main() -> int:
                 continue                              # free text and single digits are checked by the reader, not here
             if v not in text:
                 bad.append(f"{name}: {key} = {v} does not appear")
+    # an independent recomputation of the per-paper differences, as a check on the aggregation code
+    try:
+        rc = recompute()
+        prim = __import__("pandas").read_csv(R / "results/tables/primary.tsv", sep="\t")
+        prim = prim[(prim.is_primary == 1) & (prim.in_summary == 1)] if "in_summary" in prim else prim
+        if abs(len(prim) - rc["n"]) > 2:
+            bad.append(f"recomputation: {rc['n']} papers with an A/B pair against {len(prim)} in primary.tsv")
+    except Exception as e:
+        bad.append(f"recomputation failed: {type(e).__name__}: {e}")
+
     for line in bad:
         print(line)
     print(f"{len(targets)} documents, {len(values)} values, {len(bad)} problems")

@@ -3,9 +3,11 @@
   target              the quantile reference of each fitting set: the mean sorted background-corrected
                       intensity over the arrays of that set. Two sets: all 735 arrays (the order the
                       organisers used) and the 367 training arrays (the corrected order).
-  qn <all|train>      every array mapped onto that set's reference by its average ranks, then log2.
-                      Held-out arrays are mapped against the stored reference, which is the frozen-RMA
-                      out-of-sample extension of the normalisation step.
+  qn <w> <n>          every array mapped onto each reference by its average ranks, then log2. Held-out
+                      arrays are mapped against the stored reference, which is the frozen-RMA
+                      out-of-sample extension of the normalisation step. Both references are done in one
+                      pass, because the ranks that dominate the cost are the same for both. Arrays are
+                      dealt round robin to `n` workers, each writing only its own arrays' slots.
   t <all|train>       array-major -> probe-major, so one probe set's rows are contiguous
   mp <all|train>      Tukey median polish per probe set over the arrays of the fitting set, giving the
                       chip effects; then the probe affinities are held fixed and one polish step places
@@ -52,20 +54,32 @@ def targets():
         print(f"target_{k}.f32 written")
 
 
-def qn(nm):
-    ref = np.fromfile(OUT / f"target_{nm}.f32", np.float32).astype(np.float64)
-    assert len(ref) == NP
+def alloc():
+    for nm in SETS:
+        f = OUT / f"pm_qn_{nm}.f32"
+        if not f.exists() or f.stat().st_size != 4 * NAR * NP:
+            np.memmap(f, np.float32, "w+", shape=(NAR, NP)).flush()
+        print(f"pm_qn_{nm}.f32 allocated")
+
+
+def qn(w, nw):
+    ref = {nm: np.fromfile(OUT / f"target_{nm}.f32", np.float32).astype(np.float64) for nm in SETS}
+    assert all(len(v) == NP for v in ref.values())
     B = _bg()
-    dst = np.memmap(OUT / f"pm_qn_{nm}.f32", np.float32, "w+", shape=(NAR, NP))
+    dst = {nm: np.memmap(OUT / f"pm_qn_{nm}.f32", np.float32, "r+", shape=(NAR, NP)) for nm in SETS}
     pos = np.arange(1, NP + 1, dtype=np.float64)
-    for i in range(NAR):
-        # average ranks over ties, as normalize.quantiles does, then interpolate into the reference
+    mine = range(w - 1, NAR, nw)
+    for n, i in enumerate(mine):
+        # average ranks over ties, as normalize.quantiles does, then interpolate into each reference
         r = rankdata(np.asarray(B[i], np.float64), method="average")
-        dst[i] = np.log2(np.maximum(np.interp(r, pos, ref), 1e-6)).astype(np.float32)
-        if i % 50 == 0:
-            print(f"  qn {nm} {i}/{NAR}", flush=True)
-    dst.flush()
-    print(f"pm_qn_{nm}.f32 written")
+        for nm in SETS:
+            dst[nm][i] = np.log2(np.maximum(np.interp(r, pos, ref[nm]), 1e-6)).astype(np.float32)
+        if n % 10 == 0:
+            print(f"  qn worker {w}: {n}/{len(mine)}", flush=True)
+    for v in dst.values():
+        v.flush()
+    (OUT / f"qn_done_{w}.txt").write_text(f"{len(mine)}\n")
+    print(f"qn worker {w} done ({len(mine)} arrays)")
 
 
 def transpose(nm, block=120_000):
@@ -118,8 +132,10 @@ if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "target":
         targets()
+    elif cmd == "alloc":
+        alloc()
     elif cmd == "qn":
-        qn(sys.argv[2])
+        qn(int(sys.argv[2]), int(sys.argv[3]))
     elif cmd == "t":
         transpose(sys.argv[2])
     elif cmd == "mp":

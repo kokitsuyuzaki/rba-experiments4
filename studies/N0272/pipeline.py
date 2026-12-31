@@ -11,7 +11,7 @@ from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.ensemble import RandomForestClassifier
 
 SD_CUT = 0.4
-BORUTA_ITER = 30
+BORUTA_ITER = 100      # the R package default; BorutaPy stops early once every probe is decided
 
 
 class QuantileNorm(BaseEstimator, TransformerMixin):
@@ -58,8 +58,14 @@ class SdKeep(BaseEstimator, TransformerMixin):
 
 
 class BorutaSelect(BaseEstimator, TransformerMixin):
-    """boruta on the fitting rows, as in the paper's feature pre-selection; falls back to the top
-    |t| probes if Boruta confirms none, so that a fold always has features."""
+    """Boruta on the fitting rows, the paper's feature pre-selection.
+
+    Two departures, both recorded in notes.md.  The forest is left at randomForest's unbounded depth,
+    as the R package the paper used would have it; with a depth cap Boruta confirms nothing at all on
+    this many probes.  And because a fold must never be left with no features, confirmed probes are
+    topped up with Boruta's tentative ones and then, if still short of min_k, with the largest |t|
+    probes of the fitting rows.  Every step of that is fitted on the training part alone, so the
+    top-up changes how strong the selection is, never whose data it sees."""
     def __init__(self, max_iter=BORUTA_ITER, n_estimators=100, random_state=0, min_k=10):
         self.max_iter, self.n_estimators, self.random_state, self.min_k = max_iter, n_estimators, random_state, min_k
 
@@ -72,18 +78,23 @@ class BorutaSelect(BaseEstimator, TransformerMixin):
                 setattr(np, name, t)
         from boruta import BorutaPy
         X = np.asarray(X, np.float32); y = np.asarray(y)
-        rf = RandomForestClassifier(n_estimators=self.n_estimators, max_depth=5, n_jobs=1,
+        rf = RandomForestClassifier(n_estimators=self.n_estimators, n_jobs=1,
                                     class_weight="balanced", random_state=self.random_state)
         b = BorutaPy(rf, n_estimators=self.n_estimators, max_iter=self.max_iter,
                      random_state=self.random_state, verbose=0)
         b.fit(X, y)
         m = np.asarray(b.support_, bool)
+        self.n_confirmed_ = int(m.sum())
+        self.n_tentative_ = int(np.asarray(b.support_weak_, bool).sum())
+        if m.sum() < self.min_k:
+            m = m | np.asarray(b.support_weak_, bool)
         self.fallback_ = m.sum() < self.min_k
         if self.fallback_:
             from scipy import stats
             a, c = X[y == np.unique(y)[0]], X[y == np.unique(y)[1]]
             t = np.nan_to_num(np.abs(stats.ttest_ind(a, c, equal_var=False).statistic))
-            m = np.zeros(X.shape[1], bool); m[np.argsort(-t)[:self.min_k]] = True
+            keep = np.argsort(-t)[:self.min_k]
+            m = m.copy(); m[keep] = True
         self.mask_ = m; return self
 
     def get_support(self):
