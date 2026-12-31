@@ -25,7 +25,7 @@ runs are scored on the same samples,
 {{share_unchanged_002}}% move by less than two points, {{share_dropped_002}}% fall by more and
 {{share_improved_002}}% improve by more. Only {{rank_papers}} papers so far put several methods on one
 dataset and metric; across them {{rank_pairs_reversed}} of {{rank_pairs}} method pairs change order and the best
-method changes for {{rank_winner_changes}}, but {{rank_dominant_pairs}} of those pairs come from a single paper,
+method changes for {{rank_winner_changes}}, but every reversal comes from {{rank_movers}} of those papers,
 so this is an observation and not yet an estimate. The effect is therefore neither universal nor negligible, and its size is a
 property of the individual analysis rather than of the leakage path alone — which is the reason it cannot be
 anticipated, and why the finding that most numbers moved little is not an argument for leaving the steps
@@ -379,11 +379,17 @@ assumed that every correction lowers a number would have drawn the wrong conclus
 Rankings appear to move more than the headline numbers do, on a base too small to measure. Only
 {{rank_papers}} of the rebuilt papers compare several methods on one dataset and metric. Taking each of them at
 its own primary metric, {{rank_pairs_reversed}} of {{rank_pairs}} method pairs swap order when the leakage is
-corrected and the best method changes for {{rank_winner_changes}} of the {{rank_papers}}; {{rank_dominant_pairs}} of the
-{{rank_pairs}} pairs come from {{rank_dominant}} alone, and **every reversal and the only change of winner is
-that one paper's**: the eight pairs contributed by the other six papers do not reverse at all. That paper also
-has no published per-method numbers to compare against — its figures exist only as panels — and its published
-arm is saturated at an AUROC of 1.000. The observation worth
+corrected and the best method changes for {{rank_winner_changes}} of the {{rank_papers}}. The reversals are not
+spread across those papers: **all {{rank_pairs_reversed}} of them, and both changes of winner, come from
+{{rank_movers}} papers ({{rank_movers_named}})**, while the {{rank_still_pairs}} pairs contributed by the other
+{{rank_still_papers}} do not reverse at all. Neither of the two is a clean demonstration. In the first,
+{{rank_dominant}}, the corrected arm's six methods all land between AUROC 0.997 and 0.999, so the order among
+them is being read off a range narrower than the resampling noise, and the paper publishes no per-method
+numbers to compare against — its figures exist only as panels. In the second, N0070, the four methods span
+0.87 to 0.91 and **three of the four score higher after correction, not lower**: the leaking arm's best method
+is BLR at 0.898 and the corrected arm's is LASSO at 0.911, with a margin at the top of about half a point
+either way. A change of winner, in other words, does not require anyone's performance to fall. The observation
+worth
 recording is the mechanism rather than the rate: a method can lose its place in a benchmark while the published
 accuracy of every method in it moves very little, because what the correction removes is shared across methods
 unevenly. Every metric of every such paper is in Supplementary Table S8. Figure 5a and 5b show where each method lands and what happens to the margin at the

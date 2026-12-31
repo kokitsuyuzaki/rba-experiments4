@@ -271,6 +271,15 @@ def collect() -> dict:
                  rank_share_reversed=f"{100 * rk['share_pairs_reversed']:.0f}",
                  rank_winner_changes=ints(rk["n_papers_winner_changes"]),
                  rank_share_winner=f"{100 * rk['share_papers_winner_changes']:.0f}")
+        # Whether the reversals are spread across the rebuilt papers or concentrated in a few of them is the
+        # part of this result that bears interpretation, and it changes as papers are added, so it is counted
+        # here rather than written into the prose.
+        movers = [r for r in rk["per_paper"] if r["n_reversed"]]
+        still = [r for r in rk["per_paper"] if not r["n_reversed"]]
+        d.update(rank_movers=ints(len(movers)),
+                 rank_movers_named=", ".join(r["study_id"] for r in movers),
+                 rank_still_papers=ints(len(still)),
+                 rank_still_pairs=ints(sum(r["n_pairs"] for r in still)))
     rp = s.get("reproduction", {}) or {}
     for k, v in (rp.get("by_fidelity") or {}).items():
         d[f"fidelity_{k.lower()}"] = ints(v)
