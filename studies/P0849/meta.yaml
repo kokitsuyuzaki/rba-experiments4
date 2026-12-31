@@ -129,8 +129,8 @@ reproduction:
     scikit-learn defaults are used and recorded as an assumption. Two further readings had to be fixed:
     (a) ENN edits both classes (sampling_strategy="all"), which is imblearn's own default inside SMOTEENN and
     is what the paper states ("ENN ... removes samples (from both classes)"); (b) the column mean that replaces
-    the implausible zeros is the mean of the valid values. results.json reports all eight
-    combinations of these two readings with the paper's stated k and with imblearn's default k, as provenance. Under the paper's own
+    the implausible zeros is the mean of the valid values. results.json reports all eight combinations of these
+    two readings with the paper's stated k and with imblearn's default k, as provenance. Under the paper's own
     stated rule for k the balanced PIMA table has 578 rows and the test part 116; the counts implied by the
     published PIMA figures (precision 0.9661 = 57/59, recall 0.9828 = 57/58, accuracy 0.9725 = 106/109) are
     543 and 109, which the k=5 reading reproduces exactly. The stated rule is kept for the main figure.

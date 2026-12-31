@@ -139,6 +139,8 @@ def collect() -> dict:
             counts = vc[vc != ""].value_counts()
             for k, v in counts.items():
                 d[f"verdict_{str(k).lower().replace(' ', '_')}"] = ints(v)
+            # one phrase listing every category that actually occurs, so none is silently dropped
+            d["verdict_breakdown"] = ", ".join(f"{v} {k}" for k, v in counts.items())
     rk = s.get("rankings", {}) or {}
     if rk.get("n_pairs"):
         d.update(rank_papers=ints(rk["n_papers"]),

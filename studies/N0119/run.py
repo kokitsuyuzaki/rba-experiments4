@@ -87,14 +87,17 @@ if __name__ == "__main__":
     dg = (D / "deposited_genes.txt").read_text().split()
     assert dg == GENES, "gene order differs from the deposited matrix"
     mine = cache["all"][:, 1:].T
-    per_gene = np.array([stats.pearsonr(mine[i], dep[i])[0] for i in range(0, len(dg), 7)])
-    per_array = np.array([stats.pearsonr(mine[:, j], dep[:, j])[0] for j in range(dep.shape[1])])
-    agree = dict(gene_correlation_median=float(np.nanmedian(per_gene)),
-                 gene_correlation_q10=float(np.nanpercentile(per_gene, 10)),
-                 array_correlation_median=float(np.nanmedian(per_array)),
-                 median_abs_difference=float(np.median(np.abs(mine[::7] - dep[::7]))),
-                 note="the deposited matrix is the organisers' own RMA plus removeBatchEffect, so a "
-                      "difference of the batch adjustment is expected")
+    adj = RemoveBatch().fit(cache["all"]).transform(cache["all"])[:, 1:].T
+    agree = dict(note="the deposited matrix is the organisers' own RMA (oligo) followed by limma "
+                      "removeBatchEffect, so the batch-adjusted row is the like-for-like comparison")
+    for tag, M in (("rma_only", mine), ("rma_plus_batch", adj)):
+        pg = np.array([stats.pearsonr(M[i], dep[i])[0] for i in range(0, len(dg), 7)])
+        pa = np.array([stats.pearsonr(M[:, j], dep[:, j])[0] for j in range(0, dep.shape[1], 5)])
+        agree[tag] = dict(gene_correlation_median=float(np.nanmedian(pg)),
+                          gene_correlation_q10=float(np.nanpercentile(pg, 10)),
+                          gene_correlation_frac_above_0_9=float(np.mean(pg > 0.9)),
+                          array_correlation_median=float(np.nanmedian(pa)),
+                          median_abs_difference=float(np.median(np.abs(M[::7] - dep[::7]))))
     print(json.dumps(agree, indent=1), flush=True)
 
     runs = [run_one(c, cache) for c in CONDS] + [baseline(cache)]

@@ -83,3 +83,26 @@ def test_combat_removes_shift_and_matches_unseen_rule():
     r = np.random.default_rng(0); b = np.repeat([0, 1], 30); D = r.normal(size=(60, 50)) + b[:, None] * 3; X = np.c_[b, D]
     Z = ComBat().fit(X).transform(X); assert np.abs(Z[b == 0].mean(0) - Z[b == 1].mean(0)).mean() < .15
     with pytest.raises(AssertionError): ComBat().fit(X[b == 0]).transform(X)
+
+
+def test_record_returns_only_the_rows_it_wrote(tmp_path, monkeypatch):
+    """Appending a second dataset must not hand the caller the first one as well.
+
+    Two studies averaged across their datasets because the old record() returned the merged file, so this is
+    pinned: the return value covers one dataset, while the file on disk accumulates both.
+    """
+    import pandas as pd
+    from rba4 import metrics as M
+
+    monkeypatch.setattr(M, "ROOT", tmp_path)
+    import numpy as np
+    runs = [dict(condition=c, seed=0, fold=0, index=np.arange(4), y=np.array([0, 1, 0, 1]),
+                 score=np.array(sc), pred=np.array([0, 1, 0, 1]))
+            for c, sc in (("A", [.1, .9, .2, .8]), ("B", [.4, .6, .3, .7]))]
+    first = M.record("TST", runs, "binary", dataset="one", model="m")
+    second = M.record("TST", runs, "binary", dataset="two", model="m", append=True)
+
+    assert set(first.dataset) == {"one"}
+    assert set(second.dataset) == {"two"}, "record() must return only the dataset it was given"
+    on_disk = pd.read_csv(tmp_path / "results/reproduction/TST_metrics.tsv", sep="\t")
+    assert set(on_disk.dataset) == {"one", "two"}, "the file must still accumulate every dataset"

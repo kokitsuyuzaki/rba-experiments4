@@ -32,4 +32,4 @@ rba4-doc	pandoc	3.10	ha770c72_0	conda-forge
 rba4-doc	typst	0.15.1	h2d90d6e_1	conda-forge
 host	operating system	Linux 7.0.0-1021-aws	x86_64	
 host	logical cores	32		
-host	analysis commit	4108e8d50e92668ad12c90033ec98ec391e23e0b		
+host	analysis commit	a599d9fef6688bb75442167c4c2a36630e9a8bb0		

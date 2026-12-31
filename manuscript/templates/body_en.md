@@ -219,12 +219,14 @@ accuracy of every method in it moves very little, because what the correction re
 unevenly. Every metric of every such paper is in Supplementary Table S8. Figure 5a and 5b show where each method lands and what happens to the margin at the
 top. The verdict on each paper's own stated conclusion is adjudicated separately, by criteria fixed before the
 results were seen and applied in the order the plan sets. {{verdict_recorded}} of the {{verdict_checked}} papers
-with a representative comparison have been adjudicated so far: {{verdict_maintained}} Maintained,
-{{verdict_inconclusive}} Inconclusive and {{verdict_attenuated}} Attenuated, with Figure 5d showing the
-distribution. Reapplying the rule mechanically to the aggregated tables contradicts
-{{verdict_contradictions}} of those verdicts. One is flagged as resting on the clause about the width of the
-paired interval, which the tables do not carry and which the rule applies before the clause on reversal; the
-paper's own record gives that interval. The remaining papers are not yet adjudicated, and a Maintained verdict
+with a representative comparison have been adjudicated so far: {{verdict_breakdown}}, with Figure 5d showing
+the distribution. Reapplying the rule mechanically to the aggregated tables now contradicts
+{{verdict_contradictions}} of those verdicts; when it was first run it contradicted one, where a paper whose
+reproduction had failed had been recorded as Maintained because the difference between its arms was inside the
+no-change band. The plan applies the clause on an unreproduced baseline first, so that verdict is now
+Inconclusive and the band finding is kept as a note. One further verdict is flagged rather than contradicted,
+because it rests on the clause about the width of the paired interval, which the aggregated tables do not carry
+and which the rule applies before the clause on reversal; that paper's own record gives the interval. The remaining papers are not yet adjudicated, and a Maintained verdict
 concerns predictive performance alone, not the whole of a paper's biological finding. Figure 6 shows the full ladder of conditions for representative papers, one per kind of leaking step
 together with the largest and the smallest change observed.
 

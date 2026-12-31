@@ -217,3 +217,15 @@ with. Recorded so that the change is visible against plan v1.0.
 10. **Repetition counts below the plan's floor.** Three studies were run with fewer repetitions than the plan
     sets, because of the load on the shared machine. They are left as run and the shortfall is visible in the
     `n_seeds` column of the performance table rather than hidden.
+
+## 2026-12-31 — the verdict audit caught a deviation
+
+The mechanical reapplication of the plan's conclusion rule found one recorded verdict that contradicted it.
+N0084 was recorded as Maintained because the difference between its two arms (0.048 years of median absolute
+error, interval −1.50 to +1.41) falls inside the plan's no-change band. But its A0 reproduction is
+`not_reproduced` at 23.4% relative error, and the plan applies the clause on an unreproduced baseline before
+the clause that would make it Maintained. The verdict is now **Inconclusive**; the band finding is kept as a
+note on the study, because it remains true and is what the comparison measured. Nothing about the study's
+numbers changed.
+
+This is what the audit is for, and it is reported in the manuscript rather than quietly fixed.

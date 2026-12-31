@@ -1,7 +1,7 @@
 study_id	file	url	bytes	sha256	retrieved_utc	status
-N0376	GSE42568_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE42nnn/GSE42568/matrix/GSE42568_series_matrix.txt.gz	22565943	43b93f72f1d81838dcd2a5b6ccc3bc1875e46230dad0d7346236773a99e32b76	2026-12-31T04:35:06+00:00	ok
-N0376	GSE9893_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE9nnn/GSE9893/matrix/GSE9893_series_matrix.txt.gz	26819478	8a1a28d5df19e1fb287eeeb75bfa5057c9ee4d1c082952d02bc98d1aa14e16c2	2026-12-31T04:35:06+00:00	ok
-N0376	GSE7390_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE7nnn/GSE7390/matrix/GSE7390_series_matrix.txt.gz	24203878	950cde4ba15f919d11cd446657798600776b1f9c84db180ff8e7c1af727780cc	2026-12-31T04:35:06+00:00	ok
-N0376	TCGA-BRCA.star_counts.tsv.gz	https://gdc.xenahubs.net/download/TCGA-BRCA.star_counts.tsv.gz	0		2026-12-31T04:35:24+00:00	FAILED
-N0376	TCGA-BRCA.survival.tsv.gz	https://gdc.xenahubs.net/download/TCGA-BRCA.survival.tsv.gz	9958	63b073096c9a0a0ae7b332acc14ae20e7e53a544a57648a993b6cbacd5f13046	2026-12-31T04:35:07+00:00	ok
-N0376	TCGA-BRCA.clinical.tsv.gz	https://gdc.xenahubs.net/download/TCGA-BRCA.clinical.tsv.gz	280146	a510e8013897ac75dde1e16f6fa400bf39629377c7b50c6766bfa347ca888783	2026-12-31T04:35:08+00:00	ok
+N0376	GSE42568_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE42nnn/GSE42568/matrix/GSE42568_series_matrix.txt.gz	22565943	43b93f72f1d81838dcd2a5b6ccc3bc1875e46230dad0d7346236773a99e32b76	2026-12-31T04:50:15+00:00	ok
+N0376	GSE9893_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE9nnn/GSE9893/matrix/GSE9893_series_matrix.txt.gz	26819478	8a1a28d5df19e1fb287eeeb75bfa5057c9ee4d1c082952d02bc98d1aa14e16c2	2026-12-31T04:50:15+00:00	ok
+N0376	GSE7390_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE7nnn/GSE7390/matrix/GSE7390_series_matrix.txt.gz	24203878	950cde4ba15f919d11cd446657798600776b1f9c84db180ff8e7c1af727780cc	2026-12-31T04:50:15+00:00	ok
+N0376	TCGA.BRCA.HiSeqV2.gz	https://tcga.xenahubs.net/download/TCGA.BRCA.sampleMap/HiSeqV2.gz	64286337	263bf67245cc4b9062676583c0ff0306f08471a26aafd5504037e1da22133746	2026-12-31T04:50:15+00:00	ok
+N0376	TCGA-BRCA.survival.tsv.gz	https://gdc.xenahubs.net/download/TCGA-BRCA.survival.tsv.gz	9958	63b073096c9a0a0ae7b332acc14ae20e7e53a544a57648a993b6cbacd5f13046	2026-12-31T04:50:15+00:00	ok
+N0376	TCGA-BRCA.clinical.tsv.gz	https://gdc.xenahubs.net/download/TCGA-BRCA.clinical.tsv.gz	280146	a510e8013897ac75dde1e16f6fa400bf39629377c7b50c6766bfa347ca888783	2026-12-31T04:50:15+00:00	ok

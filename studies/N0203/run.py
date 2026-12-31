@@ -36,6 +36,7 @@ D = Path("/data/rba4/processed/N0203")
 PUBLISHED = ["VWCE", "CLDN15", "ADCYAP1R1"]
 CONDS = {
     "A":        ("all", "published", "all"),
+    "A_sig":    ("all", "allsig", "all"),
     "B":        ("fold", "fold", "train"),
     "C_sva":    ("fold", "published", "all"),
     "C_genes":  ("all", "fold", "all"),
@@ -58,6 +59,9 @@ def main():
     def rd(name):
         return np.fromfile(D / name, dtype=np.float32).reshape(shape, order="F").T
     BATCH = rd("batch_matrix.f32")
+    # the signature the paper's own procedure yields on this annotation: DEGsExtraction followed by
+    # featureSelection(mode = "mrmr") over every quality sample of the all-sample corrected matrix
+    ALLSIG = (D / "mrmr_top3_all_samples.txt").read_text().split()
     folds = pd.read_csv(D / "folds.tsv", sep="\t")
 
     fold_sig, fold_mat = {}, {}
@@ -76,7 +80,8 @@ def main():
         MF = rd(fold_mat[tag])
         for cond, (sv, gs, mm) in CONDS.items():
             M = BATCH if sv == "all" else MF
-            sig = PUBLISHED if gs == "published" else fold_sig[tag]["from_all" if sv == "all" else "from_fold"]
+            sig = (PUBLISHED if gs == "published" else ALLSIG if gs == "allsig"
+                   else fold_sig[tag]["from_all" if sv == "all" else "from_fold"])
             idx = [gpos[g] for g in sig if g in gpos]
             V = M[:, idx].astype(np.float64)
             Z = minmax(V, np.arange(len(y)) if mm == "all" else tr)
@@ -111,7 +116,10 @@ def main():
                         "cross-validation using VWCE, CLDN15, and ADCYAP1R1 as selected features were "
                         "100%. This optimal result remained constant across the 20 iterations",
         A0="identical to condition A: the authors' preprocessing, their published signature and their "
-           "joint min-max; only the fold generator differs (sklearn StratifiedKFold, 5 seeds)",
+           "joint min-max; only the fold generator differs (sklearn StratifiedKFold, 5 seeds). A_sig "
+           "is the same order of operations with the signature the paper's own procedure yields on "
+           "this gene annotation, which is not the published triple.",
+        all_sample_signature=ALLSIG,
         cohort=dict(n=len(y), classes={c: int((labels == c).sum()) for c in classes},
                     paper_quality_samples=pub["paper_quality_samples"], n_genes=len(genes),
                     seeds=pub["seeds"], k=pub["k"], n_sv=pub["n_sv"]),

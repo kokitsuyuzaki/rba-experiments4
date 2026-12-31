@@ -79,7 +79,14 @@ reproduction:
   delta_metric: medae
   delta_sign: "B - A (error metric)"
   delta_ci: [-1.4998, 1.4088]
-  conclusion: maintained
+  conclusion: Inconclusive
+  conclusion_rule_note: >-
+    recorded as maintained when this study was written up, because the difference between the two arms is
+    inside the plan's no-change band. The plan applies Inconclusive before Maintained and makes a
+    not_reproduced A0 sufficient for it, and A0 here is not_reproduced at 23.4% relative error, so the
+    verdict is Inconclusive. The band finding stands and is kept in the note below; what is withdrawn is
+    the claim that the paper's conclusion is thereby maintained, because the arm the published value should
+    anchor was not reproduced.
   split_source: >-
     Data/metadata.csv of the released code (Zenodo 10.5281/zenodo.10068529, thereallda/enONE-paper) carries the
     authors' own Discovery=35 / Validation=26 assignment of the 61 aging-cohort subjects, which GEO does not

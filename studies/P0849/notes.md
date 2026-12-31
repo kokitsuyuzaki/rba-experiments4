@@ -36,6 +36,9 @@ same fitted model, scored on just the real records of the same test part).
 | Diabetes 2019 | F1 | 0.9864 | 0.9579 | 0.9815 | reproduced (0.5 pp) |
 | Diabetes 2019 | accuracy | 0.9881 | 0.9572 | 0.9814 | reproduced (0.7 pp) |
 | Diabetes 2019 | ROC-AUC | 0.9998 | 0.9952 | 0.9975 | reproduced (0.2 pp) |
+| Diabetes Prediction | F1 | 0.9902 | 0.9786 | 0.9779 | reproduced (1.2 pp) |
+| Diabetes Prediction | accuracy | 0.9903 | 0.9777 | 0.9769 | reproduced (1.3 pp) |
+| Diabetes Prediction | ROC-AUC | 0.9990 | 0.9981 | 0.9979 | reproduced (0.1 pp) |
 
 (The verdict column uses the plan's rule, |published − A0| over the 21-split mean, 5 pp for "reproduced".)
 
@@ -55,8 +58,9 @@ nowhere near the published 0.9744.
 
 ## What the correction changes
 
-Conditions A and B evaluate the real records of the same stratified 80/20 split, 20 repetitions, same seeds,
-same model.
+Conditions A and B evaluate the real records of the same stratified 80/20 split, same seeds and same model:
+20 repetitions on PIMA and Diabetes 2019, 5 on the 100,000-row Diabetes Prediction Dataset. The A0 column is
+the mean over 21 splits of the authors' own evaluation, repeated here for scale.
 
 | dataset | metric | A0 | A | B | A − B (95% paired bootstrap) |
 |---|---|---|---|---|---|
@@ -66,26 +70,41 @@ same model.
 | Diabetes 2019 | F1 | 0.982 | 0.839 | 0.821 | +0.018 [−0.018, +0.077] |
 | Diabetes 2019 | accuracy | 0.981 | 0.898 | 0.889 | +0.009 [−0.016, +0.042] |
 | Diabetes 2019 | ROC-AUC | 0.998 | 0.947 | 0.934 | +0.013 [−0.014, +0.057] |
+| Diabetes Prediction | F1 | 0.978 | 0.696 | 0.711 | **−0.015 [−0.027, −0.002]** |
+| Diabetes Prediction | accuracy | 0.977 | 0.938 | 0.943 | −0.005 [−0.008, −0.002] |
+| Diabetes Prediction | ROC-AUC | 0.998 | 0.976 | 0.976 | +0.000 [−0.001, +0.001] |
 
-So moving the two fitted steps inside the fold costs **one to two points of F1**, an interval that contains
-zero, which by the plan's rule (|Delta| < 2 pp) is "no change" for accuracy and ROC-AUC and borderline for F1.
-The per-step conditions place that small amount almost entirely on the
-resampling step. On Diabetes 2019, where only one column (BMI) is imputed, C_balance equals B to four decimals
+So moving the fitted steps inside the fold costs **one to two points of F1** on the two small tables, with an
+interval that contains zero, and on the large one it **gains** 1.5 points of F1 with an interval that excludes
+zero: fitting SMOTE on the training part only is slightly better there, not worse. By the plan's rule
+(|Delta| < 2 pp) all three are "no change" in accuracy and ROC-AUC, and F1 is borderline in both directions.
+The improvement is reported here exactly as a drop would be: on a table of 100,000 rows the training part is
+large enough that nothing is lost by refitting the resampler inside it, while the leaky arm has to discard the
+synthetic rows that fall in the test part and so trains on slightly fewer of them.
+
+The per-step conditions place that small amount almost entirely on the resampling step.
+(The Diabetes Prediction Dataset has no missing entry, so it has only one fitted step and therefore only A
+and B.) On Diabetes 2019, where only one column (BMI) is imputed, C_balance equals B to four decimals
 (0.821) and C_impute equals A (0.839): refitting the single column mean inside the fold changes literally
 nothing, and the whole gap is SMOTE. On PIMA, where five columns are imputed, C_balance is 0.676 and C_impute
 0.683 against A at 0.692 and B at 0.677, so the resampling carries most of it and the column means a little.
 C_balance equals K_impute and C_impute equals K_balance by construction (there are exactly two steps), and the
 recorded numbers confirm it, so there is no interaction to report.
 
-**The honest headline is not A − B.** It is A0 − A: 0.959 → 0.692 in F1 on PIMA and 0.982 → 0.839 on
-Diabetes 2019, about 27 and 14 points. Splitting that further, A0_real_only — the same model, the same test
-part, but only the real records scored — gives 0.921 (PIMA) and 0.960 (Diabetes 2019), so roughly 4 points of
-PIMA's inflation come from scoring synthetic rows and the remaining ~23 points come from ENN having removed
-the hard real records from the test part before it was scored. The paper's headline figures therefore are not
-estimates of performance on new patients: they are estimates of performance on a pre-cleaned, partly synthetic
-population. The same gradient boosting model, honestly evaluated on the real PIMA records, reaches an F1 of
-about 0.68 and a ROC-AUC of about 0.82 — which is in the range the paper itself reports for its *unbalanced*
-baselines (Table 15, Gradient Boosting on PIMA before balancing: F1 0.6667, ROC-AUC 0.8000).
+**The honest headline is not A − B.** It is A0 − A: in F1, 0.959 → 0.692 on PIMA, 0.982 → 0.839 on
+Diabetes 2019 and 0.978 → 0.696 on the Diabetes Prediction Dataset — about 27, 14 and 28 points. Splitting
+that further, A0_real_only — the same model, the same test part, but only the real records scored — gives
+0.921, 0.960 and 0.831, so roughly 4 points of PIMA's inflation come from scoring synthetic rows and the
+remaining ~23 from ENN having removed the hard real records from the test part before it was scored, while on
+the Diabetes Prediction Dataset the synthetic rows account for about 15 points and the pruning for 13. On that
+table ENN deletes 9,459 of the 100,000 real records, and the test part it produces holds 34,466 rows of which
+only 18,096 are real.
+
+The paper's headline figures therefore are not estimates of performance on new patients: they are estimates of
+performance on a pre-cleaned, partly synthetic population. The same gradient boosting model, honestly
+evaluated on the real PIMA records, reaches an F1 of about 0.68 and a ROC-AUC of about 0.82 — which is in the
+range the paper itself reports for its *unbalanced* baselines (Table 15, Gradient Boosting on PIMA before
+balancing: F1 0.6667, ROC-AUC 0.8000).
 
 ## Claims
 

@@ -12,7 +12,7 @@ Preprocessing steps that learn from data — scaling, imputation, batch correcti
 tensor factorisation, synthetic over-sampling — are often fitted on an entire dataset before cross-validation,
 so that every held-out sample has already shaped the features and the coordinate system in which it is later
 predicted. How far this moves the numbers in the published life-science literature is not known. We searched the
-open full text of 18,509 papers, read 17,329 of them by machine, triaged 360 by hand and
+open full text of 18,509 papers, read 17,329 of them by machine, triaged 440 by hand and
 rebuilt 29 benchmarks from their own deposited data, comparing the authors' order of operations with
 an otherwise identical analysis in which every fitted step is confined to the training part of each outer fold.
 The two runs share samples, folds, seeds, algorithms, hyperparameter grids, search budgets and metrics, so the
@@ -79,13 +79,13 @@ be read as the first demonstration that the mechanism exists.
 Twelve full-text queries over six publication periods returned 36,619 records, 18,509 after merging on
 identifier and normalised title and removing reviews, editorials, letters, comments, errata and retractions. Full
 text was retrieved for 17,329 of them. A sentence-level screen for a fitted step placed before, or applied
-across, the evaluation split flagged 3,271 papers for reading. Of the 360 read in full
-so far, 59 were eligible, 285 were excluded and 16 could not be decided. Access was not the main obstacle. The
-largest single group, 89 papers, were method, tool or benchmark papers rather than applied
-analyses; 46 reported no out-of-sample estimate at all, because every performance figure
+across, the evaluation split flagged 3,271 papers for reading. Of the 440 read in full
+so far, 81 were eligible, 338 were excluded and 21 could not be decided. Access was not the main obstacle. The
+largest single group, 92 papers, were method, tool or benchmark papers rather than applied
+analyses; 61 reported no out-of-sample estimate at all, because every performance figure
 was computed on the same samples used to select the features, leaving nothing to correct;
-40 turned out to handle the step correctly. Access accounted for 62
-papers whose data require an application we did not make and 29 with no public data at
+51 turned out to handle the step correctly. Access accounted for 73
+papers whose data require an application we did not make and 36 with no public data at
 all. The full breakdown is in Supplementary Table S9.
 
 <!-- FIGURE 1 -->
@@ -219,12 +219,14 @@ accuracy of every method in it moves very little, because what the correction re
 unevenly. Every metric of every such paper is in Supplementary Table S8. Figure 5a and 5b show where each method lands and what happens to the margin at the
 top. The verdict on each paper's own stated conclusion is adjudicated separately, by criteria fixed before the
 results were seen and applied in the order the plan sets. 19 of the 27 papers
-with a representative comparison have been adjudicated so far: 10 Maintained,
-5 Inconclusive and 1 Attenuated, with Figure 5d showing the
-distribution. Reapplying the rule mechanically to the aggregated tables contradicts
-1 of those verdicts. One is flagged as resting on the clause about the width of the
-paired interval, which the tables do not carry and which the rule applies before the clause on reversal; the
-paper's own record gives that interval. The remaining papers are not yet adjudicated, and a Maintained verdict
+with a representative comparison have been adjudicated so far: 9 Maintained, 6 Inconclusive, 4 Reversed, 1 Attenuated, with Figure 5d showing
+the distribution. Reapplying the rule mechanically to the aggregated tables now contradicts
+0 of those verdicts; when it was first run it contradicted one, where a paper whose
+reproduction had failed had been recorded as Maintained because the difference between its arms was inside the
+no-change band. The plan applies the clause on an unreproduced baseline first, so that verdict is now
+Inconclusive and the band finding is kept as a note. One further verdict is flagged rather than contradicted,
+because it rests on the clause about the width of the paired interval, which the aggregated tables do not carry
+and which the rule applies before the clause on reversal; that paper's own record gives the interval. The remaining papers are not yet adjudicated, and a Maintained verdict
 concerns predictive performance alone, not the whole of a paper's biological finding. Figure 6 shows the full ladder of conditions for representative papers, one per kind of leaking step
 together with the largest and the smallest change observed.
 

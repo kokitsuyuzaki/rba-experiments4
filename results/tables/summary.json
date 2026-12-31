@@ -591,8 +591,8 @@
  },
  "conclusion_audit": {
   "n_checked": 27,
-  "n_flagged": 2,
-  "n_contradictions": 1,
+  "n_flagged": 1,
+  "n_contradictions": 0,
   "flagged": [
    {
     "study_id": "N0004",
@@ -602,15 +602,6 @@
     "delta_points": 0.0,
     "reproduction": "no_published_value",
     "winner_changes": true
-   },
-   {
-    "study_id": "N0084",
-    "recorded": "Maintained",
-    "implied_by_rule": "Inconclusive",
-    "kind": "contradiction",
-    "delta_points": 0.01,
-    "reproduction": "not_reproduced",
-    "winner_changes": false
    }
   ],
   "n_recorded": 19

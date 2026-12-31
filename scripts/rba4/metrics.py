@@ -67,13 +67,21 @@ def save_predictions(study, runs, ids=None, suffix=""):
 
 
 def record(study_id, runs, task="binary", dataset="", model="", ids=None, suffix="", append=False):
-    """Write the per-condition metrics and the per-sample out-of-fold predictions of one study."""
+    """Write the per-condition metrics and the per-sample out-of-fold predictions of one study.
+
+    Returns **only the rows just written** for this dataset and model. It used to return the whole file when
+    appending, which made `record(...).groupby("condition")` average across a study's datasets without saying
+    so; two studies were written against that and had to recompute. For the merged file, read it back:
+    `pd.read_csv(ROOT / "results/reproduction" / f"{study_id}_metrics.tsv", sep="\t")`.
+    """
     t = summarise(runs, task)
     t.insert(0, "study_id", study_id); t.insert(1, "dataset", dataset); t.insert(2, "model", model); t["task"] = task
     f = ROOT / "results/reproduction" / f"{study_id}_metrics.tsv"; f.parent.mkdir(parents=True, exist_ok=True)
+    out = t
     if append and f.exists():
-        old = pd.read_csv(f, sep="\t")
-        t = pd.concat([old[~(old.dataset.astype(str) + "|" + old.model.astype(str)).isin({dataset + "|" + model})], t])
-    t.to_csv(f, sep="\t", index=False, float_format="%.6g")
+        prev = pd.read_csv(f, sep="\t")
+        keep = ~(prev.dataset.astype(str) + "|" + prev.model.astype(str)).isin({dataset + "|" + model})
+        out = pd.concat([prev[keep], t])
+    out.to_csv(f, sep="\t", index=False, float_format="%.6g")
     save_predictions(study_id, runs, ids, suffix)
     return t

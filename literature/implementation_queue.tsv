@@ -34,3 +34,25 @@ N0346	queued		probe 'reliably detected' filter recomputed from the training data
 N0348	queued		per-platform quantile normalisation and XPN harmonisation refitted per fold; 8 of 10 series fetched
 N0350	queued		compare the published 1-level 91% against its own nested 88% and refit the ANOVA filter per fold
 N0354	queued		edgeR and the univariate Cox screen rerun inside the 271-sample training split
+N0361	queued		gene-wise, target and confounder z-scoring refitted inside each of the 50 random 80/20 splits; GSE275471/GSE253000 RAW tars still to pull and no scalar published value
+N0362	queued		GSVA pathway scoring refitted on the training cell lines only, inside the 90/10 cell-line-disjoint split
+N0365	queued		ComBat merge and limma screen refitted on a real training half; the published 'test sets' GSE32280 and GSE98793 are the very series merged into the training set
+N0366	queued		DESeq2 PAM50 screen that fixes the 591-gene anchor refitted inside the 70/30 training half; remainder of TCGA-BRCA still to fetch
+N0375	queued		SMOTE moved after the train:validation:test split; 278k IDC patches, so reduce repeats and record it
+N0376	queued		ComBat, the DEG screen and WGCNA refitted per fold, and the algorithm chosen on training folds rather than on the reporting 10-fold CV
+N0379	queued		justRMA quantile normalisation, mean centring and ComBat refitted inside each outer fold; isolates unsupervised preprocessing since selection is already in-loop
+N0382	queued		quantile normalisation over all 115 arrays and the timing/batch correction refitted on the 81 discovery samples only, with the 303-gene signature reselected per LOOCV fold
+N0389	queued		ComBat and the univariate Cox/LASSO gene reduction refitted inside the 60% training split; remaining 552 open GDC expression files still to fetch
+N0392	queued		Near-Miss undersampling, BorutaSHAP ranking and the grid maximum moved inside the 10-fold loop; HSE branch only, the hybrid arm's ProtBERT and PsePSSM blocks are not deposited
+N0395	queued		the Wilcoxon PUC-versus-CIS screen that defines the whole feature space refitted inside the 80% training half
+N0397	queued		winner of the 113 model combinations chosen on training-fold CV instead of the cohort that reports 0.9739, with three external GEO cohorts as the anchor
+N0401	queued		whole-dataset mean imputation and the rough-set reduct recomputed inside the 70/30 training split; the paper's 1,141-sample filter is unstated and must be recorded as an assumption
+N0406	queued		ComBat over the ten pooled cohorts refitted per fold and the best of 117 configurations chosen on training folds; six of ten cohorts still to fetch
+N0407	queued		the 1-of-101 model configuration chosen on training-cohort CV rather than on the eight reported cohort C-indices
+N0416	queued		ComBat, min-max scaling and the top/bottom-1%-variance feature sets recomputed inside each partition; three microarray arms only, the CCLE link is dead
+N0417	queued		per-subject filter rank K chosen from the training trials only, plus per-channel z-scoring refitted per leave-one-trial-out fold
+N0419	queued		RMA across all 12 arrays, the J5 screen and the gene-count threshold all moved inside the LOOCV; 12 CELs, trivial compute
+N0422	queued		SVD rank selected by an inner bi-cross-validation instead of from the same held-out predictions that report R2; 774x12 matrix, trivial compute
+N0424	queued		co-expression screen and DESeq2 filter defining the 174 lncRNAs refitted on the 808-patient training cohort; Xena returned 429, so repeat the fetch via the GDC API first
+N0428	queued		min-max normalisation, SMOTE, PCA and the ChiS/IG ranking moved inside the 10-fold loop, and the oversampler-by-classifier maximum reported as a curve
+N0431	queued		RMA and the per-gene median centring refitted inside each LOOCV fold for the 37-sample FTE-versus-HGSC prediction
