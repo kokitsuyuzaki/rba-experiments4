@@ -29,7 +29,9 @@ TASK, DATASET, MODEL, METRIC = "multiclass", "combined (Table S1)", "RandomFores
 pipe = Pipe([Stage("select", RFImportance(100), leak="L1"),
              Stage("scale", StandardScaler(), leak="L2")], TunedRF())
 
-SEEDS = range(20)
+# One repetition is a 108-point grid search over 1075 proteins in each of the six conditions and takes well over
+# ten minutes, so the number of repetitions is reduced from 20 to 5 under analysis_plan section 6.
+SEEDS = range(5)
 runs = run_conditions(pipe, X, y, "holdout_reg", seeds=SEEDS, test_size=0.3, n_jobs=8)
 
 # A0: the authors' own split and seed (42). Same pipeline, both steps on all samples.

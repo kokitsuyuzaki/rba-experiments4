@@ -24,7 +24,7 @@ class QuantileNorm(BaseEstimator, TransformerMixin):
         X = np.asarray(X, np.float32)
         out = np.empty_like(X)
         for i in range(X.shape[0]):
-            out[i] = self.ref_[np.argsort(np.argsort(X[i], kind="stable"), kind="stable")]
+            out[i, np.argsort(X[i], kind="stable")] = self.ref_   # rank r of row i takes ref_[r]
         return out
 
 
@@ -64,6 +64,12 @@ class BorutaSelect(BaseEstimator, TransformerMixin):
         self.max_iter, self.n_estimators, self.random_state, self.min_k = max_iter, n_estimators, random_state, min_k
 
     def fit(self, X, y):
+        # Boruta 0.3 is the version the paper cites ("the boruta package (v. 0.3)"), and it still
+        # writes dtype=np.int / np.float / np.bool, which numpy 2 removed.  Restoring the three
+        # aliases runs the authors' own package unmodified; nothing else here depends on them.
+        for name, t in (("int", int), ("float", float), ("bool", bool)):
+            if not hasattr(np, name):
+                setattr(np, name, t)
         from boruta import BorutaPy
         X = np.asarray(X, np.float32); y = np.asarray(y)
         rf = RandomForestClassifier(n_estimators=self.n_estimators, max_depth=5, n_jobs=1,

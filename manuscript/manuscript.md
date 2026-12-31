@@ -23,9 +23,10 @@ of 0.0 points (interquartile range 0.0 to 0.9) and the area under the ROC
 curve by a median of 0.2 points (-0.5 to 1.5), with the largest change in either family 19.6 points. Of the 17 papers whose two
 runs are scored on the same samples,
 59% move by less than two points, 29% fall by more and
-12% improve by more. Among the 3 papers that put several methods on one
-dataset and metric, 55% of method pairs (89 of 162) change
-order and the best method changes for 1 of those papers. The effect is therefore neither universal nor negligible, and its size is a
+12% improve by more. Only 3 papers so far put several methods on one
+dataset and metric; across them 7 of 14 method pairs change order and the best
+method changes for 1, but 12 of those pairs come from a single paper,
+so this is an observation and not yet an estimate. The effect is therefore neither universal nor negligible, and its size is a
 property of the individual analysis rather than of the leakage path alone. This is an interim report: the audit
 continues, and every number here is regenerated from the deposited tables.
 
@@ -171,12 +172,14 @@ assumed that every correction lowers a number would have drawn the wrong conclus
 
 <!-- FIGURE 6 -->
 
-Rankings move more than the headline numbers do. Among the 3 papers that compare several methods
-on one dataset and metric, 89 of 162 method pairs (55%)
-swap order when the leakage is corrected, and the best method changes in 1 of
-28 comparisons (33%). A method can therefore lose its place in a benchmark
-without the published accuracy of any single method changing much, which is the part of this result that bears
-on how benchmarks are read. Figure 5a and 5b show where each method lands and what happens to the margin at the
+Rankings appear to move more than the headline numbers do, on a base too small to measure. Only
+3 of the rebuilt papers compare several methods on one dataset and metric. Taking each of them at
+its own primary metric, 7 of 14 method pairs swap order when the leakage is
+corrected and the best method changes for 1 of the three; 12 of those
+pairs come from N0004 alone, which is also the paper whose winner changes. The observation worth
+recording is the mechanism rather than the rate: a method can lose its place in a benchmark while the published
+accuracy of every method in it moves very little, because what the correction removes is shared across methods
+unevenly. Every metric of every such paper is in Supplementary Table S8. Figure 5a and 5b show where each method lands and what happens to the margin at the
 top. The verdict on each paper's own stated conclusion is adjudicated separately, by criteria fixed before the
 results were seen; that adjudication is not complete for the papers rebuilt so far and Figure 5d is empty until
 it is. Figure 6 shows the full ladder of conditions for representative papers, one per kind of leaking step

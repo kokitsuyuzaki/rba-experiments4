@@ -443,18 +443,39 @@
  ],
  "rankings": {
   "n_papers": 3,
-  "n_comparisons": 28,
-  "n_pairs": 162,
-  "n_pairs_reversed": 89,
-  "share_pairs_reversed": 0.5493827160493827,
+  "n_comparisons_all_metrics": 28,
+  "n_pairs": 14,
+  "n_pairs_reversed": 7,
+  "share_pairs_reversed": 0.5,
   "n_papers_winner_changes": 1,
   "share_papers_winner_changes": 0.3333333333333333,
-  "by_family": {
-   "accuracy": 14,
-   "auroc": 6,
-   "error": 6,
-   "mcc": 2
-  }
+  "per_paper": [
+   {
+    "study_id": "N0004",
+    "metric": "auroc",
+    "n_models": 6,
+    "n_pairs": 12,
+    "n_reversed": 7,
+    "winner_changes": true
+   },
+   {
+    "study_id": "N0006",
+    "metric": "auroc",
+    "n_models": 2,
+    "n_pairs": 1,
+    "n_reversed": 0,
+    "winner_changes": false
+   },
+   {
+    "study_id": "N0034",
+    "metric": "auprc",
+    "n_models": 2,
+    "n_pairs": 1,
+    "n_reversed": 0,
+    "winner_changes": false
+   }
+  ],
+  "all_metrics_note": "results/tables/rankings.tsv holds every metric of every paper"
  },
  "reproduction": {
   "n_with_results": 19,

@@ -137,21 +137,28 @@ def main():
         pairs += n_pair; reversed_pairs += n_rev; winners.append(changed)
     RK = pd.DataFrame(rank_rows)
     RK.to_csv(ROOT / "results/tables/rankings.tsv", sep="\t", index=False)
-    # a paper that reports several metrics on one dataset contributes once, by its primary metric where it has one
-    per_paper_rk = []
+    # A paper that reports several metrics on one dataset would otherwise contribute its model pairs once per
+    # metric, which both inflates the count and pools metric families. Each paper therefore contributes one row,
+    # its primary metric where it has one, and the headline counts are taken over those rows alone.
+    head = []
     if len(RK):
         for sid, g in RK.groupby("study_id"):
             pm = D.loc[D.study_id == sid, "metric"]
             h = g[g.metric == pm.iloc[0]] if len(pm) and (g.metric == pm.iloc[0]).any() else g
-            per_paper_rk.append(bool(h.winner_changes.iloc[0]))
-    out["rankings"] = dict(n_papers=int(RK.study_id.nunique()) if len(RK) else 0,
-                           n_comparisons=len(RK),
-                           n_pairs=pairs, n_pairs_reversed=reversed_pairs,
-                           share_pairs_reversed=(reversed_pairs / pairs if pairs else None),
-                           n_papers_winner_changes=int(sum(per_paper_rk)),
-                           share_papers_winner_changes=(float(np.mean(per_paper_rk)) if per_paper_rk else None),
-                           by_family={str(k): int(v) for k, v in (RK.family.value_counts().items()
-                                                                  if len(RK) else [])})
+            head.append(h.iloc[0])
+    H = pd.DataFrame(head)
+    out["rankings"] = dict(
+        n_papers=int(len(H)),
+        n_comparisons_all_metrics=len(RK),
+        n_pairs=int(H.n_pairs.sum()) if len(H) else 0,
+        n_pairs_reversed=int(H.n_reversed.sum()) if len(H) else 0,
+        share_pairs_reversed=(float(H.n_reversed.sum() / H.n_pairs.sum()) if len(H) and H.n_pairs.sum() else None),
+        n_papers_winner_changes=int(H.winner_changes.sum()) if len(H) else 0,
+        share_papers_winner_changes=(float(H.winner_changes.mean()) if len(H) else None),
+        per_paper=[dict(study_id=r.study_id, metric=r.metric, n_models=int(r.n_models),
+                        n_pairs=int(r.n_pairs), n_reversed=int(r.n_reversed),
+                        winner_changes=bool(r.winner_changes)) for _, r in H.iterrows()],
+        all_metrics_note="results/tables/rankings.tsv holds every metric of every paper")
 
     # how closely the reproduction of the published analysis came to the printed value
     rep = S[S.has_results] if "has_results" in S else S

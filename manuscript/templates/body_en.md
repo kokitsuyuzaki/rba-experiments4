@@ -23,9 +23,10 @@ of {{accuracy_median}} points (interquartile range {{accuracy_q1}} to {{accuracy
 curve by a median of {{auroc_median}} points ({{auroc_q1}} to {{auroc_q3}}), with the largest change in either family {{auroc_max_drop}} points. Of the {{n_in_summary}} papers whose two
 runs are scored on the same samples,
 {{share_unchanged_002}}% move by less than two points, {{share_dropped_002}}% fall by more and
-{{share_improved_002}}% improve by more. Among the {{rank_papers}} papers that put several methods on one
-dataset and metric, {{rank_share_reversed}}% of method pairs ({{rank_pairs_reversed}} of {{rank_pairs}}) change
-order and the best method changes for {{rank_winner_changes}} of those papers. The effect is therefore neither universal nor negligible, and its size is a
+{{share_improved_002}}% improve by more. Only {{rank_papers}} papers so far put several methods on one
+dataset and metric; across them {{rank_pairs_reversed}} of {{rank_pairs}} method pairs change order and the best
+method changes for {{rank_winner_changes}}, but {{rank_dominant_pairs}} of those pairs come from a single paper,
+so this is an observation and not yet an estimate. The effect is therefore neither universal nor negligible, and its size is a
 property of the individual analysis rather than of the leakage path alone. This is an interim report: the audit
 continues, and every number here is regenerated from the deposited tables.
 
@@ -171,12 +172,14 @@ assumed that every correction lowers a number would have drawn the wrong conclus
 
 <!-- FIGURE 6 -->
 
-Rankings move more than the headline numbers do. Among the {{rank_papers}} papers that compare several methods
-on one dataset and metric, {{rank_pairs_reversed}} of {{rank_pairs}} method pairs ({{rank_share_reversed}}%)
-swap order when the leakage is corrected, and the best method changes in {{rank_winner_changes}} of
-{{rank_comparisons}} comparisons ({{rank_share_winner}}%). A method can therefore lose its place in a benchmark
-without the published accuracy of any single method changing much, which is the part of this result that bears
-on how benchmarks are read. Figure 5a and 5b show where each method lands and what happens to the margin at the
+Rankings appear to move more than the headline numbers do, on a base too small to measure. Only
+{{rank_papers}} of the rebuilt papers compare several methods on one dataset and metric. Taking each of them at
+its own primary metric, {{rank_pairs_reversed}} of {{rank_pairs}} method pairs swap order when the leakage is
+corrected and the best method changes for {{rank_winner_changes}} of the three; {{rank_dominant_pairs}} of those
+pairs come from {{rank_dominant}} alone, which is also the paper whose winner changes. The observation worth
+recording is the mechanism rather than the rate: a method can lose its place in a benchmark while the published
+accuracy of every method in it moves very little, because what the correction removes is shared across methods
+unevenly. Every metric of every such paper is in Supplementary Table S8. Figure 5a and 5b show where each method lands and what happens to the margin at the
 top. The verdict on each paper's own stated conclusion is adjudicated separately, by criteria fixed before the
 results were seen; that adjudication is not complete for the papers rebuilt so far and Figure 5d is empty until
 it is. Figure 6 shows the full ladder of conditions for representative papers, one per kind of leaking step

@@ -60,9 +60,9 @@ def test_sd_filter_uses_the_fitting_rows_only():
     X = np.hstack([g.normal(0, 3, (40, 5)), g.normal(0, 0.01, (40, 20))])
     X[20:, 5:10] = g.normal(0, 5, (20, 5))                 # variable only in the held-out rows
     tr = np.arange(20)
-    m = SdKeep(0.4).fit(X[tr]).get_support()
+    m = SdKeep(0.4, min_k=1).fit(X[tr]).get_support()
     assert m[:5].all() and not m[5:].any()
-    assert SdKeep(0.4).fit(X).get_support()[5:10].all()
+    assert SdKeep(0.4, min_k=1).fit(X).get_support()[5:10].all()
 
 
 def test_sd_filter_falls_back_rather_than_emptying_a_fold():

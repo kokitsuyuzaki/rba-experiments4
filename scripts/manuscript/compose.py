@@ -79,7 +79,9 @@ def collect() -> dict:
             d["ablation_instances"] = ints(a.groupby(["study_id", "condition"]).ngroups)
     rk = s.get("rankings", {}) or {}
     if rk.get("n_pairs"):
-        d.update(rank_papers=ints(rk["n_papers"]), rank_comparisons=ints(rk["n_comparisons"]),
+        d.update(rank_papers=ints(rk["n_papers"]),
+                 rank_dominant=max(rk["per_paper"], key=lambda r: r["n_pairs"])["study_id"],
+                 rank_dominant_pairs=ints(max(rk["per_paper"], key=lambda r: r["n_pairs"])["n_pairs"]),
                  rank_pairs=ints(rk["n_pairs"]), rank_pairs_reversed=ints(rk["n_pairs_reversed"]),
                  rank_share_reversed=f"{100 * rk['share_pairs_reversed']:.0f}",
                  rank_winner_changes=ints(rk["n_papers_winner_changes"]),
