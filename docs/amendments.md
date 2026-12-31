@@ -331,3 +331,85 @@ plan, so the figure a reader sees is the figure that was run. The reduction was 
 directs that the real-data reanalysis takes priority over exhausting the grid, and the confidence intervals at
 50 repetitions already separate the positive and negative controls by a wide margin; it is recorded here
 because a deviation nobody wrote down is indistinguishable from one nobody noticed.
+
+## 2026-12-31 — N0063, N0073, N0110, N0286: deviations recorded by the study agent for the four papers of this batch
+
+All four were fixed before the conditions were run and nothing was tuned towards a published value; where a
+published number could not be reached it is recorded as a non-reproduction rather than repaired.
+
+**N0286 (10.1007/s12672-026-05167-x).** Two substitutions, both because the paper's R steps have no Python
+equivalent: glmBoost became an L1-penalised logistic regression and the custom `SHAP12.msvmRFE.R` became
+scikit-learn's `RFECV` with a linear SVC. The second is visible in the result: `RFECV` keeps 5 genes where the
+paper's mSVM-RFE kept 25, so the three-way selector intersection comes out at 3 genes (JUP, MAPK13, SPP1)
+rather than the paper's 6. The paper fixes no number — "the optimal number of features was determined based on
+the minimum cross-validation error criterion" — so this is recorded, not tuned. Everything upstream reproduces
+exactly from the authors' own deposited matrices (456 DEGs, 267 up and 189 down; 45 DE-RSRGs), and the ComBat
+question was settled against those matrices rather than inferred: the batch-only design reproduces their
+`merge.normalize` sheet to 6.9e-14, the label-bearing design differs by up to 14.63, so this is a scope-of-fit
+correction and not a design-content one. Also: `brier` and `logloss` rows were dropped from the metrics file,
+because the ten algorithms do not all expose a calibrated probability and those two metrics would otherwise
+carry unequal seed counts across conditions. They are not metrics the paper reports.
+
+**N0063 (10.1371/journal.pone.0346063).** Three deviations.
+1. The paper names GSE40888 and gives 22 asthmatic and 13 control children for it, while the series deposits
+   105 arrays. Only its 35 unstimulated ("M (no stimulation)") arrays give those counts, and uniquely so; that
+   subset is used. METHOD_UNDERSPECIFIED.
+2. **The published differential-expression count cannot be reached.** The paper reports 775 up and 771 down at
+   BH < 0.05; a correctly merged, quantile-normalised, ComBat-corrected matrix of the same 283 samples gives
+   26, and the figure is 0 to 95 under every variant tried (per series, raw, quantile only, ComBat only,
+   Welch instead of limma). The selection rule was therefore changed from the threshold to the **rank at the
+   paper's own reported count** — the top 15 iron-metabolism genes by limma p-value — which recovers 13 of the
+   paper's 15 named IMRDEGs. Identical in every condition. This is the study's F3 assumption.
+3. The gene-count search was reduced from the paper's scan of 1..15 to the grid 1, 2, 4, 8, 15 with a 3-fold
+   inner loop, identically in every condition. The reduction is inert: the chosen count was **1 in all 200
+   folds of all twelve conditions**, which is itself worth recording, because the paper's case for "four
+   genes" rests on a curve a fold-confined search does not reproduce.
+
+**N0073 (10.1016/j.jgeb.2026.100715).** Two substitutions and one untestable path.
+1. **RAW_MISSING.** GSE107746 deposits only a log2 FPKM table. The edgeR low-expression filter and the TMM
+   normalisation cannot be rebuilt or varied, so that L2 path is recorded as untestable rather than measured;
+   a top-4,000-by-variance filter stands in, identically in every condition.
+2. WGCNA's `cutreeDynamic` has no Python implementation, and average linkage on the topological overlap matrix
+   collapses to two giant modules at every cut from 2 to 300 clusters, so it cannot stand in either. **Ward
+   linkage cut at 40 clusters** with a minimum module size and the paper's eigengene merge height is used
+   instead, giving 12 oocyte and 10 granulosa modules. Identical in every condition, and the structure behaves
+   as the paper's does (dominant eigengene |r| with ordered stage 0.904 and 0.876).
+3. The integrated-panel and selected-hub feature spaces were not rebuilt; the ranking comparison uses the
+   three spaces that were, which is stated wherever the comparison appears.
+
+**N0110 (10.3389/fbinf.2026.1794098).** The most consequential correction in this batch is not a deviation but
+a reading. **This paper's DGEA and all four of its selectors are fold-confined as published** — "each fold
+became the internal validation set while the remaining 4 folds were used for DGEA and feature selection for 5
+iterations of the analysis in total for each classification task" — so the triage classification of those
+steps as leaking was wrong, and the `not_leakage` block now records them with that quotation. The condition in
+which all three steps see every sample is reported as the upper bound it is and not as the authors' practice;
+the condition that represents their practice is **K_zscore**, with only the standardisation unconfined, which
+is the one step they name and apologise for in print.
+1. **COMPUTE.** The panel budget was reduced to make twelve conditions affordable: one 500-tree forest in
+   place of 1,000 reseeded optimised forests, SVM-RFE at a quarter of features per step in place of 0.1 %, one
+   hyperparameter setting per selector in place of exhaustive grid searches, and a top-50 panel straight from
+   the rank aggregation. Identical in every condition. Ten seeds rather than twenty for the merged-cohort arm.
+2. DESeq2 on counts is replaced by limma's moderated t on log2 TPM with each dataset centred on its own
+   fitting-row means, standing in for batch as a DESeq2 covariate; 2,402 DEGs against the paper's 2,800. The
+   gene lengths for the two count-only cohorts are recovered from the GDC files' own count-to-TPM ratios.
+3. **One supervised step cannot be confined by this task's folds.** The GTEx non-tumour male-versus-female
+   exclusion filter needs the 29 female GTEx samples, which are not rows of the male-only task. It is computed
+   once on all 77 GTEx samples and held identical in every condition; the 48 GTEx males are the non-tumour
+   class of the evaluated task, so their labels do reach it, and the measured Delta is a lower bound by that
+   much.
+4. **The dominant mechanism is a choice, not a fitted step, and is measured outside the A/B design.** The
+   reported panel and evaluation model were picked by comparing performance on the same two external datasets
+   whose AUROC is the headline. With everything else at condition A, the mean of the two external AUROCs runs
+   0.8615 to 0.9010 across the paper's four models, so choosing the best on those sets is worth 1.35 points
+   over the average and 3.95 over the worst — and the per-dataset winners come out exactly as the paper
+   describes them, SVM on GSE236932 and random forest on GSE188715. Recorded in `studies/N0110/results_l6.json`.
+
+**One verdict in this batch needed its rule checked against its reading, and one needed its clause order
+respected.** N0063's corrected arm has a bootstrap interval of 0.502 to 0.593 against a chance level of 0.5:
+the Reversed clause asks whether that interval *includes* chance and it misses by one thousandth, so
+**attenuated** is recorded with the reading in `conclusion_rule_note` (`studies/N0063/chance.json`). N0073's
+granulosa arm does satisfy the Reversed clause — the DE panel is the best granulosa space under A at 0.8838
+and falls to last under B at 0.7116, beaten by all eigengenes at 0.8569 — but its Delta interval is 34 points
+wide and straddles zero on 71 libraries, and **Inconclusive is applied before Reversed**, so inconclusive is
+what is recorded for it and for the oocyte arm. Neither reading is suppressed; neither is promoted to a
+verdict the plan's clauses do not give.

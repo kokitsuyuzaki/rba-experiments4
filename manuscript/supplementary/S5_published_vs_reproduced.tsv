@@ -19,7 +19,7 @@ N0084	10.1016/j.isci.2023.108558	2023	iScience	medae	4.2	F3	5.18313	5.23084
 N0089	10.1371/journal.pone.0359656	2026	PLOS One	auroc_foldmean	0.624	F2	0.610756	0.459117
 N0097	10.1186/1479-5876-6-44	2008	Journal of Translational Medicine	accuracy	0.857	F3	0.714286	0.678571
 N0100	10.1126/science.aea9795	2026	Science	pearson	0.94	F1 for A0, F2 for A/B and the per-step conditions	0.927304	0.945563
-N0110	10.3389/fbinf.2026.1794098	2026	Frontiers in Bioinformatics	auroc	0.932		0.900952	0.894857
+N0110	10.3389/fbinf.2026.1794098	2026	Frontiers in Bioinformatics	auroc	0.932	F3	0.900952	0.894857
 N0119	10.1016/j.xcrm.2021.100323	2021	Cell Reports Medicine	pearson	0.83	F3	0.813329	0.771179
 N0123	10.1136/jitc-2020-002226	2021	Journal for ImmunoTherapy of Cancer	accuracy	0.895	F3	0.929231	0.873846
 N0124	10.3389/fmicb.2023.1125676	2023	Frontiers in Microbiology	patient_level_accuracy	1.0	F3	0.949468	0.942021

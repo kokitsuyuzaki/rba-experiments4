@@ -91,5 +91,72 @@ primary:
     the abstract gives 0.932 for the male panel while Table 2 gives 0.923 for the same aggregated top-50 random
     forest; the abstract value is recorded per analysis_plan section 5 and the discrepancy is left as found
 reproduction:
-  fidelity: ""
-  note: "to be filled in after the pipeline is written"
+  fidelity: F3
+  reason_code: COMPUTE
+  note: >-
+    The authors' repository ships the scripts and the input tables, but the panel-construction budget was
+    reduced to make twelve conditions affordable: one 500-tree random forest in place of 1,000 reseeded
+    optimised forests, SVM-RFE removing a quarter of the remaining features per step in place of 0.1 %, a
+    single hyperparameter setting per selector in place of the exhaustive grid searches, and a top-50 panel
+    straight from the robust rank aggregation in place of the top-300-then-choose cascade. Every reduction is
+    identical in every condition, which is what the A-versus-B comparison needs. DESeq2 on counts is replaced
+    by limma's moderated t on the log2 TPM values with each dataset centred on its own fitting-row means,
+    which stands in for batch as a DESeq2 covariate; that filter returns 2,402 genes against the paper's
+    2,800. The gene lengths needed to turn GTEx and GSE133624 counts into TPM are recovered from the GDC
+    files' own count-to-TPM ratios rather than from an outside annotation.
+results:
+  reproduction_verdict: reproduced
+  conclusion_verdict: maintained
+  primary_metric: auroc
+  A0: 0.9010
+  P: 0.932
+  A: 0.9010
+  B: 0.8949
+  delta: 0.0061
+  delta_ci: [-0.0082, 0.0233]
+  n_selected_all_samples: 50
+  n_deg_all_samples: 2402
+  delta_structural_zero: false
+  conclusion_note: >-
+    A0 is the paper's own external statistic - the aggregated top-50 panel and the classifier built on the
+    full merged male cohort, each external set standardised with its own samples, the best of the four
+    evaluation models, the mean of the two datasets' AUROC - and gives 0.9010 against the published 0.932, a
+    gap of 3.1 points, so the headline reproduces. The primary comparison varies the one fitted step the paper
+    says it could not confine: the external sets' z-scoring. A, with each external dataset standardised from
+    all of its own samples, gives 0.9010 pooled over the 103 male external samples; B, with the statistics
+    taken from the four fifths of that dataset outside the fold, gives 0.8949. Delta is 0.61 points, 95 % CI
+    -0.8 to +2.3 - inside the plan's 2-point no-change band - so the rule gives maintained.
+  secondary_dataset_merged_cv:
+    note: >-
+      The merged cohort's own internal 5-fold cross-validation, where the paper already confines its DGEA and
+      its four selectors to the training folds. K_zscore, with only the standardisation on all samples, is
+      therefore the paper's own practice; B is the fully confined arm.
+      A, in which all three steps see every sample, is an upper bound and not what the authors did.
+      Ten seeds rather than twenty, recorded under COMPUTE.
+    paper_practice_K_zscore: 0.9667
+    B: 0.9782
+    K_zscore_minus_B: -0.0115
+    K_zscore_minus_B_ci: [-0.0249, -0.0010]
+    reading: >-
+      The leak the authors apologise for costs nothing and in the internal cross-validation it is slightly
+      harmful: confining the standardisation to the training folds raises AUROC by 1.15 points, an interval
+      that excludes zero. The step they did confine is the one that would have mattered - correcting the
+      panel alone from A costs 0.97 points and the panel is the only single step whose correction lowers
+      performance at all.
+  carrying_step: >-
+    none in the primary; in the merged-cohort arm the panel construction is the only step whose confinement
+    costs anything (A - C_panel = +0.97 points), and the z-scoring the paper admits to is worth -1.15.
+  L6_not_varied_as_a_condition: >-
+    The largest mechanism in this paper is not varied in the A/B design, because it is a choice and not a
+    fitted step: the panel and the evaluation model that are reported were picked by comparing performance on
+    the same two external datasets whose AUROC is reported. Its size was measured separately with everything
+    else held at condition A, in studies/N0110/results_l6.json: across the paper's four evaluation models the
+    mean of the two external AUROCs runs 0.8615 to 0.9010, so choosing the best on those sets is worth 1.35
+    points over the average of the four and 3.95 points over the worst. The per-dataset winners reproduce the
+    paper's own observation exactly - SVM on GSE236932, random forest on GSE188715 - which is the sentence
+    that shows the choice was made on the reported sets.
+  per_fold_panel_jaccard: 0.437
+  abstract_table_discrepancy: >-
+    The abstract gives 0.932 for the male panel and Table 2 gives 0.923 for the same aggregated top-50 random
+    forest. The abstract value is recorded as P per analysis_plan section 5; against Table 2 the gap would be
+    2.2 points instead of 3.1 and the verdict is unchanged.

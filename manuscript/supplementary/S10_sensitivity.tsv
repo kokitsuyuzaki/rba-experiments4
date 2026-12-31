@@ -13,12 +13,12 @@ excluding E3	papers whose order of operations was settled only by released code	
 excluding E3	papers whose order of operations was settled only by released code	47	error	2	0.0083023793638008
 excluding E3	papers whose order of operations was settled only by released code	47	mcc	1	0.189701
 excluding E3	papers whose order of operations was settled only by released code	47	other	3	0.0074469
-excluding F3	papers reimplemented with an assumption about an unstated setting	22	accuracy	7	0.0186133
-excluding F3	papers reimplemented with an assumption about an unstated setting	22	auroc	9	0.00609485
-excluding F3	papers reimplemented with an assumption about an unstated setting	22	cindex	1	0.0146736
-excluding F3	papers reimplemented with an assumption about an unstated setting	22	correlation	3	0.000851333
-excluding F3	papers reimplemented with an assumption about an unstated setting	22	error	1	0.007399896028807628
-excluding F3	papers reimplemented with an assumption about an unstated setting	22	mcc	1	0.189701
+excluding F3	papers reimplemented with an assumption about an unstated setting	21	accuracy	7	0.0186133
+excluding F3	papers reimplemented with an assumption about an unstated setting	21	auroc	8	0.00647165
+excluding F3	papers reimplemented with an assumption about an unstated setting	21	cindex	1	0.0146736
+excluding F3	papers reimplemented with an assumption about an unstated setting	21	correlation	3	0.000851333
+excluding F3	papers reimplemented with an assumption about an unstated setting	21	error	1	0.007399896028807628
+excluding F3	papers reimplemented with an assumption about an unstated setting	21	mcc	1	0.189701
 excluding single splits	papers evaluated on one train/test split rather than cross-validation	25	accuracy	10	0.02054265
 excluding single splits	papers evaluated on one train/test split rather than cross-validation	25	auroc	5	0.006276
 excluding single splits	papers evaluated on one train/test split rather than cross-validation	25	cindex	3	0.104058

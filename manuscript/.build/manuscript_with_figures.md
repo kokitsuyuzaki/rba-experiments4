@@ -106,7 +106,7 @@ The study ledger holds 61 papers with their evidence recorded — the eligible p
 together with the seed candidates and the special cases carried from the start of the project — and
 50 of them have been rebuilt and evaluated end to end, across 16 fields. Of
 those, 7 were rebuilt from the authors' own code and data, 14 reimplemented from the
-text on the authors' data, and 27 reimplemented with an assumption about a setting the paper does
+text on the authors' data, and 28 reimplemented with an assumption about a setting the paper does
 not state. The fidelity code records how a paper was rebuilt, not how closely its number was matched; the
 published value beside the reproduced one is in Supplementary Table S5. Of the rebuilt papers, 1 is kept out of every
 pooled statistic, because its two runs cannot be scored on the same samples; the reason is recorded in
@@ -145,7 +145,7 @@ either way.
 
 ![Which step the difference comes from. (a) The contribution of each leaking step on its own, taken from the conditions that leave one step as published and correct the rest; points are coloured by metric family and the median is taken within a family, never across families. (b) The same effects grouped by what the step is allowed to see: the labels, or only the inputs. (c) Median contribution by step and downstream model; cells without a paper are left blank rather than drawn as zero. (d) The number of papers behind each cell of (c).](/home/ubuntu/rba-experiments4/manuscript/figures/fig3.png){width=100%}
 
-225 single-step conditions, covering 64 named steps that fall into
+226 single-step conditions, covering 64 named steps that fall into
 10 families, separate the contribution of each fitted step from their joint effect
 (Figure 3). Taking each paper at its own primary dataset and metric, the division that holds over the most
 papers is not between named techniques but between what a step is allowed to see while it is being fitted.
@@ -185,7 +185,7 @@ The plan names five subsets to recompute the primary comparison over, fixed befo
 0.6 in AUROC. Excluding the papers whose order of operations was settled only by released code
 rather than by the text leaves 47 and gives 1.5 and 0.9;
 excluding those reimplemented from the text with assumptions about settings the paper does not state leaves
-22 and gives 1.9 and 0.6; excluding those evaluated on a single
+21 and gives 1.9 and 0.6; excluding those evaluated on a single
 split rather than a cross-validation leaves 25 and gives 2.1 and
 0.6; and restricting to papers whose published number we reproduced leaves
 30 and gives 2.4 and 1.2. No subset moves the conclusion
@@ -254,6 +254,18 @@ the other says verbatim that it min-max normalised the training and test sets jo
 the transparency is in the methods, not in a caveat, which is itself the useful observation, since a reader
 scanning limitations paragraphs for leakage would have found only one of the three steps and it is the inert
 one.
+
+One paper goes further than naming its step: it apologises for it, in a sentence that states exactly what the
+correct procedure would have been — "Ideally, the mean and standard deviation from the training set would be
+applied to the test data, but this was not possible due to standardization being done independently for each
+of the three training datasets prior to merging." Confining that standardisation to the training folds is
+worth 0.6 points of external AUROC. Inside the paper's own cross-validation it is worth **minus 1.15 points
+(interval −2.49 to −0.10)**: correcting the step the authors regret would have made their reported number
+slightly *better*, not worse. The optimism in that paper is elsewhere entirely, in a place no limitation
+mentions — its four evaluation models average between 0.862 and 0.901 external AUROC, so reporting the best on
+the two datasets it reports is worth 1.35 points, and the per-dataset winners are named in the paper's own
+text. This is the audit's cleanest demonstration that candour about a step is not evidence that the step was
+the problem, and that a leak can run in the direction nobody expects.
 
 The opposite case also occurs, and it is instructive. One paper's abstract advertises leak-free
 cross-validation while its body lists four fitted steps outside the folds, calls them "an acknowledged,
@@ -409,8 +421,8 @@ recording is the mechanism rather than the rate: a method can lose its place in 
 accuracy of every method in it moves very little, because what the correction removes is shared across methods
 unevenly. Every metric of every such paper is in Supplementary Table S8. Figure 5a and 5b show where each method lands and what happens to the margin at the
 top. The verdict on each paper's own stated conclusion is adjudicated separately, by criteria fixed before the
-results were seen and applied in the order the plan sets. 48 of the 49 papers
-with a representative comparison have been adjudicated so far: 24 Maintained, 11 Inconclusive, 7 Attenuated, 5 Reversed, 1 Not assessable, with Figure 5d showing
+results were seen and applied in the order the plan sets. 49 of the 49 papers
+with a representative comparison have been adjudicated so far: 25 Maintained, 11 Inconclusive, 7 Attenuated, 5 Reversed, 1 Not assessable, with Figure 5d showing
 the distribution. Reapplying the rule mechanically to the aggregated tables now contradicts
 0 of those verdicts; when it was first run it contradicted one, where a paper whose
 reproduction had failed had been recorded as Maintained because the difference between its arms was inside the

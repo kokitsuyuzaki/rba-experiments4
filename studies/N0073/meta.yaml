@@ -71,6 +71,11 @@ results:
   B: 0.8817
   delta: 0.0045
   delta_ci: [-0.0909, 0.1193]
+  delta_note: >-
+    A and B above are the fold means, the statistic the paper reports, and their difference is 0.0012. The
+    delta and its interval are the paired bootstrap of the pooled out-of-fold balanced accuracy, 0.8822 against
+    0.8777, because that is the quantity paired_ci resamples; both are inside the no-change band and the
+    verdict rests on the interval's width, which is a property of the 77-library cohort either way.
   n_selected_all_samples: 3
   n_genes_in_selected_modules_all_samples: 489
   delta_structural_zero: false

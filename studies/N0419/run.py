@@ -36,7 +36,7 @@ from sklearn.naive_bayes import GaussianNB
 from pipeline import J5Select, Rma, j5_scores
 from rba4 import Pipe, Stage, record, run_conditions, splits
 from rba4.core import oof
-from rba4.metrics import evaluate, paired_ci
+from rba4.metrics import evaluate
 
 D = Path("/data/rba4/processed/N0419")
 TASK = "binary"
@@ -84,6 +84,40 @@ def chance(y, n=2000, seed=0):
                 stratified_random_95=[float(np.percentile(draws, 2.5)), float(np.percentile(draws, 97.5))])
 
 
+def paired(runs, metric=METRIC, a="A", b="B", n=2000, seed=0):
+    """Sample-level paired bootstrap, as rba4.metrics.paired_ci but tolerant of a one-class resample.
+
+    `rba4.metrics.paired_ci` catches ValueError; with twelve samples a bootstrap draw that contains only
+    controls is common and `evaluate` raises IndexError on it (it indexes np.unique(y)[1]).  Those draws
+    carry no information about a two-class metric and are dropped here.  Reported to the coordinator as a
+    latent defect of the shared library rather than patched, because other studies were running against it.
+    """
+    d = {(r["condition"], r["seed"]): r for r in runs}
+    seeds = sorted({s for c, s in d if c == a})
+    g = np.random.default_rng(seed)
+
+    def aligned(r):
+        o = np.argsort(r["index"], kind="stable")
+        return r["index"][o], r["y"][o], np.asarray(r["score"], float)[o], r["pred"][o]
+
+    A, B = [aligned(d[a, s]) for s in seeds], [aligned(d[b, s]) for s in seeds]
+    for x, z in zip(A, B):
+        assert np.array_equal(x[0], z[0]), "A and B evaluate different samples"
+    val = lambda R, i: evaluate(R[1][i], R[2][i], R[3][i], TASK)[metric]
+    point = float(np.mean([val(x, slice(None)) - val(z, slice(None)) for x, z in zip(A, B)]))
+    bs, drop = [], 0
+    for t in range(n):
+        j = t % len(seeds)
+        i = g.integers(0, len(A[j][0]), len(A[j][0]))
+        try:
+            bs.append(val(A[j], i) - val(B[j], i))
+        except (ValueError, IndexError):
+            drop += 1
+    v = np.array(bs, float)
+    return [point, float(np.nanpercentile(v, 2.5)), float(np.nanpercentile(v, 97.5)),
+            dict(draws=len(bs), dropped_one_class_draws=drop)]
+
+
 def boot_ci(y, score, pred, metric=METRIC, n=2000, seed=1):
     """One condition on its own, for the plan's Reversed clause (which compares an arm against chance)."""
     g = np.random.default_rng(seed)
@@ -92,7 +126,7 @@ def boot_ci(y, score, pred, metric=METRIC, n=2000, seed=1):
         i = g.integers(0, len(y), len(y))
         try:
             v.append(evaluate(y[i], np.asarray(score)[i], np.asarray(pred)[i], TASK)[metric])
-        except ValueError:
+        except (ValueError, IndexError):
             continue
     return [float(evaluate(y, score, pred, TASK)[metric]),
             float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))]
@@ -109,8 +143,26 @@ if __name__ == "__main__":
     rma_all = Rma(groups=groups, n_sets=n_sets).fit(X)
     V = rma_all.transform(X)
     s_all = j5_scores(V, y)
-    n_at = {float(t): int((s_all >= t).sum()) for t in GRID}
+    n_at = {float(t): int((np.abs(s_all) >= t).sum()) for t in GRID}
     print("J5 on all twelve arrays:", n_at, flush=True)
+
+    # Table 2 prints the paper's own signed J5 scores for its 36 genes of interest, which is the only
+    # published handle on the J5 statistic itself.  Those 36 are the *overlap* of the gene sets found with
+    # and without sample #147, so they are not what a plain |J5| cutoff over the twelve arrays returns and
+    # the ranks are not expected to agree; what the comparison establishes is the scale and the sign of the
+    # statistic, which is what the reimplementation has to get right.
+    t2 = pd.read_csv(Path(__file__).parent / "table2_j5.tsv", sep="\t")
+    pos_of = {g: i for i, g in enumerate(sets)}
+    assert set(t2.probeset) <= set(pos_of), sorted(set(t2.probeset) - set(pos_of))
+    mine = np.array([s_all[pos_of[g]] for g in t2.probeset])
+    rank = np.array([int((np.abs(s_all) > abs(s_all[pos_of[g]])).sum()) + 1 for g in t2.probeset])
+    table2 = dict(n=len(t2), pearson=float(np.corrcoef(mine, t2.j5)[0, 1]),
+                  ratio_median=float(np.median(mine / t2.j5)),
+                  sign_agreement=float(np.mean(np.sign(mine) == np.sign(t2.j5))),
+                  n_in_my_top_200=int((rank <= 200).sum()), n_in_my_top_36=int((rank <= 36).sum()),
+                  my_rank=dict(zip(t2.probeset, rank.tolist())),
+                  my_j5=dict(zip(t2.probeset, np.round(mine, 2).tolist())))
+    print("Table 2 check:", {k: v for k, v in table2.items() if not isinstance(v, dict)}, flush=True)
 
     # fidelity of the reimplemented RMA against affy's own
     aff = pd.read_csv(D / "affy_rma.tsv.gz", sep="\t", index_col=0).loc[sets].to_numpy().T
@@ -138,11 +190,9 @@ if __name__ == "__main__":
             nsel[r["condition"]] = dict(median=float(np.median(v)), min=int(min(v)), max=int(max(v)))
         chosen[r["condition"]] = sorted({float(p["j5__threshold"]) for p in r["params"]})
 
-    ci = {m: list(paired_ci(runs, m, TASK, n=2000)) for m in ("accuracy", "balanced_accuracy", "auroc", "f1")}
-    ci_c = {c: list(paired_ci(runs, METRIC, TASK, a="A", b=c, n=2000))
-            for c in ("C_rma", "C_j5", "C_tuning")}
-    ci_k = {c: list(paired_ci(runs, METRIC, TASK, a=c, b="B", n=2000))
-            for c in ("K_rma", "K_j5", "K_tuning")}
+    ci = {m: paired(runs, m) for m in ("accuracy", "balanced_accuracy", "auroc", "f1")}
+    ci_c = {c: paired(runs, METRIC, a="A", b=c) for c in ("C_rma", "C_j5", "C_tuning")}
+    ci_k = {c: paired(runs, METRIC, a=c, b="B") for c in ("K_rma", "K_j5", "K_tuning")}
 
     per_cond = {r["condition"]: boot_ci(r["y"], r["score"], r["pred"]) for r in runs}
 
@@ -161,18 +211,59 @@ if __name__ == "__main__":
         print(f"  A curve threshold {th:5.1f} ({n_at[float(th)]:5d} genes): "
               f"accuracy {curve[-1]['accuracy']:.4f}", flush=True)
 
+    # ---------------- the same curve at every gene count, which is what the threshold really fixes ------
+    # Under the paper's order of operations the J5 ranking is the same in every fold, so a threshold is
+    # exactly a count of top-ranked genes; sweeping the count traces the whole curve the paper read its
+    # preferred model off, at a resolution the twelve-value threshold grid cannot reach.
+    order = np.argsort(-np.abs(s_all), kind="stable")
+    fine = []
+    for k in list(range(1, 61)) + [70, 80, 90, 100, 122, 150, 200, 300, 500, 1000]:
+        cols = order[:k]
+        pr = np.array([GaussianNB().fit(V[np.ix_(np.setdiff1d(np.arange(len(y)), [i]), cols)],
+                                        y[np.setdiff1d(np.arange(len(y)), [i])]).predict(V[i:i + 1, cols])[0]
+                       for i in range(len(y))])
+        fine.append(dict(n_genes=int(k), j5_cutoff=float(abs(s_all[order[k - 1]])),
+                         accuracy=float(np.mean(pr == y)),
+                         sensitivity=float(np.mean(pr[y == POS] == POS)),
+                         specificity=float(np.mean(pr[y != POS] != POS))))
+    kbest = max(fine, key=lambda d: d["accuracy"])
+    print(f"  finest A curve: maximum accuracy {kbest['accuracy']:.4f} at {kbest['n_genes']} genes "
+          f"(|J5| >= {kbest['j5_cutoff']:.2f})", flush=True)
+
+    # ---------------- two diagnostics that are not conditions ----------------
+    # (i) the paper's own 36 Table 2 probe sets as a fixed list, scored by leave-one-out.  There is no
+    #     honest counterpart: the list was published after seeing every sample, so it cannot be refitted
+    #     inside a fold, and it is reported as a diagnostic only.
+    cols = np.array([pos_of[g] for g in t2.probeset])
+    pr = np.array([GaussianNB().fit(V[np.ix_(np.setdiff1d(np.arange(len(y)), [i]), cols)],
+                                    y[np.setdiff1d(np.arange(len(y)), [i])]).predict(V[i:i + 1, cols])[0]
+                   for i in range(len(y))])
+    table2["loocv_accuracy_on_the_published_36"] = float(np.mean(pr == y))
+    # (ii) resubstitution: the same model scored on the samples it was fitted on, at the threshold the
+    #      paper names.  It is the one estimate that does reach 1.00 and is reported to say so.
+    resub = {}
+    for th in (8.0, 12.0, 20.0):
+        m = np.abs(s_all) >= th
+        e = GaussianNB().fit(V[:, m], y)
+        resub[th] = dict(n_genes=int(m.sum()), accuracy=float(np.mean(e.predict(V[:, m]) == y)))
+    print("  resubstitution:", resub, flush=True)
+
     out = dict(
         n_samples=int(len(y)), n_pe=int((y == POS).sum()), n_probesets=int(n_sets),
         n_pm_probes=int(X.shape[1]), published=PUBLISHED,
         rma_reimplementation_vs_affy=rma_check,
-        j5_all_samples=dict(max=float(s_all.max()), n_at_threshold=n_at,
-                            top20=[str(g) for g in sets[np.argsort(-s_all)[:20]]]),
+        j5_all_samples=dict(max_abs=float(np.abs(s_all).max()), n_at_threshold=n_at,
+                            top20=[str(g) for g in sets[np.argsort(-np.abs(s_all))[:20]]]),
         n_selected_all_samples=n_at[8.0],
         n_selected_A=n_at[8.0],
         n_selected_by_condition=nsel,
         threshold_chosen_by_condition=chosen,
         metrics_by_condition=by,
         accuracy_curve_condition_A=curve,
+        accuracy_curve_condition_A_by_gene_count=fine,
+        best_point_of_the_A_curve=kbest,
+        table2_j5_check=table2,
+        resubstitution_condition_A=resub,
         delta_A_minus_B={m: v for m, v in ci.items()},
         delta_A_minus_C=ci_c, delta_K_minus_B=ci_k,
         per_condition_accuracy_ci=per_cond,
@@ -186,5 +277,6 @@ if __name__ == "__main__":
     out["interaction_accuracy"] = float((a - b) - sum(a - by[f"C_{s}"][METRIC] for s in ("rma", "j5", "tuning")))
     (ROOT / "studies/N0419/results.json").write_text(json.dumps(out, indent=1, default=float))
     print(json.dumps({k: v for k, v in out.items()
-                      if k not in ("published", "accuracy_curve_condition_A", "j5_all_samples")},
+                      if k not in ("published", "accuracy_curve_condition_A", "j5_all_samples",
+                                   "accuracy_curve_condition_A_by_gene_count", "table2_j5_check")},
                      indent=1, default=float))

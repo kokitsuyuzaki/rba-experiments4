@@ -1,0 +1,38 @@
+{
+  "note": "N0110: the size of the L6 path -- choosing the evaluation model on the reported external sets.",
+  "per_model": {
+    "rf": {
+      "GSE236932": 0.9096638655462185,
+      "GSE188715": 0.8878143133462282,
+      "mean_of_two": 0.8987390894462233,
+      "pooled": 0.895952380952381
+    },
+    "svm": {
+      "GSE236932": 0.9296218487394957,
+      "GSE188715": 0.8723404255319149,
+      "mean_of_two": 0.9009811371357053,
+      "pooled": 0.8988095238095238
+    },
+    "knn": {
+      "GSE236932": 0.8970588235294118,
+      "GSE188715": 0.8800773694390716,
+      "mean_of_two": 0.8885680964842417,
+      "pooled": 0.8788095238095238
+    },
+    "xgboost": {
+      "GSE236932": 0.8487394957983193,
+      "GSE188715": 0.874274661508704,
+      "mean_of_two": 0.8615070786535117,
+      "pooled": 0.8757142857142857
+    }
+  },
+  "best_model_on_the_reported_sets": "svm",
+  "best_mean_of_two": 0.9009811371357053,
+  "mean_over_the_four_models": 0.8874488504299205,
+  "optimism_of_choosing_the_model_on_these_sets": 0.013532286705784768,
+  "best_minus_worst": 0.03947405848219354,
+  "per_dataset_best_model": {
+    "GSE236932": "svm",
+    "GSE188715": "rf"
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "n_train": 419,
+  "n_external": 103,
+  "n_genes": 18058,
+  "train_by_dataset": "{('GSE133624', 0): 25, ('GSE133624', 1): 32, ('GTEx', 0): 48, ('TCGA', 0): 10, ('TCGA', 1): 304}",
+  "external_by_dataset": "{('GSE188715', 0): 11, ('GSE188715', 1): 47, ('GSE236932', 0): 17, ('GSE236932', 1): 28}",
+  "published": {
+    "abstract_auroc_male": 0.932,
+    "table2_auroc_male": 0.923,
+    "table2_f1_male": 0.917,
+    "table2_balanced_accuracy_male": 0.896,
+    "combatseq_auroc_male": 0.945
+  },
+  "n_sex_degs_excluded": 9,
+  "n_deg_train_all_samples": 2402,
+  "n_selected_all_samples": 50,
+  "panel_genes": [
+    "ENSG00000004776",
+    "ENSG00000005513",
+    "ENSG00000018625",
+    "ENSG00000034971",
+    "ENSG00000065325",
+    "ENSG00000065833",
+    "ENSG00000068615",
+    "ENSG00000082175",
+    "ENSG00000087245",
+    "ENSG00000092009",
+    "ENSG00000102678",
+    "ENSG00000102683",
+    "ENSG00000103241",
+    "ENSG00000103449",
+    "ENSG00000104313",
+    "ENSG00000106018",
+    "ENSG00000108018",
+    "ENSG00000112319",
+    "ENSG00000112984",
+    "ENSG00000115353",
+    "ENSG00000118242",
+    "ENSG00000123560",
+    "ENSG00000125851",
+    "ENSG00000127241",
+    "ENSG00000130032",
+    "ENSG00000131409",
+    "ENSG00000132554",
+    "ENSG00000132837",
+    "ENSG00000134201",
+    "ENSG00000140538",
+    "ENSG00000143171",
+    "ENSG00000144218",
+    "ENSG00000147588",
+    "ENSG00000148357",
+    "ENSG00000152580",
+    "ENSG00000159307",
+    "ENSG00000164188",
+    "ENSG00000164303",
+    "ENSG00000166091",
+    "ENSG00000169836",
+    "ENSG00000179796",
+    "ENSG00000181234",
+    "ENSG00000185652",
+    "ENSG00000187922",
+    "ENSG00000187942",
+    "ENSG00000189134",
+    "ENSG00000196616",
+    "ENSG00000198838",
+    "ENSG00000205221",
+    "ENSG00000221818"
+  ],
+  "external": {
+    "conditions": {
+      "auroc": {
+        "A": 0.9009523809523812,
+        "B": 0.8948571428571428
+      },
+      "f1": {
+        "A": 0.743801652892562,
+        "B": 0.7332363363712386
+      },
+      "balanced_accuracy": {
+        "A": 0.7821428571428571,
+        "B": 0.7754761904761904
+      },
+      "accuracy": {
+        "A": 0.6990291262135923,
+        "B": 0.6893203883495146
+      },
+      "auprc": {
+        "A": 0.964568921780183,
+        "B": 0.9617337066580888
+      }
+    },
+    "delta_auroc": [
+      0.0060952380952382975,
+      -0.008216894977168945,
+      0.023290274773692183
+    ],
+    "delta_f1": [
+      0.010565316521323314,
+      -0.02976473714691476,
+      0.049546532272917616
+    ],
+    "per_dataset_auroc": {
+      "A": {
+        "GSE236932": 0.9359243697478992,
+        "GSE188715": 0.8849129593810444,
+        "mean_of_two": 0.9104186645644718
+      },
+      "B": {
+        "GSE236932": 0.920378151260504,
+        "GSE188715": 0.8794003868471953,
+        "mean_of_two": 0.8998892690538497
+      }
+    }
+  },
+  "A0": {
+    "auroc_mean_of_two_datasets": 0.9104186645644718,
+    "note": "condition A is the paper's own procedure for the external sets - the panel and the classifier come from the training cohort, each external set is standardised with its own samples' mean and standard deviation - so A0 and A coincide; the fold split only decides which samples B's standardisation may use"
+  },
+  "merged_cv_note": "The paper confines its DESeq2 DGEA and its four selectors to the four training folds of each split and says so; its one fitted step that is not confined is the per-dataset z-scoring, which it also admits in print. Condition K_zscore - z-scoring on all samples, everything else inside the fold - is therefore the paper's own practice, and K_zscore minus B is the leak the paper actually commits. A, in which all three steps see every sample, is reported as the upper bound it is and not as what the authors did.",
+  "merged_cv": {
+    "conditions": {
+      "auroc": {
+        "A": 0.9767785427423983,
+        "B": 0.978185958118187,
+        "C_dgea": 0.9767857142857143,
+        "C_panel": 0.9670646873207115,
+        "C_zscore": 0.9816820854847963,
+        "K_dgea": 0.9765669822145726,
+        "K_panel": 0.9815888554216867,
+        "K_zscore": 0.9667061101549054
+      },
+      "f1": {
+        "A": 0.9542634913443668,
+        "B": 0.9607103450766914,
+        "C_dgea": 0.9565520800450903,
+        "C_panel": 0.947392497200734,
+        "C_zscore": 0.9613904338762362,
+        "K_dgea": 0.9595896075623257,
+        "K_panel": 0.9637900082982283,
+        "K_zscore": 0.9473402096402334
+      },
+      "balanced_accuracy": {
+        "A": 0.902597891566265,
+        "B": 0.9194295037292026,
+        "C_dgea": 0.9066444348823867,
+        "C_panel": 0.8788206397016637,
+        "C_zscore": 0.9242559523809524,
+        "K_dgea": 0.9192950372920252,
+        "K_panel": 0.9307193057946069,
+        "K_zscore": 0.8848662507171543
+      },
+      "accuracy": {
+        "A": 0.9274463007159903,
+        "B": 0.937708830548926,
+        "C_dgea": 0.9310262529832937,
+        "C_panel": 0.9162291169451073,
+        "C_zscore": 0.9389021479713604,
+        "K_dgea": 0.936038186157518,
+        "K_panel": 0.9427207637231504,
+        "K_zscore": 0.9164677804295943
+      },
+      "auprc": {
+        "A": 0.9941247682105576,
+        "B": 0.9944957723327186,
+        "C_dgea": 0.9941508371407822,
+        "C_panel": 0.991719512352992,
+        "C_zscore": 0.9953026204655477,
+        "K_dgea": 0.9940196505665458,
+        "K_panel": 0.9951925606097216,
+        "K_zscore": 0.9915900245543057
+      }
+    },
+    "n_seeds": 10,
+    "delta": {
+      "A_minus_B": [
+        -0.001407415375788812,
+        -0.00824056011734627,
+        0.005302372930245463
+      ],
+      "A_minus_C_dgea": [
+        -7.171543316086826e-06,
+        -0.004787220221135091,
+        0.004881875963844399
+      ],
+      "A_minus_C_panel": [
+        0.00971385542168678,
+        -0.0010733017873583632,
+        0.020625818474677367
+      ],
+      "A_minus_C_zscore": [
+        -0.004903542742398115,
+        -0.011994161568467086,
+        0.001911094224924001
+      ],
+      "A_minus_K_dgea": [
+        0.00021156052782561607,
+        -0.006550858269780513,
+        0.006652162422365088
+      ],
+      "K_dgea_minus_B": [
+        -0.001618975903614428,
+        -0.007248227265325491,
+        0.0030455951927421203
+      ],
+      "A_minus_K_panel": [
+        -0.004810312679288542,
+        -0.011099797652659487,
+        0.0019543593573889823
+      ],
+      "K_panel_minus_B": [
+        0.00340289730349973,
+        -0.002606187101531396,
+        0.010721531012130874
+      ],
+      "A_minus_K_zscore": [
+        0.010072432587492852,
+        0.00033998879373099147,
+        0.021937688654208094
+      ],
+      "K_zscore_minus_B": [
+        -0.011479847963281664,
+        -0.024916523782491536,
+        -0.0010200917830532972
+      ],
+      "interaction": -0.00621055651176139
+    }
+  },
+  "per_fold_selection": {
+    "panel_jaccard_mean": 0.43689459643264433,
+    "panel_jaccard_min": 0.35135135135135137,
+    "n_deg_median": 2154.5
+  }
+}

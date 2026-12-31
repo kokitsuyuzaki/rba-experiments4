@@ -255,6 +255,18 @@ the transparency is in the methods, not in a caveat, which is itself the useful 
 scanning limitations paragraphs for leakage would have found only one of the three steps and it is the inert
 one.
 
+One paper goes further than naming its step: it apologises for it, in a sentence that states exactly what the
+correct procedure would have been — "Ideally, the mean and standard deviation from the training set would be
+applied to the test data, but this was not possible due to standardization being done independently for each
+of the three training datasets prior to merging." Confining that standardisation to the training folds is
+worth 0.6 points of external AUROC. Inside the paper's own cross-validation it is worth **minus 1.15 points
+(interval −2.49 to −0.10)**: correcting the step the authors regret would have made their reported number
+slightly *better*, not worse. The optimism in that paper is elsewhere entirely, in a place no limitation
+mentions — its four evaluation models average between 0.862 and 0.901 external AUROC, so reporting the best on
+the two datasets it reports is worth 1.35 points, and the per-dataset winners are named in the paper's own
+text. This is the audit's cleanest demonstration that candour about a step is not evidence that the step was
+the problem, and that a leak can run in the direction nobody expects.
+
 The opposite case also occurs, and it is instructive. One paper's abstract advertises leak-free
 cross-validation while its body lists four fitted steps outside the folds, calls them "an acknowledged,
 partially unquantified source of optimistic bias", and bounds them on a single fold at 1.9 points of

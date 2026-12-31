@@ -238,7 +238,7 @@
   {
    "subset": "excluding F3",
    "note": "papers reimplemented with an assumption about an unstated setting",
-   "n": 22,
+   "n": 21,
    "by_family": [
     {
      "family": "accuracy",
@@ -247,8 +247,8 @@
     },
     {
      "family": "auroc",
-     "n": 9,
-     "median": 0.00609485
+     "n": 8,
+     "median": 0.00647165
     },
     {
      "family": "cindex",
@@ -821,16 +821,15 @@
     "winner_changes": false
    }
   ],
-  "n_recorded": 48
+  "n_recorded": 49
  },
  "reproduction": {
   "n_with_results": 50,
   "by_fidelity": {
-   "F3": 27,
+   "F3": 28,
    "F2": 14,
    "F1": 7,
-   "F1 for A0, F2 for A/B and the per-step conditions": 1,
-   "unrecorded": 1
+   "F1 for A0, F2 for A/B and the per-step conditions": 1
   }
  },
  "fields_rebuilt": 16

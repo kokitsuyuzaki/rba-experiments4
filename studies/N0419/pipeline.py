@@ -170,29 +170,34 @@ class Rma(BaseEstimator, TransformerMixin):
 
 # --------------------------------------------------------------------------- the J5 screen
 def j5_scores(X: np.ndarray, y) -> np.ndarray:
-    """caGEDA's J5: |between-class mean difference| / its average over all genes."""
+    """caGEDA's J5, signed: between-class mean difference / the average |mean difference| over all genes.
+
+    The sign is (second class in sorted label order) minus (first), which for this study is PE minus
+    control.  Table 2 of the paper prints signed J5 scores on exactly this scale and the selection reads
+    "a J5 score of 8" as a cutoff on the magnitude, so `J5Select` thresholds |J5|.
+    """
     X = np.asarray(X, float)
     y = np.asarray(y)
     c = np.unique(y)
     assert len(c) == 2, "the J5 test compares two classes"
-    d = np.abs(X[y == c[0]].mean(0) - X[y == c[1]].mean(0))
-    m = d.mean()
+    d = X[y == c[1]].mean(0) - X[y == c[0]].mean(0)
+    m = np.abs(d).mean()
     return d / m if m > 0 else np.zeros_like(d)
 
 
 class J5Select(BaseEstimator, TransformerMixin):
-    """Keep the genes whose J5 score reaches `threshold`; never fewer than `min_k`."""
+    """Keep the genes whose |J5| reaches `threshold`; never fewer than `min_k`."""
 
     def __init__(self, threshold=8.0, min_k=2):
         self.threshold, self.min_k = threshold, min_k
 
     def fit(self, X, y):
         s = j5_scores(X, y)
-        m = s >= self.threshold
+        m = np.abs(s) >= self.threshold
         self.fallback_ = m.sum() < self.min_k
         if self.fallback_:
             m = np.zeros(len(s), bool)
-            m[np.argsort(-s, kind="stable")[: self.min_k]] = True
+            m[np.argsort(-np.abs(s), kind="stable")[: self.min_k]] = True
         self.j5_, self.mask_ = s, m
         self.n_selected_ = int(m.sum())
         return self
