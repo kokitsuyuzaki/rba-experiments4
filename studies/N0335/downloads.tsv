@@ -1,0 +1,9 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0335	GSE226575_processed_data.xlsx	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE226nnn/GSE226575/suppl/GSE226575_processed_data.xlsx	10768894	90a1c77406c7a60384235ed2c919e23802801d55bec53479aedea38fd213bfc1	2026-12-31T03:46:18+00:00	ok
+N0335	GSE157153_endometriosis_associated.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE157nnn/GSE157153/suppl/GSE157153_endometriosis_associated.txt.gz	6210589	152e4bd8ea15a740dc9708da22f52006fe7a5dbe33e8773d5f54c0bfb5caabfe	2026-12-31T03:46:18+00:00	ok
+N0335	GSE157153_clinical_metadata.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE157nnn/GSE157153/suppl/GSE157153_clinical_metadata.txt.gz	744	d4adee8bec2c74c44781387c89bd2b36872a52681e25b8a8d014cea86918ddab	2026-12-31T03:46:17+00:00	ok
+N0335	GSE230956_geneCounts.tsv.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE230nnn/GSE230956/suppl/GSE230956_geneCounts.tsv.gz	748635	991a19dd73516cc4909dbd550f20074100f8c3bc4b02115f48c53bcd86a88322	2026-12-31T03:46:19+00:00	ok
+N0335	GSE226575_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE226nnn/GSE226575/matrix/GSE226575_series_matrix.txt.gz	2891	b46f9067cbe9e7d31794cade0374876781be42978becd3c98ab8534feabfb3ed	2026-12-31T03:46:19+00:00	ok
+N0335	GSE157153_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE157nnn/GSE157153/matrix/GSE157153_series_matrix.txt.gz	4607	669873cd68297cfb6f8d08a4b26ed0979fdd9cb2f354aae8f7a455fd1c30d148	2026-12-31T03:46:19+00:00	ok
+N0335	GSE230956_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE230nnn/GSE230956/matrix/GSE230956_series_matrix.txt.gz	3010	d6f05bb687db6eaaccf78420bb7d64f7864f295767e3486e9574af9145908217	2026-12-31T03:46:19+00:00	ok
+N0335	GSE65986_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE65nnn/GSE65986/matrix/GSE65986_series_matrix.txt.gz	5398973	a111d8a162dc660b3fa7c420123156e81b6200458ac54427d5bb97291ac9e864	2026-12-31T03:46:20+00:00	ok

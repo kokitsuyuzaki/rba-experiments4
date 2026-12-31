@@ -1,0 +1,7 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0334	GSE39582_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE39nnn/GSE39582/matrix/GSE39582_series_matrix.txt.gz	172157430	5b88fa71c5268fa1a6ac52b062ee6e676def6c997ab4a09c36ea7acd90ef3968	2026-12-31T03:44:08+00:00	ok
+N0334	GSE17536_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE17nnn/GSE17536/matrix/GSE17536_series_matrix.txt.gz	52242943	803a797b0af96f14cb7d068ad902902f0ce75482afe84fb4839bd8297ad6f39f	2026-12-31T03:44:08+00:00	ok
+N0334	TCGA-COAD.star_counts.tsv.gz	https://gdc.xenahubs.net/download/TCGA-COAD.star_counts.tsv.gz	51851569	f434486ee869efae683c77ebb6376bd7a11e63ec50e8a62479f73c398db35d42	2026-12-31T03:44:12+00:00	ok
+N0334	TCGA-READ.star_counts.tsv.gz	https://gdc.xenahubs.net/download/TCGA-READ.star_counts.tsv.gz	18202992	48494edbcad75f9478867e069515b3ea0b207dd1f3709cda82e2d6fd4d38f0af	2026-12-31T03:44:11+00:00	ok
+N0334	TCGA-COAD.survival.tsv.gz	https://gdc.xenahubs.net/download/TCGA-COAD.survival.tsv.gz	4216	fc9be419bad7459f234bac4dda3bbb9b5c5a89452ec42529b14b7aff5b6170e5	2026-12-31T03:44:10+00:00	ok
+N0334	TCGA-READ.survival.tsv.gz	https://gdc.xenahubs.net/download/TCGA-READ.survival.tsv.gz	1535	3dc70834cc28e876daeaadb197fc4c2e0f922c21e93a2a66825d8ca8e9ec00d2	2026-12-31T03:44:11+00:00	ok

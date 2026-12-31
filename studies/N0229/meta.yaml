@@ -10,14 +10,22 @@ data:
   accession: "TCGA PanCanAtlas (EBPlusPlusAdjustPANCAN_IlluminaHiSeq_RNASeqV2.geneExp.tsv; mc3.v0.2.8.PUBLIC.maf.gz)"
   source: "https://api.gdc.cancer.gov/data/3586c0da-64d0-4b74-a449-5ff4d9136611"
   files: "EBPlusPlusAdjustPANCAN_IlluminaHiSeq_RNASeqV2.geneExp.tsv, mc3.v0.2.8.PUBLIC.maf.gz, clinical_PANCAN_patient_with_followup.tsv and merged_sample_quality_annotations.tsv from the GDC PanCanAtlas publication page"
-  n_samples: 9075
-  n_features: 8000
-  target: "Ras pathway activation (gain-of-function mutation or copy gain in KRAS, NRAS or HRAS; loss in NF1)"
+  n_samples: 4759
+  n_features: 8034
+  target: "a non-silent somatic mutation in KRAS, HRAS or NRAS (MC3) or a GISTIC deep copy gain of one of them, in the 16 cancer types the Auto filter keeps; NF1 is the paper's separate alternative-gene evaluation and is not audited here"
   download_ok: "yes"
-  download_bytes: 2662977403
+  download_bytes: 3251880435
+  verified:
+    - "all three raw inputs match the authors' own scripts/initialize/md5sums.txt: rnaseq 02e72c33071307ff6570621480d3c90b, mc3 639ad8f8386e98dacc22e439188aa8fa, GISTIC 6d983890c5693a556621142eead3d3bb"
+    - "the rebuilt cohort equals classifiers/RAS/classifier_decisions.tsv exactly: the same 4,759 included samples, the same 377 hypermutators, and the Ras label agreeing on 4,759 of 4,759 (1,011 positives)"
+    - "the authors' split is reproduced: 4,283 training and 476 test samples, 909 positive and 3,374 negative in training, the paper's own four numbers"
+    - "scoring the authors' stored decision values on that split gives training AUROC 0.8992 and test AUROC 0.8385, against the 0.8994 and 0.8412 of classifier_summary.txt"
+    - "9,075 in the text is 9,074 rows in data/sample_freeze.tsv"
+  n_features_note: "8,000 MAD-selected genes plus 33 cancer-type dummies and log10 mutation count, as in the authors' Number of Features 8034"
+  downloads_note: "downloads.tsv records a sha256 for all five files. The clinical and sample-quality tables were fetched during triage and their exact endpoint was not recorded, so the url column holds the GDC PanCanAtlas publication page they come from rather than a per-file link; the other three carry their exact URLs and are additionally verified by md5 against the authors' md5sums.txt."
 code:
   url: "https://github.com/greenelab/pancancer"
-  note: "the published analysis pipeline, including the MAD filter"
+  note: "the published analysis pipeline. scripts/pancancer_classifier.py holds both leaking steps; classifiers/RAS/classifier_summary.txt holds the published metrics and classifiers/RAS/classifier_decisions.tsv the per-sample labels and decision values used to verify the cohort. The four freeze files the repository ships for expression, mutation and copy number are git-LFS pointers, so prepare.py rebuilds them."
 leakage:
   classes: [L2]
   evidence_level: E1
@@ -26,24 +34,75 @@ leakage:
       text: "We subset the gene expression matrix to the 8,000 most variably expressed genes by median absolute deviation (MAD), as genes that do not vary are unlikely to be useful for classification and to reduce training time."
     - section: "STAR Methods > Method details > Training machine learning classifiers to detect aberrant gene events"
       text: "Using a training set consisting of 90% of the full dataset, equally balanced for different proportions of included cancer-types and Ras status, we performed cross validation over the hyperparameter grid"
+  quotes_code:
+    - file: "scripts/pancancer_classifier.py"
+      text: "med_dev = pd.DataFrame(mad(x_df), index=x_df.columns); mad_genes = med_dev.sort_values(by=0, ascending=False).iloc[0:num_features_kept].index.tolist(); x_df = x_df.loc[:, mad_genes]"
+      note: "x_df is the 4,759-sample modelling matrix, not the 9,075-sample freeze the text names; both scopes leak relative to the split and both are recorded"
+    - file: "scripts/pancancer_classifier.py"
+      text: "fitted_scaler = StandardScaler().fit(x_df)"
+      note: "three lines before train_test_split, and never mentioned in the paper: a second leaking step of the same kind, evidence level E3"
   paths:
-    L2: "the median absolute deviation that selects the 8,000 genes is computed over all 9,075 tumours, so the held-out 10 percent and every cross-validation evaluation fold contribute to the feature set"
+    mad: "L2, E1 for the step and E3 for its scope: the median absolute deviation that selects the 8,000 genes is computed over every modelled sample before the 90/10 split, so the held-out tenth and every cross-validation evaluation fold contribute to the feature set"
+    scale: "L2, E3: StandardScaler is fitted on the same full matrix, also before the split; the paper does not mention it, the released code shows it"
   not_leakage:
-    - "cancer-type dummy variables and the per-sample log10 mutation count are per-sample covariates"
+    - "cancer-type dummy variables and the per-sample log10 mutation count are per-sample covariates, and the code appends them after the scaler so they are never standardised"
     - "hyperparameter selection is confined to the training 90 percent"
 pipeline:
-  preprocessing: "the 8,000-gene MAD filter is applied to the full 9,075-sample expression matrix before the 90/10 split and the balanced 5-fold cross-validation"
-  feature_selection: "8,000-gene MAD filter over all 9,075 tumours; elastic-net sparsity thereafter"
+  preprocessing: "the 8,000-gene MAD filter and a StandardScaler are both fitted on the full modelling matrix before the 90/10 split and the balanced 5-fold cross-validation; the 33 cancer-type dummies and log10 mutation count are appended afterwards, unscaled"
+  feature_selection: "8,000-gene MAD filter over all samples; elastic-net sparsity thereafter (195 nonzero coefficients in A0)"
   dimension_reduction: "MAD top-8,000 gene filter on all samples"
-  model: "elastic-net penalised logistic regression (SGD)"
-  cv: "balanced 5-fold inside a 90/10 split"
+  model: "elastic-net penalised logistic regression, SGDClassifier(loss=log, max_iter=5, tol=None, class_weight=balanced, random_state=0)"
+  cv: "balanced 5-fold inside a 90/10 split, GridSearchCV over 7 alphas x 7 l1_ratios"
 primary:
   task: "Ras pathway activation across 33 TCGA cancer types"
   model: "elastic-net penalised logistic regression (SGD)"
-  metric: "AUROC"
-  published_value: ">0.84"
-  published_claim: "an area under the receiver operating characteristic (AUROC) curve above 84%"
-  claim_type: accuracy_level
+  metric: "auroc"
+  published_value: 0.8433
+  published_value_source: "classifiers/RAS/classifier_summary.txt, Cross Validation AUROC 0.8433298575856399; the text states the same as 'above 84%'"
+  published_claim: "an area under the receiver operating characteristic (AUROC) curve above 84% and an area under the precision recall (AUPR) curve above 63% in the cross-validation and testing sets"
+  claim_type: metric_value
+  cv_type: holdout_with_inner_cv
+  baseline: "cancer-type dummies and mutation burden only (condition D)"
+  secondary_published_values:
+    testing_auroc: 0.8411712278494285
+    training_auroc: 0.8993839514360447
+    testing_aupr: 0.7095768211868414
+    cv_aupr: 0.6340334686232925
+    all_9075_sample_auroc: 0.867
 reproduction:
-  fidelity: ""
-  note: "not yet reproduced; triage only"
+  fidelity: F1
+  note: "the authors' own code path, their grid, their hyperparameter winner and raw inputs verified by md5; the cohort, labels and split are verified identical against their per-sample decisions file. The only departure is the scikit-learn version: SGDClassifier with max_iter=5 and tol=None stops far from convergence, so five epochs of 1.9.1 are not five epochs of the 2017 release."
+  a0_value: 0.8526
+  a0_metric: auroc
+  a0_detail: "cross-validation AUROC on the authors' training 90 percent, 4,283 samples, 8,034 features, alpha 0.1 and l1_ratio 0.15 as their grid also chose; testing AUROC 0.7848, cross-validation AUPR 0.6455, testing AUPR 0.6051, 195 nonzero coefficients"
+  verdict: reproduced
+  verdict_rule: "plan section 7 on the primary metric: |0.8526 - 0.8433| = 0.9 pp. On the single 476-sample holdout alone the verdict would be partial (|0.7848 - 0.8412| = 5.6 pp); the cohort and the split are verified identical, so that gap is the estimator, not the pipeline."
+  conditions:
+    A: 0.8601
+    B: 0.8593
+    C_mad: 0.8590
+    C_scale: 0.8594
+    K_mad: 0.8594
+    K_scale: 0.8590
+    D: 0.6683
+  conditions_auprc:
+    A: 0.6695
+    B: 0.6659
+    C_mad: 0.6661
+    C_scale: 0.6653
+    D: 0.3655
+  delta_A_minus_B: 0.0008
+  delta_A_minus_B_ci: [-0.0013, 0.0032]
+  delta_A_minus_C_mad: 0.0012
+  delta_A_minus_C_mad_ci: [-0.0018, 0.0035]
+  delta_A_minus_C_scale: 0.0007
+  delta_A_minus_C_scale_ci: [-0.0019, 0.0039]
+  interaction: -0.0011
+  interaction_note: "the same size as each main effect and as the noise; the two steps show no measurable additivity because neither does anything"
+  alias_note: "K_mad is the same run as C_scale and K_scale the same run as C_mad: with two steps, leaking exactly one is the same as correcting exactly the other"
+  seeds: 5
+  seeds_note: "reduced from 20 under plan section 6: one repetition of the four condition sets on a 4,759 x 20,500 matrix exceeds ten minutes on this machine"
+  outer_cv_for_A_B: "5-fold stratified by cancer type and Ras status, the paper's own balancing"
+  mad8000_jaccard_all_vs_model: 0.93
+  conclusion: Maintained
+  conclusion_rule: "plan section 9: A0 reproduced on the primary metric; |Delta| 0.08 pp is below even the 1 pp sensitivity threshold; the Delta interval is 0.5 pp wide; the classifier stays far above the covariate-only baseline in every condition"

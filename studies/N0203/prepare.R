@@ -3,7 +3,7 @@
 # undersampling to 300 + 300 + 25, CQN gene expression values, RNAseqQA outlier removal, and the
 # all-sample SVA batch correction.  STAR counts come from the UCSC Xena GDC hub mirrors of the same
 # GDC files (Xena stores log2(count + 1); 2^x - 1 is integral to 1e-10).
-suppressMessages({library(data.table); library(KnowSeq)})
+suppressMessages({library(data.table); library(KnowSeq); library(sva)})
 OUT <- "/data/rba4/processed/N0203"
 dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
 SHEET <- Sys.glob("/data/rba4/src/N0203/x/*/Data_References/CESC_SARC_UCEC/CESC_SARC_UCEC_samplesheet.tsv")[1]
@@ -48,16 +48,33 @@ storage.mode(countsMatrix) <- "integer"
 labels <- as.character(sel$Class)
 cat("counts matrix:", dim(countsMatrix), "\n")
 
-myAnnotation <- getGenesAnnotation(rownames(countsMatrix))
-geneExprMatrix <- calculateGeneExpressionValues(countsMatrix, annotation = myAnnotation)
-geneExprMatrix <- geneExprMatrix[!is.na(rownames(geneExprMatrix)), ]
-cat("expression matrix:", dim(geneExprMatrix), "\n")
+# cqn is about ninety minutes on this machine, one quantile-regression fit per sample, so the
+# expression matrix is cached: a later failure must not cost it again.
+cacheE <- file.path(OUT, "gene_expr.rds")
+if (file.exists(cacheE)) {
+  geneExprMatrix <- readRDS(cacheE)
+  cat("expression matrix from cache:", dim(geneExprMatrix), "\n")
+} else {
+  myAnnotation <- getGenesAnnotation(rownames(countsMatrix))
+  geneExprMatrix <- calculateGeneExpressionValues(countsMatrix, annotation = myAnnotation)
+  geneExprMatrix <- geneExprMatrix[!is.na(rownames(geneExprMatrix)), ]
+  saveRDS(geneExprMatrix, cacheE)
+  cat("expression matrix:", dim(geneExprMatrix), "\n")
+}
+stopifnot(identical(colnames(geneExprMatrix), sel$Sample))
 
-QAResults <- RNAseqQA(geneExprMatrix, toRemoval = TRUE, toPNG = FALSE, toPDF = FALSE,
-                      outdir = file.path(OUT, "qa"))
+cacheQ <- file.path(OUT, "qa_results.rds")
+if (file.exists(cacheQ)) {
+  QAResults <- readRDS(cacheQ)
+} else {
+  QAResults <- RNAseqQA(geneExprMatrix, toRemoval = TRUE, toPNG = FALSE, toPDF = FALSE,
+                        outdir = file.path(OUT, "qa"))
+  saveRDS(QAResults, cacheQ)
+}
 qualityMatrix <- QAResults$matrix
 qualityLabels <- labels[-which(colnames(geneExprMatrix) %in% QAResults$outliers)]
 cat("quality samples per class:\n"); print(table(qualityLabels))
+cat("paper Table 1 quality samples: 295 CERVIX_TUMOR, 284 CORPUS_TUMOR, 21 HEALTHY\n")
 
 cond <- as.factor(qualityLabels)
 mod <- model.matrix(~cond); mod0 <- model.matrix(~1, data = data.frame(cond))

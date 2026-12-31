@@ -1,2 +1,6 @@
 study_id	file	url	bytes	sha256	retrieved_utc	status
 N0229	pancan_GISTIC_threshold.tsv	https://ndownloader.figshare.com/files/11095412	588903032	2385dbf568458ae943c51b6f29b1e933ebb5b83acb03e783cb89ccaf241abfb1	2026-12-31T01:48:43+00:00	ok
+N0229	EBPlusPlusAdjustPANCAN_IlluminaHiSeq_RNASeqV2.geneExp.tsv	https://api.gdc.cancer.gov/data/3586c0da-64d0-4b74-a449-5ff4d9136611	1882540959	674b19b7ed9ae4c5ef35ee2824936429aa5d46c0735a3d180f41552fcbbdb658	2026-12-31T01:21:38+00:00	ok
+N0229	mc3.v0.2.8.PUBLIC.maf.gz	http://api.gdc.cancer.gov/data/1c8cfe5f-e52d-41ba-94da-f15ea1337efc	753339089	cb0caa0e3a80a24cc4ccaaacc95c690a4032cc87c8ac78519a5b33f3aa3f6b81	2026-12-31T01:14:52+00:00	ok
+N0229	clinical_PANCAN_patient_with_followup.tsv	https://gdc.cancer.gov/about-data/publications/pancanatlas	18633685	a435418dfa8f488c75a5acc9247e70a2da06c86ac0e11cd1cc7a147cfc167816	2026-12-31T01:10:48+00:00	ok
+N0229	merged_sample_quality_annotations.tsv	https://gdc.cancer.gov/about-data/publications/pancanatlas	8463670	e3190253ccb55f9f5ccc558b7f994577b2e90c2ee306814231b7d5f077364deb	2026-12-31T01:10:54+00:00	ok

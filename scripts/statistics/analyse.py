@@ -92,6 +92,7 @@ def main():
     if rep_ok is not None:
         sens.append(restrict(D[rep_ok], "reproduced only", "papers whose published value was reproduced"))
     out["sensitivity"] = sens
+
     # by leakage class, counting a paper once per class it carries
     cls = []
     for c in sorted({c for s in D.leak_classes.fillna("") for c in s.split("+") if c}):
@@ -159,6 +160,36 @@ def main():
                         n_pairs=int(r.n_pairs), n_reversed=int(r.n_reversed),
                         winner_changes=bool(r.winner_changes)) for _, r in H.iterrows()],
         all_metrics_note="results/tables/rankings.tsv holds every metric of every paper")
+    # The plan fixes the conclusion verdict by rule. The rule's clauses that can be applied from these tables
+    # alone are applied here, and a recorded verdict that contradicts one of them is listed rather than
+    # silently kept. The clause on the width of the paired interval needs the per-study interval and is not
+    # checked here, so a paper this audit leaves unflagged is not thereby confirmed.
+    audit = []
+    for _, r in D.iterrows():
+        rec = str(r.get("conclusion_verdict") or "")
+        rep = str(r.get("reproduction_verdict") or "").lower()
+        wins = bool(RK[(RK.study_id == r.study_id)].winner_changes.any()) if len(RK) else False
+        implied = None
+        if rep.startswith("not_reproduced"):
+            implied = "Inconclusive"
+        elif wins and str(r.get("claim_type", "")).lower() == "ranking":
+            implied = "Reversed"
+        elif abs(float(r.scale)) >= 5:
+            implied = "Attenuated"
+        if implied and rec and rec != implied:
+            # Inconclusive outranks Reversed in the plan's order of application, and its second clause turns on
+            # the width of the paired interval, which these tables do not carry. A recorded Inconclusive against
+            # an implied Reversed is therefore consistent with the rule, and is marked as needing that clause
+            # rather than as a contradiction.
+            kind = ("needs the interval clause" if (rec == "Inconclusive" and implied == "Reversed")
+                    else "contradiction")
+            audit.append(dict(study_id=r.study_id, recorded=rec, implied_by_rule=implied, kind=kind,
+                              delta_points=round(float(r.scale), 2), reproduction=rep, winner_changes=wins))
+    out["conclusion_audit"] = dict(n_checked=int(len(D)), n_flagged=len(audit),
+                                   n_contradictions=sum(a["kind"] == "contradiction" for a in audit),
+                                   flagged=audit,
+                                   n_recorded=int((D.conclusion_verdict.fillna("") != "").sum())
+                                   if "conclusion_verdict" in D else 0)
 
     # how closely the reproduction of the published analysis came to the printed value
     rep = S[S.has_results] if "has_results" in S else S

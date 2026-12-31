@@ -1,0 +1,62 @@
+{
+ "n_participants": 76,
+ "n_adhd": 39,
+ "n_twin_pairs": 16,
+ "genes_after_filter_all_76": 17188,
+ "genes_after_filter_in_fold": {
+  "median": 17250.0,
+  "min": 17020,
+  "max": 17480
+ },
+ "edges_per_fold": {
+  "median": 3112.0,
+  "min": 2736,
+  "max": 6799
+ },
+ "mean_fold_auc": {
+  "A": 0.6129464285714287,
+  "B": 0.5245535714285714,
+  "C_filter": 0.6129464285714287,
+  "K_epoch": 0.6129464285714287,
+  "C_epoch": 0.5245535714285714,
+  "K_filter": 0.5245535714285714
+ },
+ "sd_fold_auc": {
+  "A": NaN,
+  "B": NaN,
+  "C_filter": NaN,
+  "K_epoch": NaN,
+  "C_epoch": NaN,
+  "K_filter": NaN
+ },
+ "pooled_auc": {
+  "A": 0.5148995148995148,
+  "B": 0.4670824670824671,
+  "C_filter": 0.5148995148995148,
+  "K_epoch": 0.5148995148995148,
+  "C_epoch": 0.4670824670824671,
+  "K_filter": 0.4670824670824671
+ },
+ "selected_epoch": {
+  "leaky_median": 4.0,
+  "honest_median": 8.0,
+  "final_epoch_auc_mean": 0.425
+ },
+ "ci_A_vs_B": {
+  "auroc": [
+   0.04781704781704771,
+   -0.020808464714714717,
+   0.11782469573167251
+  ],
+  "accuracy": [
+   -0.01315789473684209,
+   -0.10526315789473684,
+   0.07894736842105265
+  ],
+  "balanced_accuracy": [
+   -0.010741510741510751,
+   -0.10526315789473684,
+   0.08193277310924363
+  ]
+ }
+}

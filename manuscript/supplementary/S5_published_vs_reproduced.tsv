@@ -1,7 +1,7 @@
 study_id	doi	year	journal	metric	published	fidelity	reproduced_leaky	corrected
 N0004	10.1016/j.csbj.2022.07.022	2022	Computational and structural biotechnology journal	auroc		F2	1.0	0.998012
 N0006	10.3389/fimmu.2023.1251067	2023	Frontiers in immunology	auroc	0.984	F2	0.911752	0.888306
-N0011	10.1016/j.heliyon.2024.e40772	2024	Heliyon	accuracy	0.56			
+N0011	10.1016/j.heliyon.2024.e40772	2024	Heliyon	accuracy	0.56		0.5125	0.4875
 N0023	10.2196/82084	2026	JMIR Diabetes	accuracy	0.77	not_attempted		
 N0024	10.1186/1471-2105-8-358	2007	BMC Bioinformatics			not_attempted		
 N0028	10.3389/fimmu.2024.1472354	2024	Frontiers in Immunology	auroc	0.83	F3	0.862605	0.667017
@@ -16,8 +16,8 @@ N0070	10.1186/s13036-024-00437-0	2024	Journal of Biological Engineering	AUC	0.84
 N0073	10.1016/j.jgeb.2026.100715	2026	Journal of Genetic Engineering & Biotechnology	balanced accuracy	0.914			
 N0080	10.3390/ijms272210482	2026	International Journal of Molecular Sciences	cindex	0.752			
 N0084	10.1016/j.isci.2023.108558	2023	iScience	median absolute error in years	4.2			
-N0089	10.1371/journal.pone.0359656	2026	PLOS One	mean AUC over the 20 repeated cross-validation splits	0.624			
-N0097	10.1186/1479-5876-6-44	2008	Journal of Translational Medicine	accuracy	0.857			
+N0089	10.1371/journal.pone.0359656	2026	PLOS One	mean AUC over the 20 repeated cross-validation splits	0.624		0.486842	0.5
+N0097	10.1186/1479-5876-6-44	2008	Journal of Translational Medicine	accuracy	0.857		0.714286	0.678571
 N0100	10.1126/science.aea9795	2026	Science	Pearson correlation between estimated and true age	0.94			
 N0110	10.3389/fbinf.2026.1794098	2026	Frontiers in Bioinformatics	AUROC	0.932			
 N0119	10.1016/j.xcrm.2021.100323	2021	Cell Reports Medicine	pearson	0.83			
@@ -34,7 +34,7 @@ N0211	10.3390/s25247503	2025	Sensors (Basel, Switzerland)	accuracy	0.89
 N0212	10.1016/j.crmeth.2025.101140	2025	Cell reports methods	accuracy	0.97			
 N0218	10.1038/s41591-022-01789-0	2022	Nature medicine	AUC	0.74			
 N0223	10.1186/s12935-022-02722-8	2022	Cancer cell international	AUC	0.813			
-N0229	10.1016/j.celrep.2018.03.046	2018	Cell reports	AUROC	>0.84		0.669509	0.665859
+N0229	10.1016/j.celrep.2018.03.046	2018	Cell reports	auroc	0.8433	F1	0.860147	0.859303
 N0234	10.3389/fgene.2022.994208	2022	Frontiers in genetics	AUC	0.731			
 N0239	10.1038/s41598-020-73942-z	2020	Scientific reports	auroc	0.99	F2		
 N0252	10.1016/j.xcrm.2021.100369	2021	Cell reports. Medicine	auroc	0.72	F1	0.718398	0.740705

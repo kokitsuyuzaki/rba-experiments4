@@ -28,14 +28,14 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 
 ## 5. 原著を再現できた論文数
 
-組み直して評価まで到達した 20 報の忠実度は、著者コードから再現できたもの（F1）が
-4 報、本文のみから再現したもの（F2）が 6 報、部分的再現（F3）が
+組み直して評価まで到達した 23 報の忠実度は、著者コードから再現できたもの（F1）が
+5 報、本文のみから再現したもの（F2）が 6 報、部分的再現（F3）が
 9 報。公表値と再現値の対照は補足表 S5。
 
 ## 6. リーケージ除去後まで実験できた論文数
 
-20 報。うち代表比較を定義できたのは 18 報で、分野は 10 に
-わたる。単一工程条件は 1,012 件（44 工程名、
+23 報。うち代表比較を定義できたのは 21 報で、分野は 11 に
+わたる。単一工程条件は 1,220 件（54 工程名、
 10 族）。
 
 ## 7. 前処理ごとの性能低下量
@@ -57,14 +57,14 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | model selection | auroc | 1 | +0.52 | +0.50 | +0.53 |
 | resampling | accuracy | 4 | +1.17 | -0.60 | +19.50 |
 | resampling | auroc | 4 | +1.43 | +0.10 | +6.75 |
-| scaling | accuracy | 5 | +0.00 | -12.50 | +1.53 |
-| scaling | auroc | 5 | +0.00 | -2.08 | +1.04 |
+| scaling | accuracy | 7 | +0.00 | -12.50 | +5.88 |
+| scaling | auroc | 6 | +0.00 | -2.08 | +3.10 |
 | scaling | cindex | 1 | +0.03 | +0.03 | +0.03 |
-| supervised selection | accuracy | 4 | +2.04 | +0.00 | +23.92 |
+| supervised selection | accuracy | 5 | +2.08 | +0.00 | +23.92 |
 | supervised selection | auroc | 5 | +1.17 | -1.06 | +20.13 |
 | supervised selection | cindex | 2 | +1.04 | -0.87 | +11.18 |
-| unsupervised filter | accuracy | 2 | +0.00 | -0.10 | +0.00 |
-| unsupervised filter | auroc | 2 | +0.00 | -0.06 | +0.01 |
+| unsupervised filter | accuracy | 3 | +0.00 | -0.10 | +0.00 |
+| unsupervised filter | auroc | 3 | +0.00 | -0.06 | +0.01 |
 | unsupervised modules | auroc | 1 | +0.55 | +0.10 | +1.13 |
 | unsupervised modules | cindex | 1 | +0.18 | +0.18 | +0.18 |
 
@@ -75,6 +75,8 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | ElasticNet | accuracy | 1 | -2.24 |
 | ElasticNet | auroc | 1 | -2.54 |
 | ElasticNet-Cox (6% FDR screen) | cindex | 1 | +5.61 |
+| GAT on 300 gene nodes | accuracy | 1 | +0.00 |
+| GAT on 300 gene nodes | auroc | 1 | +0.00 |
 | Gradient Boosting + SMOTE-ENN (secondary | accuracy | 1 | +0.00 |
 | Gradient Boosting + SMOTE-ENN (secondary | auroc | 1 | +0.65 |
 | Gradient Boosting + SMOTE-ENN | accuracy | 1 | -0.04 |
@@ -89,6 +91,7 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | LDA on the first L PC loadings | auroc | 1 | +0.18 |
 | LinearSVC | accuracy | 1 | +0.05 |
 | LinearSVC | auroc | 1 | +0.01 |
+| RandomForest on RF-selected proteins | accuracy | 1 | +2.06 |
 | RandomForest on the 33 non-GSE156063 des | accuracy | 1 | -0.14 |
 | RandomForest on the 33 non-GSE156063 des | auroc | 1 | +1.44 |
 | RandomForest on the 52 fingerprint genes | accuracy | 1 | +0.62 |
@@ -97,6 +100,8 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | SVM (radial) on the LASSO-selected HRGs | auroc | 1 | +0.20 |
 | causal-guided ensemble voting classifier | accuracy | 1 | +0.24 |
 | causal-guided ensemble voting classifier | auroc | 1 | +0.21 |
+| chained decision tree over six time poin | accuracy | 1 | +0.00 |
+| chained decision tree over six time poin | auroc | 1 | +1.47 |
 | elastic-net SGD logistic regression | accuracy | 1 | -0.08 |
 | elastic-net SGD logistic regression | auroc | 1 | -0.01 |
 | five-PR-lncRNA Cox risk score | auroc | 1 | +0.55 |
@@ -108,7 +113,7 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 
 ## 9. 性能がほとんど変化しなかった事例
 
-あらかじめ定めた不変帯は 2 ポイント。該当は 11 報。
+あらかじめ定めた不変帯は 2 ポイント。該当は 12 報。
 
 | 論文 | 分野 | 指標 | A | B | 差（ポイント） |
 |---|---|---|---|---|---|
@@ -117,8 +122,9 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | N0034 | transcriptomics | accuracy | 0.9286 | 0.9286 | +0.00 |
 | N0051 | transcriptomics | auroc_1y | 0.6774 | 0.6834 | -0.60 |
 | N0068 | clinical | accuracy | 0.8549 | 0.8524 | +0.24 |
+| N0089 | transcriptomics | accuracy | 0.4868 | 0.5 | -1.32 |
 | N0209 | transcriptomics | auroc | 0.9698 | 0.9747 | -0.49 |
-| N0229 | transcriptomics | auprc | 0.6695 | 0.6659 | +0.37 |
+| N0229 | transcriptomics | auroc | 0.8601 | 0.8593 | +0.08 |
 | P0503 | environmental epidemiology | rmse | 0.7885 | 0.7938 | +0.53 |
 | P0783 | sports medicine / injury prognosis (multidisciplinary tabular data) | auroc | 0.7619 | 0.7509 | +1.10 |
 | P0849 | clinical tabular data (diabetes classification) | f1 | 0.6921 | 0.6771 | +1.50 |
@@ -136,8 +142,8 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 
 ## 11. 提案手法と比較手法の順位が逆転した事例
 
-同一データ・同一指標で複数手法を比較している 3 報、0 件の比較について、
-手法ペア 14 組のうち 7 組（50%）で
+同一データ・同一指標で複数手法を比較している 4 報、0 件の比較について、
+手法ペア 15 組のうち 7 組（47%）で
 順序が入れ替わり、最良手法は 0 件（0%）で変わった。
 詳細は補足表 S8。
 

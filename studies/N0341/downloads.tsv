@@ -1,0 +1,5 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0341	lipids.csv	https://ndownloader.figshare.com/files/28976268	1356960	73da39ab6457bfc7b519ad70f5ea9c84096d04912a12223f0de04fb389088565	2026-12-31T03:44:51+00:00	ok
+N0341	subject_info.csv	https://ndownloader.figshare.com/files/28976271	2284	59678d4a4d4f817a72f0559f8a76dfaad378e6997e5e9afac6734f7d7c6fe3a7	2026-12-31T03:44:51+00:00	ok
+N0341	targeted.csv	https://ndownloader.figshare.com/files/28976274	433450	58ffc82a36504a8cd5d17bad4c5437d18647bc645d2f5f28d350beeefea13e41	2026-12-31T03:44:51+00:00	ok
+N0341	untargeted.csv	https://ndownloader.figshare.com/files/28976283	24119397	8db8fa10d40cf03e33e438c7573c1aee684afc5c6962688496e710d8fa30236d	2026-12-31T03:44:53+00:00	ok

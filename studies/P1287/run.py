@@ -17,7 +17,7 @@ can be rebuilt without rerunning the conditions (delete the file to force a reru
 
 usage: run.py [accession ...]      default: both, GSE45114 first
 """
-import json, sys
+import json, os, sys
 from pathlib import Path
 import numpy as np, pandas as pd
 
@@ -29,7 +29,7 @@ from pipeline import SelectOutliers, PCLoadings, LDA, accuracy_scorer        # n
 D = Path("/data/rba4/processed/P1287")
 MODEL = "LDA on the first L PC loadings"
 PRIOR = [0.5, 0.5]                 # prior = rep(1/2,2)
-N_JOBS = 12
+N_JOBS = int(os.environ.get("P1287_JOBS", 8))
 
 # The paper only says the optimal L "was found by trial-and-error" and gives no range. The grid is this
 # audit's assumption; each one contains the L that Table 3 reports for that profile, which is a published
@@ -88,18 +88,20 @@ def run_one(acc, spec, append):
     folds = splits(y, "loo")
     n, lp = len(y), spec["l_published"]
 
-    cache = D / f"runs_{acc}.pkl"
-    if cache.exists():
-        runs = pd.read_pickle(cache)
-    else:
-        runs = []
-        for name, (p, leaky, nested) in conditions(spec).items():
+    cache = D / f"runs_{acc}"
+    cache.mkdir(exist_ok=True)
+    runs = []
+    for name, (p, leaky, nested) in conditions(spec).items():
+        f = cache / f"{name}.pkl"
+        if f.exists():
+            r = pd.read_pickle(f)
+        else:
             r = oof(p, X, y, folds, leaky, seed=0, nested=nested, n_jobs=N_JOBS)
             r.update(condition=name, seed=0)
-            runs.append(r)
-            print(f"{acc} {name:10s} correct={int((r['pred'] == r['y']).sum())}/{n} "
-                  f"L={sorted({c.get('feat__n_components', lp) for c in r['params']})}", flush=True)
-        pd.to_pickle(runs, cache)
+            pd.to_pickle(r, f)
+        runs.append(r)
+        print(f"{acc} {name:10s} correct={int((r['pred'] == r['y']).sum())}/{n} "
+              f"L={sorted({c.get('feat__n_components', lp) for c in r['params']})}", flush=True)
 
     record("P1287", runs, "binary", dataset=acc, model=MODEL, ids=ids,
            suffix="" if acc == "GSE45114" else f"_{acc}", append=append)

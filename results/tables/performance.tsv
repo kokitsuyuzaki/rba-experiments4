@@ -95,6 +95,14 @@ N0006	GSE156063	RandomForest on the 52 fingerprint genes	mcc	mcc	0.734181	0.6953
 N0006	GSE156063	RandomForest on the 52 fingerprint genes	precision	accuracy	0.810033	0.804785	0.005248	20	0
 N0006	GSE156063	RandomForest on the 52 fingerprint genes	sensitivity	accuracy	0.879032	0.832258	0.0467741	20	0
 N0006	GSE156063	RandomForest on the 52 fingerprint genes	specificity	accuracy	0.86383	0.866667	-0.00283685	20	0
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	accuracy	accuracy	0.5125	0.4875	0.025	6	1
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	balanced_accuracy	accuracy	0.576936	0.566431	0.0105052	6	0
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	f1_macro	accuracy	0.480883	0.455252	0.0256308	6	0
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	mcc	mcc	0.505054	0.47378	0.0312738	6	0
+N0011	combined (Table S1)	RandomForest on the entire dataset	accuracy	accuracy	0.45	0.45	0	6	0
+N0011	combined (Table S1)	RandomForest on the entire dataset	balanced_accuracy	accuracy	0.506162	0.506162	0	6	0
+N0011	combined (Table S1)	RandomForest on the entire dataset	f1_macro	accuracy	0.426465	0.426465	0	6	0
+N0011	combined (Table S1)	RandomForest on the entire dataset	mcc	mcc	0.430831	0.430831	0	6	0
 N0028	GSE56815+GSE56814	SVM (radial) on the LASSO-selected HRGs	accuracy	accuracy	0.770968	0.612903	0.158065	20	0
 N0028	GSE56815+GSE56814	SVM (radial) on the LASSO-selected HRGs	auprc	auroc	0.844664	0.65314	0.191524	20	0
 N0028	GSE56815+GSE56814	SVM (radial) on the LASSO-selected HRGs	auroc	auroc	0.862605	0.667017	0.195588	20	1
@@ -183,6 +191,42 @@ N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble 
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	precision	accuracy	0.859021	0.858423	0.0005981	20	0
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	sensitivity	accuracy	0.884314	0.880392	0.0039216	20	0
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	specificity	accuracy	0.818293	0.817683	0.0006097	20	0
+N0089	GSE159104	GAT on 300 gene nodes	accuracy	accuracy	0.486842	0.5	-0.013158	1	1
+N0089	GSE159104	GAT on 300 gene nodes	auprc	auroc	0.549211	0.476719	0.072492	1	0
+N0089	GSE159104	GAT on 300 gene nodes	auroc	auroc	0.5149	0.467082	0.047818	1	0
+N0089	GSE159104	GAT on 300 gene nodes	balanced_accuracy	accuracy	0.490298	0.50104	-0.010742	1	0
+N0089	GSE159104	GAT on 300 gene nodes	brier	error	0.251828	0.256218	0.00439	1	0
+N0089	GSE159104	GAT on 300 gene nodes	f1	accuracy	0.41791	0.486486	-0.068576	1	0
+N0089	GSE159104	GAT on 300 gene nodes	f1_macro	accuracy	0.479543	0.499653	-0.02011	1	0
+N0089	GSE159104	GAT on 300 gene nodes	logloss	error	0.69682	0.705719	0.008899	1	0
+N0089	GSE159104	GAT on 300 gene nodes	mcc	mcc	-0.020106	0.00208479	-0.0221908	1	0
+N0089	GSE159104	GAT on 300 gene nodes	precision	accuracy	0.5	0.514286	-0.014286	1	0
+N0089	GSE159104	GAT on 300 gene nodes	sensitivity	accuracy	0.358974	0.461538	-0.102564	1	0
+N0089	GSE159104	GAT on 300 gene nodes	specificity	accuracy	0.621622	0.540541	0.081081	1	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	accuracy	accuracy	0.714286	0.678571	0.035715	1	1
+N0097	GSE7123 AA patients	chained decision tree over six time points	auprc	auroc	0.466017	0.321429	0.144588	1	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	auroc	auroc	0.722222	0.5	0.222222	1	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	balanced_accuracy	accuracy	0.760234	0.5	0.260234	1	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	brier	error	0.285714	0.321429	0.035715	1	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	f1	accuracy	0.666667	0	0.666667	1	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	f1_macro	accuracy	0.708333	0.404255	0.304078	1	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	logloss	error	3.5529	4.4407	0.8878	1	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	mcc	mcc	0.487388	0	0.487388	1	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	precision	accuracy	0.533333	0	0.533333	1	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	sensitivity	accuracy	0.888889	0	0.888889	1	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	specificity	accuracy	0.631579	1	-0.368421	1	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	accuracy	accuracy	1	0.7	0.3	1	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	auprc	auroc	1	0.619048	0.380952	1	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	auroc	auroc	1	0.764706	0.235294	1	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	balanced_accuracy	accuracy	1	0.735294	0.264706	1	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	brier	error	0	0.275	0.275	1	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	f1	accuracy	1	0.742857	0.257143	1	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	f1_macro	accuracy	1	0.691429	0.308571	1	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	logloss	error	1e-06	3.70724	3.70724	1	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	mcc	mcc	1	0.527328	0.472672	1	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	precision	accuracy	1	0.590909	0.409091	1	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	sensitivity	accuracy	1	1	0	1	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	specificity	accuracy	1	0.470588	0.529412	1	0
 N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	accuracy	accuracy	0.925972	0.924558	0.0014135	20	0
 N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	auprc	auroc	0.992347	0.993742	-0.00139505	20	0
 N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	auroc	auroc	0.969829	0.974729	-0.00490045	20	1
@@ -194,8 +238,8 @@ N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN 
 N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	sensitivity	accuracy	0.988646	0.989083	-0.0004368	20	0
 N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	specificity	accuracy	0.660185	0.650926	0.00925915	20	0
 N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	accuracy	accuracy	0.799412	0.799748	-0.0003362	5	0
-N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	auprc	auroc	0.669509	0.665859	0.0036504	5	1
-N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	auroc	auroc	0.860147	0.859303	0.0008442	5	0
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	auprc	auroc	0.669509	0.665859	0.0036504	5	0
+N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	auroc	auroc	0.860147	0.859303	0.0008442	5	1
 N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	balanced_accuracy	accuracy	0.783808	0.785249	-0.001441	5	0
 N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	brier	error	0.145323	0.145857	0.0005342	5	0
 N0229	TCGA PanCanAtlas, 16 cancer types, Ras status	elastic-net SGD logistic regression	f1	accuracy	0.61606	0.617464	-0.001404	5	0

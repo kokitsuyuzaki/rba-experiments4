@@ -26,12 +26,22 @@ leakage:
       text: "The original source code of this function was modified to perform min-max normalization on the training and test sets jointly."
     - section: "2. Materials and Methods > 2.1.2. Identification of the Best Feature Selection Method"
       text: "After inspecting the MRMR rankings from each fold, three genes were selected."
+    - section: "3. Results and Discussion > 3.1.2"
+      text: "Among the top two MRMR-selected genes from the 5-fold cross-validation, only the VWCE and CLDN15 combination is observed in more than one fold (see Table 6). In fold 1, this combination is followed by the ADCYAP1R1 gene, whereas in fold 4, it is followed by SERTM1. ... Therefore, the genes VWCE, CLDN15, and ADCYAP1R1 were selected to compose a gene signature, with which the 5-fold cross-validation was repeated."
+  quotes_code:
+    - file: "Preprocessing_CERVIX_CORPUS_HEALTHY.Rmd via KnowSeq::batchEffectRemoval"
+      text: "mod = model.matrix(~labels); n.sv = num.sv(qualityMatrix, mod, method = \"leek\"); svobj = sva(qualityMatrix, mod, mod0, n.sv = n.sv)"
+      note: "the design matrix carries every sample's class label, so the correction is fitted with the held-out labels as well as the held-out expression"
   paths:
-    L1: "the MRMR ranking is computed with the labels of all samples, held-out folds included"
-    L2: "min-max scaling is fitted on the training and test sets jointly, as the authors state"
-    L6: "the three-gene signature is chosen after inspecting the per-fold MRMR rankings and is then scored by the same 5-fold x 20 cross-validation"
+    sva: "L2 with an L1 component: KnowSeq's batchEffectRemoval(method = \"sva\") estimates the surrogate variables over every quality sample at once, and its design matrix is model.matrix(~labels), so each sample's own class takes part in the correction applied to it"
+    minmax: "L2: the modified knn_test rescales to [-1, 1] with the minimum and maximum of rbind(train, test), which the paper states verbatim"
+    genes: "L1 and L6: the three-gene signature is chosen after inspecting the per-fold MRMR rankings of the very 5-fold cross-validation that is then rerun, 20 times, to score it"
   not_leakage:
-    - "CQN normalisation of raw counts is a within-sample length/GC adjustment"
+    - "the GC- and length-dependent part of CQN acts within a sample"
+    - "the undersampling to 300 + 300 + 25 is label-driven but precedes every split and is kept identical in all conditions"
+  noted_not_audited:
+    - "calculateGeneExpressionValues runs cqn, whose second stage is a subset quantile normalisation across samples, and then shifts the whole matrix by its global minimum; this is a further cross-sample step, upstream of everything and identical in every condition here, so it is recorded but not separated"
+    - "RNAseqQA's outlier removal is computed over all samples as well; it changes which 600 of the 625 samples are analysed and is held fixed across conditions"
 pipeline:
   preprocessing: "CQN normalisation, outlier removal and SVA batch correction over all samples; min-max scaling fitted on training and test sets jointly; MRMR feature ranking whose per-fold rankings were then inspected to pick one three-gene signature"
   feature_selection: "MRMR ranking over all samples; three genes chosen after inspecting the per-fold rankings"
@@ -43,8 +53,11 @@ primary:
   model: "k-nearest neighbours"
   metric: "accuracy"
   published_value: 1.00
-  published_claim: "one hundred percent accuracy"
-  claim_type: accuracy_level
+  published_claim: "The mean training and test accuracy values achieved through 5-fold cross-validation using VWCE, CLDN15, and ADCYAP1R1 as selected features were 100%. This optimal result remained constant across the 20 iterations of the 5-fold cross-validation (carried out by varying the seed)."
+  claim_type: metric_value
+  cv_type: kfold
+  secondary_published_values:
+    per_fold_mrmr_genes: "test F1 97.26 percent and precision 99.5 percent, with 14.28 percent of healthy samples called uterine corpus cancer, before the signature was fixed"
 reproduction:
   fidelity: ""
   note: "not yet reproduced; triage only"

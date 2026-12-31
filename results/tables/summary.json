@@ -1,5 +1,5 @@
 {
- "n_papers_with_results": 18,
+ "n_papers_with_results": 21,
  "n_papers_in_ledger": 59,
  "n_papers_held_out": 2,
  "papers_held_out": [
@@ -15,19 +15,19 @@
  "by_family": [
   {
    "family": "accuracy",
-   "n": 7,
-   "median": 0.0,
+   "n": 10,
+   "median": 0.001222825,
    "q1": 0.0,
-   "q3": 0.008739075,
-   "ci_lo": 0.0,
-   "ci_hi": 0.0150325,
-   "max_drop": 0.020409,
+   "q3": 0.019064875000000002,
+   "ci_lo": -0.006579,
+   "ci_hi": 0.020409,
+   "max_drop": 0.035715,
    "max_gain": -0.0422223
   },
   {
    "family": "auroc",
    "n": 8,
-   "median": 0.0028192,
+   "median": 0.0014161,
    "q1": -0.0051800249999999996,
    "q3": 0.014077975,
    "ci_lo": -0.00601875,
@@ -70,24 +70,24 @@
   }
  ],
  "share_at_0.01": {
-  "dropped": 0.3888888888888889,
-  "unchanged": 0.5,
-  "improved": 0.1111111111111111
+  "dropped": 0.42857142857142855,
+  "unchanged": 0.42857142857142855,
+  "improved": 0.14285714285714285
  },
  "share_at_0.02": {
-  "dropped": 0.2777777777777778,
-  "unchanged": 0.6111111111111112,
-  "improved": 0.1111111111111111
+  "dropped": 0.3333333333333333,
+  "unchanged": 0.5714285714285714,
+  "improved": 0.09523809523809523
  },
  "share_at_0.05": {
-  "dropped": 0.16666666666666666,
-  "unchanged": 0.8333333333333334,
+  "dropped": 0.14285714285714285,
+  "unchanged": 0.8571428571428571,
   "improved": 0.0
  },
  "cluster_bootstrap_by_family": {
   "accuracy": [
-   0.0,
-   0.0150325
+   -0.006579,
+   0.020409
   ],
   "auroc": [
    -0.00601875,
@@ -98,17 +98,17 @@
   {
    "subset": "all",
    "note": "every paper in the summary",
-   "n": 18,
+   "n": 21,
    "by_family": [
     {
      "family": "accuracy",
-     "n": 7,
-     "median": 0.0
+     "n": 10,
+     "median": 0.001222825
     },
     {
      "family": "auroc",
      "n": 8,
-     "median": 0.0028192
+     "median": 0.0014161
     },
     {
      "family": "cindex",
@@ -130,17 +130,17 @@
   {
    "subset": "excluding E3",
    "note": "papers whose order of operations was settled only by released code",
-   "n": 17,
+   "n": 20,
    "by_family": [
     {
      "family": "accuracy",
-     "n": 7,
-     "median": 0.0
+     "n": 10,
+     "median": 0.001222825
     },
     {
      "family": "auroc",
      "n": 7,
-     "median": 0.0036504
+     "median": 0.0008442
     },
     {
      "family": "cindex",
@@ -162,17 +162,17 @@
   {
    "subset": "excluding F3",
    "note": "papers reimplemented with an assumption about an unstated setting",
-   "n": 9,
+   "n": 12,
    "by_family": [
     {
      "family": "accuracy",
-     "n": 2,
-     "median": 0.001222825
+     "n": 5,
+     "median": 0.00244565
     },
     {
      "family": "auroc",
      "n": 5,
-     "median": 0.0036504
+     "median": 0.001988
     },
     {
      "family": "error",
@@ -189,12 +189,12 @@
   {
    "subset": "excluding single splits",
    "note": "papers evaluated on one train/test split rather than cross-validation",
-   "n": 8,
+   "n": 9,
    "by_family": [
     {
      "family": "accuracy",
-     "n": 3,
-     "median": 0.0
+     "n": 4,
+     "median": 0.0102045
     },
     {
      "family": "auroc",
@@ -217,17 +217,34 @@
      "median": 0.189701
     }
    ]
+  },
+  {
+   "subset": "reproduced only",
+   "note": "papers whose published value was reproduced",
+   "n": 8,
+   "by_family": [
+    {
+     "family": "accuracy",
+     "n": 2,
+     "median": 0.001222825
+    },
+    {
+     "family": "auroc",
+     "n": 6,
+     "median": -0.002028125
+    }
+   ]
   }
  ],
  "by_leak_class": [
   {
    "leak_class": "L1",
    "family": "accuracy",
-   "n": 2,
-   "median": 0.001222825,
+   "n": 3,
+   "median": 0.00244565,
    "ci": [
     0.0,
-    0.00244565
+    0.025
    ]
   },
   {
@@ -263,18 +280,18 @@
   {
    "leak_class": "L2",
    "family": "accuracy",
-   "n": 3,
-   "median": 0.0,
+   "n": 6,
+   "median": 0.00751625,
    "ci": [
-    -0.0422223,
-    0.0150325
+    -0.027690149999999997,
+    0.0303575
    ]
   },
   {
    "leak_class": "L2",
    "family": "auroc",
    "n": 6,
-   "median": -0.000625025,
+   "median": -0.002028125,
    "ci": [
     -0.014162925,
     0.109517
@@ -363,11 +380,11 @@
   {
    "leak_class": "L6",
    "family": "accuracy",
-   "n": 1,
+   "n": 3,
    "median": 0.020409,
    "ci": [
-    NaN,
-    NaN
+    -0.013158,
+    0.035715
    ]
   },
   {
@@ -424,31 +441,31 @@
  "associations": [
   {
    "variable": "log10_n",
-   "n": 13,
-   "spearman": 0.12707376262526085,
-   "p": 0.6791015490788794
+   "n": 15,
+   "spearman": 0.028674019309306156,
+   "p": 0.9192016920761095
   },
   {
    "variable": "log10_p",
-   "n": 13,
-   "spearman": 0.19917183909278768,
-   "p": 0.5141740316208346
+   "n": 16,
+   "spearman": 0.2958579881656805,
+   "p": 0.26589083287848614
   },
   {
    "variable": "log10_p_over_n",
-   "n": 13,
-   "spearman": 0.03867462340768808,
-   "p": 0.9001767532208589
+   "n": 15,
+   "spearman": 0.17204411585583693,
+   "p": 0.5397987809724835
   }
  ],
  "rankings": {
-  "n_papers": 3,
-  "n_comparisons_all_metrics": 28,
-  "n_pairs": 14,
+  "n_papers": 4,
+  "n_comparisons_all_metrics": 32,
+  "n_pairs": 15,
   "n_pairs_reversed": 7,
-  "share_pairs_reversed": 0.5,
+  "share_pairs_reversed": 0.4666666666666667,
   "n_papers_winner_changes": 1,
-  "share_papers_winner_changes": 0.3333333333333333,
+  "share_papers_winner_changes": 0.25,
   "per_paper": [
    {
     "study_id": "N0004",
@@ -467,6 +484,14 @@
     "winner_changes": false
    },
    {
+    "study_id": "N0011",
+    "metric": "accuracy",
+    "n_models": 2,
+    "n_pairs": 1,
+    "n_reversed": 0,
+    "winner_changes": false
+   },
+   {
     "study_id": "N0034",
     "metric": "auprc",
     "n_models": 2,
@@ -477,14 +502,31 @@
   ],
   "all_metrics_note": "results/tables/rankings.tsv holds every metric of every paper"
  },
+ "conclusion_audit": {
+  "n_checked": 21,
+  "n_flagged": 1,
+  "n_contradictions": 0,
+  "flagged": [
+   {
+    "study_id": "N0004",
+    "recorded": "Inconclusive",
+    "implied_by_rule": "Reversed",
+    "kind": "needs the interval clause",
+    "delta_points": 0.0,
+    "reproduction": "no_published_value",
+    "winner_changes": true
+   }
+  ],
+  "n_recorded": 11
+ },
  "reproduction": {
-  "n_with_results": 20,
+  "n_with_results": 23,
   "by_fidelity": {
    "F3": 9,
    "F2": 6,
-   "F1": 4,
-   "unrecorded": 1
+   "F1": 5,
+   "unrecorded": 3
   }
  },
- "fields_rebuilt": 10
+ "fields_rebuilt": 11
 }

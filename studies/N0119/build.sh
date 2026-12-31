@@ -38,9 +38,7 @@ if [ ! -f "$D/qn_complete" ]; then
   touch "$D/qn_complete"
 fi
 for nm in all train; do
-  step "transpose $nm";       [ -f "$D/pm_qn_${nm}_probe.f32" ] || $PY -I studies/N0119/rma.py t  "$nm"
   step "median polish $nm";   [ -f "$D/expr_${nm}.npy" ]        || $PY -I studies/N0119/rma.py mp "$nm"
-  rm -f "$D/pm_qn_${nm}_probe.f32"                           # 10.5 GB of intermediates per set
 done
 rm -f "$D"/pm_qn_all.f32 "$D"/pm_qn_train.f32
 step done

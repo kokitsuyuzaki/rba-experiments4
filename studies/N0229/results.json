@@ -1,0 +1,163 @@
+{
+ "published_value": 0.84,
+ "published_claim": "an area under the receiver operating characteristic (AUROC) curve above 84% and an area under the precision recall (AUPR) curve above 63% in the cross-validation and testing sets",
+ "authors_summary": {
+  "testing_auroc": 0.8411712278494285,
+  "cv_auroc": 0.8433298575856399,
+  "n_features": 8034,
+  "alpha": 0.1,
+  "l1_ratio": 0.15,
+  "source": "classifiers/RAS/classifier_summary.txt"
+ },
+ "A0": {
+  "n_train": 4283,
+  "n_test": 476,
+  "n_features": 8034,
+  "n_train_positive": 909,
+  "n_train_negative": 3374,
+  "best_alpha": 0.1,
+  "best_l1_ratio": 0.15,
+  "training_auroc": 0.8646792954339891,
+  "testing_auroc": 0.7847855719828037,
+  "testing_aupr": 0.6051095257386605,
+  "cv_auroc": 0.8526344928505891,
+  "cv_aupr": 0.6454965349566691,
+  "n_nonzero_coefficients": 195
+ },
+ "cohort": {
+  "n": 4759,
+  "n_positive": 1011,
+  "n_genes_in_X": 20497,
+  "n_covariates": 34,
+  "n_diseases": 16
+ },
+ "auroc": {
+  "A": 0.8601469217476488,
+  "B": 0.8593027920199047,
+  "K_mad": 0.8594193329089725,
+  "C_mad": 0.8589676314014358,
+  "K_scale": 0.8589676314014358,
+  "C_scale": 0.8594193329089725,
+  "D": 0.6682974210050173
+ },
+ "auprc": {
+  "A": 0.6695091621315701,
+  "B": 0.665858462406795,
+  "K_mad": 0.6652572043827345,
+  "C_mad": 0.6661283374189789,
+  "K_scale": 0.6661283374189789,
+  "C_scale": 0.6652572043827345,
+  "D": 0.3654816992462205
+ },
+ "accuracy": {
+  "A": 0.7994116411010717,
+  "B": 0.7997478461861736,
+  "K_mad": 0.7995377180079849,
+  "C_mad": 0.79869720529523,
+  "K_scale": 0.79869720529523,
+  "C_scale": 0.7995377180079849,
+  "D": 0.6754780416053792
+ },
+ "ci": {
+  "A_vs_B": {
+   "auroc": [
+    0.0008441297277441029,
+    -0.0013115660373755806,
+    0.003242399067237611
+   ],
+   "auprc": [
+    0.003650699724774986,
+    -0.0030440788945382794,
+    0.011955764991861337
+   ]
+  },
+  "A_vs_C_mad": {
+   "auroc": [
+    0.0011792903462130243,
+    -0.001756436185101376,
+    0.0034937247870947836
+   ],
+   "auprc": [
+    0.003380824712591135,
+    -0.0024314764628042772,
+    0.010017204465849052
+   ]
+  },
+  "A_vs_C_scale": {
+   "auroc": [
+    0.0007275888386763629,
+    -0.0018777197058327671,
+    0.003887928137128321
+   ],
+   "auprc": [
+    0.004251957748835533,
+    -0.00448038213301134,
+    0.016242859457313845
+   ]
+  }
+ },
+ "interaction_auroc": -0.001062749457145129,
+ "mad8000_jaccard_all9075_vs_model": 0.93,
+ "prepare_report": {
+  "n_freeze_samples": 9074,
+  "n_genes": 20500,
+  "n_ras_events_freeze": 1271,
+  "diseases_auto_filter": [
+   "BLCA",
+   "CESC",
+   "COAD",
+   "ESCA",
+   "HNSC",
+   "LUAD",
+   "LUSC",
+   "OV",
+   "PAAD",
+   "PCPG",
+   "READ",
+   "SKCM",
+   "STAD",
+   "TGCT",
+   "THCA",
+   "UCEC"
+  ],
+  "diseases_used": [
+   "BLCA",
+   "CESC",
+   "COAD",
+   "ESCA",
+   "HNSC",
+   "LUAD",
+   "LUSC",
+   "OV",
+   "PAAD",
+   "PCPG",
+   "READ",
+   "SKCM",
+   "STAD",
+   "TGCT",
+   "THCA",
+   "UCEC"
+  ],
+  "n_model": 4759,
+  "n_model_positive": 1011,
+  "n_model_negative": 3748,
+  "n_hypermutators_removed": 377,
+  "mad8000_jaccard_all9075_vs_model": 0.93,
+  "published_train_test": [
+   4283,
+   476
+  ],
+  "published_train_wt_mut": [
+   3374,
+   909
+  ],
+  "authors_summary": {
+   "testing_auroc": 0.8411712278494285,
+   "cv_auroc": 0.8433298575856399,
+   "n_features": 8034,
+   "alpha": 0.1,
+   "l1_ratio": 0.15,
+   "source": "classifiers/RAS/classifier_summary.txt"
+  }
+ }
+}

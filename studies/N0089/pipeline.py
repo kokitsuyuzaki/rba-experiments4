@@ -171,25 +171,29 @@ def train_epochs(Xtr, ytr, evals, edge_index, edge_weight, epochs=150, lr=1e-3, 
 
     Returns a list, one entry per epoch, of the positive-class probabilities for each evaluation matrix.
     All participants of a fold share the fold's graph, so a batch is one block-diagonal graph."""
+    import os
     import torch
+    dev = torch.device(os.environ.get("N0089_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu"))
     torch.manual_seed(seed)
+    if dev.type == "cuda":
+        torch.cuda.manual_seed_all(seed)
     torch.use_deterministic_algorithms(False)
-    net = make_gat(kind=kind)
+    net = make_gat(kind=kind).to(dev)
     opt = torch.optim.Adam(net.parameters(), lr=lr, weight_decay=wd)
     lossf = torch.nn.CrossEntropyLoss()
     n_nodes = Xtr.shape[1]
 
     def pack(X):
         m = len(X)
-        x = torch.tensor(np.asarray(X, np.float32).reshape(-1, 1))
-        ei = torch.tensor(np.hstack([edge_index + k * n_nodes for k in range(m)]))
-        ew = torch.tensor(np.tile(edge_weight, m))
-        b = torch.tensor(np.repeat(np.arange(m), n_nodes))
+        x = torch.tensor(np.asarray(X, np.float32).reshape(-1, 1), device=dev)
+        ei = torch.tensor(np.hstack([edge_index + k * n_nodes for k in range(m)]), device=dev)
+        ew = torch.tensor(np.tile(edge_weight, m), device=dev)
+        b = torch.tensor(np.repeat(np.arange(m), n_nodes), device=dev)
         return x, ei, ew, b
 
     tr = pack(Xtr)
     ev = [pack(X) for X in evals]
-    yt = torch.tensor(np.asarray(ytr, np.int64))
+    yt = torch.tensor(np.asarray(ytr, np.int64), device=dev)
     out = []
     for _ in range(epochs):
         net.train()
@@ -199,5 +203,5 @@ def train_epochs(Xtr, ytr, evals, edge_index, edge_weight, epochs=150, lr=1e-3, 
         opt.step()
         net.eval()
         with torch.no_grad():
-            out.append([torch.softmax(net(*e), 1)[:, 1].numpy() for e in ev])
+            out.append([torch.softmax(net(*e), 1)[:, 1].cpu().numpy() for e in ev])
     return out

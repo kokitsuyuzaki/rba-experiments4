@@ -89,7 +89,7 @@ def one_fold(X, genes, y, groups, string_by_gene, tr, te, leaky, seed, fold):
     inner_epoch = train_epochs(Xitr, y[itr], [Xiva], ei, ew, EPOCHS, seed=seed * 1000 + fold + 7, kind=KIND)
     val_auc = np.array([_safe_auc(y[iva], e[0]) for e in inner_epoch])
     te_auc = np.array([_safe_auc(y[te], s) for s in test_scores])
-    return dict(te=te, test_scores=test_scores, val_auc=val_auc, te_auc=te_auc,
+    return dict(te=te, test_scores=test_scores, val_auc=val_auc, te_auc=te_auc, nodes=tuple(sorted(gsel)),
                 n_genes_after_filter=int(fitted[0][1].get_support().sum()), edges=int(ei.shape[1] // 2))
 
 
@@ -143,6 +143,13 @@ def main():
             "median": float(np.median([r["n_genes_after_filter"] for (fa, _, _), r in by.items() if not fa])),
             "min": int(min(r["n_genes_after_filter"] for (fa, _, _), r in by.items() if not fa)),
             "max": int(max(r["n_genes_after_filter"] for (fa, _, _), r in by.items() if not fa))},
+        "node_set_overlap_all_vs_in_fold": {
+            "median_shared_of_300": float(np.median(
+                [len(set(by[(True, sd, k)]["nodes"]) & set(by[(False, sd, k)]["nodes"]))
+                 for sd in SEEDS for k in range(5)])),
+            "folds_with_an_identical_node_set": int(sum(
+                by[(True, sd, k)]["nodes"] == by[(False, sd, k)]["nodes"] for sd in SEEDS for k in range(5))),
+            "folds_compared": int(len(SEEDS) * 5)},
         "edges_per_fold": {"median": float(np.median([r["edges"] for r in res])),
                            "min": int(min(r["edges"] for r in res)), "max": int(max(r["edges"] for r in res))},
         "mean_fold_auc": {c: float(np.mean(v)) for c, v in fold_auc.items()},

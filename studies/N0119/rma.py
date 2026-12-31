@@ -8,7 +8,6 @@
                       out-of-sample extension of the normalisation step. Both references are done in one
                       pass, because the ranks that dominate the cost are the same for both. Arrays are
                       dealt round robin to `n` workers, each writing only its own arrays' slots.
-  t <all|train>       array-major -> probe-major, so one probe set's rows are contiguous
   mp <all|train>      Tukey median polish per probe set over the arrays of the fitting set, giving the
                       chip effects; then the probe affinities are held fixed and one polish step places
                       every held-out array in the same summarisation. Writes expr_<nm>.npy, genes x 735.
@@ -54,6 +53,18 @@ def targets():
         print(f"target_{k}.f32 written")
 
 
+def _map(r, ref):
+    """Interpolate average ranks into a reference distribution. The reference x-coordinates are exactly
+    the integers 1..NP, so this is direct indexing; np.interp would binary-search every one of the 3.6
+    million points and takes about ten seconds an array on this machine."""
+    f = np.floor(r)
+    i = f.astype(np.int64) - 1
+    np.clip(i, 0, len(ref) - 1, out=i)
+    j = np.minimum(i + 1, len(ref) - 1)
+    d = r - f
+    return ref[i] * (1.0 - d) + ref[j] * d
+
+
 def alloc():
     for nm in SETS:
         f = OUT / f"pm_qn_{nm}.f32"
@@ -67,29 +78,18 @@ def qn(w, nw):
     assert all(len(v) == NP for v in ref.values())
     B = _bg()
     dst = {nm: np.memmap(OUT / f"pm_qn_{nm}.f32", np.float32, "r+", shape=(NAR, NP)) for nm in SETS}
-    pos = np.arange(1, NP + 1, dtype=np.float64)
     mine = range(w - 1, NAR, nw)
     for n, i in enumerate(mine):
         # average ranks over ties, as normalize.quantiles does, then interpolate into each reference
         r = rankdata(np.asarray(B[i], np.float64), method="average")
         for nm in SETS:
-            dst[nm][i] = np.log2(np.maximum(np.interp(r, pos, ref[nm]), 1e-6)).astype(np.float32)
+            dst[nm][i] = np.log2(np.maximum(_map(r, ref[nm]), 1e-6)).astype(np.float32)
         if n % 10 == 0:
             print(f"  qn worker {w}: {n}/{len(mine)}", flush=True)
     for v in dst.values():
         v.flush()
     (OUT / f"qn_done_{w}.txt").write_text(f"{len(mine)}\n")
     print(f"qn worker {w} done ({len(mine)} arrays)")
-
-
-def transpose(nm, block=120_000):
-    src = np.memmap(OUT / f"pm_qn_{nm}.f32", np.float32, "r", shape=(NAR, NP))
-    dst = np.memmap(OUT / f"pm_qn_{nm}_probe.f32", np.float32, "w+", shape=(NP, NAR))
-    for s in range(0, NP, block):
-        e = min(s + block, NP)
-        dst[s:e] = np.ascontiguousarray(src[:, s:e].T)
-        print(f"  transpose {nm} {e}/{NP}", flush=True)
-    dst.flush()
 
 
 def medpolish(X, iters=ITERS):
@@ -110,11 +110,13 @@ def mp(nm, step=200):
     fitj = SETS[nm]
     rest = np.setdiff1d(np.arange(NAR), fitj)
     bounds = np.searchsorted(g, np.arange(ng + 1))
-    Y = np.memmap(OUT / f"pm_qn_{nm}_probe.f32", np.float32, "r", shape=(NP, NAR))
+    # read straight from the array-major file: one block of probe sets is a contiguous slice of every
+    # array, so no separate probe-major copy of the 10.5 GB matrix is needed
+    Y = np.memmap(OUT / f"pm_qn_{nm}.f32", np.float32, "r", shape=(NAR, NP))
     res = np.empty((ng, NAR), np.float32)
     for g0 in range(0, ng, step):
         g1 = min(g0 + step, ng)
-        blk = np.asarray(Y[bounds[g0]:bounds[g1]], np.float64)
+        blk = np.array(Y[:, bounds[g0]:bounds[g1]].T, np.float32, order="C")   # probes x arrays
         off = bounds[g0]
         for k in range(g1 - g0):
             p = blk[bounds[g0 + k] - off: bounds[g0 + k + 1] - off]
@@ -136,8 +138,6 @@ if __name__ == "__main__":
         alloc()
     elif cmd == "qn":
         qn(int(sys.argv[2]), int(sys.argv[3]))
-    elif cmd == "t":
-        transpose(sys.argv[2])
     elif cmd == "mp":
         mp(sys.argv[2])
     else:

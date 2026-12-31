@@ -13,11 +13,21 @@ data:
   n_samples: 255
   n_features: 48452
   target: "endocrine hypertension versus primary hypertension (42 PHT versus 213 EHT), from Table S5 column Hypertension_type"
-  download_ok: "partial"
-  download_bytes: ""
+  download_ok: "yes"
+  download_bytes: 5594434456
+  verified:
+    - "BetaValue_Raw.txt holds 731,635 probes on 255 samples, the paper's 'A total of 731,635 CpG sites passed the following criteria'"
+    - "Table S5 gives PA 101, CS 57, PPGL 55 and PHT 42, so EHT = 213 against PHT = 42"
+    - "its Sample column S1-S255 maps one-to-one onto the matrix columns S_1-S_255, in order"
+    - "beta values span the closed interval [0, 1]; 12,073 probes carry at least one exact 0 or 1"
+  not_public:
+    reason_code: LABEL_MISSING
+    scope: "the Slide (Sentrix barcode) used for the ComBat correction"
+    evidence: "S-BSST831 contains only the two beta matrices and no sample sheet; Table S5 gives Sample, Hypertension_type, Sex, Age and Enrolling center, and no array or slide identifier"
 code:
   url: ""
-  note: "no code or repository is given"
+  reason_code: CODE_MISSING
+  note: "no code or repository is given; the pipeline is reimplemented from the Methods section. Boruta 0.3, the version the paper cites, is the package used here."
 leakage:
   classes: [L2]
   evidence_level: E1

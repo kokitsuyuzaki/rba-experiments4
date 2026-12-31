@@ -36,6 +36,27 @@ def family_of(metric: str) -> str:
     return "other"
 
 
+VERDICTS = {"maintained": "Maintained", "attenuated": "Attenuated", "reversed": "Reversed",
+            "inconclusive": "Inconclusive", "not_assessable": "Not assessable",
+            "not assessable": "Not assessable", "notassessable": "Not assessable"}
+
+
+def verdict_of(m: dict) -> str:
+    """The conclusion verdict as the study file records it, spelled one way.
+
+    Agents have written these in several casings and with either a space or an underscore; the figures group
+    on the string, so they are normalised here rather than by editing fifteen study files.
+    """
+    for block in (m, m.get("conclusion") if isinstance(m.get("conclusion"), dict) else None,
+                  m.get("reproduction") or {}, m.get("primary") or {}):
+        if not isinstance(block, dict):
+            continue
+        v = block.get("conclusion") if not isinstance(block.get("conclusion"), dict) else None
+        if isinstance(v, str) and v.strip():
+            return VERDICTS.get(v.strip().lower().replace("-", "_"), v.strip())
+    return ""
+
+
 def summary_gate(sid: str, classes, has_results: bool) -> dict:
     """Whether a paper may enter the pooled summary, and why not when it may not.
 
@@ -90,6 +111,7 @@ def main():
                               n_features=(m.get("data") or {}).get("n_features", ""), cv=(m.get("pipeline") or {}).get("cv", ""),
                               model=pr.get("model", ""), metric=pr.get("metric", ""), published=pr.get("published_value", ""),
                               claim_type=pr.get("claim_type", ""), fidelity=rp.get("fidelity", ""),
+                              conclusion_verdict=verdict_of(m), reproduction_verdict=str(rp.get("verdict", "")),
                               leak_count=len(classes),
                               **summary_gate(sid, classes, p.exists()),
                               preprocessing=pl.get("preprocessing", ""),

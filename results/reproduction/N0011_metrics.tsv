@@ -1,0 +1,169 @@
+study_id	dataset	model	condition	seed	metric	value	task
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	A	0	accuracy	0.4375	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	A	0	balanced_accuracy	0.555556	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	A	0	mcc	0.430629	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	A	0	f1_macro	0.4	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	B	0	accuracy	0.375	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	B	0	balanced_accuracy	0.444444	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	B	0	mcc	0.358236	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	B	0	f1_macro	0.272727	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_select	0	accuracy	0.375	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_select	0	balanced_accuracy	0.444444	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_select	0	mcc	0.358236	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_select	0	f1_macro	0.272727	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_select	0	accuracy	0.4375	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_select	0	balanced_accuracy	0.555556	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_select	0	mcc	0.430629	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_select	0	f1_macro	0.4	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_scale	0	accuracy	0.4375	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_scale	0	balanced_accuracy	0.555556	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_scale	0	mcc	0.430629	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_scale	0	f1_macro	0.4	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_scale	0	accuracy	0.375	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_scale	0	balanced_accuracy	0.444444	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_scale	0	mcc	0.358236	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_scale	0	f1_macro	0.272727	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	A	1	accuracy	0.5	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	A	1	balanced_accuracy	0.518519	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	A	1	mcc	0.442927	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	A	1	f1_macro	0.410476	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	B	1	accuracy	0.3125	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	B	1	balanced_accuracy	0.407407	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	B	1	mcc	0.254673	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	B	1	f1_macro	0.248485	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_select	1	accuracy	0.3125	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_select	1	balanced_accuracy	0.407407	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_select	1	mcc	0.254673	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_select	1	f1_macro	0.248485	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_select	1	accuracy	0.5	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_select	1	balanced_accuracy	0.518519	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_select	1	mcc	0.442927	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_select	1	f1_macro	0.410476	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_scale	1	accuracy	0.5	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_scale	1	balanced_accuracy	0.518519	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_scale	1	mcc	0.442927	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_scale	1	f1_macro	0.410476	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_scale	1	accuracy	0.3125	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_scale	1	balanced_accuracy	0.407407	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_scale	1	mcc	0.254673	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_scale	1	f1_macro	0.248485	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	A	2	accuracy	0.5625	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	A	2	balanced_accuracy	0.590909	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	A	2	mcc	0.553184	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	A	2	f1_macro	0.511111	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	B	2	accuracy	0.5	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	B	2	balanced_accuracy	0.545455	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	B	2	mcc	0.480218	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	B	2	f1_macro	0.472222	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_select	2	accuracy	0.5625	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_select	2	balanced_accuracy	0.590909	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_select	2	mcc	0.548759	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_select	2	f1_macro	0.511111	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_select	2	accuracy	0.5625	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_select	2	balanced_accuracy	0.590909	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_select	2	mcc	0.548759	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_select	2	f1_macro	0.511111	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_scale	2	accuracy	0.5625	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_scale	2	balanced_accuracy	0.590909	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_scale	2	mcc	0.548759	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_scale	2	f1_macro	0.511111	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_scale	2	accuracy	0.5625	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_scale	2	balanced_accuracy	0.590909	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_scale	2	mcc	0.548759	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_scale	2	f1_macro	0.511111	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	A	3	accuracy	0.5	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	A	3	balanced_accuracy	0.583333	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	A	3	mcc	0.495747	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	A	3	f1_macro	0.527273	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	B	3	accuracy	0.5625	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	B	3	balanced_accuracy	0.616667	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	B	3	mcc	0.5646	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	B	3	f1_macro	0.560606	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_select	3	accuracy	0.5625	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_select	3	balanced_accuracy	0.616667	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_select	3	mcc	0.5646	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_select	3	f1_macro	0.560606	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_select	3	accuracy	0.5	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_select	3	balanced_accuracy	0.583333	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_select	3	mcc	0.495747	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_select	3	f1_macro	0.527273	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_scale	3	accuracy	0.5	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_scale	3	balanced_accuracy	0.583333	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_scale	3	mcc	0.495747	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_scale	3	f1_macro	0.527273	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_scale	3	accuracy	0.5625	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_scale	3	balanced_accuracy	0.616667	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_scale	3	mcc	0.5646	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_scale	3	f1_macro	0.560606	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	A	4	accuracy	0.5625	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	A	4	balanced_accuracy	0.636364	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	A	4	mcc	0.602783	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	A	4	f1_macro	0.555556	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	B	4	accuracy	0.6875	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	B	4	balanced_accuracy	0.818182	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	B	4	mcc	0.711174	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	B	4	f1_macro	0.722222	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_select	4	accuracy	0.6875	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_select	4	balanced_accuracy	0.818182	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_select	4	mcc	0.711174	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_select	4	f1_macro	0.722222	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_select	4	accuracy	0.625	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_select	4	balanced_accuracy	0.727273	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_select	4	mcc	0.656438	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_select	4	f1_macro	0.638889	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_scale	4	accuracy	0.625	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_scale	4	balanced_accuracy	0.727273	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_scale	4	mcc	0.656438	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	C_scale	4	f1_macro	0.638889	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_scale	4	accuracy	0.6875	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_scale	4	balanced_accuracy	0.818182	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_scale	4	mcc	0.711174	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	K_scale	4	f1_macro	0.722222	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	A0	42	accuracy	0.5625	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	A0	42	balanced_accuracy	0.7	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	A0	42	mcc	0.552178	multiclass
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	A0	42	f1_macro	0.59	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	A	0	accuracy	0.3125	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	A	0	balanced_accuracy	0.333333	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	A	0	mcc	0.285742	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	A	0	f1_macro	0.227273	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	B	0	accuracy	0.3125	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	B	0	balanced_accuracy	0.333333	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	B	0	mcc	0.285742	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	B	0	f1_macro	0.227273	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	A	1	accuracy	0.375	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	A	1	balanced_accuracy	0.444444	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	A	1	mcc	0.304545	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	A	1	f1_macro	0.366667	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	B	1	accuracy	0.375	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	B	1	balanced_accuracy	0.444444	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	B	1	mcc	0.304545	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	B	1	f1_macro	0.366667	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	A	2	accuracy	0.4375	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	A	2	balanced_accuracy	0.5	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	A	2	mcc	0.419793	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	A	2	f1_macro	0.422222	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	B	2	accuracy	0.4375	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	B	2	balanced_accuracy	0.5	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	B	2	mcc	0.419793	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	B	2	f1_macro	0.422222	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	A	3	accuracy	0.5625	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	A	3	balanced_accuracy	0.616667	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	A	3	mcc	0.5646	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	A	3	f1_macro	0.560606	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	B	3	accuracy	0.5625	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	B	3	balanced_accuracy	0.616667	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	B	3	mcc	0.5646	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	B	3	f1_macro	0.560606	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	A	4	accuracy	0.5625	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	A	4	balanced_accuracy	0.636364	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	A	4	mcc	0.579476	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	A	4	f1_macro	0.555556	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	B	4	accuracy	0.5625	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	B	4	balanced_accuracy	0.636364	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	B	4	mcc	0.579476	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	B	4	f1_macro	0.555556	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	A0	42	accuracy	0.5	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	A0	42	balanced_accuracy	0.6	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	A0	42	mcc	0.473233	multiclass
+N0011	combined (Table S1)	RandomForest on the entire dataset	A0	42	f1_macro	0.506061	multiclass

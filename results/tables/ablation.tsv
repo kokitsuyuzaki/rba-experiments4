@@ -95,6 +95,22 @@ N0006	GSE156063	RandomForest on the 52 fingerprint genes	specificity	C_bin	0.865
 N0006	GSE156063	RandomForest on the 52 fingerprint genes	specificity	C_smote	0.871277	-0.00744685	0.00461
 N0006	GSE156063	RandomForest on the 52 fingerprint genes	specificity	K_bin	0.871277	-0.00744685	0.00461
 N0006	GSE156063	RandomForest on the 52 fingerprint genes	specificity	K_smote	0.865248	-0.00141835	-0.0014185
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	accuracy	C_scale	0.525	-0.0125	0.0375
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	accuracy	C_select	0.5	0.0125	0.0125
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	accuracy	K_scale	0.5	0.0125	0.0125
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	accuracy	K_select	0.525	-0.0125	0.0375
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	balanced_accuracy	C_scale	0.595118	-0.0181818	0.028687
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	balanced_accuracy	C_select	0.575522	0.0014144	0.0090908
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	balanced_accuracy	K_scale	0.575522	0.0014144	0.0090908
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	balanced_accuracy	K_select	0.595118	-0.0181818	0.028687
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	f1_macro	C_scale	0.49755	-0.0166666	0.0422974
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	f1_macro	C_select	0.46303	0.017853	0.0077778
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	f1_macro	K_scale	0.46303	0.017853	0.0077778
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	f1_macro	K_select	0.49755	-0.0166666	0.0422974
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	mcc	C_scale	0.5149	-0.009846	0.0411198
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	mcc	C_select	0.487488	0.0175656	0.0137082
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	mcc	K_scale	0.487488	0.0175656	0.0137082
+N0011	combined (Table S1)	RandomForest on RF-selected proteins	mcc	K_select	0.5149	-0.009846	0.0411198
 N0028	GSE56815+GSE56814	SVM (radial) on the LASSO-selected HRGs	accuracy	C_combat	0.772581	-0.00161295	0.159678
 N0028	GSE56815+GSE56814	SVM (radial) on the LASSO-selected HRGs	accuracy	C_qnorm	0.770968	0	0.158065
 N0028	GSE56815+GSE56814	SVM (radial) on the LASSO-selected HRGs	accuracy	C_select	0.612903	0.158065	0
@@ -479,6 +495,198 @@ N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble 
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	specificity	C_smote	0.817683	0.0006097	0
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	specificity	K_ate	0.817683	0.0006097	0
 N0068	UCI Heart Disease Multi-Region (918 real patients)	causal-guided ensemble voting classifier	specificity	K_smote	0.818293	0	0.0006097
+N0089	GSE159104	GAT on 300 gene nodes	accuracy	C_epoch	0.5	-0.013158	0
+N0089	GSE159104	GAT on 300 gene nodes	accuracy	C_filter	0.486842	0	-0.013158
+N0089	GSE159104	GAT on 300 gene nodes	accuracy	K_epoch	0.486842	0	-0.013158
+N0089	GSE159104	GAT on 300 gene nodes	accuracy	K_filter	0.5	-0.013158	0
+N0089	GSE159104	GAT on 300 gene nodes	auprc	C_epoch	0.476719	0.072492	0
+N0089	GSE159104	GAT on 300 gene nodes	auprc	C_filter	0.549211	0	0.072492
+N0089	GSE159104	GAT on 300 gene nodes	auprc	K_epoch	0.549211	0	0.072492
+N0089	GSE159104	GAT on 300 gene nodes	auprc	K_filter	0.476719	0.072492	0
+N0089	GSE159104	GAT on 300 gene nodes	auroc	C_epoch	0.467082	0.047818	0
+N0089	GSE159104	GAT on 300 gene nodes	auroc	C_filter	0.5149	0	0.047818
+N0089	GSE159104	GAT on 300 gene nodes	auroc	K_epoch	0.5149	0	0.047818
+N0089	GSE159104	GAT on 300 gene nodes	auroc	K_filter	0.467082	0.047818	0
+N0089	GSE159104	GAT on 300 gene nodes	balanced_accuracy	C_epoch	0.50104	-0.010742	0
+N0089	GSE159104	GAT on 300 gene nodes	balanced_accuracy	C_filter	0.490298	0	-0.010742
+N0089	GSE159104	GAT on 300 gene nodes	balanced_accuracy	K_epoch	0.490298	0	-0.010742
+N0089	GSE159104	GAT on 300 gene nodes	balanced_accuracy	K_filter	0.50104	-0.010742	0
+N0089	GSE159104	GAT on 300 gene nodes	brier	C_epoch	0.256218	0.00439	0
+N0089	GSE159104	GAT on 300 gene nodes	brier	C_filter	0.251828	0	0.00439
+N0089	GSE159104	GAT on 300 gene nodes	brier	K_epoch	0.251828	0	0.00439
+N0089	GSE159104	GAT on 300 gene nodes	brier	K_filter	0.256218	0.00439	0
+N0089	GSE159104	GAT on 300 gene nodes	f1	C_epoch	0.486486	-0.068576	0
+N0089	GSE159104	GAT on 300 gene nodes	f1	C_filter	0.41791	0	-0.068576
+N0089	GSE159104	GAT on 300 gene nodes	f1	K_epoch	0.41791	0	-0.068576
+N0089	GSE159104	GAT on 300 gene nodes	f1	K_filter	0.486486	-0.068576	0
+N0089	GSE159104	GAT on 300 gene nodes	f1_macro	C_epoch	0.499653	-0.02011	0
+N0089	GSE159104	GAT on 300 gene nodes	f1_macro	C_filter	0.479543	0	-0.02011
+N0089	GSE159104	GAT on 300 gene nodes	f1_macro	K_epoch	0.479543	0	-0.02011
+N0089	GSE159104	GAT on 300 gene nodes	f1_macro	K_filter	0.499653	-0.02011	0
+N0089	GSE159104	GAT on 300 gene nodes	logloss	C_epoch	0.705719	0.008899	0
+N0089	GSE159104	GAT on 300 gene nodes	logloss	C_filter	0.69682	0	0.008899
+N0089	GSE159104	GAT on 300 gene nodes	logloss	K_epoch	0.69682	0	0.008899
+N0089	GSE159104	GAT on 300 gene nodes	logloss	K_filter	0.705719	0.008899	0
+N0089	GSE159104	GAT on 300 gene nodes	mcc	C_epoch	0.00208479	-0.0221908	0
+N0089	GSE159104	GAT on 300 gene nodes	mcc	C_filter	-0.020106	0	-0.0221908
+N0089	GSE159104	GAT on 300 gene nodes	mcc	K_epoch	-0.020106	0	-0.0221908
+N0089	GSE159104	GAT on 300 gene nodes	mcc	K_filter	0.00208479	-0.0221908	0
+N0089	GSE159104	GAT on 300 gene nodes	precision	C_epoch	0.514286	-0.014286	0
+N0089	GSE159104	GAT on 300 gene nodes	precision	C_filter	0.5	0	-0.014286
+N0089	GSE159104	GAT on 300 gene nodes	precision	K_epoch	0.5	0	-0.014286
+N0089	GSE159104	GAT on 300 gene nodes	precision	K_filter	0.514286	-0.014286	0
+N0089	GSE159104	GAT on 300 gene nodes	sensitivity	C_epoch	0.461538	-0.102564	0
+N0089	GSE159104	GAT on 300 gene nodes	sensitivity	C_filter	0.358974	0	-0.102564
+N0089	GSE159104	GAT on 300 gene nodes	sensitivity	K_epoch	0.358974	0	-0.102564
+N0089	GSE159104	GAT on 300 gene nodes	sensitivity	K_filter	0.461538	-0.102564	0
+N0089	GSE159104	GAT on 300 gene nodes	specificity	C_epoch	0.540541	0.081081	0
+N0089	GSE159104	GAT on 300 gene nodes	specificity	C_filter	0.621622	0	0.081081
+N0089	GSE159104	GAT on 300 gene nodes	specificity	K_epoch	0.621622	0	0.081081
+N0089	GSE159104	GAT on 300 gene nodes	specificity	K_filter	0.540541	0.081081	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	accuracy	C_pcut	0.678571	0.035715	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	accuracy	C_presence	0.714286	0	0.035715
+N0097	GSE7123 AA patients	chained decision tree over six time points	accuracy	C_quantile	0.714286	0	0.035715
+N0097	GSE7123 AA patients	chained decision tree over six time points	accuracy	K_pcut	0.714286	0	0.035715
+N0097	GSE7123 AA patients	chained decision tree over six time points	accuracy	K_presence	0.678571	0.035715	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	accuracy	K_quantile	0.678571	0.035715	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	auprc	C_pcut	0.321429	0.144588	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	auprc	C_presence	0.513777	-0.04776	0.192348
+N0097	GSE7123 AA patients	chained decision tree over six time points	auprc	C_quantile	0.487566	-0.021549	0.166137
+N0097	GSE7123 AA patients	chained decision tree over six time points	auprc	K_pcut	0.513777	-0.04776	0.192348
+N0097	GSE7123 AA patients	chained decision tree over six time points	auprc	K_presence	0.321429	0.144588	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	auprc	K_quantile	0.321429	0.144588	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	auroc	C_pcut	0.5	0.222222	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	auroc	C_presence	0.763158	-0.040936	0.263158
+N0097	GSE7123 AA patients	chained decision tree over six time points	auroc	C_quantile	0.74269	-0.020468	0.24269
+N0097	GSE7123 AA patients	chained decision tree over six time points	auroc	K_pcut	0.763158	-0.040936	0.263158
+N0097	GSE7123 AA patients	chained decision tree over six time points	auroc	K_presence	0.5	0.222222	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	auroc	K_quantile	0.5	0.222222	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	balanced_accuracy	C_pcut	0.5	0.260234	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	balanced_accuracy	C_presence	0.760234	0	0.260234
+N0097	GSE7123 AA patients	chained decision tree over six time points	balanced_accuracy	C_quantile	0.760234	0	0.260234
+N0097	GSE7123 AA patients	chained decision tree over six time points	balanced_accuracy	K_pcut	0.760234	0	0.260234
+N0097	GSE7123 AA patients	chained decision tree over six time points	balanced_accuracy	K_presence	0.5	0.260234	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	balanced_accuracy	K_quantile	0.5	0.260234	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	brier	C_pcut	0.321429	0.035715	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	brier	C_presence	0.267857	-0.017857	0.053572
+N0097	GSE7123 AA patients	chained decision tree over six time points	brier	C_quantile	0.276786	-0.008928	0.044643
+N0097	GSE7123 AA patients	chained decision tree over six time points	brier	K_pcut	0.267857	-0.017857	0.053572
+N0097	GSE7123 AA patients	chained decision tree over six time points	brier	K_presence	0.321429	0.035715	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	brier	K_quantile	0.321429	0.035715	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	f1	C_pcut	0	0.666667	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	f1	C_presence	0.666667	0	0.666667
+N0097	GSE7123 AA patients	chained decision tree over six time points	f1	C_quantile	0.666667	0	0.666667
+N0097	GSE7123 AA patients	chained decision tree over six time points	f1	K_pcut	0.666667	0	0.666667
+N0097	GSE7123 AA patients	chained decision tree over six time points	f1	K_presence	0	0.666667	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	f1	K_quantile	0	0.666667	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	f1_macro	C_pcut	0.404255	0.304078	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	f1_macro	C_presence	0.708333	0	0.304078
+N0097	GSE7123 AA patients	chained decision tree over six time points	f1_macro	C_quantile	0.708333	0	0.304078
+N0097	GSE7123 AA patients	chained decision tree over six time points	f1_macro	K_pcut	0.708333	0	0.304078
+N0097	GSE7123 AA patients	chained decision tree over six time points	f1_macro	K_presence	0.404255	0.304078	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	f1_macro	K_quantile	0.404255	0.304078	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	logloss	C_pcut	4.4407	0.8878	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	logloss	C_presence	3.50339	-0.04951	0.93731
+N0097	GSE7123 AA patients	chained decision tree over six time points	logloss	C_quantile	3.52814	-0.02476	0.91256
+N0097	GSE7123 AA patients	chained decision tree over six time points	logloss	K_pcut	3.50339	-0.04951	0.93731
+N0097	GSE7123 AA patients	chained decision tree over six time points	logloss	K_presence	4.4407	0.8878	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	logloss	K_quantile	4.4407	0.8878	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	mcc	C_pcut	0	0.487388	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	mcc	C_presence	0.487388	0	0.487388
+N0097	GSE7123 AA patients	chained decision tree over six time points	mcc	C_quantile	0.487388	0	0.487388
+N0097	GSE7123 AA patients	chained decision tree over six time points	mcc	K_pcut	0.487388	0	0.487388
+N0097	GSE7123 AA patients	chained decision tree over six time points	mcc	K_presence	0	0.487388	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	mcc	K_quantile	0	0.487388	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	precision	C_pcut	0	0.533333	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	precision	C_presence	0.533333	0	0.533333
+N0097	GSE7123 AA patients	chained decision tree over six time points	precision	C_quantile	0.533333	0	0.533333
+N0097	GSE7123 AA patients	chained decision tree over six time points	precision	K_pcut	0.533333	0	0.533333
+N0097	GSE7123 AA patients	chained decision tree over six time points	precision	K_presence	0	0.533333	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	precision	K_quantile	0	0.533333	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	sensitivity	C_pcut	0	0.888889	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	sensitivity	C_presence	0.888889	0	0.888889
+N0097	GSE7123 AA patients	chained decision tree over six time points	sensitivity	C_quantile	0.888889	0	0.888889
+N0097	GSE7123 AA patients	chained decision tree over six time points	sensitivity	K_pcut	0.888889	0	0.888889
+N0097	GSE7123 AA patients	chained decision tree over six time points	sensitivity	K_presence	0	0.888889	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	sensitivity	K_quantile	0	0.888889	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	specificity	C_pcut	1	-0.368421	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	specificity	C_presence	0.631579	0	-0.368421
+N0097	GSE7123 AA patients	chained decision tree over six time points	specificity	C_quantile	0.631579	0	-0.368421
+N0097	GSE7123 AA patients	chained decision tree over six time points	specificity	K_pcut	0.631579	0	-0.368421
+N0097	GSE7123 AA patients	chained decision tree over six time points	specificity	K_presence	1	-0.368421	0
+N0097	GSE7123 AA patients	chained decision tree over six time points	specificity	K_quantile	1	-0.368421	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	accuracy	C_pcut	0.766667	0.233333	0.066667
+N0097	GSE7123 CA patients	chained decision tree over six time points	accuracy	C_presence	1	0	0.3
+N0097	GSE7123 CA patients	chained decision tree over six time points	accuracy	C_quantile	1	0	0.3
+N0097	GSE7123 CA patients	chained decision tree over six time points	accuracy	K_pcut	1	0	0.3
+N0097	GSE7123 CA patients	chained decision tree over six time points	accuracy	K_presence	0.7	0.3	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	accuracy	K_quantile	0.733333	0.266667	0.033333
+N0097	GSE7123 CA patients	chained decision tree over six time points	auprc	C_pcut	0.684211	0.315789	0.065163
+N0097	GSE7123 CA patients	chained decision tree over six time points	auprc	C_presence	1	0	0.380952
+N0097	GSE7123 CA patients	chained decision tree over six time points	auprc	C_quantile	1	0	0.380952
+N0097	GSE7123 CA patients	chained decision tree over six time points	auprc	K_pcut	1	0	0.380952
+N0097	GSE7123 CA patients	chained decision tree over six time points	auprc	K_presence	0.619048	0.380952	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	auprc	K_quantile	0.65	0.35	0.030952
+N0097	GSE7123 CA patients	chained decision tree over six time points	auroc	C_pcut	0.823529	0.176471	0.058823
+N0097	GSE7123 CA patients	chained decision tree over six time points	auroc	C_presence	1	0	0.235294
+N0097	GSE7123 CA patients	chained decision tree over six time points	auroc	C_quantile	1	0	0.235294
+N0097	GSE7123 CA patients	chained decision tree over six time points	auroc	K_pcut	1	0	0.235294
+N0097	GSE7123 CA patients	chained decision tree over six time points	auroc	K_presence	0.764706	0.235294	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	auroc	K_quantile	0.794118	0.205882	0.029412
+N0097	GSE7123 CA patients	chained decision tree over six time points	balanced_accuracy	C_pcut	0.794118	0.205882	0.058824
+N0097	GSE7123 CA patients	chained decision tree over six time points	balanced_accuracy	C_presence	1	0	0.264706
+N0097	GSE7123 CA patients	chained decision tree over six time points	balanced_accuracy	C_quantile	1	0	0.264706
+N0097	GSE7123 CA patients	chained decision tree over six time points	balanced_accuracy	K_pcut	1	0	0.264706
+N0097	GSE7123 CA patients	chained decision tree over six time points	balanced_accuracy	K_presence	0.735294	0.264706	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	balanced_accuracy	K_quantile	0.764706	0.235294	0.029412
+N0097	GSE7123 CA patients	chained decision tree over six time points	brier	C_pcut	0.208333	0.208333	0.066667
+N0097	GSE7123 CA patients	chained decision tree over six time points	brier	C_presence	0	0	0.275
+N0097	GSE7123 CA patients	chained decision tree over six time points	brier	C_quantile	0	0	0.275
+N0097	GSE7123 CA patients	chained decision tree over six time points	brier	K_pcut	0	0	0.275
+N0097	GSE7123 CA patients	chained decision tree over six time points	brier	K_presence	0.275	0.275	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	brier	K_quantile	0.241667	0.241667	0.033333
+N0097	GSE7123 CA patients	chained decision tree over six time points	f1	C_pcut	0.787879	0.212121	0.045022
+N0097	GSE7123 CA patients	chained decision tree over six time points	f1	C_presence	1	0	0.257143
+N0097	GSE7123 CA patients	chained decision tree over six time points	f1	C_quantile	1	0	0.257143
+N0097	GSE7123 CA patients	chained decision tree over six time points	f1	K_pcut	1	0	0.257143
+N0097	GSE7123 CA patients	chained decision tree over six time points	f1	K_presence	0.742857	0.257143	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	f1	K_quantile	0.764706	0.235294	0.021849
+N0097	GSE7123 CA patients	chained decision tree over six time points	f1_macro	C_pcut	0.76431	0.23569	0.072881
+N0097	GSE7123 CA patients	chained decision tree over six time points	f1_macro	C_presence	1	0	0.308571
+N0097	GSE7123 CA patients	chained decision tree over six time points	f1_macro	C_quantile	1	0	0.308571
+N0097	GSE7123 CA patients	chained decision tree over six time points	f1_macro	K_pcut	1	0	0.308571
+N0097	GSE7123 CA patients	chained decision tree over six time points	f1_macro	K_presence	0.691429	0.308571	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	f1_macro	K_quantile	0.728507	0.271493	0.037078
+N0097	GSE7123 CA patients	chained decision tree over six time points	logloss	C_pcut	2.78621	2.78621	0.92103
+N0097	GSE7123 CA patients	chained decision tree over six time points	logloss	C_presence	1e-06	0	3.70724
+N0097	GSE7123 CA patients	chained decision tree over six time points	logloss	C_quantile	1e-06	0	3.70724
+N0097	GSE7123 CA patients	chained decision tree over six time points	logloss	K_pcut	1e-06	0	3.70724
+N0097	GSE7123 CA patients	chained decision tree over six time points	logloss	K_presence	3.70724	3.70724	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	logloss	K_quantile	3.24672	3.24672	0.46052
+N0097	GSE7123 CA patients	chained decision tree over six time points	mcc	C_pcut	0.618347	0.381653	0.091019
+N0097	GSE7123 CA patients	chained decision tree over six time points	mcc	C_presence	1	0	0.472672
+N0097	GSE7123 CA patients	chained decision tree over six time points	mcc	C_quantile	1	0	0.472672
+N0097	GSE7123 CA patients	chained decision tree over six time points	mcc	K_pcut	1	0	0.472672
+N0097	GSE7123 CA patients	chained decision tree over six time points	mcc	K_presence	0.527328	0.472672	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	mcc	K_quantile	0.572478	0.427522	0.04515
+N0097	GSE7123 CA patients	chained decision tree over six time points	precision	C_pcut	0.65	0.35	0.059091
+N0097	GSE7123 CA patients	chained decision tree over six time points	precision	C_presence	1	0	0.409091
+N0097	GSE7123 CA patients	chained decision tree over six time points	precision	C_quantile	1	0	0.409091
+N0097	GSE7123 CA patients	chained decision tree over six time points	precision	K_pcut	1	0	0.409091
+N0097	GSE7123 CA patients	chained decision tree over six time points	precision	K_presence	0.590909	0.409091	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	precision	K_quantile	0.619048	0.380952	0.028139
+N0097	GSE7123 CA patients	chained decision tree over six time points	sensitivity	C_pcut	1	0	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	sensitivity	C_presence	1	0	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	sensitivity	C_quantile	1	0	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	sensitivity	K_pcut	1	0	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	sensitivity	K_presence	1	0	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	sensitivity	K_quantile	1	0	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	specificity	C_pcut	0.588235	0.411765	0.117647
+N0097	GSE7123 CA patients	chained decision tree over six time points	specificity	C_presence	1	0	0.529412
+N0097	GSE7123 CA patients	chained decision tree over six time points	specificity	C_quantile	1	0	0.529412
+N0097	GSE7123 CA patients	chained decision tree over six time points	specificity	K_pcut	1	0	0.529412
+N0097	GSE7123 CA patients	chained decision tree over six time points	specificity	K_presence	0.470588	0.529412	0
+N0097	GSE7123 CA patients	chained decision tree over six time points	specificity	K_quantile	0.529412	0.470588	0.058824
 N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	accuracy	C_combat	0.924558	0.0014135	0
 N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	accuracy	K_combat	0.925972	0	0.0014135
 N0209	nine batches merged (SLE vs control whole blood)	radial-kernel SVM on IFN + TNF induced genes + Mito Large Ribo	auprc	C_combat	0.993742	-0.00139505	0

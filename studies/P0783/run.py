@@ -128,6 +128,7 @@ def main(name, do_curve):
     secs = time.time() - t0
 
     tab = record("P0783", runs, "binary", dataset=name, model=MODEL[name], suffix="" if name == "class123" else f"_{name}", append=True)
+    tab = tab[tab.dataset == name]              # record() returns every dataset in the file, not just this one
     piv = tab.pivot_table(index="metric", columns="condition", values="value")
     res = dict(dataset=name, n=int(len(y)), n_pos=int(y.sum()), n_features=int(X.shape[1]),
                n_seeds=len(done), seeds=done, inner_folds=3, k_grid=GRID[name], seconds=round(secs, 1),

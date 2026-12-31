@@ -6,7 +6,7 @@
   "n_features": 8,
   "smote_k_neighbors": 2,
   "n_seeds": 20,
-  "seconds": 68.5,
+  "seconds": 29.5,
   "published": {
    "accuracy": 0.9725,
    "precision": 0.9661,
@@ -587,6 +587,293 @@
    "C_impute": 0.0045,
    "K_balance": 0.0045,
    "K_impute": 0.0168
+  }
+ },
+ "dpd": {
+  "dataset": "dpd",
+  "n": 100000,
+  "n_pos": 8500,
+  "n_features": 13,
+  "smote_k_neighbors": 2,
+  "n_seeds": 5,
+  "seconds": 787.6,
+  "published": {
+   "accuracy": 0.9903,
+   "precision": 0.999,
+   "sensitivity": 0.9815,
+   "f1": 0.9902,
+   "auroc": 0.999
+  },
+  "conditions": [
+   "A",
+   "A0",
+   "A0_real_only",
+   "B"
+  ],
+  "metrics": {
+   "accuracy": {
+    "A": 0.832,
+    "A0": 0.9686,
+    "A0_real_only": 0.9604,
+    "B": 0.8241,
+    "C_balance": 0.8087,
+    "C_impute": 0.8155,
+    "K_balance": 0.8155,
+    "K_impute": 0.8087
+   },
+   "auprc": {
+    "A": 0.7713,
+    "A0": 0.9944,
+    "A0_real_only": 0.9782,
+    "B": 0.7581,
+    "C_balance": 0.7428,
+    "C_impute": 0.7578,
+    "K_balance": 0.7578,
+    "K_impute": 0.7428
+   },
+   "auroc": {
+    "A": 0.8971,
+    "A0": 0.9934,
+    "A0_real_only": 0.9914,
+    "B": 0.8867,
+    "C_balance": 0.875,
+    "C_impute": 0.8867,
+    "K_balance": 0.8867,
+    "K_impute": 0.875
+   },
+   "balanced_accuracy": {
+    "A": 0.8442,
+    "A0": 0.9675,
+    "A0_real_only": 0.9574,
+    "B": 0.8303,
+    "C_balance": 0.822,
+    "C_impute": 0.8338,
+    "K_balance": 0.8338,
+    "K_impute": 0.822
+   },
+   "brier": {
+    "A": 0.1411,
+    "A0": 0.0268,
+    "A0_real_only": 0.0325,
+    "B": 0.1475,
+    "C_balance": 0.1615,
+    "C_impute": 0.1535,
+    "K_balance": 0.1535,
+    "K_impute": 0.1615
+   },
+   "f1": {
+    "A": 0.7577,
+    "A0": 0.9713,
+    "A0_real_only": 0.9272,
+    "B": 0.7449,
+    "C_balance": 0.7485,
+    "C_impute": 0.7609,
+    "K_balance": 0.7609,
+    "K_impute": 0.7485
+   },
+   "f1_macro": {
+    "A": 0.81,
+    "A0": 0.9682,
+    "A0_real_only": 0.9487,
+    "B": 0.8009,
+    "C_balance": 0.7954,
+    "C_impute": 0.804,
+    "K_balance": 0.804,
+    "K_impute": 0.7954
+   },
+   "logloss": {
+    "A": 0.5956,
+    "A0": 0.106,
+    "A0_real_only": 0.123,
+    "B": 0.6176,
+    "C_balance": 0.6787,
+    "C_impute": 0.6515,
+    "K_balance": 0.6515,
+    "K_impute": 0.6787
+   },
+   "mcc": {
+    "A": 0.6434,
+    "A0": 0.9369,
+    "A0_real_only": 0.8994,
+    "B": 0.6218,
+    "C_balance": 0.6121,
+    "C_impute": 0.6316,
+    "K_balance": 0.6316,
+    "K_impute": 0.6121
+   },
+   "precision": {
+    "A": 0.6636,
+    "A0": 0.9631,
+    "A0_real_only": 0.898,
+    "B": 0.6604,
+    "C_balance": 0.6649,
+    "C_impute": 0.6694,
+    "K_balance": 0.6694,
+    "K_impute": 0.6649
+   },
+   "sensitivity": {
+    "A": 0.8871,
+    "A0": 0.9799,
+    "A0_real_only": 0.9597,
+    "B": 0.8588,
+    "C_balance": 0.8617,
+    "C_impute": 0.8857,
+    "K_balance": 0.8857,
+    "K_impute": 0.8617
+   },
+   "specificity": {
+    "A": 0.8013,
+    "A0": 0.9551,
+    "A0_real_only": 0.9551,
+    "B": 0.8017,
+    "C_balance": 0.7823,
+    "C_impute": 0.782,
+    "K_balance": 0.782,
+    "K_impute": 0.7823
+   }
+  },
+  "a0_random_state_42": {
+   "accuracy": 0.9777,
+   "balanced_accuracy": 0.9779,
+   "mcc": 0.9554,
+   "f1_macro": 0.9777,
+   "auroc": 0.9981,
+   "auprc": 0.9984,
+   "f1": 0.9786,
+   "sensitivity": 0.9755,
+   "specificity": 0.9803,
+   "precision": 0.9818,
+   "brier": 0.0178,
+   "logloss": 0.0672
+  },
+  "a0_balanced_rows": 172329,
+  "a0_real_rows_in_balanced": 90541,
+  "a0_test_rows": 34466,
+  "a0_real_test_rows": 18096,
+  "a0_sweep": [
+   {
+    "column_mean": "of valid values",
+    "smote_k": "paper rule",
+    "enn_sampling_strategy": "all",
+    "n_balanced": 172329,
+    "n_test": 34466,
+    "accuracy": 0.9777,
+    "precision": 0.9818,
+    "sensitivity": 0.9755,
+    "f1": 0.9786,
+    "auroc": 0.9981
+   },
+   {
+    "column_mean": "of valid values",
+    "smote_k": "paper rule",
+    "enn_sampling_strategy": "auto",
+    "n_balanced": 181526,
+    "n_test": 36306,
+    "accuracy": 0.9739,
+    "precision": 0.9894,
+    "sensitivity": 0.9575,
+    "f1": 0.9732,
+    "auroc": 0.997
+   },
+   {
+    "column_mean": "of valid values",
+    "smote_k": 5,
+    "enn_sampling_strategy": "all",
+    "n_balanced": 169210,
+    "n_test": 33842,
+    "accuracy": 0.9816,
+    "precision": 0.9848,
+    "sensitivity": 0.98,
+    "f1": 0.9824,
+    "auroc": 0.9986
+   },
+   {
+    "column_mean": "of valid values",
+    "smote_k": 5,
+    "enn_sampling_strategy": "auto",
+    "n_balanced": 180220,
+    "n_test": 36044,
+    "accuracy": 0.9779,
+    "precision": 0.9938,
+    "sensitivity": 0.9611,
+    "f1": 0.9771,
+    "auroc": 0.9976
+   },
+   {
+    "column_mean": "with zeros",
+    "smote_k": "paper rule",
+    "enn_sampling_strategy": "all",
+    "n_balanced": 172329,
+    "n_test": 34466,
+    "accuracy": 0.9777,
+    "precision": 0.9818,
+    "sensitivity": 0.9755,
+    "f1": 0.9786,
+    "auroc": 0.9981
+   },
+   {
+    "column_mean": "with zeros",
+    "smote_k": "paper rule",
+    "enn_sampling_strategy": "auto",
+    "n_balanced": 181526,
+    "n_test": 36306,
+    "accuracy": 0.9739,
+    "precision": 0.9894,
+    "sensitivity": 0.9575,
+    "f1": 0.9732,
+    "auroc": 0.997
+   },
+   {
+    "column_mean": "with zeros",
+    "smote_k": 5,
+    "enn_sampling_strategy": "all",
+    "n_balanced": 169210,
+    "n_test": 33842,
+    "accuracy": 0.9816,
+    "precision": 0.9848,
+    "sensitivity": 0.98,
+    "f1": 0.9824,
+    "auroc": 0.9986
+   },
+   {
+    "column_mean": "with zeros",
+    "smote_k": 5,
+    "enn_sampling_strategy": "auto",
+    "n_balanced": 180220,
+    "n_test": 36044,
+    "accuracy": 0.9779,
+    "precision": 0.9938,
+    "sensitivity": 0.9611,
+    "f1": 0.9771,
+    "auroc": 0.9976
+   }
+  ],
+  "delta_A_minus_B": {
+   "f1": [
+    -0.015090524488495904,
+    -0.026943331464442367,
+    -0.001958065983762154
+   ],
+   "accuracy": [
+    -0.005339999999999989,
+    -0.008399999999999963,
+    -0.0017000000000000348
+   ],
+   "auroc": [
+    0.0002788685310189276,
+    -0.0006328850403502173,
+    0.0009148834298637608
+   ]
+  },
+  "delta_P_minus_A0": {
+   "accuracy": 0.0217,
+   "precision": 0.0359,
+   "sensitivity": 0.0016,
+   "f1": 0.0189,
+   "auroc": 0.0056
+  },
+  "delta_A_minus_cond_f1": {
+   "B": 0.0129
   }
  }
 }
