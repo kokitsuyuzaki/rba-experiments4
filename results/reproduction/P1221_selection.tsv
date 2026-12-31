@@ -1,0 +1,7 @@
+study_id	dataset	model	condition	metric	value	seed	task
+P1221	wine	XGBoost on Tucker loadings, segment chosen by the published rule	A	auroc_micro_top	0.985536	0	multiclass
+P1221	wine	XGBoost on Tucker loadings, segment chosen by the published rule	A	auroc_micro_nested	0.980605	0	multiclass
+P1221	wine	XGBoost on Tucker loadings, segment chosen by the published rule	A	n_distinct_segments_chosen	2	0	multiclass
+P1221	wine	XGBoost on Tucker loadings, segment chosen by the published rule	B	auroc_micro_top	0.986193	0	multiclass
+P1221	wine	XGBoost on Tucker loadings, segment chosen by the published rule	B	auroc_micro_nested	0.986193	0	multiclass
+P1221	wine	XGBoost on Tucker loadings, segment chosen by the published rule	B	n_distinct_segments_chosen	1	0	multiclass

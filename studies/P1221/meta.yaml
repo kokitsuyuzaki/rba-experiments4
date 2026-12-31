@@ -66,3 +66,19 @@ reproduction:
   note: >-
     rebuilt from the released notebook and the paper; the wine chromatograms are the authors' own files rather than
     a public deposit, so the input is theirs but the deposit cannot be checked against an accession.
+
+results:
+  reproduction_verdict: no_published_value
+  conclusion_verdict: Maintained
+  conclusion_note: >-
+    The paper prints no single figure for this dataset, so there is nothing to reproduce against and the
+    reproduction verdict is recorded as no_published_value rather than claimed. Both leaking steps were
+    measured. Confining the Tucker decomposition to each fold's 38 training samples, with the held-out sample
+    placed by least squares on the sample-mode unfolding of the frozen core, changes the top segment's
+    micro-averaged area under the ROC curve by -0.07 points, the corrected arm being slightly ahead, and the
+    median over all 77 segments by +0.04 points. Applying the published segment-selection rule inside the loop
+    chooses the same segment in 38 of 39 folds under the published order and in all 39 under the corrected
+    one. Maintained. This is a negative result about this dataset, where one retention-time window carries the
+    discrimination unambiguously, and not a finding that an all-sample tensor decomposition or a maximum over
+    77 candidates is safe in general.
+  n_selected_all_samples: 7

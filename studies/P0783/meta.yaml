@@ -155,3 +155,15 @@ reason_codes:
     note: fewer than the 20 repetitions of plan section 6; one Relief ranking of the 257-feature table costs
       about two CPU-minutes even after the rewrite described above, and condition B needs one per outer and
       per inner training set, i.e. 40 per repetition. Recorded in results.json as n_seeds.
+
+results:
+  reproduction_verdict: reproduced
+  conclusion_verdict: Maintained
+  conclusion_note: >-
+    The re-tested claim is the performance level. The fully specified stage reproduces to within 0.2 and 0.8
+    percentage points, so A0 is reproduced; A - B is 1.1 points with an interval inside the no-change band,
+    below the 5 point threshold; and the lower bound is above chance in both arms. Maintained. The ranking
+    claim over fourteen algorithms was not re-tested and this verdict does not speak to it. What the
+    correction does change is where the effect comes from: the leak the authors name in their own limitations,
+    the Relief ranking computed on every row, is worth nothing at all, and the whole of the effect is the
+    feature-count sweep reported on the same folds, which they do not mention.

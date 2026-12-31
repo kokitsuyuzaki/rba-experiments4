@@ -147,6 +147,53 @@ each, as Figure 3d shows, and should be read as a description of what has been m
 estimate. Where several paths coexist their effects are not additive, so the single-step conditions are
 reported alongside the joint difference and never summed.
 
+### What the authors said about their own leaks
+
+A number of these papers name a leakage path themselves, in a limitations paragraph or a methods sentence, and
+the audit can ask whether the step they named is the step that mattered. In {{named_papers}} papers where a
+named step and an unnamed step were both measured separately, **the named step was worth at most
+{{named_said_max}} points and the unnamed step as much as {{named_other_max}}**. One paper's limitations
+apologise for computing a feature ranking on every row; correcting it alone changes nothing, and the whole of
+the effect is a feature-count sweep reported on the same folds, which the paper does not mention. Another
+worries about quantile-normalising all its arrays together; that is worth exactly zero, and the effect is the
+p-value cutoff chosen on the full cohort. A third states verbatim that it min-max normalised the training and
+test sets jointly; that path is worth {{named_said_max}} points, while the surrogate variable analysis it does
+not flag is worth {{design_big_step}}.
+
+The opposite case also occurs, and it is instructive. One paper's abstract advertises leak-free
+cross-validation while its body lists four fitted steps outside the folds, calls them "an acknowledged,
+partially unquantified source of optimistic bias", and bounds them on a single fold at 1.9 points of
+F1. Repeating that over five folds and three seeds gives {{design_small_bound}} points: the authors' own bound
+was accurate. What distinguishes this case from the three above is not candour — all four are candid — but
+that these authors measured rather than reasoned.
+
+The practical consequence runs the other way from reassurance. If the step an expert author identifies as the
+worry is routinely not the step that carries the effect, then no reader, referee or author can rank leakage
+paths by inspection, and the ranking in this paper's own per-step analysis is an average over papers, not a
+rule for the next one. The procedure that does work is the one that does not require the ranking to be known:
+fit every step inside the fold.
+
+### A correction that is told the answer
+
+Two of the papers rebuilt here share a mechanism that the usual framing of this problem does not cover. In
+both, a batch correction was fitted across every sample — the ordinary leak — but it was also handed the
+outcome as a covariate of its own design matrix, so the correction was told, for every sample including the
+held-out ones, which class it belonged to. In the first, surrogate variable analysis was run over all samples
+with a design of the class labels; the published accuracy is 1.00, the faithful reproduction
+{{design_big_a}}, and confining the fitted steps to the training folds gives {{design_big_b}}, a difference
+of {{design_big_delta}} points. That single step accounts for {{design_big_step}} points of it, and leaving it
+leaking while correcting everything else still returns {{design_big_k}}: the published result is this one path
+almost alone. In the second, the batch correction was given the subtypes; the published error is zero, the
+reproduction reproduces it, and correcting that step alone gives {{design_small_step}} points of error out of
+the {{design_small_delta}} total.
+
+The second paper separates the two mechanisms, because its correction can also be run across all samples
+*without* the labels. Done that way it gives a worse result than fitting inside the fold, not a better one. So
+what inflated the published number was not the scope of the fit but the design: a correction that is told the
+answer will remove the variation that does not agree with it. This matters practically because neither
+analysis wrote the design matrix itself. Both called a published convenience wrapper whose documented
+interface takes the class labels as an ordinary argument, and in both the leak is one keyword deep.
+
 ### What the simulations confirm
 
 The real-data comparison cannot say what would have happened had there been no signal at all, so a grid of

@@ -130,6 +130,42 @@ def collect() -> dict:
                  rev_bd=f"{bd[0]:+.3f}", rev_bd_lo=f"{bd[1]:+.3f}", rev_bd_hi=f"{bd[2]:+.3f}")
     except Exception as e:
         print(f"P0040 reversal facts not read: {type(e).__name__}")
+    # papers that name a leak of their own: what the named step was worth, and what the unnamed step was worth
+    named = {"N0097": ("quantile", "pcut"), "P0783": ("relief", "tuning"), "N0203": ("minmax", "sva")}
+    nm = []
+    for sid, (said, other) in named.items():
+        r = prim[prim.study_id == sid]
+        if r.empty:
+            continue
+        r = r.iloc[0]
+        g = abl[(abl.study_id == sid) & (abl.metric == r.metric) & (abl.dataset == r.dataset)]
+        a_said = g[g.condition == f"C_{said}"], g[g.condition == f"C_{other}"]
+        if len(a_said[0]) and len(a_said[1]):
+            nm.append((sid, a_said[0].iloc[0].delta_from_A, a_said[1].iloc[0].delta_from_A))
+    if nm:
+        d["named_papers"] = ints(len(nm))
+        d["named_said_max"] = pp(max(abs(x[1]) for x in nm))
+        d["named_other_max"] = pp(max(x[2] for x in nm))
+
+    # the two papers where an all-sample correction was given the outcome as a covariate of its own design
+    lab = {"N0203": "sva", "N0061": "combat"}
+    got = {}
+    for sid, step in lab.items():
+        r = prim[(prim.study_id == sid) & (prim.is_primary == 1)]
+        k = abl[(abl.study_id == sid) & (abl.condition == f"K_{step}")]
+        c = abl[(abl.study_id == sid) & (abl.condition == f"C_{step}")]
+        if len(r) and len(k) and len(c):
+            r = r.iloc[0]
+            got[sid] = dict(a=r.A, b=r.B, delta=r.delta, metric=r.metric,
+                            k=k.iloc[0].value, c_from_a=c.iloc[0].delta_from_A)
+    if len(got) == 2:
+        for sid, tag in (("N0203", "design_big"), ("N0061", "design_small")):
+            g = got[sid]
+            d.update({f"{tag}_a": f"{g['a']:.3f}", f"{tag}_b": f"{g['b']:.3f}",
+                      f"{tag}_delta": pp(g["delta"]), f"{tag}_k": f"{g['k']:.3f}",
+                      f"{tag}_step": pp(g["c_from_a"]),
+                      f"{tag}_bound": pp(g["delta"])})
+
     # the simulation's controls, read from its own summary so the text cannot drift from the grid that ran
     sim = R / "results/tables/simulation_summary.tsv"
     if sim.exists():

@@ -9,6 +9,8 @@
   "TN": 366
  },
  "seeds": [
+  0,
+  1,
   42
  ],
  "groups": {
@@ -69,16 +71,20 @@
  },
  "runtime_seconds": {
   "A0|42": 3698.0,
+  "A|0": 2363.4,
+  "A|1": 1334.6,
   "A|42": 2667.0,
+  "B|0": 2531.3,
+  "B|1": 786.6,
   "B|42": 2049.3
  },
  "pooled": {
   "A": {
-   "accuracy": 0.7196,
-   "auroc": 0.8806,
-   "balanced_accuracy": 0.7074,
-   "f1_macro": 0.7168,
-   "mcc": 0.5543
+   "accuracy": 0.7321,
+   "auroc": 0.8827,
+   "balanced_accuracy": 0.7198,
+   "f1_macro": 0.7294,
+   "mcc": 0.5743
   },
   "A0": {
    "accuracy": 0.73,
@@ -88,56 +94,67 @@
    "mcc": 0.5705
   },
   "B": {
-   "accuracy": 0.7003,
-   "auroc": 0.8644,
-   "balanced_accuracy": 0.6824,
-   "f1_macro": 0.6951,
-   "mcc": 0.5215
+   "accuracy": 0.714,
+   "auroc": 0.8691,
+   "balanced_accuracy": 0.6999,
+   "f1_macro": 0.7108,
+   "mcc": 0.5447
   }
  },
  "fold_mean_f1_macro": {
-  "A": 0.7158,
+  "A": 0.729,
   "A0": 0.7244,
-  "B": 0.6942
+  "B": 0.7097
  },
  "fold_mean_f1_macro_per_seed": {
   "A0|42": 0.7244,
+  "A|0": 0.7345,
+  "A|1": 0.7365,
   "A|42": 0.7158,
+  "B|0": 0.7196,
+  "B|1": 0.7153,
   "B|42": 0.6942
  },
  "n_seeds_per_condition": {
-  "A": 1,
+  "A": 3,
   "A0": 1,
-  "B": 1
+  "B": 3
  },
  "ci_A_vs_B": {
   "f1_macro": [
-   0.02176,
-   0.00025,
-   0.0413
+   0.01861,
+   -0.00113,
+   0.03712
   ],
   "accuracy": [
-   0.01938,
+   0.01809,
    -0.00129,
-   0.03747
+   0.03488
   ],
   "mcc": [
-   0.03278,
-   -0.00112,
-   0.06277
+   0.02965,
+   -0.00141,
+   0.05751
   ],
   "auroc": [
-   0.0162,
-   0.00927,
-   0.02321
+   0.01362,
+   0.00589,
+   0.0217
   ]
  },
  "delta_A_minus_B_pp": {
-  "accuracy": 1.93,
-  "auroc": 1.62,
-  "balanced_accuracy": 2.5,
-  "f1_macro": 2.17,
-  "mcc": 3.28
+  "accuracy": 1.81,
+  "auroc": 1.36,
+  "balanced_accuracy": 1.99,
+  "f1_macro": 1.86,
+  "mcc": 2.96
  },
- "delta_A_minus_C_pp_f1_macro": {}
+ "delta_A_minus_B_pp_f1_macro_per_seed": {
+  "0": 1.44,
+  "1": 1.97,
+  "42": 2.18
+ },
+ "delta_A_minus_C_pp_f1_macro": {},
+ "delta_K_minus_B_pp_f1_macro": {},
+ "per_step_seeds": {}
 }

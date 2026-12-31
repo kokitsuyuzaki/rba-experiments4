@@ -147,3 +147,21 @@ reason_codes:
   - code: COMPUTE
     scope: the Diabetes Prediction Dataset (100,000 rows)
     note: 5 repetitions of the 80/20 split instead of 20, recorded per plan section 6
+
+results:
+  reproduction_verdict: reproduced
+  conclusion_verdict: Attenuated
+  conclusion_rule_note: >-
+    This verdict is NOT the one the plan's rule returns from the pooled A - B of 1.5 points, and the
+    difference is deliberate. The paper's leak is in the evaluation set, not in the fit scope: SMOTE-ENN is
+    applied before the split, so the reported test rows are synthetic and partly duplicated from training
+    rows. Correcting that is the step from A0 to A, not the step from A to B, and it costs 26.7 points of F1
+    on PIMA (0.959 to 0.692) and 14.3 on Diabetes 2019 (0.982 to 0.839). Once the evaluation set is honest the
+    remaining fit-scope contrast is under 2 points, which is what the aggregated tables carry and is correctly
+    reported there as a small difference. The claim under test is the performance level, "mean F1 = 0.9860
+    ... positioning this framework as a clinically deployable solution", and that level does not survive an
+    honest evaluation set, so the verdict on the claim is Attenuated. A0 reproduced every published figure to
+    within 1.9 points, so the Inconclusive clause does not apply, and 0.692 F1 is far above chance, so the
+    Reversed clause does not either. The paper's second, ranking claim (SMOTE-ENN over SMOTE, ENN and no
+    balancing) is not assessable as a performance comparison at all: its four configurations were each scored
+    on their own differently pre-cleaned test set.

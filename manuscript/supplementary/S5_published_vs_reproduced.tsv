@@ -41,17 +41,17 @@ N0252	10.1016/j.xcrm.2021.100369	2021	Cell reports. Medicine	auroc	0.72	F1	0.718
 N0263	10.1186/s12575-025-00308-y	2025	Biological procedures online	C-index				
 N0265	10.3390/cells9081820	2020	Cells	accuracy	0.98			
 N0266	10.1155/2022/5878460	2022	Genetics research	accuracy	0.9339			
-N0272	10.1186/s13148-022-01347-y	2022	Clinical epigenetics	balanced_accuracy	0.74		0.650443	0.619966
+N0272	10.1186/s13148-022-01347-y	2022	Clinical epigenetics	balanced_accuracy	0.74	F2	0.650443	0.619966
 N0280	10.1097/js9.0000000000005038	2026	International journal of surgery (London, England)	AUC	0.976			
 P0040	10.1186/s12920-026-02418-2	2026	BMC Medical Genomics	cindex	0.8	F3	0.734614	0.623752
-P0085	10.3390/diagnostics16203413	2026	Diagnostics	f1_macro	0.7364	F2	0.716823	0.695061
+P0085	10.3390/diagnostics16203413	2026	Diagnostics	f1_macro	0.7364	F2	0.729437	0.710824
 P0172	10.3390/brainsci16020181	2026	Brain Sciences	accuracy	0.8323	not_attempted		
 P0417	10.1186/s12859-019-2942-y	2019	BMC Bioinformatics	cindex		F1		
 P0503	10.1177/25424823261449503	2026	Journal of Alzheimer's Disease Reports	rmse	0.89	F2	0.78868	0.794516
 P0783	10.1038/s41746-026-02413-y	2026	npj Digital Medicine	auroc	0.784	F2	0.761889	0.750933
 P0798	10.17179/excli2022-5602	2023	EXCLI journal	mcc	0.963413	F1	0.895704	0.706003
 P0849	10.1038/s41598-025-26583-z	2025	Scientific Reports	f1	0.9744	F3	0.692132	0.6771
-P1221	10.1016/j.acax.2019.100005	2019	Analytica Chimica Acta: X	auroc_micro		F2		
+P1221	10.1016/j.acax.2019.100005	2019	Analytica Chimica Acta: X	auroc_micro		F2	0.985536	0.986193
 P1287	10.3390/ijms17050696	2016	International Journal of Molecular Sciences	accuracy	0.9184	F3	0.966292	0.94382
 P1291	10.3390/genes8100243	2017	Genes	accuracy	0.947	F2	0.947368	0.947368
 P1365	10.1186/s13321-025-01066-5	2025	Journal of Cheminformatics	r2	0.53	F2	0.529771	0.528919

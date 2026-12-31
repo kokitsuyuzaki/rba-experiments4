@@ -20,6 +20,20 @@ data:
     - "Table S5 gives PA 101, CS 57, PPGL 55 and PHT 42, so EHT = 213 against PHT = 42"
     - "its Sample column S1-S255 maps one-to-one onto the matrix columns S_1-S_255, in order"
     - "beta values span the closed interval [0, 1]; 12,073 probes carry at least one exact 0 or 1"
+    - "converting the authors' own BetaValue_Normalized.txt to M-values and counting probes with SD > 0.4
+      across all 255 samples gives exactly 48,452, the paper's number, which pins the filter (M-value SD),
+      the cutoff (0.4), the scope (all samples) and the matrix it was applied to"
+    - "the 80/20 split drawn with StratifiedShuffleSplit on Hypertension_type reproduces Table S7 exactly:
+      170 EHT + 34 PHT = 204 training, 43 + 8 = 51 validation"
+    - "the same count is 203,358 on the raw matrix and 151,947 after plain quantile normalisation over all
+      255 samples, so about a hundred thousand probes owe their apparent variability to the Slide batch
+      effect"
+  integrity:
+    note: "the BioStudies FIRE endpoint spliced a ConnectionClosedException document into three data lines
+      of BetaValue_Normalized.txt, on two independent downloads, with a byte count that still matched
+      Content-Length; prepare.py drops those three probes and counts them, so the normalised matrix carries
+      731,632 of 731,635 probes. BetaValue_Raw.txt contains none."
+    corrupt_lines_dropped: 3
   not_public:
     reason_code: LABEL_MISSING
     scope: "the Slide (Sentrix barcode) used for the ComBat correction"
@@ -42,6 +56,11 @@ leakage:
     L2: "quantile normalisation, the ComBat Slide correction and the 48,452-most-variable-probe filter are all computed over the 255 samples before the 80/20 split is drawn"
   not_leakage:
     - "detection p-value filtering and probe masking are per-sample or reference-based"
+    - "Boruta runs on the training part in every condition, as the paper describes"
+  unmeasurable:
+    combat_slide: "fitted over all 255 samples and so an L2 path by the same argument as the other two, but
+      the Slide labels were never deposited, so it cannot be refitted inside a fold (LABEL_MISSING). It is
+      worth about 10 pp of balanced accuracy here: A_pub 0.7490 against A 0.6504."
 pipeline:
   preprocessing: "stratified quantile normalisation (minfi preprocessQuantile), ComBat correction of the Slide batch effect, and selection of the 48,452 most variable probes, all over the 255 samples, before 'For each comparison, training (80%) and validation (20%) samples were randomly selected'"
   feature_selection: "48,452 most variable probes selected over all 255 samples"
@@ -59,5 +78,118 @@ primary:
   published_value_note: "the abstract gives the range over the four classifiers for EHT as 0.55 to 0.74, so 0.74 is the best of four on a single 20 percent validation set; logistic regression is the method the text attributes it to and is therefore the one reproduced here"
   baseline: "age and sex, the only other variables Table S5 provides (condition D)"
 reproduction:
-  fidelity: ""
-  note: "not yet reproduced; triage only"
+  fidelity: F2
+  fidelity_note: "F2 for A_pub and B_pub, which run on the authors' own deposited normalised matrix with a
+    reimplementation of the probe filter, Boruta and LR. F3 for the raw track (A, B, C, K), which adds two
+    assumptions: a plain quantile normalisation in place of minfi's stratified preprocessQuantile, which
+    needs raw intensities and the manifest the deposit does not carry, and no Slide correction. The two
+    normalisations agree to a mean absolute difference of 0.020 beta (median 0.008) with per-probe M-value
+    standard deviations correlating at 0.82; the authors' leaves a residual spread across samples (0.0061
+    in the median, down from 0.0205 raw) where a plain one forces every sample onto one distribution."
+  a0_value: null
+  a0_reason_code: CODE_MISSING
+  a0_note: "no code is released, so there is no authors' script to rerun; A_pub is the closest condition -
+    the authors' own normalised matrix and their order of operations, reimplemented from the Methods and
+    Additional file 1's Tables S7, S8 and S9"
+  published_value: 0.74
+  metric: balanced_accuracy
+  a_pub_value: 0.7490
+  verdict: reproduced
+  verdict_rule: "plan section 7: |0.7490 - 0.74| = 0.009, well inside 5 pp"
+  seeds: 5
+  seeds_reason_code: COMPUTE
+  seeds_note: "5 repetitions of the 80/20 split rather than 20: one repetition of the four raw-track
+    condition sets took 20-55 minutes of wall time at 4 workers on a machine at load 100-250"
+  conditions:
+    A_pub: {balanced_accuracy: 0.7490, auroc: 0.9119, accuracy: 0.9059, sensitivity: 0.9813,
+            specificity: 0.5167, n_probes_median: 99,
+            note: "the published order of operations on the authors' normalised matrix"}
+    B_pub: {balanced_accuracy: 0.7889, auroc: 0.9416, accuracy: 0.9216, sensitivity: 0.9860,
+            specificity: 0.5917, n_probes_median: 98,
+            note: "the probe filter fitted on the 204 training samples instead"}
+    A: {balanced_accuracy: 0.6504, auroc: 0.7049, accuracy: 0.8431, sensitivity: 0.9342,
+        specificity: 0.3667, n_probes_median: 55, note: "raw track, no Slide correction"}
+    B: {balanced_accuracy: 0.6200, auroc: 0.6624, accuracy: 0.8235, sensitivity: 0.9205,
+        specificity: 0.3194, n_probes_median: 46}
+    C_qnorm: {balanced_accuracy: 0.6608, auroc: 0.6763, n_probes_median: 49,
+              note: "identical to K_sdfilter: two movable steps, so each C is the other's K"}
+    C_sdfilter: {balanced_accuracy: 0.6622, auroc: 0.6330, n_probes_median: 48,
+                 note: "identical to K_qnorm"}
+    K_qnorm: {balanced_accuracy: 0.6622, auroc: 0.6330, n_probes_median: 48}
+    K_sdfilter: {balanced_accuracy: 0.6608, auroc: 0.6763, n_probes_median: 49}
+    D: {balanced_accuracy: 0.5000, auroc: 0.7272, accuracy: 0.8392, sensitivity: 1.0, specificity: 0.0,
+        note: "age and sex: it calls every sample EHT, yet its AUROC 0.727 is slightly above A's 0.705"}
+  deltas:
+    A_pub_minus_B_pub: {balanced_accuracy: [-0.0399, -0.3000, 0.0250], auroc: [-0.0297, -0.1668, 0.0584]}
+    A_minus_B: {balanced_accuracy: [0.0305, -0.1367, 0.2144], auroc: [0.0425, -0.1884, 0.2632]}
+    A_minus_C_qnorm: {balanced_accuracy: [-0.0103, -0.1916, 0.1778], auroc: [0.0286, -0.1891, 0.2455]}
+    A_minus_C_sdfilter: {balanced_accuracy: [-0.0118, -0.1587, 0.1144], auroc: [0.0719, -0.1192, 0.2757]}
+    ci: "point estimate then the 2.5th and 97.5th percentiles of a 1000-draw sample-level paired bootstrap"
+  primary_delta: "A_pub - B_pub = -0.0399 balanced accuracy [-0.3000, 0.0250], the pair the published 0.74
+    belongs to. The point estimate has the opposite sign to a leak: fitting the probe filter on the 204
+    training samples gives a better validation score than fitting it on all 255."
+  interaction_balanced_accuracy: 0.0526
+  interaction_note: "(A - B) - sum over steps of (A - C_step) = 0.0305 - (-0.0221), noise of the same size
+    as the deltas themselves: with 51 validation samples, 8 of them PHT, one misclassified control moves
+    balanced accuracy by about 6 pp and every interval here is some 30 pp wide"
+  boruta_departures:
+    n_estimators: "500, where Table S8's n_estimator='auto' resolves through BorutaPy's rule
+      int(100 * 2p / (sqrt(2p) * max_depth)) to 6,225 trees on 48,452 probes and 11,013 on the 151,619 the
+      raw track leaves"
+    max_iter: "20, not Table S8's 5000: BorutaPy stops early only when every probe is decided, and with 204
+      samples against 48,452 probes almost all stay tentative"
+    effect: "the selection is weaker than the authors': 99 probes in A_pub against the paper's 135 for EHT
+      vs PHT, with 0 confirmed and 99 tentative in fold 1. Both departures are identical in every condition,
+      so they change the strength of the selection, not the comparison between conditions."
+    table_s4_check: "6 of the 11 probes Table S4 lists for 'EHT vs PHT LR' (cg00276040, cg07219314,
+      cg10864924, cg11334870, cg21839504, cg25901000) are among the 99 that fold 1 of A_pub selects; all 11
+      are present in the matrix"
+  model_departure:
+    reason_code: METHOD_UNDERSPECIFIED
+    note: "the Methods describe the published classifier as 'Logistic Regression (LR) with Fast
+      Correlation-Based Filter (FCBF) using the orange toolbox'; Table S9 parameterises only the
+      regularisation (Ridge L2) and the cost strength C = 1.0 and gives nothing for the FCBF, so the model
+      here is LogisticRegression(penalty='l2', C=1.0) on Boruta's output, without the FCBF stage"
+  chance:
+    source: "studies/N0272/chance.py and chance.json: 2000 sample-level bootstrap draws per repetition over
+      the 51-sample validation predictions, each condition on its own"
+    balanced_accuracy_chance: 0.5
+    majority_class_accuracy: 0.8431
+    balanced_accuracy_A_pub: [0.7485, 0.4894, 1.0000]
+    balanced_accuracy_B_pub: [0.7885, 0.5509, 1.0000]
+    balanced_accuracy_A: [0.6483, 0.4565, 0.8756]
+    balanced_accuracy_B: [0.6198, 0.4302, 0.8651]
+    note: "A_pub's own interval contains 0.5, so the published condition is not distinguishable from chance
+      on 51 validation samples"
+  conclusion: Inconclusive
+  conclusion_rule: "plan section 9 applied from the top. A_pub reproduces the published value to 0.9 pp, so
+    the first branch of the Inconclusive clause does not fire, but the second does: the A_pub-minus-B_pub
+    interval for balanced accuracy is [-0.3000, 0.0250], 32.5 pp wide and containing zero, against the
+    plan's 20 pp limit. The same holds for the raw track, whose A-minus-B interval is 35.1 pp wide."
+  conclusion_note: "this is the honest reading of the dataset rather than a technicality: the validation set
+    is 51 samples, 8 of them PHT, so one misclassified control moves balanced accuracy by about 6 pp. What
+    can be said is narrower than a verdict - the published 0.74 reproduces, the point estimate moves up when
+    the probe filter is fitted on the training samples only, and nothing in the comparison is resolved at
+    this sample size."
+  conclusion_caveat: "what the audit cannot reach at all is the ComBat correction by Slide. It is fitted over
+    all 255 samples, it is worth about 10 pp of balanced accuracy here, and the labels needed to refit it
+    inside a fold were never deposited."
+  not_done:
+    - "the ComBat Slide correction cannot be refitted inside a fold (LABEL_MISSING)"
+    - "the FCBF stage of the published LR is not reproduced (METHOD_UNDERSPECIFIED)"
+    - "5 repetitions instead of 20, and the two Boruta departures (COMPUTE)"
+    - "only EHT vs PHT is audited; CS, PA and PPGL versus PHT (0.95, 0.88, 0.83) use the same order of
+      operations and are not rerun"
+    - "the up- and down-sampling experiments of Fig. S3 are not reproduced"
+  paths:
+    - studies/N0272/prepare.py
+    - studies/N0272/pipeline.py
+    - studies/N0272/run.py
+    - studies/N0272/chance.py
+    - studies/N0272/chance.json
+    - studies/N0272/results.json
+    - studies/N0272/notes.md
+    - studies/N0272/downloads.tsv
+    - tests/test_N0272.py
+    - results/reproduction/N0272_metrics.tsv
+    - results/predictions/N0272.tsv.gz

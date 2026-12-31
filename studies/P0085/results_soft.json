@@ -237,11 +237,40 @@
   "f1_macro": 0.87,
   "mcc": 1.5
  },
- "delta_A_minus_C_pp_f1_macro": {
-  "impute": 0.8,
-  "combat": 0.37,
-  "vartop": 0.54,
-  "shap": 2.89
+ "delta_A_minus_B_pp_f1_macro_per_seed": {
+  "0": 0.11,
+  "1": 0.94,
+  "42": 1.57
  },
- "interaction_pp_f1_macro": -3.73
+ "delta_A_minus_C_pp_f1_macro": {
+  "impute": 0.34,
+  "combat": -0.09,
+  "vartop": 0.07,
+  "shap": 2.42
+ },
+ "delta_K_minus_B_pp_f1_macro": {
+  "impute": -0.62,
+  "combat": -0.42,
+  "vartop": 1.37,
+  "shap": 0.92
+ },
+ "per_step_seeds": {
+  "C_impute": [
+   42
+  ],
+  "C_combat": [
+   42
+  ],
+  "C_vartop": [
+   42
+  ],
+  "C_shap": [
+   42
+  ]
+ },
+ "interaction_pp_f1_macro": -1.17,
+ "interaction_seeds": [
+  42
+ ],
+ "delta_A_minus_B_pp_f1_macro_on_interaction_seeds": 1.57
 }

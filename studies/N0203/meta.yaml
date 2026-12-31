@@ -142,20 +142,44 @@ reproduction:
     gives 24 distinct triples in 25 folds with no gene in more than 11"
   secondary_check: "the paper's pre-signature per-fold-MRMR run reports test F1 97.26 percent and precision
     99.5 percent; that is condition C_genes, which gives F1 macro 0.9952 here"
-  conclusion: Reversed
-  conclusion_note: "the claim is a seed-invariant 100 percent accuracy from three genes. With the three steps
-    fitted inside the fold the same three genes give 0.5781 accuracy and 0.5435 balanced accuracy, and a
-    per-fold MRMR signature gives 0.3980."
+  chance:
+    source: "studies/N0203/chance.py and chance.json: 2000 sample-level bootstrap draws per repetition over
+      the out-of-fold predictions, each condition on its own, which is what the plan's section 9 Reversed
+      test needs and is not what run.py's paired A-minus-B intervals measure"
+    majority_class_accuracy: 0.4917
+    stratified_random_accuracy: 0.4671
+    balanced_accuracy_chance: 0.3333
+    accuracy_A: [0.9226, 0.8970, 0.9468]
+    accuracy_B: [0.5778, 0.5216, 0.6296]
+    balanced_accuracy_A: [0.7936, 0.7127, 0.8789]
+    balanced_accuracy_B: [0.5435, 0.4487, 0.6292]
+    accuracy_C_sva: [0.4073, 0.3555, 0.4635]
+    note: "C_sva, the published triple on an in-fold-corrected matrix, sits wholly below the majority-class
+      rate; so does K_genes at [0.3505, 0.4485]"
+  conclusion: Attenuated
+  conclusion_rule: "plan section 9 applied from the top. Not assessable: no, the claim is recomputable.
+    Inconclusive: no, A against the published value is partial rather than not_reproduced and the A-minus-B
+    interval is 11.5 pp wide and excludes zero. Reversed: no, the test is whether A's 95 percent lower bound
+    is above chance while B's interval contains chance, and B's accuracy interval [0.5216, 0.6296] does not
+    reach the 0.4917 majority-class rate (nor does its balanced-accuracy interval [0.4487, 0.6292] reach
+    1/3). Attenuated: Delta is 34.45 pp, far above 5 pp. That is the verdict."
+  conclusion_note: "the claimed result is nevertheless gone: a seed-invariant 100 percent becomes 0.5781
+    accuracy and 0.5435 balanced accuracy, and a per-fold MRMR signature gives 0.3981. Attenuated is what the
+    rule returns because the corrected arm still beats chance; it should not be read as mostly survived."
   not_done:
     - "no A0: the authors' fold indices are not reproducible from Python (METHOD_UNDERSPECIFIED)"
     - "5 repetitions instead of 20 (COMPUTE)"
     - "the paper's second task, ICA1L for adenocarcinoma versus squamous cervix cancer, is not audited"
+    - "no baseline D: there are no covariates in this analysis to build one from, so the majority-class and
+      stratified-random rates in chance.json stand in its place"
   paths:
     - studies/N0203/prepare.R
     - studies/N0203/folds.R
     - studies/N0203/prepare.py
     - studies/N0203/pipeline.py
     - studies/N0203/run.py
+    - studies/N0203/chance.py
+    - studies/N0203/chance.json
     - studies/N0203/results.json
     - studies/N0203/notes.md
     - tests/test_N0203.py

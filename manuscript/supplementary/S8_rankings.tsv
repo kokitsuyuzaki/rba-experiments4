@@ -322,16 +322,16 @@ N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	sensi
 N0272	S-BSST831 whole-blood EPIC methylome, EHT vs PHT	logistic regression	specificity	accuracy	0.366667	0.319444	0.0472222	5	0	1.0	1.0
 P0040	canonical_noamp	ElasticNet-Cox (6% FDR screen)	cindex	cindex	0.734614	0.623752	0.110862	5	1	1.0	1.0
 P0040	nodisease	ElasticNet-Cox (6% FDR screen)	cindex	cindex	0.757122	0.630792	0.126329	5	0	1.0	1.0
-P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	accuracy	accuracy	0.719638	0.700258	0.01938	1	0	2.0	2.0
-P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	auroc	auroc	0.880644	0.86444	0.016204	1	0	2.0	2.0
-P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	balanced_accuracy	accuracy	0.707448	0.682443	0.025005	1	0	2.0	2.0
-P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	f1_macro	accuracy	0.716823	0.695061	0.021762	1	1	2.0	2.0
-P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	mcc	mcc	0.554268	0.521493	0.032775	1	0	2.0	2.0
-P0085	GSE31210+GSE13213+GSE72094	SoftVoting	accuracy	accuracy	0.730835	0.721791	0.009044	3	0	1.0	1.0
+P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	accuracy	accuracy	0.732127	0.714039	0.018088	3	0	1.0	2.0
+P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	auroc	auroc	0.88273	0.869109	0.0136213	3	0	2.0	2.0
+P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	balanced_accuracy	accuracy	0.71983	0.699924	0.0199053	3	0	2.0	2.0
+P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	f1_macro	accuracy	0.729437	0.710824	0.0186133	3	1	2.0	2.0
+P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	mcc	mcc	0.574308	0.544656	0.029652	3	0	1.0	2.0
+P0085	GSE31210+GSE13213+GSE72094	SoftVoting	accuracy	accuracy	0.730835	0.721791	0.009044	3	0	2.0	1.0
 P0085	GSE31210+GSE13213+GSE72094	SoftVoting	auroc	auroc	0.884	0.870406	0.0135933	3	0	1.0	1.0
 P0085	GSE31210+GSE13213+GSE72094	SoftVoting	balanced_accuracy	accuracy	0.722824	0.712823	0.0100003	3	0	1.0	1.0
 P0085	GSE31210+GSE13213+GSE72094	SoftVoting	f1_macro	accuracy	0.729648	0.720928	0.00871967	3	0	1.0	1.0
-P0085	GSE31210+GSE13213+GSE72094	SoftVoting	mcc	mcc	0.57345	0.558448	0.0150017	3	0	1.0	1.0
+P0085	GSE31210+GSE13213+GSE72094	SoftVoting	mcc	mcc	0.57345	0.558448	0.0150017	3	0	2.0	1.0
 P0417	multiomics:aggregate	BlockForest	mean_cindex_across_datasets	cindex	0.6425	0.6376	0.0049	1	1	1.0	1.0
 P0417	multiomics:aggregate	BlockVarSel	mean_cindex_across_datasets	cindex	0.6201	0.6154	0.0047	1	0	4.0	4.0
 P0417	multiomics:aggregate	Boost	mean_cindex_across_datasets	cindex	0.5991	0.5944	0.0047	1	0	8.0	9.0
@@ -451,12 +451,240 @@ P0849	pima	Gradient Boosting + SMOTE-ENN	mcc	mcc	0.500686	0.474815	0.025871	21	0
 P0849	pima	Gradient Boosting + SMOTE-ENN	precision	accuracy	0.594406	0.58496	0.00944515	21	0	1.0	1.0
 P0849	pima	Gradient Boosting + SMOTE-ENN	sensitivity	accuracy	0.832407	0.807407	0.0249999	21	0	1.0	1.0
 P0849	pima	Gradient Boosting + SMOTE-ENN	specificity	accuracy	0.69	0.688	0.002	21	0	1.0	1.0
-P1221	wine	XGBoost on Tucker loadings (segment 0)	accuracy	accuracy	0.615385	0.538462	0.076923	1	0	1.0	1.0
-P1221	wine	XGBoost on Tucker loadings (segment 0)	auroc_micro	auroc	0.74622	0.732413	0.013807	1	1	1.0	1.0
-P1221	wine	XGBoost on Tucker loadings (segment 0)	pr_max_class	other	0.939184	0.890462	0.048722	1	0	1.0	1.0
-P1221	wine	XGBoost on Tucker loadings (segment 1)	accuracy	accuracy	0.538462	0.512821	0.025641	1	0	2.0	2.0
-P1221	wine	XGBoost on Tucker loadings (segment 1)	auroc_micro	auroc	0.69428	0.684747	0.009533	1	0	2.0	2.0
-P1221	wine	XGBoost on Tucker loadings (segment 1)	pr_max_class	other	0.595829	0.625538	-0.029709	1	0	2.0	2.0
+P1221	wine	XGBoost on Tucker loadings (segment 0)	accuracy	accuracy	0.615385	0.538462	0.076923	1	0	30.0	38.0
+P1221	wine	XGBoost on Tucker loadings (segment 0)	auroc_micro	auroc	0.74622	0.732413	0.013807	1	0	38.0	41.0
+P1221	wine	XGBoost on Tucker loadings (segment 0)	pr_max_class	other	0.939184	0.890462	0.048722	1	0	10.0	16.0
+P1221	wine	XGBoost on Tucker loadings (segment 1)	accuracy	accuracy	0.538462	0.512821	0.025641	1	0	42.5	43.5
+P1221	wine	XGBoost on Tucker loadings (segment 1)	auroc_micro	auroc	0.69428	0.684747	0.009533	1	0	46.0	47.0
+P1221	wine	XGBoost on Tucker loadings (segment 1)	pr_max_class	other	0.595829	0.625538	-0.029709	1	0	51.0	53.0
+P1221	wine	XGBoost on Tucker loadings (segment 10)	accuracy	accuracy	0.615385	0.589744	0.025641	1	0	30.0	33.5
+P1221	wine	XGBoost on Tucker loadings (segment 10)	auroc_micro	auroc	0.828074	0.809665	0.018409	1	0	24.5	29.0
+P1221	wine	XGBoost on Tucker loadings (segment 10)	pr_max_class	other	0.873828	0.782153	0.091675	1	0	20.0	34.0
+P1221	wine	XGBoost on Tucker loadings (segment 11)	accuracy	accuracy	0.692308	0.717949	-0.025641	1	0	20.5	20.5
+P1221	wine	XGBoost on Tucker loadings (segment 11)	auroc_micro	auroc	0.878369	0.848126	0.030243	1	0	15.0	21.0
+P1221	wine	XGBoost on Tucker loadings (segment 11)	pr_max_class	other	0.84107	0.818837	0.022233	1	0	26.0	28.0
+P1221	wine	XGBoost on Tucker loadings (segment 12)	accuracy	accuracy	0.769231	0.74359	0.025641	1	0	12.5	17.0
+P1221	wine	XGBoost on Tucker loadings (segment 12)	auroc_micro	auroc	0.895792	0.907627	-0.011835	1	0	13.0	9.0
+P1221	wine	XGBoost on Tucker loadings (segment 12)	pr_max_class	other	1.0	0.936735	0.063265	1	0	1.5	10.0
+P1221	wine	XGBoost on Tucker loadings (segment 13)	accuracy	accuracy	0.435897	0.410256	0.025641	1	0	53.5	66.0
+P1221	wine	XGBoost on Tucker loadings (segment 13)	auroc_micro	auroc	0.569691	0.580868	-0.011177	1	0	64.0	64.0
+P1221	wine	XGBoost on Tucker loadings (segment 13)	pr_max_class	other	0.646446	0.626916	0.01953	1	0	47.0	52.0
+P1221	wine	XGBoost on Tucker loadings (segment 14)	accuracy	accuracy	0.589744	0.487179	0.102565	1	0	34.0	47.5
+P1221	wine	XGBoost on Tucker loadings (segment 14)	auroc_micro	auroc	0.788297	0.749507	0.03879	1	0	32.0	38.0
+P1221	wine	XGBoost on Tucker loadings (segment 14)	pr_max_class	other	0.687807	0.679894	0.007913	1	0	42.0	43.0
+P1221	wine	XGBoost on Tucker loadings (segment 15)	accuracy	accuracy	0.846154	0.871795	-0.025641	1	0	5.0	3.5
+P1221	wine	XGBoost on Tucker loadings (segment 15)	auroc_micro	auroc	0.913544	0.925049	-0.011505	1	0	7.0	7.0
+P1221	wine	XGBoost on Tucker loadings (segment 15)	pr_max_class	other	0.97549	0.972222	0.003268	1	0	6.0	6.0
+P1221	wine	XGBoost on Tucker loadings (segment 16)	accuracy	accuracy	0.410256	0.435897	-0.025641	1	0	58.5	59.5
+P1221	wine	XGBoost on Tucker loadings (segment 16)	auroc_micro	auroc	0.571663	0.584813	-0.01315	1	0	63.0	63.0
+P1221	wine	XGBoost on Tucker loadings (segment 16)	pr_max_class	other	0.477274	0.431395	0.045879	1	0	71.0	76.0
+P1221	wine	XGBoost on Tucker loadings (segment 17)	accuracy	accuracy	0.717949	0.641026	0.076923	1	0	17.5	28.5
+P1221	wine	XGBoost on Tucker loadings (segment 17)	auroc_micro	auroc	0.824458	0.810322	0.014136	1	0	26.0	27.0
+P1221	wine	XGBoost on Tucker loadings (segment 17)	pr_max_class	other	0.774726	0.822669	-0.047943	1	0	35.0	27.0
+P1221	wine	XGBoost on Tucker loadings (segment 18)	accuracy	accuracy	0.538462	0.538462	0.0	1	0	42.5	38.0
+P1221	wine	XGBoost on Tucker loadings (segment 18)	auroc_micro	auroc	0.815911	0.767587	0.048324	1	0	28.0	34.0
+P1221	wine	XGBoost on Tucker loadings (segment 18)	pr_max_class	other	0.825349	0.778021	0.047328	1	0	27.0	36.0
+P1221	wine	XGBoost on Tucker loadings (segment 19)	accuracy	accuracy	0.897436	0.769231	0.128205	1	0	3.5	11.5
+P1221	wine	XGBoost on Tucker loadings (segment 19)	auroc_micro	auroc	0.933925	0.907955	0.02597	1	0	4.0	8.0
+P1221	wine	XGBoost on Tucker loadings (segment 19)	pr_max_class	other	1.0	1.0	0.0	1	0	1.5	1.0
+P1221	wine	XGBoost on Tucker loadings (segment 2)	accuracy	accuracy	0.307692	0.461538	-0.153846	1	0	73.0	52.0
+P1221	wine	XGBoost on Tucker loadings (segment 2)	auroc_micro	auroc	0.547009	0.656805	-0.109796	1	0	68.0	51.0
+P1221	wine	XGBoost on Tucker loadings (segment 2)	pr_max_class	other	0.488076	0.606295	-0.118219	1	0	69.0	55.0
+P1221	wine	XGBoost on Tucker loadings (segment 20)	accuracy	accuracy	0.666667	0.641026	0.025641	1	0	25.0	28.5
+P1221	wine	XGBoost on Tucker loadings (segment 20)	auroc_micro	auroc	0.845168	0.859303	-0.014135	1	0	22.0	18.0
+P1221	wine	XGBoost on Tucker loadings (segment 20)	pr_max_class	other	0.860382	0.884606	-0.024224	1	0	25.0	18.0
+P1221	wine	XGBoost on Tucker loadings (segment 21)	accuracy	accuracy	0.641026	0.794872	-0.153846	1	0	28.0	7.0
+P1221	wine	XGBoost on Tucker loadings (segment 21)	auroc_micro	auroc	0.816897	0.853386	-0.036489	1	0	27.0	19.0
+P1221	wine	XGBoost on Tucker loadings (segment 21)	pr_max_class	other	0.820734	0.891448	-0.070714	1	0	28.0	15.0
+P1221	wine	XGBoost on Tucker loadings (segment 22)	accuracy	accuracy	0.820513	0.794872	0.025641	1	0	7.0	7.0
+P1221	wine	XGBoost on Tucker loadings (segment 22)	auroc_micro	auroc	0.931953	0.930638	0.001315	1	0	5.0	4.0
+P1221	wine	XGBoost on Tucker loadings (segment 22)	pr_max_class	other	0.925267	0.920371	0.004896	1	0	12.0	13.0
+P1221	wine	XGBoost on Tucker loadings (segment 23)	accuracy	accuracy	0.384615	0.461538	-0.076923	1	0	63.5	52.0
+P1221	wine	XGBoost on Tucker loadings (segment 23)	auroc_micro	auroc	0.556542	0.609139	-0.052597	1	0	65.0	61.0
+P1221	wine	XGBoost on Tucker loadings (segment 23)	pr_max_class	other	0.502925	0.513872	-0.010947	1	0	66.0	67.0
+P1221	wine	XGBoost on Tucker loadings (segment 24)	accuracy	accuracy	0.410256	0.435897	-0.025641	1	0	58.5	59.5
+P1221	wine	XGBoost on Tucker loadings (segment 24)	auroc_micro	auroc	0.625904	0.605851	0.020053	1	0	53.0	62.0
+P1221	wine	XGBoost on Tucker loadings (segment 24)	pr_max_class	other	0.503943	0.569031	-0.065088	1	0	65.0	58.0
+P1221	wine	XGBoost on Tucker loadings (segment 25)	accuracy	accuracy	0.666667	0.74359	-0.076923	1	0	25.0	17.0
+P1221	wine	XGBoost on Tucker loadings (segment 25)	auroc_micro	auroc	0.84977	0.850427	-0.000657	1	0	21.0	20.0
+P1221	wine	XGBoost on Tucker loadings (segment 25)	pr_max_class	other	0.949722	0.99359	-0.043868	1	0	7.0	4.0
+P1221	wine	XGBoost on Tucker loadings (segment 26)	accuracy	accuracy	0.538462	0.461538	0.076924	1	0	42.5	52.0
+P1221	wine	XGBoost on Tucker loadings (segment 26)	auroc_micro	auroc	0.685733	0.645299	0.040434	1	0	47.0	53.0
+P1221	wine	XGBoost on Tucker loadings (segment 26)	pr_max_class	other	0.525649	0.564571	-0.038922	1	0	63.0	61.0
+P1221	wine	XGBoost on Tucker loadings (segment 27)	accuracy	accuracy	0.307692	0.358974	-0.051282	1	0	73.0	70.5
+P1221	wine	XGBoost on Tucker loadings (segment 27)	auroc_micro	auroc	0.602893	0.612426	-0.009533	1	0	60.0	60.0
+P1221	wine	XGBoost on Tucker loadings (segment 27)	pr_max_class	other	0.480973	0.479602	0.001371	1	0	70.0	73.0
+P1221	wine	XGBoost on Tucker loadings (segment 28)	accuracy	accuracy	0.769231	0.769231	0.0	1	0	12.5	11.5
+P1221	wine	XGBoost on Tucker loadings (segment 28)	auroc_micro	auroc	0.904339	0.902367	0.001972	1	0	10.0	11.0
+P1221	wine	XGBoost on Tucker loadings (segment 28)	pr_max_class	other	0.865614	0.873639	-0.008025	1	0	22.0	19.0
+P1221	wine	XGBoost on Tucker loadings (segment 29)	accuracy	accuracy	0.666667	0.666667	0.0	1	0	25.0	24.5
+P1221	wine	XGBoost on Tucker loadings (segment 29)	auroc_micro	auroc	0.840237	0.836621	0.003616	1	0	23.0	23.0
+P1221	wine	XGBoost on Tucker loadings (segment 29)	pr_max_class	other	0.893366	0.867789	0.025577	1	0	17.0	23.0
+P1221	wine	XGBoost on Tucker loadings (segment 3)	accuracy	accuracy	0.666667	0.589744	0.076923	1	0	25.0	33.5
+P1221	wine	XGBoost on Tucker loadings (segment 3)	auroc_micro	auroc	0.770874	0.752465	0.018409	1	0	33.0	37.0
+P1221	wine	XGBoost on Tucker loadings (segment 3)	pr_max_class	other	0.645522	0.629585	0.015937	1	0	48.0	51.0
+P1221	wine	XGBoost on Tucker loadings (segment 30)	accuracy	accuracy	0.794872	0.820513	-0.025641	1	0	10.0	5.0
+P1221	wine	XGBoost on Tucker loadings (segment 30)	auroc_micro	auroc	0.907627	0.928337	-0.02071	1	0	9.0	5.0
+P1221	wine	XGBoost on Tucker loadings (segment 30)	pr_max_class	other	0.878264	0.927785	-0.049521	1	0	19.0	12.0
+P1221	wine	XGBoost on Tucker loadings (segment 31)	accuracy	accuracy	0.564103	0.641026	-0.076923	1	0	38.0	28.5
+P1221	wine	XGBoost on Tucker loadings (segment 31)	auroc_micro	auroc	0.732413	0.820842	-0.088429	1	0	40.0	24.0
+P1221	wine	XGBoost on Tucker loadings (segment 31)	pr_max_class	other	0.787444	0.869685	-0.082241	1	0	34.0	20.0
+P1221	wine	XGBoost on Tucker loadings (segment 32)	accuracy	accuracy	0.948718	0.923077	0.025641	1	0	1.5	1.5
+P1221	wine	XGBoost on Tucker loadings (segment 32)	auroc_micro	auroc	0.985536	0.986193	-0.000657	1	0	1.5	1.5
+P1221	wine	XGBoost on Tucker loadings (segment 32)	pr_max_class	other	0.993478	0.995455	-0.001977	1	0	4.5	2.5
+P1221	wine	XGBoost on Tucker loadings (segment 33)	accuracy	accuracy	0.820513	0.794872	0.025641	1	0	7.0	7.0
+P1221	wine	XGBoost on Tucker loadings (segment 33)	auroc_micro	auroc	0.899737	0.8833	0.016437	1	0	11.0	14.0
+P1221	wine	XGBoost on Tucker loadings (segment 33)	pr_max_class	other	0.896411	0.867819	0.028592	1	0	16.0	22.0
+P1221	wine	XGBoost on Tucker loadings (segment 34)	accuracy	accuracy	0.74359	0.717949	0.025641	1	0	15.0	20.5
+P1221	wine	XGBoost on Tucker loadings (segment 34)	auroc_micro	auroc	0.866535	0.890861	-0.024326	1	0	18.0	12.0
+P1221	wine	XGBoost on Tucker loadings (segment 34)	pr_max_class	other	0.914031	0.940109	-0.026078	1	0	15.0	9.0
+P1221	wine	XGBoost on Tucker loadings (segment 35)	accuracy	accuracy	0.692308	0.692308	0.0	1	0	20.5	22.0
+P1221	wine	XGBoost on Tucker loadings (segment 35)	auroc_micro	auroc	0.886588	0.889218	-0.00263	1	0	14.0	13.0
+P1221	wine	XGBoost on Tucker loadings (segment 35)	pr_max_class	other	0.872149	0.868873	0.003276	1	0	21.0	21.0
+P1221	wine	XGBoost on Tucker loadings (segment 36)	accuracy	accuracy	0.74359	0.74359	0.0	1	0	15.0	17.0
+P1221	wine	XGBoost on Tucker loadings (segment 36)	auroc_micro	auroc	0.867193	0.843524	0.023669	1	0	17.0	22.0
+P1221	wine	XGBoost on Tucker loadings (segment 36)	pr_max_class	other	0.91835	0.853439	0.064911	1	0	14.0	25.0
+P1221	wine	XGBoost on Tucker loadings (segment 37)	accuracy	accuracy	0.461538	0.461538	0.0	1	0	51.0	52.0
+P1221	wine	XGBoost on Tucker loadings (segment 37)	auroc_micro	auroc	0.618014	0.644313	-0.026299	1	0	54.5	55.0
+P1221	wine	XGBoost on Tucker loadings (segment 37)	pr_max_class	other	0.568548	0.637778	-0.06923	1	0	54.0	50.0
+P1221	wine	XGBoost on Tucker loadings (segment 38)	accuracy	accuracy	0.282051	0.435897	-0.153846	1	0	76.0	59.5
+P1221	wine	XGBoost on Tucker loadings (segment 38)	auroc_micro	auroc	0.50263	0.54931	-0.04668	1	0	74.0	68.0
+P1221	wine	XGBoost on Tucker loadings (segment 38)	pr_max_class	other	0.489253	0.491559	-0.002306	1	0	68.0	69.0
+P1221	wine	XGBoost on Tucker loadings (segment 39)	accuracy	accuracy	0.820513	0.769231	0.051282	1	0	7.0	11.5
+P1221	wine	XGBoost on Tucker loadings (segment 39)	auroc_micro	auroc	0.898093	0.870809	0.027284	1	0	12.0	17.0
+P1221	wine	XGBoost on Tucker loadings (segment 39)	pr_max_class	other	0.946774	0.936432	0.010342	1	0	9.0	11.0
+P1221	wine	XGBoost on Tucker loadings (segment 4)	accuracy	accuracy	0.538462	0.512821	0.025641	1	0	42.5	43.5
+P1221	wine	XGBoost on Tucker loadings (segment 4)	auroc_micro	auroc	0.763642	0.754767	0.008875	1	0	34.0	36.0
+P1221	wine	XGBoost on Tucker loadings (segment 4)	pr_max_class	other	0.809194	0.774338	0.034856	1	0	31.0	37.0
+P1221	wine	XGBoost on Tucker loadings (segment 40)	accuracy	accuracy	0.794872	0.769231	0.025641	1	0	10.0	11.5
+P1221	wine	XGBoost on Tucker loadings (segment 40)	auroc_micro	auroc	0.929323	0.927679	0.001644	1	0	6.0	6.0
+P1221	wine	XGBoost on Tucker loadings (segment 40)	pr_max_class	other	0.939156	0.95106	-0.011904	1	0	11.0	7.0
+P1221	wine	XGBoost on Tucker loadings (segment 41)	accuracy	accuracy	0.794872	0.74359	0.051282	1	0	10.0	17.0
+P1221	wine	XGBoost on Tucker loadings (segment 41)	auroc_micro	auroc	0.9119	0.904668	0.007232	1	0	8.0	10.0
+P1221	wine	XGBoost on Tucker loadings (segment 41)	pr_max_class	other	0.924175	0.889645	0.03453	1	0	13.0	17.0
+P1221	wine	XGBoost on Tucker loadings (segment 42)	accuracy	accuracy	0.666667	0.74359	-0.076923	1	0	25.0	17.0
+P1221	wine	XGBoost on Tucker loadings (segment 42)	auroc_micro	auroc	0.865549	0.879027	-0.013478	1	0	19.0	15.0
+P1221	wine	XGBoost on Tucker loadings (segment 42)	pr_max_class	other	0.947602	0.947337	0.000265	1	0	8.0	8.0
+P1221	wine	XGBoost on Tucker loadings (segment 43)	accuracy	accuracy	0.615385	0.641026	-0.025641	1	0	30.0	28.5
+P1221	wine	XGBoost on Tucker loadings (segment 43)	auroc_micro	auroc	0.801775	0.808679	-0.006904	1	0	29.0	30.0
+P1221	wine	XGBoost on Tucker loadings (segment 43)	pr_max_class	other	0.707364	0.767236	-0.059872	1	0	40.0	38.0
+P1221	wine	XGBoost on Tucker loadings (segment 44)	accuracy	accuracy	0.333333	0.333333	0.0	1	0	70.0	73.0
+P1221	wine	XGBoost on Tucker loadings (segment 44)	auroc_micro	auroc	0.553254	0.548981	0.004273	1	0	67.0	69.0
+P1221	wine	XGBoost on Tucker loadings (segment 44)	pr_max_class	other	0.553664	0.541079	0.012585	1	0	58.0	64.0
+P1221	wine	XGBoost on Tucker loadings (segment 45)	accuracy	accuracy	0.487179	0.512821	-0.025642	1	0	50.0	43.5
+P1221	wine	XGBoost on Tucker loadings (segment 45)	auroc_micro	auroc	0.675542	0.717291	-0.041749	1	0	49.0	43.0
+P1221	wine	XGBoost on Tucker loadings (segment 45)	pr_max_class	other	0.562667	0.722767	-0.1601	1	0	56.0	42.0
+P1221	wine	XGBoost on Tucker loadings (segment 46)	accuracy	accuracy	0.717949	0.666667	0.051282	1	0	17.5	24.5
+P1221	wine	XGBoost on Tucker loadings (segment 46)	auroc_micro	auroc	0.868836	0.780079	0.088757	1	0	16.0	32.0
+P1221	wine	XGBoost on Tucker loadings (segment 46)	pr_max_class	other	0.861587	0.808906	0.052681	1	0	24.0	29.0
+P1221	wine	XGBoost on Tucker loadings (segment 47)	accuracy	accuracy	0.692308	0.769231	-0.076923	1	0	20.5	11.5
+P1221	wine	XGBoost on Tucker loadings (segment 47)	auroc_micro	auroc	0.860618	0.876397	-0.015779	1	0	20.0	16.0
+P1221	wine	XGBoost on Tucker loadings (segment 47)	pr_max_class	other	0.795635	0.808791	-0.013156	1	0	32.0	30.0
+P1221	wine	XGBoost on Tucker loadings (segment 48)	accuracy	accuracy	0.589744	0.512821	0.076923	1	0	34.0	43.5
+P1221	wine	XGBoost on Tucker loadings (segment 48)	auroc_micro	auroc	0.723866	0.732742	-0.008876	1	0	43.0	40.0
+P1221	wine	XGBoost on Tucker loadings (segment 48)	pr_max_class	other	0.74329	0.783094	-0.039804	1	0	39.0	33.0
+P1221	wine	XGBoost on Tucker loadings (segment 49)	accuracy	accuracy	0.384615	0.410256	-0.025641	1	0	63.5	66.0
+P1221	wine	XGBoost on Tucker loadings (segment 49)	auroc_micro	auroc	0.650559	0.686062	-0.035503	1	0	51.0	46.0
+P1221	wine	XGBoost on Tucker loadings (segment 49)	pr_max_class	other	0.452843	0.546254	-0.093411	1	0	74.0	63.0
+P1221	wine	XGBoost on Tucker loadings (segment 5)	accuracy	accuracy	0.897436	0.871795	0.025641	1	0	3.5	3.5
+P1221	wine	XGBoost on Tucker loadings (segment 5)	auroc_micro	auroc	0.979619	0.970414	0.009205	1	0	3.0	3.0
+P1221	wine	XGBoost on Tucker loadings (segment 5)	pr_max_class	other	0.995119	0.990693	0.004426	1	0	3.0	5.0
+P1221	wine	XGBoost on Tucker loadings (segment 50)	accuracy	accuracy	0.692308	0.666667	0.025641	1	0	20.5	24.5
+P1221	wine	XGBoost on Tucker loadings (segment 50)	auroc_micro	auroc	0.828074	0.816897	0.011177	1	0	24.5	25.0
+P1221	wine	XGBoost on Tucker loadings (segment 50)	pr_max_class	other	0.861849	0.800897	0.060952	1	0	23.0	31.0
+P1221	wine	XGBoost on Tucker loadings (segment 51)	accuracy	accuracy	0.307692	0.307692	0.0	1	0	73.0	75.5
+P1221	wine	XGBoost on Tucker loadings (segment 51)	auroc_micro	auroc	0.52597	0.545694	-0.019724	1	0	69.0	70.5
+P1221	wine	XGBoost on Tucker loadings (segment 51)	pr_max_class	other	0.442632	0.41873	0.023902	1	0	76.0	78.0
+P1221	wine	XGBoost on Tucker loadings (segment 52)	accuracy	accuracy	0.358974	0.410256	-0.051282	1	0	67.0	66.0
+P1221	wine	XGBoost on Tucker loadings (segment 52)	auroc_micro	auroc	0.590072	0.568705	0.021367	1	0	61.0	66.0
+P1221	wine	XGBoost on Tucker loadings (segment 52)	pr_max_class	other	0.53657	0.566313	-0.029743	1	0	61.0	59.0
+P1221	wine	XGBoost on Tucker loadings (segment 53)	accuracy	accuracy	0.512821	0.538462	-0.025641	1	0	47.5	38.0
+P1221	wine	XGBoost on Tucker loadings (segment 53)	auroc_micro	auroc	0.73307	0.733399	-0.000329	1	0	39.0	39.0
+P1221	wine	XGBoost on Tucker loadings (segment 53)	pr_max_class	other	0.879085	0.846658	0.032427	1	0	18.0	26.0
+P1221	wine	XGBoost on Tucker loadings (segment 54)	accuracy	accuracy	0.589744	0.589744	0.0	1	0	34.0	33.5
+P1221	wine	XGBoost on Tucker loadings (segment 54)	auroc_micro	auroc	0.791584	0.798817	-0.007233	1	0	31.0	31.0
+P1221	wine	XGBoost on Tucker loadings (segment 54)	pr_max_class	other	0.771512	0.760901	0.010611	1	0	36.0	39.0
+P1221	wine	XGBoost on Tucker loadings (segment 55)	accuracy	accuracy	0.435897	0.461538	-0.025641	1	0	53.5	52.0
+P1221	wine	XGBoost on Tucker loadings (segment 55)	auroc_micro	auroc	0.641354	0.69165	-0.050296	1	0	52.0	45.0
+P1221	wine	XGBoost on Tucker loadings (segment 55)	pr_max_class	other	0.580566	0.639825	-0.059259	1	0	52.0	47.0
+P1221	wine	XGBoost on Tucker loadings (segment 56)	accuracy	accuracy	0.410256	0.435897	-0.025641	1	0	58.5	59.5
+P1221	wine	XGBoost on Tucker loadings (segment 56)	auroc_micro	auroc	0.556213	0.628863	-0.07265	1	0	66.0	57.0
+P1221	wine	XGBoost on Tucker loadings (segment 56)	pr_max_class	other	0.476793	0.56558	-0.088787	1	0	72.0	60.0
+P1221	wine	XGBoost on Tucker loadings (segment 57)	accuracy	accuracy	0.512821	0.487179	0.025642	1	0	47.5	47.5
+P1221	wine	XGBoost on Tucker loadings (segment 57)	auroc_micro	auroc	0.696581	0.671598	0.024983	1	0	45.0	49.0
+P1221	wine	XGBoost on Tucker loadings (segment 57)	pr_max_class	other	0.673646	0.668374	0.005272	1	0	44.0	45.0
+P1221	wine	XGBoost on Tucker loadings (segment 58)	accuracy	accuracy	0.435897	0.512821	-0.076924	1	0	53.5	43.5
+P1221	wine	XGBoost on Tucker loadings (segment 58)	auroc_micro	auroc	0.654832	0.645299	0.009533	1	0	50.0	53.0
+P1221	wine	XGBoost on Tucker loadings (segment 58)	pr_max_class	other	0.551582	0.482292	0.06929	1	0	59.0	72.0
+P1221	wine	XGBoost on Tucker loadings (segment 59)	accuracy	accuracy	0.282051	0.307692	-0.025641	1	0	76.0	75.5
+P1221	wine	XGBoost on Tucker loadings (segment 59)	auroc_micro	auroc	0.408284	0.414201	-0.005917	1	0	77.0	78.0
+P1221	wine	XGBoost on Tucker loadings (segment 59)	pr_max_class	other	0.442718	0.429955	0.012763	1	0	75.0	77.0
+P1221	wine	XGBoost on Tucker loadings (segment 6)	accuracy	accuracy	0.589744	0.615385	-0.025641	1	0	34.0	31.0
+P1221	wine	XGBoost on Tucker loadings (segment 6)	auroc_micro	auroc	0.756739	0.772518	-0.015779	1	0	36.0	33.0
+P1221	wine	XGBoost on Tucker loadings (segment 6)	pr_max_class	other	0.793188	0.79605	-0.002862	1	0	33.0	32.0
+P1221	wine	XGBoost on Tucker loadings (segment 60)	accuracy	accuracy	0.435897	0.435897	0.0	1	0	53.5	59.5
+P1221	wine	XGBoost on Tucker loadings (segment 60)	auroc_micro	auroc	0.610125	0.645299	-0.035174	1	0	58.0	53.0
+P1221	wine	XGBoost on Tucker loadings (segment 60)	pr_max_class	other	0.571839	0.741926	-0.170087	1	0	53.0	40.0
+P1221	wine	XGBoost on Tucker loadings (segment 61)	accuracy	accuracy	0.589744	0.589744	0.0	1	0	34.0	33.5
+P1221	wine	XGBoost on Tucker loadings (segment 61)	auroc_micro	auroc	0.762327	0.75904	0.003287	1	0	35.0	35.0
+P1221	wine	XGBoost on Tucker loadings (segment 61)	pr_max_class	other	0.76793	0.780221	-0.012291	1	0	37.0	35.0
+P1221	wine	XGBoost on Tucker loadings (segment 62)	accuracy	accuracy	0.358974	0.358974	0.0	1	0	67.0	70.5
+P1221	wine	XGBoost on Tucker loadings (segment 62)	auroc_micro	auroc	0.5	0.52334	-0.02334	1	0	75.0	74.0
+P1221	wine	XGBoost on Tucker loadings (segment 62)	pr_max_class	other	0.567072	0.470612	0.09646	1	0	55.0	75.0
+P1221	wine	XGBoost on Tucker loadings (segment 63)	accuracy	accuracy	0.410256	0.410256	0.0	1	0	58.5	66.0
+P1221	wine	XGBoost on Tucker loadings (segment 63)	auroc_micro	auroc	0.520381	0.527613	-0.007232	1	0	70.0	73.0
+P1221	wine	XGBoost on Tucker loadings (segment 63)	pr_max_class	other	0.549913	0.598636	-0.048723	1	0	60.0	57.0
+P1221	wine	XGBoost on Tucker loadings (segment 64)	accuracy	accuracy	0.512821	0.512821	0.0	1	0	47.5	43.5
+P1221	wine	XGBoost on Tucker loadings (segment 64)	auroc_micro	auroc	0.677515	0.676857	0.000658	1	0	48.0	48.0
+P1221	wine	XGBoost on Tucker loadings (segment 64)	pr_max_class	other	0.61296	0.668783	-0.055823	1	0	49.0	44.0
+P1221	wine	XGBoost on Tucker loadings (segment 65)	accuracy	accuracy	0.564103	0.538462	0.025641	1	0	38.0	38.0
+P1221	wine	XGBoost on Tucker loadings (segment 65)	auroc_micro	auroc	0.754767	0.712032	0.042735	1	0	37.0	44.0
+P1221	wine	XGBoost on Tucker loadings (segment 65)	pr_max_class	other	0.672699	0.61456	0.058139	1	0	45.0	54.0
+P1221	wine	XGBoost on Tucker loadings (segment 66)	accuracy	accuracy	0.333333	0.410256	-0.076923	1	0	70.0	66.0
+P1221	wine	XGBoost on Tucker loadings (segment 66)	auroc_micro	auroc	0.506575	0.563116	-0.056541	1	0	73.0	67.0
+P1221	wine	XGBoost on Tucker loadings (segment 66)	pr_max_class	other	0.433827	0.5099	-0.076073	1	0	77.0	68.0
+P1221	wine	XGBoost on Tucker loadings (segment 67)	accuracy	accuracy	0.282051	0.230769	0.051282	1	0	76.0	78.0
+P1221	wine	XGBoost on Tucker loadings (segment 67)	auroc_micro	auroc	0.516437	0.472715	0.043722	1	0	71.0	77.0
+P1221	wine	XGBoost on Tucker loadings (segment 67)	pr_max_class	other	0.508404	0.473833	0.034571	1	0	64.0	74.0
+P1221	wine	XGBoost on Tucker loadings (segment 68)	accuracy	accuracy	0.538462	0.666667	-0.128205	1	0	42.5	24.5
+P1221	wine	XGBoost on Tucker loadings (segment 68)	auroc_micro	auroc	0.73044	0.809993	-0.079553	1	0	41.0	28.0
+P1221	wine	XGBoost on Tucker loadings (segment 68)	pr_max_class	other	0.812899	0.85453	-0.041631	1	0	30.0	24.0
+P1221	wine	XGBoost on Tucker loadings (segment 69)	accuracy	accuracy	0.538462	0.435897	0.102565	1	0	42.5	59.5
+P1221	wine	XGBoost on Tucker loadings (segment 69)	auroc_micro	auroc	0.707101	0.574293	0.132808	1	0	44.0	65.0
+P1221	wine	XGBoost on Tucker loadings (segment 69)	pr_max_class	other	0.601157	0.490301	0.110856	1	0	50.0	70.0
+P1221	wine	XGBoost on Tucker loadings (segment 7)	accuracy	accuracy	0.74359	0.769231	-0.025641	1	0	15.0	11.5
+P1221	wine	XGBoost on Tucker loadings (segment 7)	auroc_micro	auroc	0.797173	0.811637	-0.014464	1	0	30.0	26.0
+P1221	wine	XGBoost on Tucker loadings (segment 7)	pr_max_class	other	0.817795	0.899144	-0.081349	1	0	29.0	14.0
+P1221	wine	XGBoost on Tucker loadings (segment 70)	accuracy	accuracy	0.205128	0.384615	-0.179487	1	0	78.0	69.0
+P1221	wine	XGBoost on Tucker loadings (segment 70)	auroc_micro	auroc	0.39119	0.532873	-0.141683	1	0	78.0	72.0
+P1221	wine	XGBoost on Tucker loadings (segment 70)	pr_max_class	other	0.393301	0.513928	-0.120627	1	0	78.0	66.0
+P1221	wine	XGBoost on Tucker loadings (segment 71)	accuracy	accuracy	0.410256	0.435897	-0.025641	1	0	58.5	59.5
+P1221	wine	XGBoost on Tucker loadings (segment 71)	auroc_micro	auroc	0.618014	0.627876	-0.009862	1	0	54.5	58.0
+P1221	wine	XGBoost on Tucker loadings (segment 71)	pr_max_class	other	0.676505	0.601432	0.075073	1	0	43.0	56.0
+P1221	wine	XGBoost on Tucker loadings (segment 72)	accuracy	accuracy	0.512821	0.435897	0.076924	1	0	47.5	59.5
+P1221	wine	XGBoost on Tucker loadings (segment 72)	auroc_micro	auroc	0.613741	0.615713	-0.001972	1	0	56.0	59.0
+P1221	wine	XGBoost on Tucker loadings (segment 72)	pr_max_class	other	0.690156	0.638552	0.051604	1	0	41.0	49.0
+P1221	wine	XGBoost on Tucker loadings (segment 73)	accuracy	accuracy	0.333333	0.282051	0.051282	1	0	70.0	77.0
+P1221	wine	XGBoost on Tucker loadings (segment 73)	auroc_micro	auroc	0.60881	0.49211	0.1167	1	0	59.0	76.0
+P1221	wine	XGBoost on Tucker loadings (segment 73)	pr_max_class	other	0.655763	0.526526	0.129237	1	0	46.0	65.0
+P1221	wine	XGBoost on Tucker loadings (segment 74)	accuracy	accuracy	0.384615	0.333333	0.051282	1	0	63.5	73.0
+P1221	wine	XGBoost on Tucker loadings (segment 74)	auroc_micro	auroc	0.510191	0.492768	0.017423	1	0	72.0	75.0
+P1221	wine	XGBoost on Tucker loadings (segment 74)	pr_max_class	other	0.502174	0.486417	0.015757	1	0	67.0	71.0
+P1221	wine	XGBoost on Tucker loadings (segment 75)	accuracy	accuracy	0.564103	0.538462	0.025641	1	0	38.0	38.0
+P1221	wine	XGBoost on Tucker loadings (segment 75)	auroc_micro	auroc	0.725838	0.71762	0.008218	1	0	42.0	42.0
+P1221	wine	XGBoost on Tucker loadings (segment 75)	pr_max_class	other	0.754678	0.741262	0.013416	1	0	38.0	41.0
+P1221	wine	XGBoost on Tucker loadings (segment 76)	accuracy	accuracy	0.358974	0.333333	0.025641	1	0	67.0	73.0
+P1221	wine	XGBoost on Tucker loadings (segment 76)	auroc_micro	auroc	0.474688	0.545694	-0.071006	1	0	76.0	70.5
+P1221	wine	XGBoost on Tucker loadings (segment 76)	pr_max_class	other	0.467134	0.554344	-0.08721	1	0	73.0	62.0
+P1221	wine	XGBoost on Tucker loadings (segment 8)	accuracy	accuracy	0.384615	0.461538	-0.076923	1	0	63.5	52.0
+P1221	wine	XGBoost on Tucker loadings (segment 8)	auroc_micro	auroc	0.579224	0.667324	-0.0881	1	0	62.0	50.0
+P1221	wine	XGBoost on Tucker loadings (segment 8)	pr_max_class	other	0.533186	0.63889	-0.105704	1	0	62.0	48.0
+P1221	wine	XGBoost on Tucker loadings (segment 9)	accuracy	accuracy	0.410256	0.461538	-0.051282	1	0	58.5	52.0
+P1221	wine	XGBoost on Tucker loadings (segment 9)	auroc_micro	auroc	0.612426	0.635437	-0.023011	1	0	57.0	56.0
+P1221	wine	XGBoost on Tucker loadings (segment 9)	pr_max_class	other	0.555704	0.65783	-0.102126	1	0	57.0	46.0
+P1221	wine	XGBoost on Tucker loadings (top segment)	accuracy	accuracy	0.948718	0.923077	0.025641	1	0	1.5	1.5
+P1221	wine	XGBoost on Tucker loadings (top segment)	auroc_micro	auroc	0.985536	0.986193	-0.000657	1	1	1.5	1.5
+P1221	wine	XGBoost on Tucker loadings (top segment)	pr_max_class	other	0.993478	0.995455	-0.001977	1	0	4.5	2.5
 P1287	GSE36915	LDA on the first L PC loadings	accuracy	accuracy	0.966292	0.94382	0.022472	1	1	1.0	1.0
 P1287	GSE36915	LDA on the first L PC loadings	auprc	auroc	0.998808	1.0	-0.001192	1	0	1.0	1.0
 P1287	GSE36915	LDA on the first L PC loadings	auroc	auroc	0.995798	1.0	-0.004202	1	0	1.0	1.0

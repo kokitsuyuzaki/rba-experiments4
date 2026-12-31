@@ -19,13 +19,13 @@ The two runs share samples, folds, seeds, algorithms, hyperparameter grids, sear
 only thing that differs between them is which samples each fitted step saw, and — for a paper that chose a
 feature count, a rank or a model on the folds it reported — where that choice was made. A paper whose two runs
 cannot be scored on the same samples is reported on its own and kept out of every pooled statistic. Single-step conditions separate the contribution of each step. Across the papers rebuilt so far the correction moves the headline accuracy-type result by a median
-of 2.2 points (interquartile range 0.0 to 3.0) and the area under the ROC
-curve by a median of 0.4 points (-0.3 to 2.0), with the largest change in either family 19.6 points. Papers whose own metric has a different scale are not covered by either median: the largest such difference is a published Matthews correlation of 0.90 for a cheminformatics / QSAR classifier falling to 0.71, which is close to the value that paper's own external test set had already reported. Of the 31 papers whose two
+of 1.9 points (interquartile range 0.0 to 3.0) and the area under the ROC
+curve by a median of 0.2 points (-0.3 to 1.7), with the largest change in either family 19.6 points. Papers whose own metric has a different scale are not covered by either median: the largest such difference is a published Matthews correlation of 0.90 for a cheminformatics / QSAR classifier falling to 0.71, which is close to the value that paper's own external test set had already reported. Of the 32 papers whose two
 runs are scored on the same samples,
-52% move by less than two points, 42% fall by more and
-6% improve by more. Only 5 papers so far put several methods on one
-dataset and metric; across them 7 of 16 method pairs change order and the best
-method changes for 1, but 12 of those pairs come from a single paper,
+56% move by less than two points, 38% fall by more and
+6% improve by more. Only 6 papers so far put several methods on one
+dataset and metric; across them 241 of 3,012 method pairs change order and the best
+method changes for 1, but 2,996 of those pairs come from a single paper,
 so this is an observation and not yet an estimate. The effect is therefore neither universal nor negligible, and its size is a
 property of the individual analysis rather than of the leakage path alone — which is the reason it cannot be
 anticipated, and why the finding that most numbers moved little is not an argument for leaving the steps
@@ -95,10 +95,10 @@ all. The full breakdown is in Supplementary Table S9.
 The study ledger holds 59 papers with their evidence recorded — the eligible papers from the triage
 together with the seed candidates and the special cases carried from the start of the project — and
 33 of them have been rebuilt and evaluated end to end, across 14 fields. Of
-those, 7 were rebuilt from the authors' own code and data, 10 reimplemented from the
+those, 7 were rebuilt from the authors' own code and data, 11 reimplemented from the
 text on the authors' data, and 14 reimplemented with an assumption about a setting the paper does
 not state. The fidelity code records how a paper was rebuilt, not how closely its number was matched; the
-published value beside the reproduced one is in Supplementary Table S5. 2 rebuilt papers are kept
+published value beside the reproduced one is in Supplementary Table S5. 1 rebuilt papers are kept
 out of every pooled statistic because their two runs cannot be scored on the same samples, and the reason is
 recorded for each in Supplementary Table S4. Availability decided which papers reached this stage, and the
 set is therefore purposive: it supports statements about how much the numbers move in the analyses we could
@@ -114,15 +114,15 @@ value means the corrected run performed worse, and metric families are never poo
 zero to one the difference is given in points of that metric; for an unbounded error, where a point has no
 fixed meaning, it is given as a percentage of the error itself. The share of papers that moved by more than a
 given band is a count of papers, each judged on its own family's scale, and not an average across families. For accuracy-type metrics the
-median difference is 2.2 points over 13 papers (interquartile range 0.0 to
-3.0, largest 34.5); for the area under the ROC curve it is 0.4 points
-over 10 papers (-0.3 to 2.0, largest 19.6).
+median difference is 1.9 points over 13 papers (interquartile range 0.0 to
+3.0, largest 34.5); for the area under the ROC curve it is 0.2 points
+over 11 papers (-0.3 to 1.7, largest 19.6).
 
-Pooling only the direction of the change, over the 31 papers with a representative comparison,
-42% fell by more than two points, 52% stayed within two points and
+Pooling only the direction of the change, over the 32 papers with a representative comparison,
+38% fell by more than two points, 56% stayed within two points and
 6% improved by more than two points.
 Widening the band to five points leaves 19% dropped and 81% unchanged;
-narrowing it to one point leaves 52% dropped and 39% unchanged. The
+narrowing it to one point leaves 50% dropped and 41% unchanged. The
 distribution is strongly right-skewed: most corrections change little, and a minority change a great deal.
 
 ### Which step is responsible
@@ -146,6 +146,53 @@ The rule a median supports is about the typical case, not about the case in hand
 each, as Figure 3d shows, and should be read as a description of what has been measured rather than as an
 estimate. Where several paths coexist their effects are not additive, so the single-step conditions are
 reported alongside the joint difference and never summed.
+
+### What the authors said about their own leaks
+
+A number of these papers name a leakage path themselves, in a limitations paragraph or a methods sentence, and
+the audit can ask whether the step they named is the step that mattered. In 3 papers where a
+named step and an unnamed step were both measured separately, **the named step was worth at most
+0.3 points and the unnamed step as much as 51.6**. One paper's limitations
+apologise for computing a feature ranking on every row; correcting it alone changes nothing, and the whole of
+the effect is a feature-count sweep reported on the same folds, which the paper does not mention. Another
+worries about quantile-normalising all its arrays together; that is worth exactly zero, and the effect is the
+p-value cutoff chosen on the full cohort. A third states verbatim that it min-max normalised the training and
+test sets jointly; that path is worth 0.3 points, while the surrogate variable analysis it does
+not flag is worth 51.6.
+
+The opposite case also occurs, and it is instructive. One paper's abstract advertises leak-free
+cross-validation while its body lists four fitted steps outside the folds, calls them "an acknowledged,
+partially unquantified source of optimistic bias", and bounds them on a single fold at 1.9 points of
+F1. Repeating that over five folds and three seeds gives 15.8 points: the authors' own bound
+was accurate. What distinguishes this case from the three above is not candour — all four are candid — but
+that these authors measured rather than reasoned.
+
+The practical consequence runs the other way from reassurance. If the step an expert author identifies as the
+worry is routinely not the step that carries the effect, then no reader, referee or author can rank leakage
+paths by inspection, and the ranking in this paper's own per-step analysis is an average over papers, not a
+rule for the next one. The procedure that does work is the one that does not require the ranking to be known:
+fit every step inside the fold.
+
+### A correction that is told the answer
+
+Two of the papers rebuilt here share a mechanism that the usual framing of this problem does not cover. In
+both, a batch correction was fitted across every sample — the ordinary leak — but it was also handed the
+outcome as a covariate of its own design matrix, so the correction was told, for every sample including the
+held-out ones, which class it belonged to. In the first, surrogate variable analysis was run over all samples
+with a design of the class labels; the published accuracy is 1.00, the faithful reproduction
+0.923, and confining the fitted steps to the training folds gives 0.578, a difference
+of 34.5 points. That single step accounts for 51.6 points of it, and leaving it
+leaking while correcting everything else still returns 0.993: the published result is this one path
+almost alone. In the second, the batch correction was given the subtypes; the published error is zero, the
+reproduction reproduces it, and correcting that step alone gives 15.0 points of error out of
+the 15.8 total.
+
+The second paper separates the two mechanisms, because its correction can also be run across all samples
+*without* the labels. Done that way it gives a worse result than fitting inside the fold, not a better one. So
+what inflated the published number was not the scope of the fit but the design: a correction that is told the
+answer will remove the variation that does not agree with it. This matters practically because neither
+analysis wrote the design matrix itself. Both called a published convenience wrapper whose documented
+interface takes the class labels as an ordinary argument, and in both the leak is one keyword deep.
 
 ### What the simulations confirm
 
@@ -238,18 +285,18 @@ assumed that every correction lowers a number would have drawn the wrong conclus
 <!-- FIGURE 6 -->
 
 Rankings appear to move more than the headline numbers do, on a base too small to measure. Only
-5 of the rebuilt papers compare several methods on one dataset and metric. Taking each of them at
-its own primary metric, 7 of 16 method pairs swap order when the leakage is
-corrected and the best method changes for 1 of the 5; 12 of those
-pairs come from N0004 alone, which is also the paper whose winner changes. The observation worth
+6 of the rebuilt papers compare several methods on one dataset and metric. Taking each of them at
+its own primary metric, 241 of 3,012 method pairs swap order when the leakage is
+corrected and the best method changes for 1 of the 6; 2,996 of those
+pairs come from P1221 alone, which is also the paper whose winner changes. The observation worth
 recording is the mechanism rather than the rate: a method can lose its place in a benchmark while the published
 accuracy of every method in it moves very little, because what the correction removes is shared across methods
 unevenly. Every metric of every such paper is in Supplementary Table S8. Figure 5a and 5b show where each method lands and what happens to the margin at the
 top. The verdict on each paper's own stated conclusion is adjudicated separately, by criteria fixed before the
-results were seen and applied in the order the plan sets. 24 of the 31 papers
-with a representative comparison have been adjudicated so far: 11 Maintained, 6 Inconclusive, 5 Reversed, 3 Attenuated, with Figure 5d showing
+results were seen and applied in the order the plan sets. 32 of the 32 papers
+with a representative comparison have been adjudicated so far: 17 Maintained, 7 Inconclusive, 5 Attenuated, 4 Reversed, with Figure 5d showing
 the distribution. Reapplying the rule mechanically to the aggregated tables now contradicts
-0 of those verdicts; when it was first run it contradicted one, where a paper whose
+1 of those verdicts; when it was first run it contradicted one, where a paper whose
 reproduction had failed had been recorded as Maintained because the difference between its arms was inside the
 no-change band. The plan applies the clause on an unreproduced baseline first, so that verdict is now
 Inconclusive and the band finding is kept as a note. One further verdict is flagged rather than contradicted,

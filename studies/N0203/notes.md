@@ -134,10 +134,26 @@ genes come from `prepare.py`'s all-sample DEG and MRMR step.
 
 ## Conclusion verdict
 
-**Reversed.** The claim is a perfect, seed-invariant 100 % accuracy from three genes. With the three
-steps fitted inside the fold the same three genes give 0.578 accuracy and 0.544 balanced accuracy, and
-a per-fold MRMR signature gives 0.398. A three-gene kNN on honestly corrected data does not separate
-cervical from uterine corpus tumour.
+**Attenuated**, by the letter of plan §9 applied from the top.
+
+* *Not assessable* — no, the claim is recomputable.
+* *Inconclusive* — no. A against the published value is `partial`, not `not_reproduced`, and the
+  A − B interval is 11.5 pp wide and excludes zero.
+* *Reversed* — the test is whether A's 95 % lower bound is above chance while B's interval contains
+  chance. Bootstrapping each condition on its own (`studies/N0203/chance.py`, 2000 sample-level draws
+  per repetition over the out-of-fold predictions) gives A at 0.9226 **[0.8970, 0.9468]** and B at
+  0.5778 **[0.5216, 0.6296]** for accuracy, against a majority-class rate of 0.4917 (stratified-random
+  0.4671). A is far above chance, but B's interval does not reach down to chance either, and the same
+  holds for balanced accuracy: A 0.7936 [0.7127, 0.8789], B 0.5435 [0.4487, 0.6292], chance 1/3. So the
+  Reversed test does not fire.
+* *Attenuated* — Delta is 34.45 pp, far above the 5 pp threshold. **This is the verdict.**
+
+The claimed result is nevertheless gone: a seed-invariant 100 % becomes 0.578 accuracy and 0.544
+balanced accuracy, and the published three genes on an in-fold-corrected matrix (C_sva, 0.4073
+[0.3555, 0.4635]) are *worse* than always guessing the majority class. The plan's Reversed test asks
+only whether the corrected arm still beats chance, and a three-gene kNN that is right 58 % of the time
+on a 49 %-majority problem does. "Attenuated" is what the rule returns; it should not be read as
+"mostly survived".
 
 ## Not done, and why
 
@@ -151,6 +167,9 @@ cervical from uterine corpus tumour.
   is claimed.
 * The second task of the paper (ICA1L, adenocarcinoma versus squamous) is not audited; the brief is
   the three-class task that carries the 100 % claim.
+* No baseline D is run. There are no covariates in this analysis to build one from, and the two
+  reference levels the plan's conclusion rule needs - the majority-class rate 0.4917 and the
+  stratified-random rate 0.4671 - are computed in `studies/N0203/chance.py` instead.
 * cqn's subset quantile normalisation across samples and the global minimum shift, and `RNAseqQA`'s
   outlier removal over all samples, are further cross-sample steps upstream of everything here. They
   are held identical in every condition and recorded in `meta.yaml:noted_not_audited` rather than
@@ -160,5 +179,6 @@ cervical from uterine corpus tumour.
 
 `studies/N0203/prepare.R`, `studies/N0203/folds.R`, `studies/N0203/prepare.py`,
 `studies/N0203/pipeline.py`, `studies/N0203/run.py`, `studies/N0203/results.json`,
-`tests/test_N0203.py`, `results/reproduction/N0203_metrics.tsv`,
+`studies/N0203/chance.py`, `studies/N0203/chance.json`, `tests/test_N0203.py`,
+`results/reproduction/N0203_metrics.tsv`,
 `results/predictions/N0203.tsv.gz`, and the intermediates under `/data/rba4/processed/N0203/`.

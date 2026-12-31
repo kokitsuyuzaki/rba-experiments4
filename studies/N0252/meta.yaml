@@ -84,4 +84,4 @@ reproduction:
   seeds: 20
   outer_cv_for_A_B: "GroupKFold over the 8 batches, k = 4, so each fold holds out two whole batches"
   conclusion: Maintained
-  conclusion_rule: "plan section 9: A0 reproduced; |Delta| 2.2 pp (favourable direction) is below 5 pp; the Delta interval is 10 pp wide; the model stays above the age/BMI baseline in every condition"
+  conclusion_rule: "plan section 9: A0 reproduced; |Delta| 2.2 pp (favourable direction) is below 5 pp; the Delta interval is 10 pp wide; the model stays above the age/BMI baseline in every condition. Applied from the top: not assessable and inconclusive both fail (A0 reproduced, interval 10 pp wide), the Reversed test cannot fire because B (0.7407 AUC) exceeds A rather than falling to chance, and Attenuated needs Delta >= 5 pp."

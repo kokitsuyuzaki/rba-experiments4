@@ -52,3 +52,18 @@ published_feature_list:
   retrieved_utc: 2026-12-31
   content: 101 GenBank accessions, no probe-set identifiers and no statistics
   comparison: see compare_published.json
+
+results:
+  reproduction_verdict: reproduced
+  conclusion_verdict: Maintained
+  conclusion_note: >-
+    The published claim is a classification level, 94.74 percent by leave-one-out, and A0 reproduces it
+    exactly: 101 probes on all 19 samples, the second sample-side loading separating the groups at
+    p = 9.44e-7, and 18 of 19 correct with the paper's own confusion table. Moving the probe selection, both
+    principal component analyses and the choice of component inside the loop leaves it at 18 of 19:
+    Delta = 0.00 points with an interval of [0.00, 0.00]. A0 reproduced and the interval is degenerate at
+    zero, so neither the Inconclusive nor the Attenuated clause applies, and the lower bound stays above
+    chance in both arms, so the Reversed clause does not either. The separation this dataset carries is
+    strong enough that the leak costs nothing here. That the correction is free in this instance is not a
+    finding about the procedure: the probe list itself is unstable, 85 to 115 probes per fold against the
+    101 chosen globally, Jaccard 0.89.

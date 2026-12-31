@@ -202,9 +202,63 @@ reproduction:
       fixed as the script holds BEST_PARAMS fixed. Rerunning the paper's own 50-trial search from the data
       (studies/P0085/tune_svm.py) independently recovers the rbf kernel and gamma = auto and C = 1.262.
     - >-
-      Repetitions are 5 rather than the plan's 20 (plan section 6 and section 12 reason code COMPUTE): one
-      repetition over the twelve conditions runs for hours on a shared machine.
+      Repetitions are 3 for A and B and 1 for the per-step conditions, rather than the plan's 20 (plan
+      section 6 and section 12 reason code COMPUTE). One repetition of one condition took 8 to 62 minutes
+      on a machine shared with about twenty other runs, so the plan's rule for repetitions longer than ten
+      minutes applies. Seed 42 is the paper's own split and is the seed every condition shares.
   note: >-
     The data preparation reproduces the published gene count, missing-value count, sample count and class
     counts exactly; the model code is reimplemented from the released script with the two substitutions
     above.
+  verdict: reproduced
+  verdict_basis: >-
+    Condition A0 - the paper's own order of operations, its split (StratifiedKFold(5, shuffle=True,
+    random_state=42)), its hyperparameters and its 500 genes taken from fold 1's training rows - gives
+    F1-macro 0.7244 as a fold mean (0.7251 pooled) against the published 0.7364 for ParetoVoting: a
+    difference of 1.20 pp, inside the plan's 5 pp band. Accuracy 0.7300 against 0.7365 and AUROC 0.8783
+    against 0.8772 agree to under a point. The SoftVoting arm reproduces equally well: fold-mean F1-macro
+    0.7229 against the published 0.7350, 1.21 pp.
+results:
+  conditions_run:
+    ParetoVoting: [A0, A, B]
+    SoftVoting: [A0, A, B, C_impute, C_combat, C_vartop, C_shap, K_impute, K_combat, K_vartop, K_shap]
+  seeds: [42, 0, 1]
+  seeds_note: >-
+    A and B were run at all three seeds for both ensembles; A0 and the eight per-step conditions at the
+    paper's own seed 42 only. The per-step differences below are therefore formed against the seed-42 value
+    of A or B, never against the three-seed mean.
+  primary_model: ParetoVoting
+  primary_metric: f1_macro
+  published_value: 0.7364
+  a0_value: 0.7244
+  primary_delta_A_minus_B_pp: 1.86
+  primary_delta_A_minus_B_ci_pp: [-0.11, 3.71]
+  primary_delta_per_seed_pp: {42: 2.18, 0: 1.44, 1: 1.97}
+  primary_auroc_delta_pp: 1.36
+  primary_auroc_delta_ci_pp: [0.59, 2.17]
+  soft_delta_A_minus_B_pp: 0.87
+  soft_delta_A_minus_B_ci_pp: [-1.40, 3.07]
+  per_step_A_minus_C_pp_f1_macro_soft_seed42: {impute: 0.34, combat: -0.09, vartop: 0.07, shap: 2.42}
+  per_step_K_minus_B_pp_f1_macro_soft_seed42: {impute: -0.62, combat: -0.42, vartop: 1.37, shap: 0.92}
+  interaction_pp_f1_macro_soft_seed42: -1.17
+  agreement_with_the_authors_own_check: >-
+    The authors' single-fold leak-free check (Table 3) puts the combined ComBat + SHAP + hyperparameter
+    effect at delta F1 = -0.019, i.e. 1.9 pp. The ParetoVoting A - B measured here over three seeds and all
+    five folds is 1.86 pp, which is the same size; the authors' bound was honest.
+  conclusion: maintained
+  conclusion_verdict: Maintained
+  conclusion_basis: >-
+    The primary difference, 1.86 pp of F1-macro, is below the plan's 2 pp no-change threshold, so by section
+    8 the published level is not materially changed; at the 1 pp sensitivity threshold it would count as a
+    change, and the paired bootstrap interval [-0.11, +3.71] pp just touches zero. Condition B still reaches
+    F1-macro 0.711 and AUROC 0.869 on a three-class problem whose majority-class baseline is 0.473 accuracy
+    (F1-macro about 0.21), so the paper's conclusion - that multi-platform expression predicts LUAD driver
+    subtype well above chance - stands after the correction. The leak is real and one-directional (every
+    seed and every metric moves the same way, and AUROC's interval excludes zero), but it is worth under
+    two points, not the difference between a working and a non-working classifier.
+  reason_codes: [COMPUTE]
+  reason_code_note: >-
+    COMPUTE: repetitions reduced from 20 to 3 (A, B) and 1 (A0 and the per-step conditions), and the per-step
+    decomposition was run on SoftVoting rather than ParetoVoting, which costs three times as much per
+    condition for a published difference of 0.0014 in F1-macro (Table 5). ParetoVoting A0, A and B were all
+    run, so the primary target itself is not affected.

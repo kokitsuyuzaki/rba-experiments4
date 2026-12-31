@@ -105,4 +105,4 @@ reproduction:
   outer_cv_for_A_B: "5-fold stratified by cancer type and Ras status, the paper's own balancing"
   mad8000_jaccard_all_vs_model: 0.93
   conclusion: Maintained
-  conclusion_rule: "plan section 9: A0 reproduced on the primary metric; |Delta| 0.08 pp is below even the 1 pp sensitivity threshold; the Delta interval is 0.5 pp wide; the classifier stays far above the covariate-only baseline in every condition"
+  conclusion_rule: "plan section 9: A0 reproduced on the primary metric; |Delta| 0.08 pp is below even the 1 pp sensitivity threshold; the Delta interval is 0.5 pp wide; the classifier stays far above the covariate-only baseline in every condition. Applied from the top: not assessable and inconclusive both fail (A0 reproduced, interval 0.5 pp wide), the Reversed test cannot fire because B (0.8593 AUROC on 4,759 samples) is as far above chance as A, and Attenuated needs Delta >= 5 pp."

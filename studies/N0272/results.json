@@ -1,0 +1,222 @@
+{
+ "published_value": 0.74,
+ "published_claim": "balanced accuracy against PHT reached ... 0.74 for EHT using LR",
+ "cohort": {
+  "n": 255,
+  "n_eht": 213,
+  "n_pht": 42,
+  "n_probes": 731635,
+  "seeds": 5,
+  "test_size": 0.2
+ },
+ "balanced_accuracy": {
+  "A": 0.6504429678848284,
+  "B": 0.6199658545588778,
+  "K_qnorm": 0.6622369878183831,
+  "C_qnorm": 0.6607834994462901,
+  "K_sdfilter": 0.6607834994462901,
+  "C_sdfilter": 0.6622369878183831,
+  "D": 0.5,
+  "A_pub": 0.7489756367663344,
+  "B_pub": 0.7888565891472867
+ },
+ "auroc": {
+  "A": 0.7049372462163159,
+  "B": 0.6624031007751937,
+  "K_qnorm": 0.6330410975759813,
+  "C_qnorm": 0.6763042943275501,
+  "K_sdfilter": 0.6763042943275501,
+  "C_sdfilter": 0.6330410975759813,
+  "D": 0.7271671588532053,
+  "A_pub": 0.9118709240802263,
+  "B_pub": 0.9415928386858621
+ },
+ "accuracy": {
+  "A": 0.8431372549019608,
+  "B": 0.8235294117647058,
+  "K_qnorm": 0.8627450980392156,
+  "C_qnorm": 0.8431372549019608,
+  "K_sdfilter": 0.8431372549019608,
+  "C_sdfilter": 0.8627450980392156,
+  "D": 0.8392156862745098,
+  "A_pub": 0.9058823529411765,
+  "B_pub": 0.9215686274509804
+ },
+ "sensitivity": {
+  "A": 0.93421926910299,
+  "B": 0.9204872646733111,
+  "K_qnorm": 0.9578073089700997,
+  "C_qnorm": 0.9299003322259136,
+  "K_sdfilter": 0.9299003322259136,
+  "C_sdfilter": 0.9578073089700997,
+  "D": 1.0,
+  "A_pub": 0.9812846068660022,
+  "B_pub": 0.9860465116279069
+ },
+ "specificity": {
+  "A": 0.36666666666666664,
+  "B": 0.3194444444444445,
+  "K_qnorm": 0.36666666666666664,
+  "C_qnorm": 0.39166666666666666,
+  "K_sdfilter": 0.39166666666666666,
+  "C_sdfilter": 0.36666666666666664,
+  "D": 0.0,
+  "A_pub": 0.5166666666666666,
+  "B_pub": 0.5916666666666666
+ },
+ "ci": {
+  "A_vs_B": {
+   "balanced_accuracy": [
+    0.030477113325950534,
+    -0.13673493657505287,
+    0.2143772893772893
+   ],
+   "auroc": [
+    0.0425341454411222,
+    -0.18838068181818182,
+    0.2631643132220795
+   ]
+  },
+  "A_vs_C_qnorm": {
+   "balanced_accuracy": [
+    -0.010340531561461797,
+    -0.19163059163059165,
+    0.17779761904761907
+   ],
+   "auroc": [
+    0.028632951888765867,
+    -0.18905797101449273,
+    0.24552188552188547
+   ]
+  },
+  "A_vs_C_sdfilter": {
+   "balanced_accuracy": [
+    -0.011794019933554823,
+    -0.15873015873015872,
+    0.1143617021276595
+   ],
+   "auroc": [
+    0.07189614864033467,
+    -0.11921775898520083,
+    0.27566489361702123
+   ]
+  },
+  "A_pub_vs_B_pub": {
+   "balanced_accuracy": [
+    -0.03988095238095237,
+    -0.30000000000000004,
+    0.025000000000000022
+   ],
+   "auroc": [
+    -0.029721914605635603,
+    -0.1667682926829269,
+    0.058441558441558406
+   ]
+  }
+ },
+ "n_boruta_selected_median": {
+  "A": 55.0,
+  "B": 46.0,
+  "K_qnorm": 48.0,
+  "C_qnorm": 49.0,
+  "K_sdfilter": 49.0,
+  "C_sdfilter": 48.0,
+  "A_pub": 99.0,
+  "B_pub": 98.0
+ },
+ "combat_slide": "not reproducible: S-BSST831 has no sample sheet, so Slide is not public",
+ "split_sizes": {
+  "table_s7": {
+   "train_eht": 170,
+   "train_pht": 34,
+   "valid_eht": 43,
+   "valid_pht": 8,
+   "train": 204,
+   "valid": 51
+  },
+  "here": {
+   "train": 204,
+   "valid": 51,
+   "train_pht": 34,
+   "valid_pht": 8
+  }
+ },
+ "boruta": {
+  "max_iter": 20,
+  "max_depth": 5,
+  "n_estimators": 500,
+  "source": "Additional file 1, Table S8",
+  "auto_would_be": {
+   "151619": 11013,
+   "48452": 6225
+  }
+ },
+ "table_s4": {
+  "listed": [
+   "cg11334870",
+   "cg25901000",
+   "cg23792383",
+   "cg02384475",
+   "cg13188409",
+   "cg09766769",
+   "cg23356920",
+   "cg07219314",
+   "cg10864924",
+   "cg00276040",
+   "cg21839504"
+  ],
+  "fold1_A_pub_selected": 99,
+  "fold1_A_pub_confirmed": 0,
+  "fold1_A_pub_tentative": 99,
+  "fold1_A_pub_fallback": false,
+  "fold1_A_pub_overlap_with_table_s4": [
+   "cg00276040",
+   "cg07219314",
+   "cg10864924",
+   "cg11334870",
+   "cg21839504",
+   "cg25901000"
+  ],
+  "table_s4_probes_present_in_matrix": [
+   "cg00276040",
+   "cg02384475",
+   "cg07219314",
+   "cg09766769",
+   "cg10864924",
+   "cg11334870",
+   "cg13188409",
+   "cg21839504",
+   "cg23356920",
+   "cg23792383",
+   "cg25901000"
+  ]
+ },
+ "prepare_report": {
+  "n_samples": 255,
+  "n_probes": 731635,
+  "probes_reported_by_paper": 731635,
+  "hypertension_type": {
+   "PA": 101,
+   "CS": 57,
+   "PPGL": 55,
+   "PHT": 42
+  },
+  "n_eht": 213,
+  "n_pht": 42,
+  "beta_min": 0.0,
+  "beta_max": 1.0,
+  "n_probes_mvalue_sd_gt_0p4_all_samples": 203358,
+  "probes_reported_after_sd_filter": 48452,
+  "slide_batch_available": false,
+  "corrupt_lines_dropped": {
+   "BetaValue_Normalized.txt": 3
+  },
+  "norm_shape": [
+   255,
+   731632
+  ],
+  "norm_probes_same_as_raw": false,
+  "norm_n_probes_mvalue_sd_gt_0p4": 48452
+ },
+ "interaction_balanced_accuracy": 0.05261166482096713
+}

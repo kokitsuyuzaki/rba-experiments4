@@ -54,7 +54,9 @@ def verdict_of(m: dict) -> str:
     # the verdict sits under whichever block the study used for its results; "result" is the common one
     cj = m.get("conclusion")
     if not isinstance(cj, (str, dict)) or (isinstance(cj, dict) and not cj):
-        cj = m.get("result") if isinstance(m.get("result"), dict) else cj
+        for alt in ("result", "results"):      # studies have used both spellings for the same block
+            if isinstance(m.get(alt), dict):
+                cj = m[alt]; break
     named = None
     if isinstance(cj, dict):
         task = str((m.get("primary") or {}).get("task", "")).lower()
@@ -68,9 +70,10 @@ def verdict_of(m: dict) -> str:
                   m.get("reproduction") or {}, m.get("primary") or {}):
         if not isinstance(block, dict):
             continue
-        v = block.get("conclusion") if not isinstance(block.get("conclusion"), dict) else None
-        if isinstance(v, str) and v.strip():
-            return VERDICTS.get(v.strip().lower().replace("-", "_"), v.strip())
+        for key in ("conclusion", "conclusion_verdict"):   # both names are in use across the study files
+            v = block.get(key) if not isinstance(block.get(key), dict) else None
+            if isinstance(v, str) and v.strip():
+                return VERDICTS.get(v.strip().lower().replace("-", "_"), v.strip())
     return ""
 
 
