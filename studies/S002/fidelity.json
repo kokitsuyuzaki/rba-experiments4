@@ -1,0 +1,13 @@
+{
+ "cohort": "all.csv, SDx in {0,3,4}",
+ "n": 1042,
+ "n_features": 152,
+ "n_sites": 16,
+ "max_abs_difference": 0.0011131690281445117,
+ "value_sd": 2117.074616795833,
+ "max_difference_in_sd_units": 5.258052877839892e-07,
+ "pearson_r": 0.9999999999999998,
+ "median_site_F_raw": 8.40727450999189,
+ "median_site_F_rba4": 0.49197983040916937,
+ "median_site_F_authors": 0.4919798299257803
+}

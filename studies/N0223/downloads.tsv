@@ -1,0 +1,4 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0223	TCGA-THCA.star_counts.tsv.gz	https://gdc.xenahubs.net/download/TCGA-THCA.star_counts.tsv.gz	64945164	993fd9b4641f86dbeefaba1ea0d892f668c979e823c2f54070c811fda2edff1e	2026-12-31T00:59:18+00:00	ok
+N0223	TCGA-THCA.survival.tsv.gz	https://gdc.xenahubs.net/download/TCGA-THCA.survival.tsv.gz	4819	bc8744e3ef0be3f7d7c2325b7248cd0b271582d5e99d782ce89cce56cd2966e1	2026-12-31T00:59:13+00:00	ok
+N0223	TCGA-THCA.clinical.tsv.gz	https://gdc.xenahubs.net/download/TCGA-THCA.clinical.tsv.gz	124468	221930d24cb8206d553d1c86d79f970bca4485d5991c54acc2d9f9b0678820d4	2026-12-31T00:59:13+00:00	ok

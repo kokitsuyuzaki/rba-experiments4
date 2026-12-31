@@ -1,0 +1,4 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0234	TCGA-KIRC.star_counts.tsv.gz	https://gdc.xenahubs.net/download/TCGA-KIRC.star_counts.tsv.gz	71515022	5fcad9eef397c32b03d130ddcae7e9f5a2e4f83b7e7efc7cd3e634fdef80302b	2026-12-31T00:59:18+00:00	ok
+N0234	TCGA-KIRC.survival.tsv.gz	https://gdc.xenahubs.net/download/TCGA-KIRC.survival.tsv.gz	6404	504fc3ff66b46e01423dafef423e1e5db87a2e9f052035b13907f997cf8e491c	2026-12-31T00:59:13+00:00	ok
+N0234	TCGA-KIRC.clinical.tsv.gz	https://gdc.xenahubs.net/download/TCGA-KIRC.clinical.tsv.gz	156680	0ad39ca22e50264cdcd8f2b6fc386f44eefd0c3e4794fea5799587e96689271b	2026-12-31T00:59:14+00:00	ok

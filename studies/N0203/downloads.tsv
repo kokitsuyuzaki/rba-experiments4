@@ -1,0 +1,10 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0203	TCGA-CESC.star_counts.tsv.gz	https://gdc.xenahubs.net/download/TCGA-CESC.star_counts.tsv.gz	35001787	5535bc903c99e71f2748dc2fb5df199a4f104d1e5cb99b6beed1efec6cda5fe9	2026-12-31T00:59:16+00:00	ok
+N0203	TCGA-CESC.survival.tsv.gz	https://gdc.xenahubs.net/download/TCGA-CESC.survival.tsv.gz	2758	27953379b6231c92ea86b74d74b548edd22050a65cbc78d58ea398486444572a	2026-12-31T00:59:13+00:00	ok
+N0203	TCGA-CESC.clinical.tsv.gz	https://gdc.xenahubs.net/download/TCGA-CESC.clinical.tsv.gz	77483	86c2187cc78180f1402dbb20afdd9e4604c9ff768ad73c573589a790ad786ea9	2026-12-31T00:59:14+00:00	ok
+N0203	TCGA-UCEC.star_counts.tsv.gz	https://gdc.xenahubs.net/download/TCGA-UCEC.star_counts.tsv.gz	58061665	4ed49194b637309a71efcc37baa4089dd4ceb13f16a718fcd9bd45ae6574be0e	2026-12-31T00:59:18+00:00	ok
+N0203	TCGA-UCEC.survival.tsv.gz	https://gdc.xenahubs.net/download/TCGA-UCEC.survival.tsv.gz	5110	a0dd1695dd2753818b2feb936795250d9e63908fb17a88f6ec3943a6157af3e7	2026-12-31T00:59:15+00:00	ok
+N0203	TCGA-UCEC.clinical.tsv.gz	https://gdc.xenahubs.net/download/TCGA-UCEC.clinical.tsv.gz	136124	cb467f6e82936fef7908521bcca3f8ced79987d08068c1a74d27d7bf46838a9c	2026-12-31T00:59:17+00:00	ok
+N0203	TCGA-SARC.star_counts.tsv.gz	https://gdc.xenahubs.net/download/TCGA-SARC.star_counts.tsv.gz	29119780	1d1e4a11fcc8e0cacff6f7ca275aeddfc5203c78bfaa80cdd783d4b9f62e0551	2026-12-31T00:59:20+00:00	ok
+N0203	TCGA-SARC.survival.tsv.gz	https://gdc.xenahubs.net/download/TCGA-SARC.survival.tsv.gz	2504	c2254ce3ae72181cac0ee873549c22e02d8155f360335e4fe8b9dc10efa3af5b	2026-12-31T00:59:18+00:00	ok
+N0203	TCGA-SARC.clinical.tsv.gz	https://gdc.xenahubs.net/download/TCGA-SARC.clinical.tsv.gz	70309	1be3b9ce9f399f9c42b48f70bbe894a0291f58e5f711d192cfb72edfa33cfe5a	2026-12-31T00:59:19+00:00	ok

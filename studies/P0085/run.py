@@ -39,7 +39,8 @@ DATASET = "GSE31210+GSE13213+GSE72094"
 SEEDS = [42, 0, 1]
 GROUPS = {"impute": ["impute"], "combat": ["combat1", "combat2"], "vartop": ["vartop"], "shap": ["shap"]}
 LEAKY = [s for g in GROUPS.values() for s in g]
-FOLD_JOBS, MODEL_JOBS = 5, 6
+FOLD_JOBS = int(os.environ.get("FOLD_JOBS", 5))
+MODEL_JOBS = int(os.environ.get("MODEL_JOBS", 2))   # 5 folds x 2 threads: the machine is shared
 CLASSES = ["EGFR", "KRAS", "TN"]
 MODEL_NAME = {"pareto": "ParetoVoting", "soft": "SoftVoting"}
 PUBLISHED = dict(f1_macro_ParetoVoting=0.7364, f1_macro_SoftVoting=0.7350, accuracy_ParetoVoting=0.7365,

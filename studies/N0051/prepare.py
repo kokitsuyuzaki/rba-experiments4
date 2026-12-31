@@ -75,23 +75,29 @@ T = M.loc[tum.barcode.values]; T.index = tum.patient.values
 N = M.loc[bar[normal_mask].values]; N.index = patient[normal_mask].values
 print("tumour matrix", T.shape, "normal matrix", N.shape)
 
-C = pd.read_csv(RAW / "TCGA-LIHC.clinical.tsv", sep="\t", low_memory=False)
+# The first clinical table fetched holds only diagnoses.0.days_to_last_follow_up, which is absent for 34 of the
+# 245 living patients; the follow_ups entity of the same open GDC endpoint covers all but one of them. Overall
+# survival = days_to_death for the dead, otherwise the latest recorded follow-up day.
+C = pd.read_csv(RAW / "TCGA-LIHC.clinical_followups.tsv", sep="\t", low_memory=False)
 C = C.drop_duplicates("submitter_id").set_index("submitter_id")
+fucols = [c for c in C.columns if "days_to_follow_up" in c or "days_to_last_follow_up" in c]
+fu = C[fucols].apply(pd.to_numeric, errors="coerce").max(axis=1)
 d2d = pd.to_numeric(C["demographic.days_to_death"], errors="coerce")
-fu = pd.to_numeric(C["diagnoses.0.days_to_last_follow_up"], errors="coerce")
 dead = C["demographic.vital_status"].astype(str).str.lower().eq("dead")
 time = np.where(dead, d2d, fu)
 clin = pd.DataFrame(dict(time=time, event=dead.astype(int).values), index=C.index)
 clin["stage"] = C["diagnoses.0.ajcc_pathologic_stage"].values
 clin["grade"] = C["diagnoses.0.tumor_grade"].values
 clin["age"] = pd.to_numeric(C["demographic.age_at_index"], errors="coerce").values
-print("clinical cases:", len(clin), "dead:", int(clin.event.sum()))
+print("clinical cases:", len(clin), "dead:", int(clin.event.sum()),
+      "| missing OS time:", int(clin.time.isna().sum()), "| OS < 30 d:", int((clin.time < 30).sum()))
 
 # the paper: "survival time of patients less than those of 30 days or those who have missing expression data (n = 35)"
 have = clin.index.intersection(T.index)
 keep = clin.loc[have]
 keep = keep[keep.time.notna() & (keep.time >= 30)]
-print("after expression + time>=30 filter:", len(keep), "(paper: 342; excluded", len(clin) - len(keep), "of", len(clin), ")")
+print("after expression + time>=30 filter:", len(keep), "(paper: 342; excluded", len(clin) - len(keep), "of", len(clin),
+      "- the paper excluded 35)")
 
 ids = sorted(keep.index)
 T = T.loc[ids]; keep = keep.loc[ids]

@@ -1,0 +1,4 @@
+study_id	file	url	bytes	sha256	retrieved_utc	status
+N0205	TCGA-HNSC.star_counts.tsv.gz	https://gdc.xenahubs.net/download/TCGA-HNSC.star_counts.tsv.gz	61155089	33c3ab241e8185d97bbbd29526083f8e3b9d67724953377e6e10769e6a922db1	2026-12-31T00:59:17+00:00	ok
+N0205	TCGA-HNSC.survival.tsv.gz	https://gdc.xenahubs.net/download/TCGA-HNSC.survival.tsv.gz	5195	8eae980873977743ff26bcc47d95322a1e3652747a15efafe2b9dff8afdeb82f	2026-12-31T00:59:13+00:00	ok
+N0205	TCGA-HNSC.clinical.tsv.gz	https://gdc.xenahubs.net/download/TCGA-HNSC.clinical.tsv.gz	144929	0ae149cb6a9fc56678b5baf3e22428d5afde243375c716cca8ba144ebf12794b	2026-12-31T00:59:14+00:00	ok

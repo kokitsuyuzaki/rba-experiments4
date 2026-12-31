@@ -1,3 +1,9 @@
 study_id	file	url	bytes	sha256	retrieved_utc	status
-N0263	GSE16011_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE16nnn/GSE16011/matrix/GSE16011_series_matrix.txt.gz	27038048	47a6408994e562739286e225ea563aedcd7aaf6992d2d6ec22b40e7ab0eb3a70	2026-12-31T00:56:04+00:00	ok
-N0263	GSE43378_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE43nnn/GSE43378/matrix/GSE43378_series_matrix.txt.gz	14285376	98e53a9bec56e5a8703e3f7ecedbfa89eea28fd8f5257f6a95dbdd9204f490f3	2026-12-31T00:56:04+00:00	ok
+N0263	GSE16011_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE16nnn/GSE16011/matrix/GSE16011_series_matrix.txt.gz	27038048	47a6408994e562739286e225ea563aedcd7aaf6992d2d6ec22b40e7ab0eb3a70	2026-12-31T00:59:12+00:00	ok
+N0263	GSE43378_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE43nnn/GSE43378/matrix/GSE43378_series_matrix.txt.gz	14285376	98e53a9bec56e5a8703e3f7ecedbfa89eea28fd8f5257f6a95dbdd9204f490f3	2026-12-31T00:59:12+00:00	ok
+N0263	TCGA-GBM.star_counts.tsv.gz	https://gdc.xenahubs.net/download/TCGA-GBM.star_counts.tsv.gz	20308753	f7eebb1c39c1f842b757401649a3f8ca175199a6dced300f37ddba0cca305234	2026-12-31T00:59:16+00:00	ok
+N0263	TCGA-GBM.survival.tsv.gz	https://gdc.xenahubs.net/download/TCGA-GBM.survival.tsv.gz	5366	bd5aa57cf5ff84b975eba4129973371ce1bd244ae7394783e67e5886bb632e6f	2026-12-31T00:59:13+00:00	ok
+N0263	TCGA-GBM.clinical.tsv.gz	https://gdc.xenahubs.net/download/TCGA-GBM.clinical.tsv.gz	148485	ed7c5f6994e15aca6761d442ab8aa186cd2bbb655b5ad36d1776a7e6932f4ba5	2026-12-31T00:59:13+00:00	ok
+N0263	TCGA-LGG.star_counts.tsv.gz	https://gdc.xenahubs.net/download/TCGA-LGG.star_counts.tsv.gz	62089044	aeab86a645b903eba21bd99d754b1e98bbc7569cbfb87af23af90d29e2dfade4	2026-12-31T00:59:19+00:00	ok
+N0263	TCGA-LGG.survival.tsv.gz	https://gdc.xenahubs.net/download/TCGA-LGG.survival.tsv.gz	4658	442b0e6bca05ea74e9fb78d7bae0312ffbde8051132910db8030ff317ca48dd6	2026-12-31T00:59:15+00:00	ok
+N0263	TCGA-LGG.clinical.tsv.gz	https://gdc.xenahubs.net/download/TCGA-LGG.clinical.tsv.gz	121573	b2d9495a92021970a53c8b6477c2614a53ceb32dd400e71f75c98296aa3b608d	2026-12-31T00:59:16+00:00	ok
