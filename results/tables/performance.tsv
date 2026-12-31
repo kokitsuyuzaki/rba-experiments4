@@ -246,6 +246,12 @@ N0097	GSE7123 CA patients	chained decision tree over six time points	mcc	mcc	1	0
 N0097	GSE7123 CA patients	chained decision tree over six time points	precision	accuracy	1	0.590909	0.409091	1	0
 N0097	GSE7123 CA patients	chained decision tree over six time points	sensitivity	accuracy	1	1	0	1	0
 N0097	GSE7123 CA patients	chained decision tree over six time points	specificity	accuracy	1	0.470588	0.529412	1	0
+N0119	GSE149440 DREAM sub-challenge 1	ridge regression on SVD-ranked genes (M_GA_Team1)	mae	error	13.5329	4.44561	-9.08729	1	0
+N0119	GSE149440 DREAM sub-challenge 1	ridge regression on SVD-ranked genes (M_GA_Team1)	medae	error	13.116	3.58583	-9.53017	1	0
+N0119	GSE149440 DREAM sub-challenge 1	ridge regression on SVD-ranked genes (M_GA_Team1)	pearson	correlation	0.590382	0.771179	-0.180797	1	1
+N0119	GSE149440 DREAM sub-challenge 1	ridge regression on SVD-ranked genes (M_GA_Team1)	r2	correlation	-2.7311	0.518496	-3.2496	1	0
+N0119	GSE149440 DREAM sub-challenge 1	ridge regression on SVD-ranked genes (M_GA_Team1)	rmse	error	15.6441	5.61993	-10.0242	1	0
+N0119	GSE149440 DREAM sub-challenge 1	ridge regression on SVD-ranked genes (M_GA_Team1)	spearman	correlation	0.629849	0.775194	-0.145345	1	0
 N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	accuracy	accuracy	0.930716	0.930023	0.000693	5	0
 N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	auprc	auroc	0.99006	0.987052	0.0030084	5	0
 N0208	eight GEO LUAD series, merged	selector + classifier pair, chosen by AUC	auroc	auroc	0.967913	0.961637	0.006276	5	1

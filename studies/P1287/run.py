@@ -103,14 +103,17 @@ def run_one(acc, spec, append):
         print(f"{acc} {name:10s} correct={int((r['pred'] == r['y']).sum())}/{n} "
               f"L={sorted({c.get('feat__n_components', lp) for c in r['params']})}", flush=True)
 
+    print("  record...", flush=True)
     record("P1287", runs, "binary", dataset=acc, model=MODEL, ids=ids,
            suffix="" if acc == "GSE45114" else f"_{acc}", append=append)
 
+    print("  resub...", flush=True)
     # the published analysis recomputed on all samples, with no cross-validation at all
     s = SelectOutliers().fit(X, y)
     F = PCLoadings(lp).fit(S := s.transform(X)).transform(S)
     resub = float((LDA(PRIOR).fit(F, y).predict(F) == y).mean())
 
+    print("  selection stats...", flush=True)
     full = set(np.flatnonzero(s.mask_))
     sel_rows = []
     for r in runs:
@@ -123,6 +126,7 @@ def run_one(acc, spec, append):
                              jaccard_to_full=float(np.mean([jac(x, full) for x in v])),
                              jaccard_between_folds=float(np.mean([jac(a, b) for i, a in enumerate(v)
                                                                   for b in v[i + 1:]])) if len(v) > 1 else 1.0))
+    print("  summary dict...", flush=True)
     acc_n = {r["condition"]: int((r["pred"] == r["y"]).sum()) for r in runs}
     out = dict(
         dataset=acc, kind=spec["kind"], n_samples=n, n_tumour=int((y == 1).sum()),
@@ -147,6 +151,7 @@ def run_one(acc, spec, append):
         condition_labels=LABELS,
         selected_probes_all_samples=sorted(probes[s.mask_].tolist()),
     )
+    print("  done", flush=True)
     out["interaction_pp"] = round(out["delta_A_minus_B_pp"] - sum(out["delta_A_minus_C_pp"].values()), 3)
     return out, sel_rows
 
