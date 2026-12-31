@@ -132,7 +132,11 @@ covering zero. Choosing hyperparameters on the reporting folds buys nothing meas
 would expect of a 40-candidate search over a coarse grid on 3141 rows: the candidates differ from each other
 by far less than the fold noise. The two groups are not on a common scale (different search budgets, hence
 different model columns), so no interaction term between the L1 and L6 paths is computed; the plan's
-Σ(A − C_i) decomposition is reported per group instead.
+Σ(A − C_i) decomposition is reported per group instead. Nor does the group appear in the shared
+ablation table, which pairs each C_ condition against an A *and* a B of the same group: a B here would nest
+the search in every outer fold *and* run the elimination inside every inner fit — 12 candidates × 3 inner ×
+5 outer × about 10 fits, roughly ten times the cost of C_tuning — and calling C_tuning "B" to make the row
+appear would misstate it, because the selection still leaks on both sides of that contrast.
 
 ## Spatial dependence, recorded separately
 

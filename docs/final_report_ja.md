@@ -53,8 +53,8 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | discretisation | auroc | 1 | +0.36 | +0.32 | +0.79 |
 | imputation | accuracy | 1 | -0.01 | -0.19 | +0.00 |
 | imputation | auroc | 1 | -0.06 | -0.13 | +0.00 |
-| model selection | accuracy | 3 | +0.43 | -10.26 | +8.33 |
-| model selection | auroc | 3 | +0.70 | +0.33 | +7.25 |
+| model selection | accuracy | 3 | +2.32 | +0.00 | +8.33 |
+| model selection | auroc | 3 | +0.70 | +0.33 | +6.98 |
 | model selection | cindex | 1 | +0.25 | +0.25 | +0.25 |
 | resampling | accuracy | 5 | +1.76 | -0.60 | +30.54 |
 | resampling | auroc | 5 | +1.51 | +0.10 | +6.75 |
@@ -77,8 +77,8 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | ElasticNet | accuracy | 1 | -2.24 |
 | ElasticNet | auroc | 1 | -2.54 |
 | ElasticNet-Cox (6% FDR screen) | cindex | 1 | +5.61 |
-| GAT on 300 gene nodes | accuracy | 1 | +0.00 |
-| GAT on 300 gene nodes | auroc | 1 | +2.39 |
+| GAT on 300 gene nodes | accuracy | 1 | +0.23 |
+| GAT on 300 gene nodes | auroc | 1 | +3.02 |
 | Gradient Boosting + SMOTE-ENN (secondary | accuracy | 1 | +0.00 |
 | Gradient Boosting + SMOTE-ENN (secondary | auroc | 1 | +0.65 |
 | Gradient Boosting + SMOTE-ENN | accuracy | 1 | -0.04 |
@@ -123,7 +123,7 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 
 ## 9. 性能がほとんど変化しなかった事例
 
-あらかじめ定めた不変帯は 2 ポイント。該当は 15 報。
+あらかじめ定めた不変帯は 2 ポイント。該当は 14 報。
 
 | 論文 | 分野 | 指標 | A | B | 差（ポイント） |
 |---|---|---|---|---|---|
@@ -133,12 +133,12 @@ Europe PMC の全文検索（12 クエリ × 6 期間）で 36,619 件を取得�
 | N0051 | transcriptomics | auroc_1y | 0.6774 | 0.6834 | -0.60 |
 | N0068 | clinical | accuracy | 0.8549 | 0.8524 | +0.24 |
 | N0080 | transcriptomics | cindex | 0.6601 | 0.6454 | +1.47 |
-| N0089 | transcriptomics | accuracy | 0.4868 | 0.5 | -1.32 |
 | N0208 | transcriptomics | auroc | 0.9679 | 0.9616 | +0.63 |
 | N0209 | transcriptomics | auroc | 0.9698 | 0.9747 | -0.49 |
 | N0229 | transcriptomics | auroc | 0.8601 | 0.8593 | +0.08 |
 | P0503 | environmental epidemiology | rmse | 0.7887 | 0.7945 | +0.58 |
 | P0783 | sports medicine / injury prognosis (multidisciplinary tabular data) | auroc | 0.7619 | 0.7509 | +1.10 |
+| P0849 | clinical tabular data (diabetes classification) | f1 | 0.6921 | 0.6771 | +1.50 |
 
 ## 10. 性能が大幅に低下した事例
 

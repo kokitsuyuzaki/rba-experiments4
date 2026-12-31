@@ -1,0 +1,16 @@
+study_id	dataset	model	condition	seed	metric	value	task
+P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	A0	42	accuracy	0.729974	multiclass
+P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	A0	42	balanced_accuracy	0.715104	multiclass
+P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	A0	42	mcc	0.570458	multiclass
+P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	A0	42	f1_macro	0.725065	multiclass
+P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	A0	42	auroc	0.878336	multiclass
+P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	A	42	accuracy	0.719638	multiclass
+P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	A	42	balanced_accuracy	0.707448	multiclass
+P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	A	42	mcc	0.554268	multiclass
+P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	A	42	f1_macro	0.716823	multiclass
+P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	A	42	auroc	0.880644	multiclass
+P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	B	42	accuracy	0.700258	multiclass
+P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	B	42	balanced_accuracy	0.682443	multiclass
+P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	B	42	mcc	0.521493	multiclass
+P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	B	42	f1_macro	0.695061	multiclass
+P0085	GSE31210+GSE13213+GSE72094	ParetoVoting	B	42	auroc	0.86444	multiclass

@@ -19,10 +19,10 @@ The two runs share samples, folds, seeds, algorithms, hyperparameter grids, sear
 only thing that differs between them is which samples each fitted step saw, and — for a paper that chose a
 feature count, a rank or a model on the folds it reported — where that choice was made. A paper whose two runs
 cannot be scored on the same samples is reported on its own and kept out of every pooled statistic. Single-step conditions separate the contribution of each step. Across the papers rebuilt so far the correction moves the headline accuracy-type result by a median
-of 0.2 points (interquartile range 0.0 to 2.3) and the area under the ROC
+of 1.5 points (interquartile range 0.0 to 2.6) and the area under the ROC
 curve by a median of 0.2 points (-0.5 to 1.1), with the largest change in either family 19.6 points. Papers whose own metric has a different scale are not covered by either median: the largest such difference is a published Matthews correlation of 0.90 for a cheminformatics / QSAR classifier falling to 0.71, which is close to the value that paper's own external test set had already reported. Of the 26 papers whose two
 runs are scored on the same samples,
-58% move by less than two points, 35% fall by more and
+54% move by less than two points, 38% fall by more and
 8% improve by more. Only 4 papers so far put several methods on one
 dataset and metric; across them 7 of 15 method pairs change order and the best
 method changes for 1, but 12 of those pairs come from a single paper,
@@ -109,15 +109,15 @@ rebuild, and not an estimate of how common leakage is in the literature.
 Figure 2 shows every rebuilt paper as a pair: the value under the authors' order of operations and the value when
 the same analysis confines each fitted step to the training folds. Differences are reported so that a positive
 value means the corrected run performed worse, and metric families are never pooled. For accuracy-type metrics the
-median difference is 0.2 points over 11 papers (interquartile range 0.0 to
-2.3, largest 15.8); for the area under the ROC curve it is 0.2 points
+median difference is 1.5 points over 11 papers (interquartile range 0.0 to
+2.6, largest 15.8); for the area under the ROC curve it is 0.2 points
 over 9 papers (-0.5 to 1.1, largest 19.6).
 
 Pooling only the direction of the change, over the 26 papers with a representative comparison,
-35% fell by more than two points, 58% stayed within two points and
+38% fell by more than two points, 54% stayed within two points and
 8% improved by more than two points.
 Widening the band to five points leaves 15% dropped and 85% unchanged;
-narrowing it to one point leaves 46% dropped and 42% unchanged. The
+narrowing it to one point leaves 50% dropped and 42% unchanged. The
 distribution is strongly right-skewed: most corrections change little, and a minority change a great deal.
 
 ### Which step is responsible
@@ -143,8 +143,10 @@ reported alongside the joint difference and never summed.
 Figure 4 relates each paper's difference to the number of samples, the number of features per sample, the
 fraction of features kept by the selection step, and the number of coexisting leakage paths. The analysis plan, fixed before any paper was rebuilt and deposited with this report, requires
 at least ten papers before an association is estimated at all; panels that clear it carry a rank correlation and
-panels that do not state the count instead, and one panel is empty because no rebuilt paper has yet recorded the
-number of features its selection step kept. At this size every one of these estimates is provisional, and none
+panels that do not state the count instead. The panel for the fraction of features kept by the selection step
+carries only the papers whose own results file records that count unambiguously, which is well short of the
+floor; a count inferred from the size of a paper's input matrix would not be the same quantity, so it is left
+out rather than estimated. At this size every one of these estimates is provisional, and none
 is used to support a claim in this report.
 
 ### Decompositions, and the cases with no corrected analysis

@@ -210,18 +210,18 @@ N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript feat
 N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	r2	correlation	0.508923	0.491835	0.017088	1	0	1.0	1.0
 N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	rmse	error	9.60462	9.77029	0.16567	1	0	1.0	1.0
 N0084	GSE226636 aging cohort	elastic net on NAD modification and transcript features	spearman	correlation	0.822145	0.774072	0.048073	1	0	1.0	1.0
-N0089	GSE159104	GAT on 300 gene nodes	accuracy	accuracy	0.486842	0.5	-0.013158	1	1	1.0	1.0
-N0089	GSE159104	GAT on 300 gene nodes	auprc	auroc	0.549211	0.476719	0.072492	1	0	1.0	1.0
-N0089	GSE159104	GAT on 300 gene nodes	auroc	auroc	0.5149	0.467082	0.047818	1	0	1.0	1.0
-N0089	GSE159104	GAT on 300 gene nodes	balanced_accuracy	accuracy	0.490298	0.50104	-0.010742	1	0	1.0	1.0
-N0089	GSE159104	GAT on 300 gene nodes	brier	error	0.251828	0.256218	0.00439	1	0	1.0	1.0
-N0089	GSE159104	GAT on 300 gene nodes	f1	accuracy	0.41791	0.486486	-0.068576	1	0	1.0	1.0
-N0089	GSE159104	GAT on 300 gene nodes	f1_macro	accuracy	0.479543	0.499653	-0.02011	1	0	1.0	1.0
-N0089	GSE159104	GAT on 300 gene nodes	logloss	error	0.69682	0.705719	0.008899	1	0	1.0	1.0
-N0089	GSE159104	GAT on 300 gene nodes	mcc	mcc	-0.020106	0.00208479	-0.0221908	1	0	1.0	1.0
-N0089	GSE159104	GAT on 300 gene nodes	precision	accuracy	0.5	0.514286	-0.014286	1	0	1.0	1.0
-N0089	GSE159104	GAT on 300 gene nodes	sensitivity	accuracy	0.358974	0.461538	-0.102564	1	0	1.0	1.0
-N0089	GSE159104	GAT on 300 gene nodes	specificity	accuracy	0.621622	0.540541	0.081081	1	0	1.0	1.0
+N0089	GSE159104	GAT on 300 gene nodes	accuracy	accuracy	0.494737	0.468421	0.0263159	20	1	1.0	1.0
+N0089	GSE159104	GAT on 300 gene nodes	auprc	auroc	0.559007	0.489274	0.0697328	20	0	1.0	1.0
+N0089	GSE159104	GAT on 300 gene nodes	auroc	auroc	0.519993	0.459702	0.0602915	20	0	1.0	1.0
+N0089	GSE159104	GAT on 300 gene nodes	balanced_accuracy	accuracy	0.492412	0.466736	0.0256756	20	0	1.0	1.0
+N0089	GSE159104	GAT on 300 gene nodes	brier	error	0.252346	0.25659	0.00424365	20	0	1.0	1.0
+N0089	GSE159104	GAT on 300 gene nodes	f1	accuracy	0.526526	0.488861	0.037665	20	0	1.0	1.0
+N0089	GSE159104	GAT on 300 gene nodes	f1_macro	accuracy	0.471729	0.445922	0.0258072	20	0	1.0	1.0
+N0089	GSE159104	GAT on 300 gene nodes	logloss	error	0.69791	0.707089	0.00917835	20	0	1.0	1.0
+N0089	GSE159104	GAT on 300 gene nodes	mcc	mcc	-0.0155437	-0.068242	0.0526984	20	0	1.0	1.0
+N0089	GSE159104	GAT on 300 gene nodes	precision	accuracy	0.510749	0.487523	0.0232257	20	0	1.0	1.0
+N0089	GSE159104	GAT on 300 gene nodes	sensitivity	accuracy	0.580769	0.530769	0.05	20	0	1.0	1.0
+N0089	GSE159104	GAT on 300 gene nodes	specificity	accuracy	0.404054	0.402703	0.0013513	20	0	1.0	1.0
 N0097	GSE7123 AA patients	chained decision tree over six time points	accuracy	accuracy	0.714286	0.678571	0.035715	1	1	1.0	1.0
 N0097	GSE7123 AA patients	chained decision tree over six time points	auprc	auroc	0.466017	0.321429	0.144588	1	0	1.0	1.0
 N0097	GSE7123 AA patients	chained decision tree over six time points	auroc	auroc	0.722222	0.5	0.222222	1	0	1.0	1.0
